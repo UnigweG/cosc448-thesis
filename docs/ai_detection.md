@@ -1,0 +1,108 @@
+# Measuring AI-generated code
+
+D1 counted *traces* (co-author trailers, agent accounts, AI branches, agent config files,
+AI reviewers). Traces are a lower bound: autocomplete, chat and pasted code leave none.
+This document describes how `scripts/10_ai_detect.py` estimates the share of each
+repository's **code** that is AI-generated, and why each piece is there.
+
+## 1. What exists, and how accurate it is
+
+| Detector | Kind | Published accuracy on code | Independent check | Open? | Our decision |
+|---|---|---|---|---|---|
+| GPTZero, Sapling, GLTR, GPT-2 Output Detector, DetectGPT | text detectors | 48–51% accuracy, F1 36–45 (Suh et al. 2025) | GPTZero 57 weighted F1 on DroidCollection; 0.10 recall on adversarial code (Orel et al. 2025) | GPTZero/Sapling closed | **Do not use** (chance level on code) |
+| Commercial code detectors (e.g. Copyleaks) | closed classifiers | vendor-reported only | none found for code | no; code leaves UBC | **Do not use** (no baseline, privacy) |
+| GPTSniffer (Nguyen et al. 2024) | CodeBERT fine-tuned on ChatGPT Java | high within its own data | 57% accuracy across datasets (Suh et al.); 41–52 F1 zero-shot, 91.6 after retraining on DroidCollection (Orel et al.) | yes | **Adopt the recipe, retrain on our data** (`FineTunedClassifier`) |
+| DetectCodeGPT (Shi et al. 2024) | zero-shot, whitespace-perturbed log-rank | mean AUROC 0.83 over 24 Python settings (log-rank 0.77, DetectGPT 0.64) | used on real repositories by Ji et al. (2026), without accuracy figures | method | **Adopt** (ensemble member) |
+| Fast-DetectGPT (Bao et al. 2024) | zero-shot, probability curvature | text only in the paper | strongest zero-shot baseline on DroidCollection: 68–77 weighted F1; 0.48 adversarial recall | method | **Adopt** (ensemble member) |
+| Binoculars (Hans et al. 2024) | zero-shot, perplexity / cross-perplexity | >90% TPR at 0.01% FPR on text; no code evaluation | best comment detector (F1 0.83) in Ji et al. (2026) | method | **Adopt, must be validated** |
+| Stylometry (Idialu et al. 2024) | features + classifier | F1 0.91 (0.89 without gameable features), GPT-4 Python | static metrics + boosting 76% accuracy (Suh et al.) | method | **Adopt** (interpretable member) |
+| DroidDetect (Orel et al. 2025) | ModernBERT trained on 1M+ samples, 43 generators, 7 languages | weighted F1 0.95–0.97 (binary) across domains; 0.92 recall on adversarial code | not yet replicated by others | weights, Apache-2.0 | **Adopt** (main pre-trained member) |
+
+Two lessons decide the design:
+
+1. **No detector is accurate on data unlike its training data.** Suh et al. found every
+   detector fell to about 50% accuracy across datasets. So accuracy has to be measured on
+   COSC 499 code, and the published numbers above are only a reason to *try* a detector.
+2. **Detectors fail in different ways** (zero-shot methods break on high-temperature or
+   paraphrased code; trained classifiers break on unseen generators). Combining them
+   and calibrating the combination on in-domain data is more reliable than any one.
+
+## 2. The pipeline
+
+```
+units ─► benchmark ─► score ─► validate ─► estimate
+           ▲            │          │            │
+  pre-Copilot COSC 499  │   accuracy, agreement  corrected AI share
+  code + LLM rewrites   │   ensemble threshold   per repo / year
+                  traced units (provenance) = real positives for checking
+```
+
+| Stage | Module | What it does |
+|---|---|---|
+| units | `ai_detect/units.py` | Python functions (ast) and 40-line windows for other languages, read with `git show` at the snapshot commit; same exclusions as SonarQube plus generated/lock files |
+| benchmark | `ai_detect/benchmark.py` | **Human**: units whose every line was authored before 2022-06-21 (Copilot GA), from earlier COSC 499 cohorts listed in `config/ai_human_repos.txt`. **AI**: for each human unit, an LLM writes a counterpart by *reimplementing* it from its signature and docstring, *completing* it from its first quarter, or *refining* it. Use several generators (a Claude model, a GPT model, an open model through an OpenAI-compatible server). Split 60/20/20 by original unit, so a unit and its rewrites are never on different sides |
+| traced | `ai_detect/provenance.py` | Trace rules applied per commit, pushed to lines with `git blame`; units with ≥50% traced lines are real student-AI code |
+| score | `zero_shot.py`, `supervised.py`, `stylometric.py` | log-likelihood, log-rank, entropy, Fast-DetectGPT, Binoculars, DetectCodeGPT (Qwen2.5-Coder-1.5B base/instruct pair), DroidDetect, our fine-tuned UniXcoder, stylometric boosting |
+| validate | `ensemble.py`, `evaluate.py` | Isotonic calibration of each detector, logistic stacking (group-wise cross-validated), threshold at 5% FPR on human units; AUROC, TPR@1%/5% FPR, F1 with group-bootstrap CIs, by generation mode and language; in-repo check on traced units; cross-detector agreement |
+| estimate | `prevalence.py` | Share of SLOC flagged per repository, corrected with Rogan–Gladen using the ensemble's TPR/FPR, with intervals that include uncertainty in TPR/FPR; year comparison with the same tests as `09_cohort_comparison.py` |
+
+### Cross-referencing the detectors
+
+`results/ai_detector_agreement.csv` reports, for every pair of detectors, Spearman's
+rho between their scores, Cohen's kappa between their decisions at 5% FPR, and how many
+of one detector's misses the other catches. Low agreement with high individual accuracy
+means the detectors are complementary (good for the ensemble); high agreement means one
+can be dropped. `results/ai_ensemble_weights.csv` shows how much the stacker relies on
+each.
+
+### Decision rule for using a detector
+
+A detector is used for the year comparison only if, on the benchmark **test** split,
+its AUROC 95% CI lies above 0.75 and its TPR at 5% FPR is at least 0.5, **and** on the
+in-repo traced units it ranks traced units above the rest of their repositories
+(AUROC CI above 0.6). Otherwise it is reported but left out of the ensemble.
+
+## 3. Pitfalls this design guards against
+
+- **Learning the year instead of the author.** Never label code by cohort (e.g. "2023 =
+  human, 2025 = AI"). A smoke test with that labelling gave AUROC 0.97 from style
+  differences between two teams alone. Labels come only from authorship dates and
+  generation.
+- **Near-duplicates across splits.** Splits and bootstrap CIs are by group.
+- **Prevalence bias.** A 5% false-positive rate on a codebase that is 0% AI still flags
+  5% of it; the Rogan–Gladen correction removes this.
+- **Tests and generated code.** Test files are excluded from the estimate by default
+  (`--include-tests` to keep them); Ji et al. found most flagged code sits in tests.
+- **Privacy.** Student code is only sent to an LLM API to *build the benchmark* from
+  earlier cohorts; check that this is covered by the course's ethics approval, or use an
+  open model through a local OpenAI-compatible server (`OPENAI_BASE_URL`). Scoring runs
+  locally.
+
+## 4. Running it
+
+```bash
+.venv/bin/pip install -r requirements-ai.txt          # GPU machine for neural detectors
+.venv/bin/python scripts/10_ai_detect.py units
+# list pre-2022 COSC 499 repositories in config/ai_human_repos.txt and clone them (full history)
+ANTHROPIC_API_KEY=... OPENAI_API_KEY=... .venv/bin/python scripts/10_ai_detect.py benchmark \
+    --generator anthropic:<model> --generator openai:<model> --max-human 1500
+.venv/bin/python scripts/10_ai_detect.py traced
+.venv/bin/python scripts/10_ai_detect.py score --detectors stylometric,zeroshot,droid,finetuned
+.venv/bin/python scripts/10_ai_detect.py validate
+.venv/bin/python scripts/10_ai_detect.py estimate
+```
+
+Cost guide: DetectCodeGPT needs 1 + `--n-perturb` forward passes per unit (default 21);
+on one 24 GB GPU with the 1.5B models, 100k units take a few hours. Use
+`--n-perturb 0` for a first pass.
+
+## References
+
+- Bao, G. et al. Fast-DetectGPT. ICLR 2024. arXiv:2310.05130
+- Hans, A. et al. Spotting LLMs with Binoculars. ICML 2024. arXiv:2401.12070
+- Idialu, O. J. et al. Whodunit: Classifying Code as Human Authored or GPT-4 Generated. MSR 2024. doi:10.1145/3643991.3644926
+- Ji, Y. et al. An Exploratory Study on LLM-Generated Code and Comments in Code Repositories. 2026. arXiv:2607.01867
+- Nguyen, P. T. et al. GPTSniffer. Journal of Systems and Software 214, 2024
+- Orel, D. et al. Droid: A Resource Suite for AI-Generated Code Detection. EMNLP 2025. arXiv:2507.10583
+- Shi, Y. et al. Between Lines of Code: Unraveling the Distinct Patterns of Machine and Human Programmers (DetectCodeGPT). 2024. arXiv:2401.06461
+- Suh, H. et al. An Empirical Study on Automatically Detecting AI-Generated Source Code: How Far Are We? ICSE 2025. arXiv:2411.04299

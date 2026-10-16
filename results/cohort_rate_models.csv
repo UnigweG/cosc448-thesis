@@ -1,0 +1,9 @@
+metric,label,n,lr_p,rr_2024,rr_2024_lo,rr_2024_hi,rr_2025,rr_2025_lo,rr_2025_hi,base_rate_per_kloc,median_2023,median_2024,median_2025,total_2023,total_2024,total_2025,lr_p_holm
+sq_violations,All issues,57,0.0205,0.9048,0.6826,1.199,0.6687,0.5049,0.8855,24.56,247,222,514,4714,5218,12179,0.1025
+sq_bugs,Bugs,57,1.759e-06,0.4204,0.2405,0.7347,0.1957,0.1126,0.3403,2.762,16,10,15,490,261,402,1.232e-05
+sq_software_quality_reliability_issues,Reliability issues (MQR),57,0.09517,0.6822,0.3946,1.179,0.5484,0.3181,0.9456,6.181,52,48,68,1021,1028,2438,0.3807
+sq_vulnerabilities,Vulnerabilities,57,1.571e-10,1.159,0.6769,1.983,0.1049,0.05975,0.184,1.588,13,17,5,268,381,119,1.257e-09
+sq_code_smells,Code smells,57,0.1929,0.9524,0.7202,1.259,0.7798,0.5904,1.03,20.14,197,207,471,3956,4576,11658,0.3859
+sq_software_quality_maintainability_issues,Maintainability issues (MQR),57,0.2324,0.9379,0.7032,1.251,0.7821,0.5871,1.042,19.66,178,193,442,3847,4398,11397,0.3859
+severe_issues,Blocker + critical issues,57,0.09814,0.9381,0.6263,1.405,1.403,0.9442,2.085,2.48,18,24,128,404,545,2506,0.3807
+high_impact_issues,High + blocker impact issues,57,0.002578,0.9313,0.6415,1.352,1.701,1.18,2.451,3.222,25,28,179,564,690,3851,0.01547

@@ -64,6 +64,14 @@ bash scripts/02_clone.sh
 .venv/bin/python scripts/06_build_results.py
 .venv/bin/python scripts/07_github_api.py
 .venv/bin/python scripts/08_process_metrics.py
+# D1 revision: year comparison, issue breakdown, tech stack, figures
+.venv/bin/python scripts/01b_tech_stack.py
+.venv/bin/python scripts/04b_sonar_issue_breakdown.py
+.venv/bin/python scripts/09_cohort_comparison.py
+.venv/bin/python scripts/09b_issue_breakdown_by_year.py
+.venv/bin/python scripts/11_figures.py
+# AI-generated code estimate (see docs/ai_detection.md)
+.venv/bin/python scripts/10_ai_detect.py units   # then benchmark, traced, score, validate, estimate
 ```
 
 | Script                | What it does                                          | Output                                                                     |
@@ -78,6 +86,18 @@ bash scripts/02_clone.sh
 | `06_build_results.py` | Merges everything into one table                      | `results/results.csv`                                                      |
 | `07_github_api.py`    | Downloads PRs, reviews and issues from the GitHub API | `data/github/<year>/`                                                      |
 | `08_process_metrics.py` | Team process metrics and AI-usage signals ([definitions](docs/process_metrics.md)) | `results/process_metrics.csv`, `results/ai_signals.csv` |
+| `01b_tech_stack.py`   | Languages (GitHub bytes) and frameworks (dependency manifests at the snapshot) | `results/tech_stack_languages.csv`, `results/tech_stack.csv` |
+| `04b_sonar_issue_breakdown.py` | Splits issues by type x severity, quality x impact, rule, tag; hotspots | `results/sonar_issue_breakdown.csv`, `sonar_issue_rules.csv`, `sonar_issue_tags.csv` |
+| `09_cohort_comparison.py` | Year comparison: Kruskal-Wallis, Jonckheere-Terpstra, Dunn, Cliff's delta, Holm, negative-binomial rates | `results/cohort_*.csv` |
+| `09b_issue_breakdown_by_year.py` | Year comparison of the issue sub-categories and top rules | `results/cohort_issue_subcategories.csv`, `cohort_top_rules.csv`, `cohort_tags.csv` |
+| `10_ai_detect.py`     | AI-generated code: units, benchmark, detectors, validation, corrected share | `data/ai/`, `results/ai_*.csv` |
+| `11_figures.py`       | Report figures                                        | `figures/*.png` |
+
+`results/process_metrics_report.csv` and `results/ai_signals_report.csv` hold the per-repository
+process metrics and AI traces of the D1 report (pseudonymous repository codes); replace them with
+the output of the GitHub-mining step when it is added to the repository. Methods for the year
+comparison are in `docs/statistics.md`; the AI-detection method and literature are in
+`docs/ai_detection.md`. The AI detectors need `requirements-ai.txt`.
 
 ### Useful options
 

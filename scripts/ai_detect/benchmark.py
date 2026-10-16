@@ -1,0 +1,158 @@
+"""Build the in-domain benchmark that every detector is trained, calibrated and tested on.
+
+Why our own benchmark: published detectors lose most of their accuracy on data unlike
+their training set (Suh et al. 2024: ~80% within dataset, ~50% across), and student
+capstone code is unlike LeetCode or GitHub-library code. So accuracy has to be measured on
+COSC 499 code itself.
+
+  HUMAN  units from COSC 499 repositories whose every line was last changed by a commit
+         authored before 2022-06-21 (GitHub Copilot general availability; ChatGPT followed
+         on 2022-11-30). These are the earlier cohorts in the course's ten-year window.
+  AI     for each human unit, an LLM writes a counterpart in one of three ways that mirror
+         how students use these tools:
+           reimplement  given the signature, docstring/leading comment and file path,
+                        write the body (GPTSniffer / DetectCodeGPT protocol)
+           complete     given the first ~25% of the unit, write the rest (autocomplete)
+           refine       given the human code, improve it (DroidCollection "machine-refined")
+         Several generator models should be used (e.g. one Claude, one GPT, one open model),
+         because detectors generalise poorly to unseen generators.
+  REAL   (test only) units in the 2024/2025 repositories whose lines come mostly from
+         AI-traced commits (provenance.py); these check that what works on generated
+         counterparts also works on real student-AI code.
+
+Every AI unit keeps the id of the human unit it came from (`group`), and the
+train/validation/test split is done by group, so a unit and its counterparts are never
+split across sets.
+"""
+import ast
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+
+import numpy as np
+
+COPILOT_GA = dt.datetime(2022, 6, 21, tzinfo=dt.timezone.utc)
+
+SYSTEM = ("You are an AI coding assistant helping a university student team build their "
+          "capstone software project. Reply with code only, in one fenced code block.")
+PROMPTS = {
+    "reimplement": ("Implement this {language} function for our project (file `{path}`). "
+                    "Keep the same name and parameters.\n\n```{language}\n{stub}\n```"),
+    "complete": ("Complete this {language} code from our project (file `{path}`). "
+                 "Return the full code including the part shown.\n\n```{language}\n{prefix}\n```"),
+    "refine": ("Improve this {language} code from our project (file `{path}`): make it cleaner "
+               "and more robust without changing what it does. Return the full code.\n\n"
+               "```{language}\n{code}\n```"),
+}
+
+
+def _git(path, *args):
+    return subprocess.run(["git", "-C", str(path), *args], capture_output=True, text=True,
+                          errors="replace").stdout
+
+
+def line_dates(repo, sha, path):
+    """{line_no: author datetime (UTC)} for a file at `sha`."""
+    out = _git(repo, "blame", "--line-porcelain", "-w", sha, "--", path)
+    times, result, cur, ln = {}, {}, None, None
+    for line in out.splitlines():
+        m = re.match(r"^([0-9a-f]{40}) \d+ (\d+)", line)
+        if m:
+            cur, ln = m.group(1), int(m.group(2))
+        elif line.startswith("author-time ") and cur:
+            times[cur] = dt.datetime.fromtimestamp(int(line.split()[1]), dt.timezone.utc)
+        elif line.startswith("\t") and cur:
+            result[ln] = times.get(cur)
+    return result
+
+
+def pre_ai_units(repo, sha, units, cutoff=COPILOT_GA):
+    """Keep units whose every line was last authored before `cutoff`."""
+    keep, cache = [], {}
+    for u in units:
+        if u.path not in cache:
+            cache[u.path] = line_dates(repo, sha, u.path)
+        dates = [cache[u.path].get(i) for i in range(u.start, u.end + 1)]
+        if dates and all(d is not None and d < cutoff for d in dates):
+            keep.append(u)
+    return keep
+
+
+def stub_for(unit):
+    """Signature plus docstring / leading comments, the prompt for 'reimplement'."""
+    lines = unit.text.splitlines()
+    if unit.language == "python":
+        try:
+            fn = ast.parse(unit.text).body[0]
+            head_end = fn.body[0].lineno - 1
+            doc = ast.get_docstring(fn)
+            stub = "\n".join(lines[:head_end])
+            indent = " " * (fn.col_offset + 4)
+            if doc:
+                stub += f'\n{indent}"""{doc}"""'
+            return stub + f"\n{indent}..."
+        except (SyntaxError, IndexError, AttributeError):
+            pass
+    head = []
+    for l in lines:
+        head.append(l)
+        if "{" in l or l.rstrip().endswith(":") or len(head) >= 3:
+            break
+    return "\n".join(head) + "\n    // ..."
+
+
+def prompt_for(unit, mode):
+    lines = unit.text.splitlines()
+    return PROMPTS[mode].format(language=unit.language, path=unit.path, stub=stub_for(unit),
+                                prefix="\n".join(lines[:max(2, len(lines) // 4)]), code=unit.text)
+
+
+def extract_code(reply):
+    m = re.search(r"```[\w+-]*\n(.*?)```", reply, re.S)
+    return (m.group(1) if m else reply).strip("\n")
+
+
+def generate(prompt, provider, model, temperature=0.7, max_tokens=2048):
+    """One completion from an LLM API. Keys come from the environment
+    (ANTHROPIC_API_KEY / OPENAI_API_KEY); `openai` also covers any OpenAI-compatible
+    server (vLLM, Ollama) through OPENAI_BASE_URL, which is how to add an open model."""
+    if provider == "anthropic":
+        import anthropic
+        r = anthropic.Anthropic().messages.create(
+            model=model, max_tokens=max_tokens, temperature=temperature, system=SYSTEM,
+            messages=[{"role": "user", "content": prompt}])
+        return "".join(b.text for b in r.content if getattr(b, "type", "") == "text")
+    if provider == "openai":
+        import openai
+        client = openai.OpenAI(base_url=os.environ.get("OPENAI_BASE_URL"))
+        r = client.chat.completions.create(
+            model=model, temperature=temperature, max_tokens=max_tokens,
+            messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}])
+        return r.choices[0].message.content
+    raise ValueError(f"unknown provider {provider}")
+
+
+def split_groups(groups, fractions=(0.6, 0.2, 0.2), seed=0):
+    """Assign each group to train / val / test."""
+    uniq = np.array(sorted(set(groups)))
+    rng = np.random.default_rng(seed)
+    rng.shuffle(uniq)
+    a = int(fractions[0] * len(uniq))
+    b = a + int(fractions[1] * len(uniq))
+    which = {g: ("train" if i < a else "val" if i < b else "test") for i, g in enumerate(uniq)}
+    return [which[g] for g in groups]
+
+
+def write_jsonl(rows, path):
+    import gzip
+    with gzip.open(path, "wt") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+
+
+def read_jsonl(path):
+    import gzip
+    with gzip.open(path, "rt") as f:
+        return [json.loads(l) for l in f if l.strip()]

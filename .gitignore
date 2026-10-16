@@ -6,3 +6,5 @@ __pycache__/
 results/repo_inventory_all.csv
 .DS_Store
 .pytest_cache/
+
+data/ai/

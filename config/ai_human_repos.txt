@@ -1,0 +1,6 @@
+# Human (pre-Copilot) source for the AI-detection benchmark: one "<year> <org>/<repo>" per line.
+# Use COSC 499 capstone repositories from cohorts that finished before 2022-06-21
+# (GitHub Copilot general availability). Clone them under data/repos/<year>/<repo>
+# with full history (git blame is used to keep only lines authored before that date).
+# Example:
+# 2021 COSC-499-W2021/capstone-team-1

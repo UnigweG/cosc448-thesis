@@ -1,0 +1,365 @@
+cohort_year,org,repo,layer,technology,evidence
+2023,COSC-499-W2023,year-long-project-team-1,Data,PostgreSQL,app/web/db/itests/package.json
+2023,COSC-499-W2023,year-long-project-team-1,Data,Prisma,app/web/package.json
+2023,COSC-499-W2023,year-long-project-team-1,Data science,NumPy,app/video-processing/deprecated/requirements.txt;app/video-processing/lambda/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-1,DevOps,Docker,app/video-conversion/lambda/Dockerfile;app/video-processing/deprecated/Dockerfile;app/video-processing/lambda/Dockerfile
+2023,COSC-499-W2023,year-long-project-team-1,DevOps,GitHub Actions,.github/workflows/build-ci.yaml;.github/workflows/db-itest-ci.yaml;.github/workflows/db-test-ci.yaml
+2023,COSC-499-W2023,year-long-project-team-1,Frontend,Next.js,app/web/package.json
+2023,COSC-499-W2023,year-long-project-team-1,Frontend,React,app/web/package.json
+2023,COSC-499-W2023,year-long-project-team-1,Language,TypeScript,app/web/package.json
+2023,COSC-499-W2023,year-long-project-team-1,Testing,Cypress,app/web/package.json
+2023,COSC-499-W2023,year-long-project-team-1,Testing,Jest,app/web/db/itests/package.json;app/web/package.json
+2023,COSC-499-W2023,year-long-project-team-1,Testing,pytest,app/video-conversion/lambda/requirements_dev.txt;app/video-processing/deprecated/requirements_dev.txt;app/video-processing/lambda/requirements_dev.txt
+2023,COSC-499-W2023,year-long-project-team-2,Frontend,Flutter,app/pubspec.yaml
+2023,COSC-499-W2023,year-long-project-team-3,Data,Prisma,package.json;workers/poll-worker/package.json
+2023,COSC-499-W2023,year-long-project-team-3,DevOps,Docker,docker-compose.dev.yml;docker-compose.prod.yml
+2023,COSC-499-W2023,year-long-project-team-3,DevOps,GitHub Actions,.github/workflows/deploy_production.yml;.github/workflows/e2e_tests_preview.yml;.github/workflows/local_tests.yml
+2023,COSC-499-W2023,year-long-project-team-3,Frontend,Next.js,package.json
+2023,COSC-499-W2023,year-long-project-team-3,Frontend,React,package.json
+2023,COSC-499-W2023,year-long-project-team-3,Language,TypeScript,package.json;workers/poll-worker/package.json
+2023,COSC-499-W2023,year-long-project-team-3,Styling,Material UI,package.json
+2023,COSC-499-W2023,year-long-project-team-3,Testing,Cypress,package.json
+2023,COSC-499-W2023,year-long-project-team-4,Backend,Flask,requirements.txt
+2023,COSC-499-W2023,year-long-project-team-4,Build,Webpack,app/client/package.json
+2023,COSC-499-W2023,year-long-project-team-4,Data,MySQL,requirements.txt
+2023,COSC-499-W2023,year-long-project-team-4,Data science,NumPy,requirements.txt
+2023,COSC-499-W2023,year-long-project-team-4,Frontend,React,app/client/package.json
+2023,COSC-499-W2023,year-long-project-team-4,Styling,Bootstrap,app/client/package.json
+2023,COSC-499-W2023,year-long-project-team-4,Testing,Jest,app/client/package.json
+2023,COSC-499-W2023,year-long-project-team-4,Testing,pytest,requirements.txt
+2023,COSC-499-W2023,year-long-project-team-5,Frontend,React,app/amplifyapp/package.json
+2023,COSC-499-W2023,year-long-project-team-5,Testing,Cypress,app/amplifyapp/package.json
+2023,COSC-499-W2023,year-long-project-team-6,Backend,Express,app/backend/package.json
+2023,COSC-499-W2023,year-long-project-team-6,Data,MySQL,app/backend/package.json
+2023,COSC-499-W2023,year-long-project-team-6,Data science,NumPy,app/blurface/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-6,Frontend,React,app/frontend/package.json
+2023,COSC-499-W2023,year-long-project-team-7,AI / LLM,OpenAI SDK,app/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-7,Backend,Django,app/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-7,Data,PostgreSQL,app/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-7,DevOps,Docker,app/Dockerfile
+2023,COSC-499-W2023,year-long-project-team-7,DevOps,GitHub Actions,.github/workflows/django.yml;.github/workflows/mypy.yml
+2023,COSC-499-W2023,year-long-project-team-8,Backend,Django,app/drf/backend/requirements.txt;app/drf/requirements.txt;requirements.txt
+2023,COSC-499-W2023,year-long-project-team-8,DevOps,GitHub Actions,.github/workflows/django.yml
+2023,COSC-499-W2023,year-long-project-team-8,Frontend,Expo,app/drf/front-end/package.json;package.json
+2023,COSC-499-W2023,year-long-project-team-8,Frontend,React,app/drf/front-end/package.json
+2023,COSC-499-W2023,year-long-project-team-8,Frontend,React Native,app/drf/front-end/package.json
+2023,COSC-499-W2023,year-long-project-team-8,Testing,Jest,app/drf/front-end/package.json
+2023,COSC-499-W2023,year-long-project-team-9,Backend,FastAPI,app/obscurus/stack/process-video/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-9,Data science,NumPy,app/obscurus/stack/process-video/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-9,DevOps,Docker,app/obscurus/stack/process-video/Dockerfile
+2023,COSC-499-W2023,year-long-project-team-9,DevOps,GitHub Actions,.github/workflows/jestAutomatedTesting.yml
+2023,COSC-499-W2023,year-long-project-team-9,Frontend,Next.js,app/obscurus/package.json
+2023,COSC-499-W2023,year-long-project-team-9,Frontend,React,app/obscurus/package.json
+2023,COSC-499-W2023,year-long-project-team-9,Language,TypeScript,app/obscurus/package.json
+2023,COSC-499-W2023,year-long-project-team-9,Styling,Tailwind CSS,app/obscurus/package.json
+2023,COSC-499-W2023,year-long-project-team-9,Testing,Jest,app/obscurus/package.json
+2023,COSC-499-W2023,year-long-project-team-9,Testing,Playwright,app/obscurus/package.json
+2023,COSC-499-W2023,year-long-project-team-9,Testing,Vitest,app/obscurus/package.json
+2023,COSC-499-W2023,year-long-project-team-10,Backend,Express,app/package.json
+2023,COSC-499-W2023,year-long-project-team-10,Data,Prisma,app/package.json
+2023,COSC-499-W2023,year-long-project-team-10,DevOps,Docker,app/docker-compose.yml
+2023,COSC-499-W2023,year-long-project-team-10,Frontend,Next.js,app/package.json
+2023,COSC-499-W2023,year-long-project-team-10,Frontend,React,app/package.json
+2023,COSC-499-W2023,year-long-project-team-10,Language,TypeScript,app/package.json
+2023,COSC-499-W2023,year-long-project-team-10,Styling,Tailwind CSS,app/package.json
+2023,COSC-499-W2023,year-long-project-team-10,Testing,Jest,app/package.json
+2023,COSC-499-W2023,year-long-project-team-11,AI / LLM,LangChain,app/backend/Pipfile
+2023,COSC-499-W2023,year-long-project-team-11,AI / LLM,OpenAI SDK,app/backend/Pipfile
+2023,COSC-499-W2023,year-long-project-team-11,Backend,Django,app/backend/Pipfile
+2023,COSC-499-W2023,year-long-project-team-11,Data,MySQL,app/backend/Pipfile;app/frontend/package.json
+2023,COSC-499-W2023,year-long-project-team-11,DevOps,Docker,app/backend/Dockerfile;app/docker-compose.yml;app/frontend/Dockerfile
+2023,COSC-499-W2023,year-long-project-team-11,Frontend,React,app/frontend/package.json
+2023,COSC-499-W2023,year-long-project-team-11,Styling,Tailwind CSS,app/frontend/package.json
+2023,COSC-499-W2023,year-long-project-team-12,DevOps,Docker,app/Java/Dockerfile;app/client/Dockerfile;app/docker-compose.yml
+2023,COSC-499-W2023,year-long-project-team-12,DevOps,GitHub Actions,.github/workflows/backend-cd.yml;.github/workflows/backend-ci.yml;.github/workflows/node.js.yml
+2023,COSC-499-W2023,year-long-project-team-12,Frontend,React,app/client/package.json
+2023,COSC-499-W2023,year-long-project-team-12,Styling,Material UI,app/client/package.json
+2023,COSC-499-W2023,year-long-project-team-12,Testing,Cypress,app/client/package.json
+2023,COSC-499-W2023,year-long-project-team-13,Backend,Django,app/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-13,Data,PostgreSQL,app/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-15,Frontend,React,amp-dev/package.json
+2023,COSC-499-W2023,year-long-project-team-15,Styling,Bootstrap,amp-dev/package.json
+2023,COSC-499-W2023,year-long-project-team-15,Styling,Material UI,amp-dev/package.json
+2023,COSC-499-W2023,year-long-project-team-15,Testing,Cypress,amp-dev/package.json
+2023,COSC-499-W2023,year-long-project-team-15,Testing,Jest,amp-dev/package.json
+2023,COSC-499-W2023,year-long-project-team-16,AI / LLM,OpenAI SDK,app/coursify-ai/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-16,Backend,Flask,app/coursify-ai/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-16,Data,Firebase,app/coursify-ai/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-16,Data,MongoDB,app/coursify-ai/requirements.txt;package.json
+2023,COSC-499-W2023,year-long-project-team-16,Data science,NumPy,app/coursify-ai/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-16,DevOps,Docker,app/coursify-ai/Dockerfile
+2023,COSC-499-W2023,year-long-project-team-16,Testing,pytest,app/coursify-ai/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-17,AI / LLM,OpenAI SDK,app/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-17,Backend,Django,app/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-17,Data,MySQL,app/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-17,Data science,scikit-learn,app/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-18,Build,Vite,app/angular-cognito/package.json
+2023,COSC-499-W2023,year-long-project-team-18,Data,MySQL,app/angular-cognito/package.json
+2023,COSC-499-W2023,year-long-project-team-18,Data science,NumPy,app/angular-cognito/src/app/face-blurring/requirements.txt;app/angular-cognito/src/app/face-blurring/stack/lambdas/rekopoc-apply-faces-to-video-docker/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-18,DevOps,Docker,app/angular-cognito/src/app/face-blurring/stack/lambdas/rekopoc-apply-faces-to-video-docker/Dockerfile
+2023,COSC-499-W2023,year-long-project-team-18,Frontend,Angular,app/angular-cognito/package.json
+2023,COSC-499-W2023,year-long-project-team-18,Language,TypeScript,app/angular-cognito/package.json
+2023,COSC-499-W2023,year-long-project-team-18,Styling,Bootstrap,app/angular-cognito/package.json
+2023,COSC-499-W2023,year-long-project-team-18,Testing,Jest,app/angular-cognito/package.json
+2023,COSC-499-W2023,year-long-project-team-18,Testing,Vitest,app/angular-cognito/package.json
+2023,COSC-499-W2023,year-long-project-team-19,Backend,Express,Group Exploration/Henry's Exploration/Web/server/package.json;Web/server/package.json
+2023,COSC-499-W2023,year-long-project-team-19,Data,MongoDB,Group Exploration/Henry's Exploration/Web/server/package.json;Web/server/package.json
+2023,COSC-499-W2023,year-long-project-team-19,Frontend,React,Group Exploration/Henry's Exploration/Web/client/package.json;Web/client/package.json
+2023,COSC-499-W2023,year-long-project-team-19,Styling,Bootstrap,Group Exploration/Henry's Exploration/Web/client/package.json;Group Exploration/Henry's Exploration/Web/package.json;Web/client/package.json
+2023,COSC-499-W2023,year-long-project-team-19,Testing,Jest,Group Exploration/Henry's Exploration/Web/server/package.json;Web/server/package.json
+2023,COSC-499-W2023,year-long-project-team-20,Backend,Express,app/package.json
+2023,COSC-499-W2023,year-long-project-team-20,Build,Webpack,app/package.json
+2023,COSC-499-W2023,year-long-project-team-20,Frontend,React,app/package.json
+2023,COSC-499-W2023,year-long-project-team-20,Frontend,React Native,app/package.json
+2023,COSC-499-W2023,year-long-project-team-20,Language,TypeScript,app/package.json
+2023,COSC-499-W2023,year-long-project-team-20,Styling,Tailwind CSS,app/package.json
+2023,COSC-499-W2023,year-long-project-team-20,Testing,Cypress,app/package.json
+2023,COSC-499-W2023,year-long-project-team-20,Testing,Jest,app/package.json
+2023,COSC-499-W2023,year-long-project-team-21,Backend,Django,app/LooseTheLeftovers_Backend/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-21,Data,PostgreSQL,app/LooseTheLeftovers_Backend/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-21,DevOps,Docker,app/LooseTheLeftovers_Backend/Dockerfile;app/LooseTheLeftovers_Backend/docker-compose.yml
+2023,COSC-499-W2023,year-long-project-team-21,Frontend,React,app/LooseTheLeftovers_Frontend/package.json
+2023,COSC-499-W2023,year-long-project-team-21,Frontend,React Native,app/LooseTheLeftovers_Frontend/package.json
+2023,COSC-499-W2023,year-long-project-team-21,Language,TypeScript,app/LooseTheLeftovers_Frontend/package.json
+2023,COSC-499-W2023,year-long-project-team-21,Testing,Jest,app/LooseTheLeftovers_Frontend/package.json
+2023,COSC-499-W2023,year-long-project-team-22,Backend,Express,app/video_streaming_service/package.json
+2023,COSC-499-W2023,year-long-project-team-22,Build,Webpack,app/video_streaming_service/package.json
+2023,COSC-499-W2023,year-long-project-team-22,Data science,NumPy,app/rekopoc-apply-faces-to-video-docker/requirements.txt
+2023,COSC-499-W2023,year-long-project-team-22,DevOps,Docker,app/rekopoc-apply-faces-to-video-docker/Dockerfile
+2023,COSC-499-W2023,year-long-project-team-22,Frontend,React,app/video_streaming_service/package.json
+2023,COSC-499-W2023,year-long-project-team-22,Frontend,React Native,app/video_streaming_service/package.json
+2023,COSC-499-W2023,year-long-project-team-22,Styling,Bootstrap,app/video_streaming_service/package.json
+2024,COSC-499-W2024,capstone-project-team-5-002,Backend,Express,surveyapp/package.json;surveyapp/server/package.json
+2024,COSC-499-W2024,capstone-project-team-5-002,Data,SQLite,surveyapp/package.json;surveyapp/server/package.json
+2024,COSC-499-W2024,capstone-project-team-5-002,Data science,NumPy,admin/ML/src/imagegen3d/requirements.txt;admin/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-5-002,Data science,pandas,admin/ML/src/imagegen3d/requirements.txt;admin/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-5-002,Data science,scikit-learn,admin/ML/src/imagegen3d/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-5-002,DevOps,Docker,surveyapp/Dockerfile;surveyapp/docker-compose.yml;surveyapp/server/Dockerfile
+2024,COSC-499-W2024,capstone-project-team-5-002,Frontend,React,surveyapp/package.json
+2024,COSC-499-W2024,capstone-project-team-5-002,Testing,Jest,surveyapp/package.json;surveyapp/server/package.json
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Backend,Express,app/backend/package.json;app/package.json
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Backend,FastAPI,ImageGen/requirements.txt
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Build,Vite,app/frontend/package.json
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Data,MongoDB,app/backend/package.json;package.json
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Data,SQLite,app/backend/package.json;app/package.json;package.json
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Data science,NumPy,ImageGen/requirements.txt
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Data science,pandas,ImageGen/requirements.txt
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,DevOps,Docker,app/backend/Dockerfile;app/docker-compose.prod.yaml;app/docker-compose.yaml
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Frontend,React,app/frontend/package.json
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,ML,PyTorch,ImageGen/requirements.txt
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,ML,Transformers,ImageGen/requirements.txt
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Styling,Chakra UI,app/frontend/package.json
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Styling,Tailwind CSS,app/frontend/package.json
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Testing,Cypress,app/frontend/package.json
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Testing,Jest,app/backend/package.json;app/frontend/package.json;app/package.json
+2025,COSC-499-W2025,capstone-project-team-1,AI / LLM,OpenAI SDK,pyproject.toml
+2025,COSC-499-W2025,capstone-project-team-1,Backend,FastAPI,pyproject.toml
+2025,COSC-499-W2025,capstone-project-team-1,Data,SQLAlchemy,pyproject.toml
+2025,COSC-499-W2025,capstone-project-team-1,Frontend,React,opentui-react-exp/package.json
+2025,COSC-499-W2025,capstone-project-team-1,Testing,pytest,pyproject.toml
+2025,COSC-499-W2025,capstone-project-team-2,AI / LLM,LangChain,src/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-2,Backend,FastAPI,src/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-2,Data science,pandas,src/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-2,DevOps,GitHub Actions,.github/workflows/frontend-accessibility.yml
+2025,COSC-499-W2025,capstone-project-team-2,Frontend,Next.js,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-2,Frontend,React,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-2,Testing,Playwright,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-2,Testing,pytest,src/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-3,AI / LLM,Google Gen AI,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-3,Backend,FastAPI,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-3,Build,Vite,desktop/package.json
+2025,COSC-499-W2025,capstone-project-team-3,Data,SQLAlchemy,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-3,Data science,NumPy,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-3,Desktop,Electron,desktop/package.json
+2025,COSC-499-W2025,capstone-project-team-3,DevOps,Docker,Dockerfile;compose.yaml
+2025,COSC-499-W2025,capstone-project-team-3,DevOps,GitHub Actions,.github/workflows/backend-sidecar.yml;.github/workflows/ci.yml;.github/workflows/docker.yml
+2025,COSC-499-W2025,capstone-project-team-3,Frontend,React,desktop/package.json
+2025,COSC-499-W2025,capstone-project-team-3,Language,TypeScript,desktop/package.json
+2025,COSC-499-W2025,capstone-project-team-3,ML,NLTK,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-3,ML,spaCy,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-3,Testing,Jest,desktop/package.json
+2025,COSC-499-W2025,capstone-project-team-3,Testing,pytest,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-4,AI / LLM,OpenAI SDK,backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-4,Backend,FastAPI,backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-4,Build,Vite,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-4,Data,PostgreSQL,backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-4,Data,SQLAlchemy,backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-4,Data science,pandas,backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-4,DevOps,Docker,backend/Dockerfile;backend/docker-compose.yml;docker-compose.yml
+2025,COSC-499-W2025,capstone-project-team-4,DevOps,GitHub Actions,.github/workflows/ci.yml;.github/workflows/pr.yml
+2025,COSC-499-W2025,capstone-project-team-4,Frontend,React,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-4,ML,NLTK,backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-4,Styling,Tailwind CSS,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-4,Testing,Vitest,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-4,Testing,pytest,backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-5,AI / LLM,Google Gen AI,pyproject.toml
+2025,COSC-499-W2025,capstone-project-team-5,Backend,FastAPI,pyproject.toml
+2025,COSC-499-W2025,capstone-project-team-5,Build,Vite,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-5,Data,PostgreSQL,pyproject.toml
+2025,COSC-499-W2025,capstone-project-team-5,Data,SQLAlchemy,pyproject.toml
+2025,COSC-499-W2025,capstone-project-team-5,Desktop,Electron,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-5,DevOps,Docker,Dockerfile
+2025,COSC-499-W2025,capstone-project-team-5,DevOps,GitHub Actions,.github/workflows/jest.yml;.github/workflows/pytest.yml;.github/workflows/ruff.yml
+2025,COSC-499-W2025,capstone-project-team-5,Frontend,React,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-5,Styling,Tailwind CSS,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-5,Testing,Jest,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-5,Testing,pytest,pyproject.toml
+2025,COSC-499-W2025,capstone-project-team-6,AI / LLM,Google Gen AI,requirements.txt;src/backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-6,AI / LLM,Ollama,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-6,Backend,FastAPI,requirements.txt;src/backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-6,Build,Vite,src/frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-6,Data,PostgreSQL,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-6,Data,SQLAlchemy,requirements.txt;src/backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-6,Data science,NumPy,requirements.txt;src/backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-6,Data science,pandas,requirements.txt;src/backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-6,DevOps,Docker,archive/Dockerfile;archive/docker-compose.yml;scripts/Dockerfile
+2025,COSC-499-W2025,capstone-project-team-6,DevOps,GitHub Actions,.github/workflows/PR_Automerge.yml;.github/workflows/linting_testing.yml
+2025,COSC-499-W2025,capstone-project-team-6,Frontend,React,src/frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-6,ML,NLTK,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-6,Testing,Vitest,src/frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-6,Testing,pytest,requirements.txt;src/backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-7,AI / LLM,OpenAI SDK,backend/requirements.txt;same-project-newer-code_indiv_proj/package.json;same-project-older-code_indiv_proj/package.json
+2025,COSC-499-W2025,capstone-project-team-7,Backend,Express,same-project-newer-code_indiv_proj/package.json;same-project-older-code_indiv_proj/package.json;test-data-multiproject/code_indiv_proj/package.json
+2025,COSC-499-W2025,capstone-project-team-7,Backend,FastAPI,backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-7,Data,Supabase,backend/requirements.txt;package.json
+2025,COSC-499-W2025,capstone-project-team-7,Data science,NumPy,backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-7,Desktop,Electron,electron/package.json
+2025,COSC-499-W2025,capstone-project-team-7,DevOps,Docker,backend/Dockerfile;docker-compose.yml
+2025,COSC-499-W2025,capstone-project-team-7,DevOps,GitHub Actions,.github/workflows/ci.yml;.github/workflows/cleanup.yml;.github/workflows/release.yml
+2025,COSC-499-W2025,capstone-project-team-7,Frontend,Next.js,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-7,Frontend,React,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-7,Language,TypeScript,electron/package.json;frontend/package.json;same-project-newer-code_indiv_proj/package.json
+2025,COSC-499-W2025,capstone-project-team-7,ML,PyTorch,backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-7,Styling,Tailwind CSS,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-7,Testing,Jest,same-project-newer-code_indiv_proj/package.json;same-project-older-code_indiv_proj/package.json;test-data-multiproject/code_indiv_proj/package.json
+2025,COSC-499-W2025,capstone-project-team-7,Testing,Playwright,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-7,Testing,Vitest,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-7,Testing,pytest,backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-8,AI / LLM,Google Gen AI,src/backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-8,AI / LLM,OpenAI SDK,src/backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-8,Backend,Django,src/backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-8,Backend,Express,src/llm-service/package.json
+2025,COSC-499-W2025,capstone-project-team-8,Data,MySQL,src/backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-8,DevOps,Docker,docker-compose.yml;src/backend/Dockerfile;src/frontend/Dockerfile
+2025,COSC-499-W2025,capstone-project-team-8,DevOps,GitHub Actions,.github/workflows/backend_tests.yml;.github/workflows/frontend_tests.yml
+2025,COSC-499-W2025,capstone-project-team-8,Frontend,Next.js,src/frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-8,Frontend,React,src/frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-8,Styling,Tailwind CSS,src/frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-8,Testing,Jest,src/frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-8,Testing,pytest,src/backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-9,AI / LLM,Google Gen AI,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-9,Backend,FastAPI,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-9,Data,PostgreSQL,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-9,DevOps,Docker,Dockerfile;docker-compose.yml
+2025,COSC-499-W2025,capstone-project-team-9,DevOps,GitHub Actions,.github/workflows/pr-tests.yml
+2025,COSC-499-W2025,capstone-project-team-9,Testing,pytest,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-10,Data science,NumPy,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-10,Data science,pandas,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-10,Frontend,PyQt,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-10,ML,NLTK,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-10,Testing,pytest,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-11,Backend,FastAPI,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-11,Build,Vite,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-11,Desktop,Electron,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-11,DevOps,Docker,Dockerfile;docker-compose.yml
+2025,COSC-499-W2025,capstone-project-team-11,Frontend,React,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-11,Styling,Tailwind CSS,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-11,Testing,Vitest,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-11,Testing,pytest,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-12,Backend,FastAPI,app/backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-12,Build,Vite,app/frontend/capstone-project-frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-12,Data,PostgreSQL,app/backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-12,DevOps,Docker,app/docker-compose.yaml
+2025,COSC-499-W2025,capstone-project-team-12,Frontend,React,app/frontend/capstone-project-frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-12,Language,TypeScript,app/frontend/capstone-project-frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-12,ML,NLTK,app/backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-12,ML,spaCy,app/backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-12,Styling,Tailwind CSS,app/frontend/capstone-project-frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-12,Testing,Vitest,app/frontend/capstone-project-frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-12,Testing,pytest,app/backend/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-13,AI / LLM,Google Gen AI,src/Settings/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-13,Backend,FastAPI,src/Settings/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-13,Build,Vite,artifactMining/package.json
+2025,COSC-499-W2025,capstone-project-team-13,Data,SQLAlchemy,src/Settings/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-13,Data science,NumPy,src/Settings/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-13,Data science,pandas,src/Settings/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-13,Frontend,React,artifactMining/package.json;package.json
+2025,COSC-499-W2025,capstone-project-team-13,ML,NLTK,src/Settings/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-13,Testing,Jest,artifactMining/package.json
+2025,COSC-499-W2025,capstone-project-team-13,Testing,Vitest,artifactMining/package.json
+2025,COSC-499-W2025,capstone-project-team-13,Testing,pytest,src/Settings/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-14,AI / LLM,OpenAI SDK,requirements.txt;src/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-14,Backend,FastAPI,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-14,Build,Vite,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-14,Data,SQLAlchemy,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-14,Data science,NumPy,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-14,Data science,pandas,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-14,Desktop,Electron,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-14,DevOps,Docker,Dockerfile;docker-compose.yml;tests/categorize/demo_projects/project-webapp/Dockerfile
+2025,COSC-499-W2025,capstone-project-team-14,Frontend,Next.js,portfolio-template/package.json
+2025,COSC-499-W2025,capstone-project-team-14,Frontend,React,frontend/package.json;portfolio-template/package.json
+2025,COSC-499-W2025,capstone-project-team-14,Language,TypeScript,frontend/package.json;portfolio-template/package.json
+2025,COSC-499-W2025,capstone-project-team-14,ML,PyTorch,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-14,Styling,Tailwind CSS,portfolio-template/package.json
+2025,COSC-499-W2025,capstone-project-team-14,Testing,Vitest,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-14,Testing,pytest,requirements.txt;src/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-15,Data science,NumPy,src/ml/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-15,Data science,scikit-learn,src/ml/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-15,DevOps,Docker,docker-compose.yml;frontend/Dockerfile
+2025,COSC-499-W2025,capstone-project-team-15,DevOps,GitHub Actions,.github/workflows/python-tests.yml
+2025,COSC-499-W2025,capstone-project-team-15,Frontend,React,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-15,ML,PyTorch,src/ml/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-15,ML,Transformers,src/ml/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-15,Testing,Playwright,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-16,Backend,FastAPI,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-16,Backend,Flask,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-16,Build,Vite,src/ui/package.json
+2025,COSC-499-W2025,capstone-project-team-16,Desktop,Electron,src/ui/package.json
+2025,COSC-499-W2025,capstone-project-team-16,DevOps,Docker,Dockerfile;docker-compose.yml;input/dummy_scan/Dockerfile
+2025,COSC-499-W2025,capstone-project-team-16,Frontend,React,src/ui/package.json
+2025,COSC-499-W2025,capstone-project-team-16,Testing,pytest,input/dummy_scan/requirements.txt;requirements.txt
+2025,COSC-499-W2025,capstone-project-team-17-1,AI / LLM,OpenAI SDK,requirements-dev.txt
+2025,COSC-499-W2025,capstone-project-team-17-1,Backend,Express,demo-2-build/deep/level1/level2/level3/project/package.json;demo-4-build/deep/level1/level2/level3/project/package.json
+2025,COSC-499-W2025,capstone-project-team-17-1,Backend,FastAPI,demo-2-build/deep/level1/level2/level3/project/requirements.txt;demo-4-build/deep/level1/level2/level3/project/requirements.txt;pyproject.toml
+2025,COSC-499-W2025,capstone-project-team-17-1,Backend,Flask,demo-2-build/deep/level1/level2/level3/project/requirements.txt;demo-4-build/deep/level1/level2/level3/project/requirements.txt
+2025,COSC-499-W2025,capstone-project-team-17-1,Desktop,Electron,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-17-1,DevOps,Docker,Dockerfile;docker-compose.yml
+2025,COSC-499-W2025,capstone-project-team-17-1,Frontend,React,demo-2-build/deep/level1/level2/level3/project/package.json;demo-4-build/deep/level1/level2/level3/project/package.json
+2025,COSC-499-W2025,capstone-project-team-17-1,Testing,pytest,pyproject.toml;requirements-dev.txt
+2025,COSC-499-W2025,capstone-project-team-18,Backend,FastAPI,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-18,Build,Vite,ui/package.json
+2025,COSC-499-W2025,capstone-project-team-18,Data,SQLAlchemy,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-18,Data science,NumPy,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-18,Data science,pandas,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-18,Data science,scikit-learn,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-18,Desktop,Electron,ui/package.json
+2025,COSC-499-W2025,capstone-project-team-18,DevOps,Docker,Dockerfile
+2025,COSC-499-W2025,capstone-project-team-18,DevOps,GitHub Actions,.github/workflows/pytest.yaml
+2025,COSC-499-W2025,capstone-project-team-18,Frontend,React,ui/package.json
+2025,COSC-499-W2025,capstone-project-team-18,Language,TypeScript,ui/package.json
+2025,COSC-499-W2025,capstone-project-team-18,ML,PyTorch,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-18,ML,Transformers,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-18,Styling,Material UI,ui/package.json
+2025,COSC-499-W2025,capstone-project-team-18,Styling,Tailwind CSS,ui/package.json
+2025,COSC-499-W2025,capstone-project-team-18,Testing,Playwright,ui/package.json
+2025,COSC-499-W2025,capstone-project-team-18,Testing,Vitest,ui/package.json
+2025,COSC-499-W2025,capstone-project-team-18,Testing,pytest,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-19,Backend,FastAPI,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-19,Build,Vite,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-19,Data science,NumPy,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-19,Data science,pandas,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-19,Data science,scikit-learn,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-19,Frontend,React,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-19,Language,TypeScript,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-19,ML,NLTK,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-19,Styling,Tailwind CSS,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-19,Testing,Vitest,frontend/package.json
+2025,COSC-499-W2025,capstone-project-team-19,Testing,pytest,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-20,Backend,FastAPI,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-20,Build,Vite,src/ui/react-app/package.json
+2025,COSC-499-W2025,capstone-project-team-20,DevOps,Docker,Dockerfile;docker-compose.yml
+2025,COSC-499-W2025,capstone-project-team-20,DevOps,GitHub Actions,.github/workflows/randassign.yml;.github/workflows/test.yml
+2025,COSC-499-W2025,capstone-project-team-20,Frontend,React,src/ui/react-app/package.json
+2025,COSC-499-W2025,capstone-project-team-20,Frontend,Streamlit,requirements.txt
+2025,COSC-499-W2025,capstone-project-team-20,Testing,Vitest,src/ui/react-app/package.json
+2025,COSC-499-W2025,capstone-project-team-20,Testing,pytest,requirements.txt
