@@ -2,14 +2,15 @@
 
 Inputs
   results/results.csv                code-quality metrics (SonarQube, Radon, Pylint, Bandit)
-  results/process_metrics_report.csv process metrics, one row per repository (pseudonymous)
-  results/ai_signals_report.csv      AI traces per repository (pseudonymous)
+  results/process_metrics.csv        process metrics, one row per repository (prefixed columns)
+  results/ai_signals.csv             AI traces per repository
   config/partial_analysis.csv        repositories SonarQube could only partly analyse
 
 Outputs
-  results/cohort_summary.csv      per year: n, median, IQR, mean, and total for size metrics
+  results/cohort_summary.csv      per year: n, median, IQR, mean, SD, skewness, and total for size metrics
   results/cohort_tests.csv        one row per metric: Kruskal-Wallis, Jonckheere-Terpstra,
-                                  Dunn post-hoc, Cliff's delta (+ bootstrap CI), Holm, verdict
+                                  Dunn post-hoc, Cliff's delta (+ bootstrap CI), Holm, verdict;
+                                  `tier` is headline or exploratory (see HEADLINE)
   results/cohort_rate_models.csv  negative-binomial rate ratios for issue counts per KLOC
   results/cohort_proportions.csv  yes/no properties by year with Cochran-Armitage trend tests
 
@@ -19,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 import stats as st
-from common import RESULTS, ROOT
+from common import RESULTS, ROOT, load_process
 
 YEARS = [2023, 2024, 2025]
 ALPHA = 0.05
@@ -59,6 +60,10 @@ METRICS = [
     ("smells_per_kloc", "Code smells per KLOC", "Code smells", "sonar", False),
     ("severe_share", "Blocker+critical share of issues %", "Issues", "sonar", False),
     ("high_impact_share", "High+blocker impact share of issues %", "Issues", "sonar", False),
+    # dead code (04c: SonarQube rules in config/dead_code_rules.csv; 05b: vulture)
+    ("dead_per_kloc", "Dead-code issues per KLOC (SonarQube)", "Dead code", "sonar", False),
+    ("commented_out_per_kloc", "Commented-out code issues per KLOC (Python, Java, C# only)", "Dead code", "sonar", False),
+    ("vulture_per_kloc", "Vulture dead-code items per Python KLOC", "Dead code", "py500", False),
     # repository evolution
     ("commits_per_day", "Commits per day", "Repository evolution", "process", False),
     ("weeks_active_pct", "Weeks active %", "Repository evolution", "process", False),
@@ -85,22 +90,43 @@ METRICS = [
     ("issue_close_median_d", "Issue closing time (days, median)", "Velocity", "process", False),
 ]
 
+# The headline metrics (docs/statistics.md): tier 1 = topics the supervisor requires, always
+# reported; tier 2 = chosen because they stand out. Everything else is exploratory.
+# Holm is applied over the 13 headline tests (the paired metrics count twice); exploratory
+# metrics are corrected over every test.
+HEADLINE = {
+    "sq_ncloc": 1, "sq_lines": 1, "bugs_per_kloc": 1, "rel_issues_per_kloc": 1,
+    "vulns_per_kloc": 1, "smells_per_kloc": 1, "dead_per_kloc": 1, "severe_share": 1,
+    "first_review_h": 1, "ttm_median_h": 1,
+    "cx_per_kloc": 2, "prs_per_week": 2, "multi_author_prs_pct": 2,
+}
+
 RATE_MODELS = [
     ("sq_violations", "All issues"),
     ("sq_bugs", "Bugs"),
     ("sq_software_quality_reliability_issues", "Reliability issues (MQR)"),
     ("sq_vulnerabilities", "Vulnerabilities"),
     ("sq_code_smells", "Code smells"),
+    ("dead_total", "Dead-code issues"),
     ("sq_software_quality_maintainability_issues", "Maintainability issues (MQR)"),
     ("severe_issues", "Blocker + critical issues"),
     ("high_impact_issues", "High + blocker impact issues"),
 ]
 
 
+def add_dead_code(df):
+    """Join 04c (SonarQube dead-code issues) and 05b (vulture, Python only) onto results."""
+    dead = pd.read_csv(RESULTS / "dead_code.csv").drop(columns="cohort_year")
+    vult = pd.read_csv(RESULTS / "vulture.csv")[["org", "repo", "vulture_items"]]
+    df = df.merge(dead, on=["org", "repo"], how="left").merge(vult, on=["org", "repo"], how="left")
+    return df
+
+
 def load_code():
     df = pd.read_csv(RESULTS / "results.csv")
     # one snapshot per repo: the latest
     df = df.sort_values("snapshot_date").groupby(["org", "repo"]).tail(1)
+    df = add_dead_code(df)
     partial = pd.read_csv(ROOT / "config" / "partial_analysis.csv")
     df["partial"] = df.set_index(["org", "repo"]).index.isin(
         partial.set_index(["org", "repo"]).index)
@@ -115,6 +141,8 @@ def load_code():
     df["vulns_per_kloc"] = rate("sq_vulnerabilities")
     df["sec_issues_per_kloc"] = rate("sq_software_quality_security_issues")
     df["smells_per_kloc"] = rate("sq_code_smells")
+    df["dead_per_kloc"] = rate("dead_total")
+    df["commented_out_per_kloc"] = rate("supp_commented_out")
     df["severe_issues"] = df.sq_issues_sev_blocker + df.sq_issues_sev_critical
     df["high_impact_issues"] = df.sq_issues_impact_blocker + df.sq_issues_impact_high
     tot = df.sq_violations.where(df.sq_violations > 0)
@@ -122,6 +150,7 @@ def load_code():
     df["high_impact_share"] = 100 * df.high_impact_issues / tot
     df["py_pylint"] = df.py_pylint_score_excl_fatal.fillna(df.py_pylint_score)
     py_kloc = (df.py_sloc / 1000).where(df.py_sloc > 0)
+    df["vulture_per_kloc"] = df.vulture_items / py_kloc
     df["bandit_med_high_per_kloc"] = (df.py_bandit_medium + df.py_bandit_high) / py_kloc
     return df
 
@@ -134,13 +163,28 @@ def subset(code, proc, name):
     return proc
 
 
+def tier_of(key):
+    return {1: "headline-1", 2: "headline-2"}.get(HEADLINE.get(key), "exploratory")
+
+
+def holm_by_tier(tests, col):
+    """Holm over the headline tests for headline rows; over every test for the others."""
+    adj_all = st.holm(tests[col])
+    head = tests.metric.isin(HEADLINE).to_numpy()
+    adj_head = pd.Series(np.nan, index=tests.index)
+    adj_head[head] = st.holm(tests.loc[head, col])
+    return np.where(head, adj_head, adj_all), adj_all
+
+
 def summarise(df, key, label, cat, sub, is_size):
     rows = []
     for y in YEARS:
         v = df.loc[df.cohort_year == y, key].dropna()
         rows.append({"metric": key, "label": label, "category": cat, "subset": sub,
-                     "year": y, "n": len(v), "median": v.median(), "q1": v.quantile(.25),
-                     "q3": v.quantile(.75), "mean": v.mean(),
+                     "tier": tier_of(key), "year": y, "n": len(v), "median": v.median(),
+                     "q1": v.quantile(.25), "q3": v.quantile(.75), "mean": v.mean(),
+                     "sd": v.std(ddof=1) if len(v) > 1 else np.nan,
+                     "skew": st.skewness(v),
                      "total": v.sum() if is_size else np.nan})
     return rows
 
@@ -175,7 +219,7 @@ def verdict(row):
 
 def main():
     code = load_code()
-    proc = pd.read_csv(RESULTS / "process_metrics_report.csv")
+    proc = load_process()
 
     summary, tests = [], []
     for key, label, cat, sub, is_size in METRICS:
@@ -189,6 +233,7 @@ def main():
         d = st.cliffs_delta(g[2025], g[2023])
         lo, hi = st.cliffs_delta_ci(g[2025], g[2023])
         row = {"metric": key, "label": label, "category": cat, "subset": sub,
+               "tier": tier_of(key),
                "n_2023": len(g[2023]), "n_2024": len(g[2024]), "n_2025": len(g[2025]),
                **{f"median_{y}": np.median(g[y]) for y in YEARS},
                "kw_H": h, "kw_p": p, "epsilon_sq": st.epsilon_squared(h, n),
@@ -202,8 +247,8 @@ def main():
         tests.append(row)
 
     tests = pd.DataFrame(tests)
-    tests["kw_p_holm"] = st.holm(tests.kw_p)
-    tests["jt_p_holm"] = st.holm(tests.jt_p)
+    tests["kw_p_holm"], tests["kw_p_holm_all"] = holm_by_tier(tests, "kw_p")
+    tests["jt_p_holm"], tests["jt_p_holm_all"] = holm_by_tier(tests, "jt_p")
     vs = tests.apply(verdict, axis=1, result_type="expand")
     tests["verdict"], tests["pattern"] = vs[0], vs[1]
     pd.DataFrame(summary).to_csv(RESULTS / "cohort_summary.csv", index=False, float_format="%.4g")
@@ -224,8 +269,8 @@ def main():
     rates.to_csv(RESULTS / "cohort_rate_models.csv", index=False, float_format="%.4g")
 
     # yes/no properties
-    ai = pd.read_csv(RESULTS / "ai_signals_report.csv")
-    ai_any = ai.groupby("cohort_year").repo_id.nunique()
+    ai = pd.read_csv(RESULTS / "ai_signals.csv")
+    ai_any = ai[ai.ai_any_signal].groupby("cohort_year").size()
     props = []
 
     def add(label, flags_by_year, totals_by_year):

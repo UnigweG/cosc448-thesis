@@ -8,6 +8,7 @@ metric is skewed (a few very large or very active teams).
     epsilon_squared  effect size for Kruskal-Wallis (share of rank variance explained by year)
     jonckheere       ordered trend: do values rise (or fall) steadily 2023 -> 2024 -> 2025?
     dunn             post-hoc pairwise comparisons after a significant Kruskal-Wallis
+    skewness         spread/shape summary reported beside median, mean and SD
     cliffs_delta     effect size for two years: P(X > Y) - P(X < Y), from -1 to 1
     cochran_armitage trend test for a yes/no property (e.g. "has an AI trace") across years
     holm             family-wise correction for running many tests
@@ -31,6 +32,15 @@ def clean_groups(groups):
         if len(a):
             out[k] = a
     return out
+
+
+def skewness(values):
+    """Sample skewness (Fisher-Pearson, bias-corrected as in Excel/SPSS); NaN for n < 3."""
+    a = np.asarray(values, float)
+    a = a[~np.isnan(a)]
+    if len(a) < 3 or np.all(a == a[0]):
+        return np.nan
+    return float(stats.skew(a, bias=False))
 
 
 def kruskal_wallis(groups):

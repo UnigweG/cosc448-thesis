@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from common import RESULTS, ROOT
+from common import RESULTS, ROOT, load_process
 
 FIG = ROOT / "figures"
 YEARS = [2023, 2024, 2025]
@@ -71,7 +71,7 @@ def load():
     res = pd.read_csv(RESULTS / "results.csv").sort_values("snapshot_date").groupby(["org", "repo"]).tail(1)
     partial = pd.read_csv(ROOT / "config" / "partial_analysis.csv")
     res["partial"] = [(o, r) in set(zip(partial.org, partial.repo)) for o, r in zip(res.org, res.repo)]
-    proc = pd.read_csv(RESULTS / "process_metrics_report.csv")
+    proc = load_process()
     return res, proc
 
 

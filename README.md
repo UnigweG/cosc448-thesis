@@ -93,9 +93,7 @@ bash scripts/02_clone.sh
 | `10_ai_detect.py`     | AI-generated code: units, benchmark, detectors, validation, corrected share | `data/ai/`, `results/ai_*.csv` |
 | `11_figures.py`       | Report figures                                        | `figures/*.png` |
 
-`results/process_metrics_report.csv` and `results/ai_signals_report.csv` hold the per-repository
-process metrics and AI traces of the D1 report (pseudonymous repository codes); replace them with
-the output of the GitHub-mining step when it is added to the repository. Methods for the year
+Methods for the year
 comparison are in `docs/statistics.md`; the AI-detection method and literature are in
 `docs/ai_detection.md`. The AI detectors need `requirements-ai.txt`.
 
