@@ -129,6 +129,100 @@ cohort_year,org,repo,layer,technology,evidence
 2023,COSC-499-W2023,year-long-project-team-22,Frontend,React,app/video_streaming_service/package.json
 2023,COSC-499-W2023,year-long-project-team-22,Frontend,React Native,app/video_streaming_service/package.json
 2023,COSC-499-W2023,year-long-project-team-22,Styling,Bootstrap,app/video_streaming_service/package.json
+2024,COSC-499-W2024,capstone-project-team-1-003,AI / LLM,LangChain,app/server/python/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-1-003,Backend,Express,app/server/express/package.json
+2024,COSC-499-W2024,capstone-project-team-1-003,Backend,FastAPI,app/server/python/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-1-003,Data,MySQL,app/server/express/package.json
+2024,COSC-499-W2024,capstone-project-team-1-003,DevOps,Docker,app/client/Dockerfile;app/docker-compose.yaml;app/nginx/Dockerfile
+2024,COSC-499-W2024,capstone-project-team-1-003,DevOps,GitHub Actions,.github/workflows/ci.yml
+2024,COSC-499-W2024,capstone-project-team-1-003,Frontend,React,app/client/package.json
+2024,COSC-499-W2024,capstone-project-team-1-003,ML,NLTK,app/server/python/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-1-003,ML,spaCy,app/server/python/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-1-003,Styling,Tailwind CSS,app/client/package.json
+2024,COSC-499-W2024,capstone-project-team-1-003,Testing,Jest,app/server/express/package.json
+2024,COSC-499-W2024,capstone-project-team-1-003,Testing,pytest,app/server/python/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-04-003,Backend,ASP.NET Core,Src/KelownaSoftware.Application.Common/KelownaSoftware.Application.Common.csproj;Src/KelownaSoftware.Infrastructure/KelownaSoftware.Infrastructure.csproj;Src/KelownaSoftware.Persistence/KelownaSoftware.Persistence.csproj
+2024,COSC-499-W2024,capstone-project-team-04-003,Data,Entity Framework Core,Src/KelownaSoftware.Application.Common/KelownaSoftware.Application.Common.csproj;Src/KelownaSoftware.Application/KelownaSoftware.Application.csproj;Src/KelownaSoftware.Persistence/KelownaSoftware.Persistence.csproj
+2024,COSC-499-W2024,capstone-project-team-04-003,DevOps,Docker,Dockerfile;docker-compose.prod.yml;docker-compose.yml
+2024,COSC-499-W2024,capstone-project-team-04-003,DevOps,GitHub Actions,.github/workflows/ci.yml
+2024,COSC-499-W2024,capstone-project-team-04-003,Frontend,Angular,Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team-04-003,Language,TypeScript,Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team-04-003,Styling,Bootstrap,Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team-04-003,Testing,xUnit,Tests/KelownaSoftware.Application.Tests/KelownaSoftware.Application.Tests.csproj;Tests/KelownaSoftware.Domain.Tests/KelownaSoftware.Domain.Tests.csproj;Tests/KelownaSoftware.Infrastructure.Tests/KelownaSoftware.Infrastructure.Tests.csproj
+2024,COSC-499-W2024,capstone-project-team-10-002,Backend,ASP.NET Core,Src/KelownaSoftware.Application.Common/KelownaSoftware.Application.Common.csproj;Src/KelownaSoftware.Application/KelownaSoftware.Application.csproj;Src/KelownaSoftware.Infrastructure/KelownaSoftware.Infrastructure.csproj
+2024,COSC-499-W2024,capstone-project-team-10-002,Data,Entity Framework Core,Src/KelownaSoftware.Application/KelownaSoftware.Application.csproj;Src/KelownaSoftware.Persistence/KelownaSoftware.Persistence.csproj;Src/KelownaSoftware.Server/KelownaSoftware.Server.csproj
+2024,COSC-499-W2024,capstone-project-team-10-002,DevOps,Docker,.devcontainer/Dockerfile;.devcontainer/docker-compose.yml;.idea/.idea.KelownaSoftwareAngularDotNetCoreTemplate/Docker/docker-compose.generated.override.yml
+2024,COSC-499-W2024,capstone-project-team-10-002,DevOps,GitHub Actions,.github/workflows/build.yml;.github/workflows/dotnet.yml
+2024,COSC-499-W2024,capstone-project-team-10-002,Frontend,Angular,Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team-10-002,Language,TypeScript,Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team-10-002,Styling,Bootstrap,Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team-10-002,Styling,Tailwind CSS,Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team-10-002,Testing,xUnit,Tests/KelownaSoftware.Application.Tests/KelownaSoftware.Application.Tests.csproj;Tests/KelownaSoftware.Domain.Tests/KelownaSoftware.Domain.Tests.csproj;Tests/KelownaSoftware.Infrastructure.Tests/KelownaSoftware.Infrastructure.Tests.csproj
+2024,COSC-499-W2024,capstone-project-team-11-003,Backend,ASP.NET Core,app/Src/KelownaSoftware.Application.Common/KelownaSoftware.Application.Common.csproj;app/Src/KelownaSoftware.Infrastructure/KelownaSoftware.Infrastructure.csproj;app/Src/KelownaSoftware.Persistence/KelownaSoftware.Persistence.csproj
+2024,COSC-499-W2024,capstone-project-team-11-003,Data,Entity Framework Core,app/Src/KelownaSoftware.Application/KelownaSoftware.Application.csproj;app/Src/KelownaSoftware.Persistence/KelownaSoftware.Persistence.csproj;app/Tests/KelownaSoftware.Persistence.Tests/KelownaSoftware.Persistence.Tests.csproj
+2024,COSC-499-W2024,capstone-project-team-11-003,DevOps,GitHub Actions,.github/workflows/ci-cd-pipeline.yml
+2024,COSC-499-W2024,capstone-project-team-11-003,Frontend,Angular,app/Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team-11-003,Language,TypeScript,app/Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team-11-003,Styling,Bootstrap,app/Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team-11-003,Testing,Cypress,app/Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team-11-003,Testing,NUnit,app/Tests/KelownaSoftware.Infrastructure.Tests/KelownaSoftware.Infrastructure.Tests.csproj;app/Tests/KelownaSoftware.Persistence.Tests/KelownaSoftware.Persistence.Tests.csproj
+2024,COSC-499-W2024,capstone-project-team-11-003,Testing,xUnit,app/Tests/KelownaSoftware.Application.Tests/KelownaSoftware.Application.Tests.csproj;app/Tests/KelownaSoftware.Domain.Tests/KelownaSoftware.Domain.Tests.csproj;app/Tests/KelownaSoftware.Infrastructure.Tests/KelownaSoftware.Infrastructure.Tests.csproj
+2024,COSC-499-W2024,capstone-project-team-12-003,Backend,Express,app/user-survey-backend/package.json;app/user-survey-frontend/package.json;test/user-survey-backend-test/package.json
+2024,COSC-499-W2024,capstone-project-team-12-003,Data,SQLite,app/package.json;app/user-survey-backend/package.json;test/user-survey-backend-test/package.json
+2024,COSC-499-W2024,capstone-project-team-12-003,Data science,NumPy,requirements.txt
+2024,COSC-499-W2024,capstone-project-team-12-003,Data science,pandas,requirements.txt
+2024,COSC-499-W2024,capstone-project-team-12-003,Data science,scikit-learn,requirements.txt
+2024,COSC-499-W2024,capstone-project-team-12-003,DevOps,Docker,app/docker-compose.yml;app/user-survey-backend/Dockerfile;app/user-survey-frontend/dockerfile
+2024,COSC-499-W2024,capstone-project-team-12-003,ML,PyTorch,requirements.txt
+2024,COSC-499-W2024,capstone-project-team-12-003,Testing,Jest,app/user-survey-frontend/public/package.json;test/user-survey-backend-test/package.json;test/user-survey-frontend-test/package.json
+2024,COSC-499-W2024,capstone-project-team-2-002,AI / LLM,OpenAI SDK,app/backend/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-2-002,Backend,Flask,app/backend/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-2-002,Data,MySQL,app/backend/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-2-002,Data,SQLAlchemy,app/backend/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-2-002,Data science,NumPy,app/backend/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-2-002,Data science,pandas,app/backend/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-2-002,Data science,scikit-learn,app/backend/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-2-002,DevOps,Docker,app/backend/Dockerfile;app/docker-compose.yml;app/frontend/bfl-insurance-react/Dockerfile
+2024,COSC-499-W2024,capstone-project-team-2-002,DevOps,GitHub Actions,.github/workflows/python-react-tests.yml;.github/workflows/selenium-tests.yml
+2024,COSC-499-W2024,capstone-project-team-2-002,Frontend,Next.js,app/frontend/bfl-insurance-react/package.json
+2024,COSC-499-W2024,capstone-project-team-2-002,Frontend,React,app/frontend/bfl-insurance-react/package.json
+2024,COSC-499-W2024,capstone-project-team-2-002,Language,TypeScript,app/frontend/bfl-insurance-react/package.json
+2024,COSC-499-W2024,capstone-project-team-2-002,ML,NLTK,app/backend/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-2-002,ML,PyTorch,app/backend/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-2-002,ML,TensorFlow,app/backend/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-2-002,ML,Transformers,app/backend/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-2-002,Styling,Tailwind CSS,app/frontend/bfl-insurance-react/package.json
+2024,COSC-499-W2024,capstone-project-team-2-002,Testing,Jest,app/frontend/bfl-insurance-react/package.json
+2024,COSC-499-W2024,capstone-project-team-2-002,Testing,pytest,app/backend/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-2-003-1,DevOps,GitHub Actions,.github/workflows/main.yml
+2024,COSC-499-W2024,capstone-project-team-3-002,AI / LLM,OpenAI SDK,backend/package.json;frontend/package.json
+2024,COSC-499-W2024,capstone-project-team-3-002,Backend,Express,backend/package.json
+2024,COSC-499-W2024,capstone-project-team-3-002,Data,Prisma,backend/package.json
+2024,COSC-499-W2024,capstone-project-team-3-002,DevOps,Docker,compose.yaml
+2024,COSC-499-W2024,capstone-project-team-3-002,Frontend,Next.js,frontend/package.json
+2024,COSC-499-W2024,capstone-project-team-3-002,Language,TypeScript,frontend/package.json
+2024,COSC-499-W2024,capstone-project-team-3-002,Styling,Tailwind CSS,frontend/package.json
+2024,COSC-499-W2024,capstone-project-team-3-002,Testing,Jest,backend/package.json;frontend/package.json
+2024,COSC-499-W2024,capstone-project-team-3-003,AI / LLM,Google Gen AI,app/backend/package.json
+2024,COSC-499-W2024,capstone-project-team-3-003,Backend,Express,app/backend/package.json
+2024,COSC-499-W2024,capstone-project-team-3-003,Data,Prisma,app/backend/package.json
+2024,COSC-499-W2024,capstone-project-team-3-003,DevOps,Docker,app/backend/Dockerfile;app/frontend/Dockerfile;compose.yaml
+2024,COSC-499-W2024,capstone-project-team-3-003,DevOps,GitHub Actions,.github/workflows/docker.yml;.github/workflows/node.js.yml;.github/workflows/playwright/action.yml
+2024,COSC-499-W2024,capstone-project-team-3-003,Frontend,Next.js,app/frontend/package.json
+2024,COSC-499-W2024,capstone-project-team-3-003,Frontend,React,app/frontend/package.json
+2024,COSC-499-W2024,capstone-project-team-3-003,Language,TypeScript,app/backend/package.json;app/frontend/package.json
+2024,COSC-499-W2024,capstone-project-team-3-003,Styling,Material UI,app/frontend/package.json
+2024,COSC-499-W2024,capstone-project-team-3-003,Styling,Tailwind CSS,app/frontend/package.json
+2024,COSC-499-W2024,capstone-project-team-3-003,Testing,Jest,app/backend/package.json;app/frontend/package.json
+2024,COSC-499-W2024,capstone-project-team-3-003,Testing,Playwright,app/frontend/package.json
+2024,COSC-499-W2024,capstone-project-team-4-002,Backend,Express,package.json
+2024,COSC-499-W2024,capstone-project-team-4-002,Backend,FastAPI,data_analysis/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-4-002,Data,SQLite,package.json
+2024,COSC-499-W2024,capstone-project-team-4-002,Data science,NumPy,ImageGeneration/oldImageGeneration/requirements.txt;data_analysis/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-4-002,Data science,pandas,data_analysis/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-4-002,DevOps,Docker,Dockerfile;data_analysis/Dockerfile;docker-compose.yml
+2024,COSC-499-W2024,capstone-project-team-4-002,Styling,Tailwind CSS,package.json
+2024,COSC-499-W2024,capstone-project-team-4-002,Testing,pytest,data_analysis/requirements.txt
 2024,COSC-499-W2024,capstone-project-team-5-002,Backend,Express,surveyapp/package.json;surveyapp/server/package.json
 2024,COSC-499-W2024,capstone-project-team-5-002,Data,SQLite,surveyapp/package.json;surveyapp/server/package.json
 2024,COSC-499-W2024,capstone-project-team-5-002,Data science,NumPy,admin/ML/src/imagegen3d/requirements.txt;admin/requirements.txt
@@ -137,6 +231,89 @@ cohort_year,org,repo,layer,technology,evidence
 2024,COSC-499-W2024,capstone-project-team-5-002,DevOps,Docker,surveyapp/Dockerfile;surveyapp/docker-compose.yml;surveyapp/server/Dockerfile
 2024,COSC-499-W2024,capstone-project-team-5-002,Frontend,React,surveyapp/package.json
 2024,COSC-499-W2024,capstone-project-team-5-002,Testing,Jest,surveyapp/package.json;surveyapp/server/package.json
+2024,COSC-499-W2024,capstone-project-team-5-003,Backend,Express,my-app/server/package.json
+2024,COSC-499-W2024,capstone-project-team-5-003,Data,SQLite,my-app/server/package.json
+2024,COSC-499-W2024,capstone-project-team-5-003,Data science,NumPy,my-app/ImageAesthetics/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-5-003,Data science,scikit-learn,my-app/ImageAesthetics/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-5-003,DevOps,Docker,my-app/client/Dockerfile;my-app/docker-compose.yml;my-app/server/Dockerfile
+2024,COSC-499-W2024,capstone-project-team-5-003,Frontend,React,my-app/client/package.json
+2024,COSC-499-W2024,capstone-project-team-5-003,ML,PyTorch,my-app/ImageAesthetics/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-5-003,Testing,Jest,my-app/client/package.json;my-app/server/package.json
+2024,COSC-499-W2024,capstone-project-team-6-003,Backend,ASP.NET Core,app/Src/KelownaSoftware.Application.Common/KelownaSoftware.Application.Common.csproj;app/Src/KelownaSoftware.Infrastructure/KelownaSoftware.Infrastructure.csproj;app/Src/KelownaSoftware.Persistence/KelownaSoftware.Persistence.csproj
+2024,COSC-499-W2024,capstone-project-team-6-003,Data,Entity Framework Core,app/Src/KelownaSoftware.Application/KelownaSoftware.Application.csproj;app/Src/KelownaSoftware.Infrastructure/KelownaSoftware.Infrastructure.csproj;app/Src/KelownaSoftware.Persistence/KelownaSoftware.Persistence.csproj
+2024,COSC-499-W2024,capstone-project-team-6-003,DevOps,Docker,app/Src/KelownaSoftware.Server/Dockerfile;app/Tests/DockerFile;docker-compose.yml
+2024,COSC-499-W2024,capstone-project-team-6-003,Frontend,Angular,app/Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team-6-003,Language,TypeScript,app/Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team-6-003,Styling,Bootstrap,app/Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team-6-003,Testing,xUnit,app/Tests/KelownaSoftware.Application.Tests/KelownaSoftware.Application.Tests.csproj;app/Tests/KelownaSoftware.Domain.Tests/KelownaSoftware.Domain.Tests.csproj;app/Tests/KelownaSoftware.Infrastructure.Tests/KelownaSoftware.Infrastructure.Tests.csproj
+2024,COSC-499-W2024,capstone-project-team-7-1,AI / LLM,LangChain,package.json
+2024,COSC-499-W2024,capstone-project-team-7-1,AI / LLM,OpenAI SDK,package.json
+2024,COSC-499-W2024,capstone-project-team-7-1,Backend,Express,package.json
+2024,COSC-499-W2024,capstone-project-team-7-1,Build,Webpack,package.json
+2024,COSC-499-W2024,capstone-project-team-7-1,Data,PostgreSQL,package.json
+2024,COSC-499-W2024,capstone-project-team-7-1,Data,Prisma,package.json
+2024,COSC-499-W2024,capstone-project-team-7-1,DevOps,Docker,docker-compose.dev.yml;docker-compose.yml;docker/authentication/Dockerfile
+2024,COSC-499-W2024,capstone-project-team-7-1,Frontend,Next.js,package.json
+2024,COSC-499-W2024,capstone-project-team-7-1,Frontend,React,package.json
+2024,COSC-499-W2024,capstone-project-team-7-1,Language,TypeScript,package.json
+2024,COSC-499-W2024,capstone-project-team-7-1,Styling,Tailwind CSS,package.json
+2024,COSC-499-W2024,capstone-project-team-7-1,Testing,Cypress,package.json
+2024,COSC-499-W2024,capstone-project-team-7-1,Testing,Jest,package.json
+2024,COSC-499-W2024,capstone-project-team-8-002,Backend,Socket.IO,web/package.json
+2024,COSC-499-W2024,capstone-project-team-8-002,Data,SQLite,web/package.json
+2024,COSC-499-W2024,capstone-project-team-8-002,Data science,NumPy,app/requirements.txt;tools/ImageGenerator/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-8-002,Data science,scikit-learn,app/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-8-002,DevOps,Docker,web/Dockerfile;web/docker-compose.yml
+2024,COSC-499-W2024,capstone-project-team-8-002,DevOps,GitHub Actions,.github/workflows/node.js.yml
+2024,COSC-499-W2024,capstone-project-team-8-002,ML,TensorFlow,app/requirements.txt;tools/ImageGenerator/requirements.txt
+2024,COSC-499-W2024,capstone-project-team-8-002,Testing,Jest,web/package.json
+2024,COSC-499-W2024,capstone-project-team-8-002,Testing,pytest,tools/ImageGenerator/requirements.txt
+2024,COSC-499-W2024,capstone-project-team10-003,Backend,ASP.NET Core,app/Src/KelownaSoftware.Application.Common/KelownaSoftware.Application.Common.csproj;app/Src/KelownaSoftware.Infrastructure/KelownaSoftware.Infrastructure.csproj;app/Src/KelownaSoftware.Persistence/KelownaSoftware.Persistence.csproj
+2024,COSC-499-W2024,capstone-project-team10-003,Data,Entity Framework Core,app/Src/KelownaSoftware.Application/KelownaSoftware.Application.csproj;app/Src/KelownaSoftware.Persistence/KelownaSoftware.Persistence.csproj;app/Src/KelownaSoftware.Server/KelownaSoftware.Server.csproj
+2024,COSC-499-W2024,capstone-project-team10-003,DevOps,Docker,app/Src/KelownaSoftware.Client/Dockerfile;app/Src/KelownaSoftware.Server/Dockerfile;app/docker-compose.yml
+2024,COSC-499-W2024,capstone-project-team10-003,Frontend,Angular,app/Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team10-003,Language,TypeScript,app/Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team10-003,Styling,Bootstrap,app/Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team10-003,Testing,xUnit,app/Tests/KelownaSoftware.Application.Tests/KelownaSoftware.Application.Tests.csproj;app/Tests/KelownaSoftware.Domain.Tests/KelownaSoftware.Domain.Tests.csproj;app/Tests/KelownaSoftware.Infrastructure.Tests/KelownaSoftware.Infrastructure.Tests.csproj
+2024,COSC-499-W2024,capstone-project-team_6_section_002,Backend,Django,app/backend/dependencies/requirements.txt;requirements.txt
+2024,COSC-499-W2024,capstone-project-team_6_section_002,Build,Vite,app/front-end/package.json
+2024,COSC-499-W2024,capstone-project-team_6_section_002,Data,MySQL,app/backend/dependencies/requirements.txt;requirements.txt
+2024,COSC-499-W2024,capstone-project-team_6_section_002,Data,SQLAlchemy,app/backend/dependencies/requirements.txt;requirements.txt
+2024,COSC-499-W2024,capstone-project-team_6_section_002,Data science,NumPy,app/backend/dependencies/requirements.txt
+2024,COSC-499-W2024,capstone-project-team_6_section_002,Data science,scikit-learn,app/backend/dependencies/requirements.txt
+2024,COSC-499-W2024,capstone-project-team_6_section_002,DevOps,Docker,app/backend/Dockerfile;app/front-end/Dockerfile;docker-compose.yml
+2024,COSC-499-W2024,capstone-project-team_6_section_002,DevOps,GitHub Actions,.github/workflows/backend_tests.yml;.github/workflows/eslint.yml;.github/workflows/flake8.yml
+2024,COSC-499-W2024,capstone-project-team_6_section_002,Frontend,React,app/front-end/package.json;package.json
+2024,COSC-499-W2024,capstone-project-team_6_section_002,Language,TypeScript,app/front-end/package.json;package.json
+2024,COSC-499-W2024,capstone-project-team_6_section_002,ML,NLTK,app/backend/dependencies/requirements.txt
+2024,COSC-499-W2024,capstone-project-team_6_section_002,Styling,Tailwind CSS,app/front-end/package.json
+2024,COSC-499-W2024,capstone-project-team_6_section_002,Testing,Vitest,app/front-end/package.json
+2024,COSC-499-W2024,capstone-project-team_7_003,AI / LLM,Google Gen AI,package.json
+2024,COSC-499-W2024,capstone-project-team_7_003,AI / LLM,LangChain,package.json
+2024,COSC-499-W2024,capstone-project-team_7_003,AI / LLM,OpenAI SDK,package.json
+2024,COSC-499-W2024,capstone-project-team_7_003,Data,Prisma,package.json
+2024,COSC-499-W2024,capstone-project-team_7_003,DevOps,Docker,Dockerfile;compose.yaml
+2024,COSC-499-W2024,capstone-project-team_7_003,DevOps,GitHub Actions,.github/workflows/deploy.yml
+2024,COSC-499-W2024,capstone-project-team_7_003,Frontend,Next.js,package.json
+2024,COSC-499-W2024,capstone-project-team_7_003,Frontend,React,package.json
+2024,COSC-499-W2024,capstone-project-team_7_003,Language,TypeScript,package.json
+2024,COSC-499-W2024,capstone-project-team_7_003,Styling,Tailwind CSS,package.json
+2024,COSC-499-W2024,capstone-project-team_7_003,Testing,Cypress,package.json
+2024,COSC-499-W2024,capstone-project-team_7_003,Testing,Jest,package.json
+2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,Backend,ASP.NET Core,app/KelownaSoftwareAngularDotNetCoreTemplate/Src/KelownaSoftware.Application.Common/KelownaSoftware.Application.Common.csproj;app/KelownaSoftwareAngularDotNetCoreTemplate/Src/KelownaSoftware.Domain/KelownaSoftware.Domain.csproj;app/KelownaSoftwareAngularDotNetCoreTemplate/Src/KelownaSoftware.Infrastructure/KelownaSoftware.Infrastructure.csproj
+2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,Data,Entity Framework Core,app/KelownaSoftwareAngularDotNetCoreTemplate/Src/KelownaSoftware.Application/KelownaSoftware.Application.csproj;app/KelownaSoftwareAngularDotNetCoreTemplate/Src/KelownaSoftware.Persistence/KelownaSoftware.Persistence.csproj;app/KelownaSoftwareAngularDotNetCoreTemplate/Src/KelownaSoftware.Server/KelownaSoftware.Server.csproj
+2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,DevOps,Docker,Dockerfile;docker-compose.yml
+2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,Frontend,Angular,app/KelownaSoftwareAngularDotNetCoreTemplate/Src/KelownaSoftware.Client/package.json;package.json
+2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,Language,TypeScript,app/KelownaSoftwareAngularDotNetCoreTemplate/Src/KelownaSoftware.Client/package.json;package.json
+2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,Styling,Bootstrap,app/KelownaSoftwareAngularDotNetCoreTemplate/Src/KelownaSoftware.Client/package.json;app/KelownaSoftwareAngularDotNetCoreTemplate/package.json;package.json
+2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,Testing,xUnit,app/KelownaSoftwareAngularDotNetCoreTemplate/Tests/KelownaSoftware.Application.Tests/KelownaSoftware.Application.Tests.csproj;app/KelownaSoftwareAngularDotNetCoreTemplate/Tests/KelownaSoftware.Domain.Tests/KelownaSoftware.Domain.Tests.csproj;app/KelownaSoftwareAngularDotNetCoreTemplate/Tests/KelownaSoftware.Infrastructure.Tests/KelownaSoftware.Infrastructure.Tests.csproj
+2024,COSC-499-W2024,capstone-project-team-15-003-,Backend,ASP.NET Core,app/Src/KelownaSoftware.Application.Common/KelownaSoftware.Application.Common.csproj;app/Src/KelownaSoftware.Infrastructure/KelownaSoftware.Infrastructure.csproj;app/Src/KelownaSoftware.Persistence/KelownaSoftware.Persistence.csproj
+2024,COSC-499-W2024,capstone-project-team-15-003-,Data,Entity Framework Core,app/Src/KelownaSoftware.Application/KelownaSoftware.Application.csproj;app/Src/KelownaSoftware.Domain/KelownaSoftware.Domain.csproj;app/Src/KelownaSoftware.Persistence/KelownaSoftware.Persistence.csproj
+2024,COSC-499-W2024,capstone-project-team-15-003-,DevOps,Docker,Dockerfile;docker-compose.yml
+2024,COSC-499-W2024,capstone-project-team-15-003-,Frontend,Angular,app/Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team-15-003-,Language,TypeScript,app/Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team-15-003-,Styling,Bootstrap,app/Src/KelownaSoftware.Client/package.json
+2024,COSC-499-W2024,capstone-project-team-15-003-,Testing,xUnit,app/Src/KelownaSoftware.Server/KelownaSoftware.Server.csproj;app/Tests/Server.Tests/Server.Tests.csproj
 2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Backend,Express,app/backend/package.json;app/package.json
 2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Backend,FastAPI,ImageGen/requirements.txt
 2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Build,Vite,app/frontend/package.json
@@ -152,6 +329,54 @@ cohort_year,org,repo,layer,technology,evidence
 2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Styling,Tailwind CSS,app/frontend/package.json
 2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Testing,Cypress,app/frontend/package.json
 2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,Testing,Jest,app/backend/package.json;app/frontend/package.json;app/package.json
+2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,AI / LLM,OpenAI SDK,app/backend/package.json
+2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,Backend,Express,app/backend/package.json
+2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,Data,Prisma,app/backend/package.json
+2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,DevOps,Docker,app/backend/Dockerfile;app/client/Dockerfile;app/docker-compose.yml
+2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,DevOps,GitHub Actions,.github/workflows/ci.yml
+2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,Frontend,Next.js,app/client/package.json
+2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,Frontend,React,app/client/package.json
+2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,Language,TypeScript,app/backend/package.json;app/client/package.json
+2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,Styling,Tailwind CSS,app/client/package.json
+2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,Testing,Jest,app/backend/package.json;app/client/package.json
+2024,COSC-499-W2024,capstone-project-group-11-002,Backend,FastAPI,project/backend/requirements.txt
+2024,COSC-499-W2024,capstone-project-group-11-002,Data,PostgreSQL,project/backend/requirements.txt
+2024,COSC-499-W2024,capstone-project-group-11-002,Data,SQLAlchemy,project/backend/requirements.txt
+2024,COSC-499-W2024,capstone-project-group-11-002,DevOps,Docker,project/backend/Dockerfile;project/docker-compose.yml;project/frontend/Dockerfile
+2024,COSC-499-W2024,capstone-project-group-11-002,Frontend,React,project/frontend/package.json
+2024,COSC-499-W2024,capstone-project-group-11-002,ML,NLTK,project/backend/requirements.txt
+2024,COSC-499-W2024,capstone-project-group-11-002,Styling,Bootstrap,package.json;project/frontend/package.json
+2024,COSC-499-W2024,capstone-project-group-11-002,Styling,Material UI,project/frontend/package.json
+2024,COSC-499-W2024,capstone-project-group-11-002,Testing,pytest,project/backend/requirements.txt
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,Backend,Flask,requirements.txt
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,Data,MongoDB,requirements.txt
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,Data,MySQL,requirements.txt
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,Data,SQLAlchemy,requirements.txt
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,Data science,NumPy,requirements.txt
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,Data science,pandas,requirements.txt
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,DevOps,Docker,app/Dockerfile;docker-compose.yml;frontend/Dockerfile
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,Frontend,Vue,frontend/package.json;package.json
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,ML,PyTorch,requirements.txt
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,Testing,Jest,frontend/package.json;package.json
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,Testing,pytest,requirements.txt
+2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,Backend,Flask,requirements.txt
+2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,DevOps,Docker,docker-compose.yml
+2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,Frontend,Next.js,package.json
+2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,Frontend,React,package.json
+2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,ML,TensorFlow,requirements.txt
+2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,Styling,Tailwind CSS,package.json
+2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,Testing,Playwright,package.json
+2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,Testing,Vitest,package.json
+2024,COSC-499-W2024,Capstone-Team16-003,AI / LLM,Google Gen AI,backend/package.json
+2024,COSC-499-W2024,Capstone-Team16-003,Backend,Express,backend/package.json
+2024,COSC-499-W2024,Capstone-Team16-003,Data,MySQL,backend/package.json
+2024,COSC-499-W2024,Capstone-Team16-003,Data,SQLite,backend/package.json
+2024,COSC-499-W2024,Capstone-Team16-003,DevOps,Docker,backend/Dockerfile;compose.yaml;frontend/Dockerfile
+2024,COSC-499-W2024,Capstone-Team16-003,DevOps,GitHub Actions,.github/workflows/playwright.yml
+2024,COSC-499-W2024,Capstone-Team16-003,Frontend,React,frontend/package.json
+2024,COSC-499-W2024,Capstone-Team16-003,Language,TypeScript,frontend/package.json
+2024,COSC-499-W2024,Capstone-Team16-003,Testing,Jest,backend/package.json
+2024,COSC-499-W2024,Capstone-Team16-003,Testing,Playwright,frontend/package.json
 2025,COSC-499-W2025,capstone-project-team-1,AI / LLM,OpenAI SDK,pyproject.toml
 2025,COSC-499-W2025,capstone-project-team-1,Backend,FastAPI,pyproject.toml
 2025,COSC-499-W2025,capstone-project-team-1,Data,SQLAlchemy,pyproject.toml

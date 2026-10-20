@@ -73,8 +73,16 @@ CSPROJ_RULES = [
 ]
 
 
+def decode_text(raw):
+    """Manifests saved by Windows editors can be UTF-16 (BOM) or have a UTF-8 BOM."""
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return raw.decode("utf-16", errors="replace")
+    return raw.decode("utf-8-sig", errors="replace")
+
+
 def git(path, *args):
-    return subprocess.run(["git", "-C", str(path), *args], capture_output=True, text=True).stdout
+    raw = subprocess.run(["git", "-C", str(path), *args], capture_output=True).stdout
+    return decode_text(raw)
 
 
 def match(rules, names, path):

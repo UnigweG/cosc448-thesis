@@ -72,3 +72,11 @@ def test_dead_code_metric_is_a_tier1_headline_metric():
     assert keys["vulture_per_kloc"] == ("Dead code", "py500")
     assert cc.HEADLINE["dead_per_kloc"] == 1
     assert "dead_total" in dict(cc.RATE_MODELS)
+
+
+def test_tech_stack_reads_utf16_and_bom_manifests():
+    ts = importlib.import_module("01b_tech_stack")
+    text = '{"dependencies": {"react": "1"}}'
+    assert ts.decode_text(text.encode("utf-16")) == text
+    assert ts.decode_text(b"\xef\xbb\xbf" + text.encode()) == text
+    assert ts.decode_text(b"caf\xe9") == "caf�"
