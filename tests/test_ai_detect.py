@@ -436,3 +436,13 @@ def test_stub_for_falls_back_when_the_first_python_node_is_not_a_function():
     from ai_detect.units import Unit
     u = Unit("x", "a.py", "python", "function", 1, 4, 4, False, "if x:\n    y = 1\n    z = 2\n    w = 3")
     assert stub_for(u).endswith("// ...")          # the generic fallback, no exception
+
+
+def test_merged_scores_keeps_one_row_per_repeated_unit_id(tmp_path, monkeypatch):
+    import importlib
+    ai = importlib.import_module("10_ai_detect")
+    monkeypatch.setattr(ai, "SCORES", tmp_path)
+    pd.DataFrame({"unit_id": ["a", "a", "b"], "droid": [0.1, 0.1, 0.9]}).to_csv(tmp_path / "droid__repos.csv", index=False)
+    pd.DataFrame({"unit_id": ["a", "a", "b"], "binoculars": [1.0, 1.0, 2.0]}).to_csv(tmp_path / "zeroshot__repos.csv", index=False)
+    m = ai.merged_scores("repos")
+    assert m.unit_id.tolist() == ["a", "b"] and m.droid.tolist() == [0.1, 0.9] and m.binoculars.tolist() == [1.0, 2.0]

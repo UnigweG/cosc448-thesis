@@ -373,7 +373,9 @@ def cmd_score(args):
 
 
 def merged_scores(set_name):
-    frames = [pd.read_csv(f) for f in sorted(SCORES.glob(f"*__{set_name}.csv"))]
+    # unit_id is a content hash, so repeated ids carry identical text and identical scores; keep one row
+    # or the outer merge below multiplies them (2 copies in each of 3 files -> 8 rows)
+    frames = [pd.read_csv(f).drop_duplicates("unit_id") for f in sorted(SCORES.glob(f"*__{set_name}.csv"))]
     if not frames:
         raise SystemExit(f"no scores for {set_name}; run `score` first")
     out = frames[0]
