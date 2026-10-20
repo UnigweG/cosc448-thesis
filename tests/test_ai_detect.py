@@ -430,3 +430,9 @@ def test_gate_requires_all_three_checks_and_never_passes_without_traced_units():
     assert not ev.gate({**good, "tpr_at_5pct_fpr": 0.49}, traced)["passed"]
     assert not ev.gate(good, {"auroc_lo": 0.60})["passed"]                # strictly greater than 0.6
     assert ev.GATE_AUROC_LO == 0.75 and ev.GATE_TPR_AT_5FPR == 0.5 and ev.GATE_TRACED_AUROC_LO == 0.6
+
+
+def test_stub_for_falls_back_when_the_first_python_node_is_not_a_function():
+    from ai_detect.units import Unit
+    u = Unit("x", "a.py", "python", "function", 1, 4, 4, False, "if x:\n    y = 1\n    z = 2\n    w = 3")
+    assert stub_for(u).endswith("// ...")          # the generic fallback, no exception

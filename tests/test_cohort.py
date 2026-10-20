@@ -103,3 +103,19 @@ def test_stratum_contrast_needs_five_per_cell():
     assert r["n_2023"] == 5 and r["n_2025"] == 6 and r["cliffs_delta"] == 1.0
     assert lc.stratum_contrast(df.iloc[1:], "m", "Python") is None        # 4 repositories in 2023
     assert lc.stratum_contrast(df, "m", "JavaScript") is None
+
+
+def test_version_comparison_reports_unchanged_and_changed_measures():
+    vc = importlib.import_module("04d_sonar_version_compare")
+    rng = np.random.default_rng(0)
+    n = 30
+    base = pd.DataFrame({"org": "o", "repo": [f"r{i}" for i in range(n)],
+                         "cohort_year": [2023] * 10 + [2024] * 10 + [2025] * 10,
+                         "sq_ncloc": rng.integers(5000, 9000, n), "kloc": 1.0})
+    base["sq_bugs"] = rng.integers(5, 30, n)
+    old, new = base.copy(), base.copy()
+    new["sq_bugs"] = new.sq_bugs * 3 + rng.integers(0, 4, n)
+    out = vc.compare(old, new, keys=["sq_ncloc", "sq_bugs"], counts={"sq_bugs": "sq_bugs"}).set_index("measure")
+    assert out.loc["sq_ncloc", "share_changed"] == 0 and out.loc["sq_ncloc", "spearman"] == 1.0
+    assert out.loc["sq_bugs", "share_changed"] == 1.0
+    assert out.loc["sq_bugs", "median_2023_new"] > 2 * out.loc["sq_bugs", "median_2023_old"]

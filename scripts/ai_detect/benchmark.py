@@ -93,7 +93,7 @@ def stub_for(unit):
             if doc:
                 stub += f'\n{indent}"""{doc}"""'
             return stub + f"\n{indent}..."
-        except (SyntaxError, IndexError, AttributeError):
+        except (SyntaxError, IndexError, AttributeError, TypeError):  # e.g. the first node is an `if`
             pass
     head = []
     for l in lines:
