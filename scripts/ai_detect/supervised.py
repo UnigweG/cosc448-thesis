@@ -16,6 +16,8 @@ Both return P(AI) for each text: higher = more likely AI-generated.
 """
 import numpy as np
 
+from .device import pick_device
+
 DROID_LABELS = {0: "HUMAN_GENERATED", 1: "MACHINE_GENERATED", 2: "MACHINE_REFINED",
                 3: "MACHINE_GENERATED_ADVERSARIAL"}
 
@@ -37,15 +39,16 @@ class DroidDetect:
     def __init__(self, repo="project-droid/DroidDetect-Base", base=None, device=None, max_tokens=512):
         torch = _torch()
         from huggingface_hub import hf_hub_download
-        from transformers import AutoModel, AutoTokenizer
+        from transformers import AutoConfig, AutoModel, AutoTokenizer
 
         base = base or ("answerdotai/ModernBERT-large" if "Large" in repo else "answerdotai/ModernBERT-base")
-        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.device = pick_device(torch, device)
         self.tok = AutoTokenizer.from_pretrained(repo)
         state = torch.load(hf_hub_download(repo, "pytorch_model.bin"), map_location="cpu",
                            weights_only=True)
         enc_state = {k[len("text_encoder."):]: v for k, v in state.items() if k.startswith("text_encoder.")}
-        self.encoder = AutoModel.from_pretrained(base)
+        # architecture from the base model's config only; the weights are DroidDetect's own
+        self.encoder = AutoModel.from_config(AutoConfig.from_pretrained(base))
         missing, unexpected = self.encoder.load_state_dict(enc_state, strict=False)
         if len(missing) > 5:
             raise RuntimeError(f"encoder weights did not load ({len(missing)} missing keys)")
@@ -91,7 +94,7 @@ class FineTunedClassifier:
                  tokenizer=None):
         torch = _torch()
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
-        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.device = pick_device(torch, device)
         self.tok = tokenizer or AutoTokenizer.from_pretrained(base)
         self.model = (model or AutoModelForSequenceClassification.from_pretrained(base, num_labels=2)).to(self.device)
         self.max_tokens = max_tokens

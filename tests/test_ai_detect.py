@@ -257,3 +257,34 @@ def test_prevalence_recovers_true_share():
     r = pv.estimate(flags, np.ones(5000), tpr, fpr, n_pos=500, n_neg=500, n_boot=300)
     assert r["lo"] < 0.3 < r["hi"]
     assert r["flagged_share"] < 0.3 + 0.01
+
+
+# ---- device selection (cuda > mps > cpu)
+class _FakeTorch:
+    float32, float16, bfloat16 = "float32", "float16", "bfloat16"
+
+    def __init__(self, cuda=False, mps=False):
+        outer = self
+        self.cuda = type("C", (), {"is_available": staticmethod(lambda: cuda)})
+        self.backends = type("B", (), {"mps": type("M", (), {"is_available": staticmethod(lambda: mps)})})
+
+
+def test_device_prefers_cuda_then_mps_then_cpu(monkeypatch):
+    from ai_detect.device import pick_device, pick_dtype
+    monkeypatch.delenv("AI_DEVICE", raising=False)
+    monkeypatch.delenv("AI_DTYPE", raising=False)
+    assert pick_device(_FakeTorch(cuda=True, mps=True)) == "cuda"
+    assert pick_device(_FakeTorch(mps=True)) == "mps"
+    assert pick_device(_FakeTorch()) == "cpu"
+    t = _FakeTorch()
+    assert pick_dtype(t, "cuda") == "bfloat16" and pick_dtype(t, "mps") == "float16"
+    assert pick_dtype(t, "cpu") == "float32"
+
+
+def test_device_can_be_forced(monkeypatch):
+    from ai_detect.device import pick_device, pick_dtype
+    monkeypatch.setenv("AI_DEVICE", "cpu")
+    assert pick_device(_FakeTorch(cuda=True)) == "cpu"
+    assert pick_device(_FakeTorch(), "mps") == "mps"        # an explicit argument wins over the default
+    monkeypatch.setenv("AI_DTYPE", "float32")
+    assert pick_dtype(_FakeTorch(), "mps") == "float32"

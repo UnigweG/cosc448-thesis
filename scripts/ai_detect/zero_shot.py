@@ -22,7 +22,10 @@ Recommended models (open weights, same tokenizer for the Binoculars pair):
   performer = Qwen/Qwen2.5-Coder-1.5B-Instruct
 """
 import math
+
 import numpy as np
+
+from .device import pick_device, pick_dtype
 
 DEFAULT_OBSERVER = "Qwen/Qwen2.5-Coder-1.5B"
 DEFAULT_PERFORMER = "Qwen/Qwen2.5-Coder-1.5B-Instruct"
@@ -39,12 +42,12 @@ class CausalLM:
     def __init__(self, model=None, tokenizer=None, name=None, device=None, max_tokens=512,
                  dtype=None):
         torch = _torch()
+        self.device = pick_device(torch, device)
         if model is None:
             from transformers import AutoModelForCausalLM, AutoTokenizer
             tokenizer = AutoTokenizer.from_pretrained(name)
             model = AutoModelForCausalLM.from_pretrained(
-                name, torch_dtype=dtype or (torch.bfloat16 if torch.cuda.is_available() else torch.float32))
-        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+                name, dtype=dtype or pick_dtype(torch, self.device))
         self.model = model.to(self.device).eval()
         self.tok = tokenizer
         self.max_tokens = max_tokens
