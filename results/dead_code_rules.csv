@@ -1,0 +1,37 @@
+rule_key,concept,headline,note,exists,active_default,name,type
+javascript:S1481,unused local variables,True,active for JS (the JS analyser also reports TypeScript files under this key),True,True,Unused local variables and functions should be removed,CODE_SMELL
+java:S1481,unused local variables,True,,True,True,Unused local variables should be removed,CODE_SMELL
+python:S1481,unused local variables,True,,True,True,Unused local variables should be removed,CODE_SMELL
+csharpsquid:S1481,unused local variables,True,C# repos are excluded from the SonarQube subset anyway,True,True,Unused local variables should be removed,CODE_SMELL
+javascript:S1854,unused assignments (dead stores),True,,True,True,Unused assignments should be removed,CODE_SMELL
+typescript:S1854,unused assignments (dead stores),True,,True,True,Unused assignments should be removed,CODE_SMELL
+java:S1854,unused assignments (dead stores),True,,True,True,Unused assignments should be removed,CODE_SMELL
+python:S1854,unused assignments (dead stores),True,,True,True,Unused assignments should be removed,CODE_SMELL
+javascript:S1128,unused imports,True,Python has no equivalent SonarQube rule (see vulture add-on),True,True,Unnecessary imports should be removed,CODE_SMELL
+typescript:S1128,unused imports,True,,True,True,Unnecessary imports should be removed,CODE_SMELL
+java:S1128,unused imports,True,,True,True,Unnecessary imports should be removed,CODE_SMELL
+javascript:S1763,unreachable code,True,,True,True,All code should be reachable,BUG
+typescript:S1763,unreachable code,True,,True,True,All code should be reachable,BUG
+python:S1763,unreachable code,True,,True,True,All code should be reachable,BUG
+java:S2583,unreachable code,True,conditionally executed code that can never run,True,True,Conditionally executed code should be reachable,BUG
+javascript:S1068,unused private members,True,,True,True,Unused private class members should be removed,CODE_SMELL
+typescript:S1068,unused private members,True,,True,True,Unused private class members should be removed,CODE_SMELL
+java:S1068,unused private members,True,,True,True,"Unused ""private"" fields should be removed",CODE_SMELL
+java:S1144,unused private members,True,,True,True,"Unused ""private"" methods should be removed",CODE_SMELL
+python:S1144,unused private members,True,,True,True,Unused class-private methods should be removed,CODE_SMELL
+java:S3985,unused private members,True,,True,True,"Unused ""private"" classes should be removed",CODE_SMELL
+python:S3985,unused private members,True,,True,True,Unused private nested classes should be removed,CODE_SMELL
+python:S4487,unused private members,True,,True,True,"Unread ""private"" attributes should be removed",CODE_SMELL
+python:S5603,unused private members,True,,True,True,Unused scope-limited definitions should be removed,CODE_SMELL
+java:S1065,unused private members,True,unused labels,True,True,Unused labels should be removed,CODE_SMELL
+java:S2326,unused private members,True,unused type parameters,True,True,Unused type parameters should be removed,CODE_SMELL
+javascript:S6441,unused private members,True,unused methods of React components,True,True,Unused methods of React components should be removed,CODE_SMELL
+typescript:S6441,unused private members,True,,True,True,Unused methods of React components should be removed,CODE_SMELL
+python:S125,commented-out code,False,not active for JavaScript or TypeScript in the default profile,True,True,Sections of code should not be commented out,CODE_SMELL
+java:S125,commented-out code,False,,True,True,Sections of code should not be commented out,CODE_SMELL
+javascript:S125,commented-out code,False,,True,False,Sections of code should not be commented out,CODE_SMELL
+typescript:S125,commented-out code,False,,True,False,Sections of code should not be commented out,CODE_SMELL
+python:S1172,unused parameters,False,not active for JavaScript or TypeScript in the default profile,True,True,Unused function parameters should be removed,CODE_SMELL
+java:S1172,unused parameters,False,,True,True,Unused method parameters should be removed,CODE_SMELL
+javascript:S1172,unused parameters,False,,True,False,Unused function parameters should be removed,CODE_SMELL
+typescript:S1172,unused parameters,False,,True,False,Unused function parameters should be removed,CODE_SMELL
