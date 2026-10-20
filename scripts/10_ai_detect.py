@@ -34,6 +34,7 @@ detector and the statistics run on a laptop CPU.
 import argparse
 import random
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -66,13 +67,20 @@ def unit_file(year, repo):
     return UNITS / f"{year}__{repo}.jsonl.gz"
 
 
-def load_units():
+def load_units(sampled=True):
+    """All units of the selected repositories; with sampled=True only those in data/ai/sample.csv
+    (run `sample` first), with the columns in_random and traced_share added."""
     rows = []
     for f in sorted(UNITS.glob("*.jsonl.gz")):
         year, repo = f.name[:-len(".jsonl.gz")].split("__", 1)
         for r in bm.read_jsonl(f):
             rows.append({**r, "cohort_year": int(year), "repo": repo})
-    return pd.DataFrame(rows)
+    df = pd.DataFrame(rows)
+    sample = AI / "sample.csv"
+    if sampled and sample.exists():
+        df = df.merge(pd.read_csv(sample)[["unit_id", "repo", "in_random", "traced_share"]],
+                      on=["unit_id", "repo"], how="inner")
+    return df
 
 
 # ---------------------------------------------------------------- units
@@ -232,6 +240,45 @@ def cmd_wild(args):
     print(summary.to_string(index=False))
 
 
+# ---------------------------------------------------------------- sample
+def draw_sample(units, traced, cap, seed=0):
+    """Which student units get scored: up to `cap` random non-test units per repository
+    (in_random=True; these alone feed the share estimates), plus every traced unit that the
+    random draw missed (in_random=False; used only to check detectors on known positives).
+
+    units: DataFrame with unit_id, repo, is_test; traced: {unit_id: traced_share}."""
+    rng = np.random.default_rng(seed)
+    out = []
+    for repo, g in units[~units.is_test].groupby("repo"):
+        ids = g.unit_id.to_numpy()
+        pick = set(rng.permutation(ids)[:cap])
+        for uid in ids:
+            share = traced.get(uid, 0.0)
+            if uid in pick or share >= 0.5:
+                out.append({"unit_id": uid, "repo": repo, "in_random": uid in pick, "traced_share": share})
+    return pd.DataFrame(out)
+
+
+def cmd_sample(args):
+    units = load_units(sampled=False)
+    tf = AI / "traced_units.csv"
+    traced = dict(zip(*pd.read_csv(tf)[["unit_id", "traced_share"]].T.values)) if tf.exists() else {}
+    s = draw_sample(units, traced, args.cap, seed=args.seed)
+    s.to_csv(AI / "sample.csv", index=False)
+    print(f"sampled {int(s.in_random.sum())} random + {int((~s.in_random).sum())} traced-only units "
+          f"from {s.repo.nunique()} repositories ({len(units)} units in total)")
+    # held-out external human units (not in the benchmark): the false-positive control
+    bench = {r["group"] for r in bm.read_jsonl(BENCH)} if BENCH.exists() else set()
+    by_repo = collect_human_units(ROOT / "config" / "ai_human_repos.txt")
+    by_repo = {r: [u for u in us if not u.is_test and u.unit_id not in bench and u.sloc >= 5]
+               for r, us in by_repo.items()}
+    chosen = bm.sample_units(by_repo, args.control_per_repo, args.control_total, seed=args.seed)
+    rows = [{**u.as_row(), "label": 0, "source": spec, "group": u.unit_id, "generator": "human",
+             "mode": "control"} for spec, u in chosen]
+    bm.write_jsonl(rows, AI / "control.jsonl.gz")
+    print(f"control: {len(rows)} external pre-2022 human units from {len({r['source'] for r in rows})} repositories")
+
+
 # ---------------------------------------------------------------- traced
 def cmd_traced(args):
     shas = inventory()
@@ -254,7 +301,7 @@ def cmd_traced(args):
 
 # ---------------------------------------------------------------- score
 def _score_frame(name, df, args, cache={}):
-    texts, langs = df.text.tolist(), df.language.tolist()
+    texts, langs = [bm.normalize_text(x) for x in df.text], df.language.tolist()
     if name == "stylometric":
         import pickle
         model = AI / "stylometric.pkl"
@@ -262,7 +309,8 @@ def _score_frame(name, df, args, cache={}):
             from ai_detect.stylometric import StylometricDetector
             b = pd.DataFrame(bm.read_jsonl(BENCH))
             tr = b[b.split == "train"]
-            det = StylometricDetector().fit(tr.text.tolist(), tr.language.tolist(), tr.label.to_numpy())
+            det = StylometricDetector().fit([bm.normalize_text(x) for x in tr.text], tr.language.tolist(),
+                                            tr.label.to_numpy())
             model.write_bytes(pickle.dumps(det))
         det = pickle.loads(model.read_bytes())
         return pd.DataFrame({"stylometric": det.score(texts, langs)})
@@ -288,17 +336,27 @@ def _score_frame(name, df, args, cache={}):
                 b = pd.DataFrame(bm.read_jsonl(BENCH))
                 tr = b[b.split == "train"]
                 cache["ft"] = FineTunedClassifier(base=args.finetune_base).fit(
-                    tr.text.tolist(), tr.label.to_numpy(), epochs=args.epochs)
+                    [bm.normalize_text(x) for x in tr.text], tr.label.to_numpy(), epochs=args.epochs)
                 cache["ft"].save(mdir)
         return pd.DataFrame({"finetuned": cache["ft"].score(texts)})
     raise ValueError(name)
 
 
+def score_sets(benchmark_only=False):
+    sets = {}
+    for name, f in (("benchmark", BENCH), ("wild", AI / "wild.jsonl.gz"), ("control", AI / "control.jsonl.gz")):
+        if f.exists():
+            sets[name] = pd.DataFrame(bm.read_jsonl(f))
+    if not benchmark_only:
+        sets["repos"] = load_units()
+    return sets
+
+
 def cmd_score(args):
     SCORES.mkdir(parents=True, exist_ok=True)
-    sets = {"benchmark": pd.DataFrame(bm.read_jsonl(BENCH))} if BENCH.exists() else {}
-    if not args.benchmark_only:
-        sets["repos"] = load_units()
+    sets = score_sets(args.benchmark_only)
+    if args.sets:
+        sets = {k: v for k, v in sets.items() if k in args.sets.split(",")}
     for name in args.detectors.split(","):
         for set_name, df in sets.items():
             if df.empty:
@@ -307,10 +365,11 @@ def cmd_score(args):
             if out.exists() and not args.force:
                 print(f"{out.name} exists, skipping (use --force)")
                 continue
+            t0 = time.time()
             s = _score_frame(name, df, args)
             s.insert(0, "unit_id", df.unit_id.to_numpy())
             s.to_csv(out, index=False)
-            print(f"wrote {out.name} ({len(s)} units)", flush=True)
+            print(f"wrote {out.name} ({len(s)} units, {time.time() - t0:.0f} s)", flush=True)
 
 
 def merged_scores(set_name):
@@ -324,6 +383,34 @@ def merged_scores(set_name):
 
 
 # ---------------------------------------------------------------- validate
+def real_ai_and_control(ens, dets, fit, test, thresholds, n_boot):
+    """Rows for the two extra checks: real AI (AIDev) caught at the benchmark thresholds, and the
+    false-positive rate on held-out external human code."""
+    rows = []
+    wf, cf = AI / "wild.jsonl.gz", AI / "control.jsonl.gz"
+    if wf.exists() and list(SCORES.glob("*__wild.csv")):
+        w = pd.DataFrame(bm.read_jsonl(wf)).merge(merged_scores("wild"), on="unit_id")
+        w["ensemble"] = ens.predict_proba(w)
+        humans = test[test.label == 0]
+        for d in dets + ["ensemble"]:
+            thr = thresholds[d]
+            both = pd.concat([humans[["group", "label", d]], w[["group", "label", d]]])
+            for name, part in [("real AI (AIDev) vs test human", both)] + \
+                    [(f"real AI: {g}", pd.concat([humans[["group", "label", d]],
+                                                  w[w.generator == g][["group", "label", d]]]))
+                     for g in sorted(w.generator.unique())]:
+                r = ev.bootstrap(part.label, part[d], groups=part.group, thr=thr, n_boot=n_boot)
+                rows.append({"detector": d, "subset": name, **r})
+    if cf.exists() and list(SCORES.glob("*__control.csv")):
+        c = pd.DataFrame(bm.read_jsonl(cf)).merge(merged_scores("control"), on="unit_id")
+        c["ensemble"] = ens.predict_proba(c)
+        for d in dets + ["ensemble"]:
+            r = ev.flag_rate(c[d], thresholds[d], groups=c.source, n_boot=n_boot)
+            rows.append({"detector": d, "subset": "external human control (false-positive rate)",
+                         "n": r["n"], "fpr": r["rate"], "fpr_lo": r["lo"], "fpr_hi": r["hi"]})
+    return rows
+
+
 def cmd_validate(args):
     b = pd.DataFrame(bm.read_jsonl(BENCH)).merge(merged_scores("benchmark"), on="unit_id")
     dets = [d for d in DETECTORS if d in b.columns]
@@ -332,64 +419,103 @@ def cmd_validate(args):
     # stylometric and finetuned were trained on "train"; the ensemble is fitted on "val"
     ens = Ensemble(dets, target_fpr=args.target_fpr).fit(fit, fit.label.to_numpy(), groups=fit.group.to_numpy())
     test = test.assign(ensemble=ens.predict_proba(test))
+    thresholds = {d: ev.threshold_at_fpr(fit.label, fit[d], args.target_fpr) for d in dets}
+    thresholds["ensemble"] = ens.threshold
     rows = []
     for d in dets + ["ensemble"]:
-        thr = ens.threshold if d == "ensemble" else ev.threshold_at_fpr(fit.label, fit[d], args.target_fpr)
+        thr = thresholds[d]
         for subset, part in [("all", test)] + [(f"mode={m}", test[(test["mode"] == m) | (test.label == 0)])
                                                 for m in sorted(test["mode"].unique()) if m != "human"] \
-                + [(f"lang={l}", test[test.language == l]) for l in sorted(test.language.unique())]:
+                + [(f"lang={l}", test[test.language == l]) for l in sorted(test.language.unique())] \
+                + [(f"generator={g}", test[(test.generator == g) | (test.label == 0)])
+                   for g in sorted(test.generator.unique()) if g != "human"]:
             if part.label.nunique() < 2:
                 continue
             r = ev.bootstrap(part.label, part[d], groups=part.group, thr=thr, n_boot=args.n_boot)
             rows.append({"detector": d, "subset": subset, **r})
+    rows += real_ai_and_control(ens, dets, fit, test, thresholds, args.n_boot)
     acc = pd.DataFrame(rows)
 
-    # in-repo check: traced units should score higher than the other units of the same repos
-    traced = AI / "traced_units.csv"
-    if traced.exists():
-        u = load_units().merge(merged_scores("repos"), on="unit_id")
-        u = u.merge(pd.read_csv(traced)[["unit_id", "traced_share"]], on="unit_id", how="inner")
-        u["label"] = (u.traced_share >= 0.5).astype(int)
+    # in-repo check: traced units should score higher than the other sampled units of the same repos
+    traced_rows = {}
+    u = load_units().merge(merged_scores("repos"), on="unit_id")
+    with_trace = u.groupby("repo").traced_share.transform(lambda s: (s >= 0.5).any())
+    u = u[with_trace]
+    if len(u) and (u.traced_share >= 0.5).any() and (u.traced_share < 0.5).any():
+        u = u.assign(label=(u.traced_share >= 0.5).astype(int))
         u["ensemble"] = ens.predict_proba(u)
         for d in dets + ["ensemble"]:
-            if u.label.nunique() == 2:
-                rows_ = ev.bootstrap(u.label, u[d], groups=u.repo, n_boot=args.n_boot)
-                acc = pd.concat([acc, pd.DataFrame([{"detector": d, "subset": "in-repo traced vs rest", **rows_}])])
+            r = ev.bootstrap(u.label, u[d], groups=u.repo, n_boot=args.n_boot)
+            traced_rows[d] = r
+            acc = pd.concat([acc, pd.DataFrame([{"detector": d, "subset": "in-repo traced vs rest", **r}])])
     acc.to_csv(RESULTS / "ai_detector_accuracy.csv", index=False, float_format="%.4f")
+
+    # validation gate: fixed in advance (docs/ai_detection.md), never loosened afterwards
+    allrows = acc[acc.subset == "all"].set_index("detector")
+    gate = []
+    for d in dets + ["ensemble"]:
+        g = ev.gate(allrows.loc[d], traced_rows.get(d))
+        gate.append({"detector": d, "auroc": allrows.loc[d, "auroc"], "auroc_lo": allrows.loc[d, "auroc_lo"],
+                     "tpr_at_5pct_fpr": allrows.loc[d, "tpr_at_5pct_fpr"],
+                     "traced_auroc": traced_rows[d]["auroc"] if d in traced_rows else np.nan,
+                     "traced_auroc_lo": traced_rows[d]["auroc_lo"] if d in traced_rows else np.nan, **g})
+    pd.DataFrame(gate).to_csv(RESULTS / "ai_validation_gate.csv", index=False, float_format="%.4f")
     ev.agreement(test[dets + ["ensemble"]], y=test.label.to_numpy(), fpr=args.target_fpr) \
       .to_csv(RESULTS / "ai_detector_agreement.csv", index=False, float_format="%.3f")
     ens.weights().to_csv(RESULTS / "ai_ensemble_weights.csv", header=["coefficient"])
     ens.save(AI / "ensemble.pkl")
-    print(acc[acc.subset == "all"][["detector", "auroc", "auroc_lo", "auroc_hi", "tpr_at_5pct_fpr",
-                                     "thr_f1"]].to_string(index=False))
+    print(pd.DataFrame(gate).round(3).to_string(index=False))
     print(f"ensemble threshold {ens.threshold:.3f}: TPR {ens.tpr:.3f}, FPR {ens.fpr:.3f}")
 
 
 # ---------------------------------------------------------------- estimate
 def cmd_estimate(args):
     ens = Ensemble.load(AI / "ensemble.pkl")
+    gate_file = RESULTS / "ai_validation_gate.csv"
+    passed = bool(gate_file.exists() and pd.read_csv(gate_file).set_index("detector").loc["ensemble", "passed"])
+    if not passed and not args.exploratory:
+        raise SystemExit("the ensemble did not pass the validation gate (results/ai_validation_gate.csv); "
+                         "run with --exploratory to write the estimates labelled as unvalidated")
     u = load_units().merge(merged_scores("repos"), on="unit_id", how="left")
-    if not args.include_tests:
-        u = u[~u.is_test]
+    u = u[u.in_random & ~u.is_test]                      # traced-only extras would bias the share
     u["p_ai"] = ens.predict_proba(u)
     u["flag"] = u.p_ai >= ens.threshold
-    per_repo = pv.by_group(u, ["cohort_year", "repo"], ens.tpr, ens.fpr, ens.n_pos, ens.n_neg)
-    per_year = pv.by_group(u, ["cohort_year"], ens.tpr, ens.fpr, ens.n_pos, ens.n_neg)
-    per_lang = pv.by_group(u, ["cohort_year", "language"], ens.tpr, ens.fpr, ens.n_pos, ens.n_neg)
+    ctrl = pd.DataFrame(bm.read_jsonl(AI / "control.jsonl.gz")).merge(merged_scores("control"), on="unit_id") \
+        if (AI / "control.jsonl.gz").exists() else pd.DataFrame()
+    if len(ctrl):
+        ctrl = ctrl.assign(cohort_year="external pre-2022", repo=ctrl.source)
+        ctrl["p_ai"] = ens.predict_proba(ctrl)
+        ctrl["flag"] = ctrl.p_ai >= ens.threshold
+    both = pd.concat([u, ctrl]) if len(ctrl) else u
+    label = "validated" if passed else "unvalidated (gate failed)"
+    kw = dict(n_boot=args.n_boot)
+    per_repo = pv.by_group(both, ["cohort_year", "repo"], ens.tpr, ens.fpr, ens.n_pos, ens.n_neg, **kw)
+    per_year = pv.by_group(both, ["cohort_year"], ens.tpr, ens.fpr, ens.n_pos, ens.n_neg, **kw)
+    per_lang = pv.by_group(u, ["cohort_year", "language"], ens.tpr, ens.fpr, ens.n_pos, ens.n_neg, **kw)
+    for df in (per_repo, per_year, per_lang):
+        df["status"] = label
     per_repo.to_csv(RESULTS / "ai_share_by_repo.csv", index=False, float_format="%.4f")
     per_year.to_csv(RESULTS / "ai_share_by_year.csv", index=False, float_format="%.4f")
     per_lang.to_csv(RESULTS / "ai_share_by_year_language.csv", index=False, float_format="%.4f")
-    # year comparison of repository-level shares, same tests as 09_cohort_comparison
-    g = {y: per_repo.loc[per_repo.cohort_year == y, "ai_share"].to_numpy(float) for y in YEARS}
+    # year comparison of repository-level shares, same tests as 09_cohort_comparison (students only)
+    sr = per_repo[per_repo.cohort_year.isin(YEARS)]
+    g = {y: sr.loc[sr.cohort_year == y, "ai_share"].to_numpy(float) for y in YEARS}
     g = {y: v for y, v in g.items() if len(v)}
     h, p = st.kruskal_wallis(g)
     _, z, jp, direction = st.jonckheere([g[y] for y in sorted(g)])
-    tests = {"kw_H": h, "kw_p": p, "jt_z": z, "jt_p": jp, "jt_direction": direction}
+    tests = {"status": label, "kw_H": h, "kw_p": p, "jt_z": z, "jt_p": jp, "jt_direction": direction}
     if 2023 in g and 2025 in g:
         tests["delta_2025_vs_2023"] = st.cliffs_delta(g[2025], g[2023])
     for a, b_, dz, _, padj in st.dunn(g):
         tests[f"dunn_{a}-{b_}_p"] = padj
     pd.DataFrame([tests]).to_csv(RESULTS / "ai_share_tests.csv", index=False, float_format="%.4g")
+    # does the estimate agree with the commit traces? (a sanity check, not circular: the detectors never saw trace labels)
+    ai = pd.read_csv(RESULTS / "ai_signals.csv")[["cohort_year", "repo", "ai_any_signal", "ai_traced_commits"]]
+    chk = sr.merge(ai, on=["cohort_year", "repo"])
+    from scipy.stats import spearmanr
+    rho = spearmanr(chk.ai_share, chk.ai_traced_commits)
+    pd.DataFrame([{"n_repos": len(chk), "spearman_share_vs_traced_commits": rho.statistic, "p": rho.pvalue,
+                   "status": label}]).to_csv(RESULTS / "ai_share_vs_traces.csv", index=False, float_format="%.4g")
     print(per_year.to_string(index=False))
     print(tests)
 
@@ -416,6 +542,11 @@ def main():
     p.add_argument("--per-commit", type=int, default=2)
     p.add_argument("--per-agent", type=int, default=150)
     p.add_argument("--seed", type=int, default=0)
+    p = sub.add_parser("sample")
+    p.add_argument("--cap", type=int, default=120, help="random student units scored per repository")
+    p.add_argument("--control-per-repo", type=int, default=25)
+    p.add_argument("--control-total", type=int, default=800)
+    p.add_argument("--seed", type=int, default=0)
     sub.add_parser("traced")
     p = sub.add_parser("score")
     p.add_argument("--detectors", default="stylometric")
@@ -426,6 +557,7 @@ def main():
     p.add_argument("--finetune-base", default="microsoft/unixcoder-base")
     p.add_argument("--epochs", type=int, default=3)
     p.add_argument("--benchmark-only", action="store_true")
+    p.add_argument("--sets", help="comma list of benchmark,wild,control,repos (default: all that exist)")
     p.add_argument("--force", action="store_true")
     p = sub.add_parser("validate")
     p.add_argument("--target-fpr", type=float, default=0.05)
@@ -433,9 +565,11 @@ def main():
     p.add_argument("--fit-on-train", action="store_true",
                    help="fit the ensemble on train+val (when the benchmark is small)")
     p = sub.add_parser("estimate")
-    p.add_argument("--include-tests", action="store_true")
+    p.add_argument("--exploratory", action="store_true",
+                   help="write the estimates even though the gate failed, labelled unvalidated")
+    p.add_argument("--n-boot", type=int, default=1000)
     args = ap.parse_args()
-    {"units": cmd_units, "benchmark": cmd_benchmark, "wild": cmd_wild, "traced": cmd_traced, "score": cmd_score,
+    {"units": cmd_units, "benchmark": cmd_benchmark, "wild": cmd_wild, "sample": cmd_sample, "traced": cmd_traced, "score": cmd_score,
      "validate": cmd_validate, "estimate": cmd_estimate}[args.cmd](args)
 
 

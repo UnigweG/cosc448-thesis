@@ -114,6 +114,19 @@ def extract_code(reply):
     return (m.group(1) if m else reply).strip("\n")
 
 
+def normalize_text(text):
+    """The same clean-up for every text a detector sees, human or AI.
+
+    A human method sits inside a class and starts indented; a model's reply comes back
+    dedented. Without this a detector could separate the classes on leading whitespace
+    alone. Tabs are expanded, the common indent removed, trailing spaces stripped and
+    blank lines at either end dropped."""
+    import textwrap
+    lines = [l.rstrip() for l in text.expandtabs(4).splitlines()]
+    body = textwrap.dedent("\n".join(lines))
+    return body.strip("\n")
+
+
 def split_model_url(model):
     """'name@http://host:port/v1' -> ('name', url); a bare name has no URL of its own.
 

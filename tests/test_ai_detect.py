@@ -385,3 +385,48 @@ def test_sample_per_group_is_capped_and_deterministic():
     assert len(out) == 6
     assert sum(1 for g, _ in out if g == "a") <= 3
     assert out == sample_per_group(groups, 3, 6, seed=2)
+
+
+def test_normalize_text_removes_indentation_and_tab_cues():
+    from ai_detect import benchmark as bm
+    method = "\n    def f(self, x):\n    \treturn x  \n\n"          # human: inside a class, tab, trailing spaces
+    reply = "def f(self, x):\n    return x"                          # model reply: dedented
+    assert bm.normalize_text(method) == bm.normalize_text(reply) == "def f(self, x):\n    return x"
+    assert bm.normalize_text("a\n\n    b") == "a\n\n    b"           # inner structure is kept
+
+
+def test_draw_sample_caps_repos_and_keeps_traced_units_apart():
+    import importlib
+    ai = importlib.import_module("10_ai_detect")
+    units = pd.DataFrame({"unit_id": [f"u{i}" for i in range(30)], "repo": ["a"] * 20 + ["b"] * 10,
+                          "is_test": [False] * 28 + [True] * 2})
+    traced = {"u19": 1.0, "u3": 0.6, "u5": 0.2}
+    s = ai.draw_sample(units, traced, cap=4, seed=3)
+    rnd = s[s.in_random]
+    assert rnd.groupby("repo").size().to_dict() == {"a": 4, "b": 4}
+    assert not set(s.unit_id) & {"u28", "u29"}                      # test units never scored
+    only_traced = set(s[~s.in_random].unit_id)
+    assert only_traced <= {"u19", "u3"} and "u5" not in set(s.unit_id) - set(rnd.unit_id)
+    assert set(s.unit_id) >= {"u19", "u3"}                          # traced units always kept
+    assert ai.draw_sample(units, traced, cap=4, seed=3).equals(s)
+
+
+# ---- validation gate and flag-rate intervals
+def test_flag_rate_point_and_interval():
+    s = np.r_[np.zeros(95), np.ones(5)] * 0.9
+    r = ev.flag_rate(s, 0.5, n_boot=500)
+    assert r["rate"] == pytest.approx(0.05) and r["lo"] <= 0.05 <= r["hi"] and r["n"] == 100
+    r2 = ev.flag_rate([0.1, 0.9, np.nan], 0.5, groups=["a", "b", "c"])
+    assert r2["n"] == 2 and r2["rate"] == 0.5
+    assert np.isnan(ev.flag_rate([np.nan], 0.5)["rate"])
+
+
+def test_gate_requires_all_three_checks_and_never_passes_without_traced_units():
+    good = {"auroc_lo": 0.80, "tpr_at_5pct_fpr": 0.55}
+    traced = {"auroc_lo": 0.65}
+    assert ev.gate(good, traced)["passed"]
+    assert not ev.gate(good, None)["passed"]                              # no in-repo evidence = fail
+    assert not ev.gate({**good, "auroc_lo": 0.74}, traced)["passed"]
+    assert not ev.gate({**good, "tpr_at_5pct_fpr": 0.49}, traced)["passed"]
+    assert not ev.gate(good, {"auroc_lo": 0.60})["passed"]                # strictly greater than 0.6
+    assert ev.GATE_AUROC_LO == 0.75 and ev.GATE_TPR_AT_5FPR == 0.5 and ev.GATE_TRACED_AUROC_LO == 0.6

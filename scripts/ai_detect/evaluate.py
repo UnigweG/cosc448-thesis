@@ -118,3 +118,45 @@ def agreement(scores: pd.DataFrame, y=None, fpr=0.05):
                 row["a_catches_b_misses_pct"] = 100 * (miss_b & fa).sum() / max(1, miss_b.sum())
             rows.append(row)
     return pd.DataFrame(rows)
+
+
+def flag_rate(scores, thr, groups=None, n_boot=1000, seed=0):
+    """Share of units scoring >= thr, with a 95% CI that resamples groups (repository or
+    original unit). With only human units this is the false-positive rate; with only AI
+    units it is the true-positive rate."""
+    s = np.asarray(scores, float)
+    ok = ~np.isnan(s)
+    s = s[ok]
+    groups = np.arange(len(s)) if groups is None else np.asarray(groups)[ok]
+    if not len(s):
+        return {"n": 0, "rate": np.nan, "lo": np.nan, "hi": np.nan}
+    flags = s >= thr
+    uniq = np.unique(groups)
+    members = {g: np.where(groups == g)[0] for g in uniq}
+    rng = np.random.default_rng(seed)
+    draws = np.empty(n_boot)
+    for i in range(n_boot):
+        idx = np.concatenate([members[g] for g in rng.choice(uniq, len(uniq))])
+        draws[i] = flags[idx].mean()
+    lo, hi = np.quantile(draws, [0.025, 0.975])
+    return {"n": int(len(s)), "rate": float(flags.mean()), "lo": float(lo), "hi": float(hi)}
+
+
+# Validation gate (docs/ai_detection.md): decided before any result was seen and never loosened.
+GATE_AUROC_LO = 0.75      # 95% CI lower bound of AUROC on the benchmark test split
+GATE_TPR_AT_5FPR = 0.5    # TPR when 5% of human units are wrongly flagged
+GATE_TRACED_AUROC_LO = 0.6  # traced units ranked above the rest of their repositories
+
+
+def gate(test_row, traced_row=None):
+    """Does a detector pass the gate? Returns a dict of the three checks and the verdict.
+
+    test_row / traced_row are rows of bootstrap(): the benchmark test split, and the in-repo
+    traced-vs-rest comparison (None when no traced units were scored, which is a fail)."""
+    checks = {
+        "auroc_lo_ok": bool(test_row["auroc_lo"] > GATE_AUROC_LO),
+        "tpr_ok": bool(test_row["tpr_at_5pct_fpr"] >= GATE_TPR_AT_5FPR),
+        "traced_ok": bool(traced_row is not None and traced_row["auroc_lo"] > GATE_TRACED_AUROC_LO),
+    }
+    checks["passed"] = all(checks.values())
+    return checks
