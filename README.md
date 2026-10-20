@@ -91,7 +91,10 @@ bash scripts/02_clone.sh
 | `09_cohort_comparison.py` | Year comparison: Kruskal-Wallis, Jonckheere-Terpstra, Dunn, Cliff's delta, Holm, negative-binomial rates | `results/cohort_*.csv` |
 | `09b_issue_breakdown_by_year.py` | Year comparison of the issue sub-categories and top rules | `results/cohort_issue_subcategories.csv`, `cohort_top_rules.csv`, `cohort_tags.csv` |
 | `10_ai_detect.py`     | AI-generated code: units, benchmark, detectors, validation, corrected share | `data/ai/`, `results/ai_*.csv` |
+| `10b_ai_demo.py`      | One repository's estimated AI share from the saved scores (by pseudonymous code) | printed |
 | `11_figures.py`       | Report figures                                        | `figures/*.png` |
+| `12_check_report_numbers.py` | Reads the Word report back and compares its numbers with `results/*.csv` | printed |
+| `13_build_report.py`  | Builds the D2 Word report from the results and figures | `COSC-448-D2-report.docx` |
 
 Methods for the year
 comparison are in `docs/statistics.md`; the AI-detection method and literature are in

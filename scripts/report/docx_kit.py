@@ -76,8 +76,9 @@ class Report:
             self.add(para(runs(t), '<w:spacing w:after="0" w:before="0" w:line="480" w:lineRule="auto"/>'))
         self.add(para(runs(title), '<w:spacing w:line="480" w:lineRule="auto"/><w:jc w:val="center"/>'))
 
-    def h1(self, text):
-        self.add(para(runs(text, bold=True), '<w:keepNext/><w:spacing w:before="0" w:line="480" w:lineRule="auto"/>'))
+    def h1(self, text, new_page=False):
+        brk = "<w:pageBreakBefore/>" if new_page else ""
+        self.add(para(runs(text, bold=True), f'<w:keepNext/>{brk}<w:spacing w:before="0" w:line="480" w:lineRule="auto"/>'))
 
     def h2(self, text):
         self.add(para(runs(text, bold=True, italic=True),
@@ -95,9 +96,11 @@ class Report:
     def page_break(self):
         self.add(parse_xml(f'<w:p {W}><w:r><w:br w:type="page"/></w:r></w:p>'))
 
-    def reference(self, text):
-        self.add(para(runs(text), '<w:spacing w:after="0" w:before="0" w:line="480" w:lineRule="auto"/>'
-                                  '<w:ind w:left="720" w:hanging="720"/>'))
+    def reference(self, text, compact=False):
+        line, after = ("240", "100") if compact else ("480", "0")
+        self.add(para(runs(text, size=22 if compact else 24),
+                      f'<w:spacing w:after="{after}" w:before="0" w:line="{line}" w:lineRule="auto"/>'
+                      '<w:ind w:left="720" w:hanging="720"/>'))
 
     # -- captions, notes
     def _caption(self, label, title):
@@ -111,7 +114,7 @@ class Report:
                       '<w:spacing w:after="240" w:before="80" w:line="240" w:lineRule="auto"/>'))
 
     # -- tables
-    def table(self, title, header, rows, widths, note=None, align=None, size=16, first_col_bold=False):
+    def table(self, title, header, rows, widths, note=None, align=None, size=16, first_col_bold=False, keep=None):
         """APA-style table: rules above and below the header and under the last row.
 
         widths: column widths in twentieths of a point summing to 9360 (6.5 in). align: 'left' or
@@ -128,12 +131,16 @@ class Report:
         last = '<w:top w:val="none" w:color="FFFFFF" w:sz="0"/><w:left w:val="none" w:color="FFFFFF" w:sz="0"/>' \
                '<w:bottom w:val="single" w:color="000000" w:sz="6"/><w:right w:val="none" w:color="FFFFFF" w:sz="0"/>'
 
-        def cell(text, w, borders, a, bold):
+        keep = len(rows) <= 10 if keep is None else keep      # short tables stay on one page
+        kn = "<w:keepNext/>" if keep else ""
+
+        def cell(text, w, borders, a, bold, kn=kn):
             return (f'<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="{w}"/><w:tcBorders>{borders}</w:tcBorders>'
                     '<w:tcMar><w:top w:type="dxa" w:w="40"/><w:left w:type="dxa" w:w="70"/>'
                     '<w:bottom w:type="dxa" w:w="40"/><w:right w:type="dxa" w:w="70"/></w:tcMar><w:vAlign w:val="top"/></w:tcPr>'
-                    f'<w:p><w:pPr><w:spacing w:line="240" w:lineRule="auto"/><w:jc w:val="{a}"/></w:pPr>'
-                    f'{runs(str(text), size=size, bold=bold)}</w:p></w:tc>')
+                    + "".join(f'<w:p><w:pPr>{kn}<w:spacing w:line="240" w:lineRule="auto"/><w:jc w:val="{a}"/></w:pPr>'
+                              f'{runs(line, size=size, bold=bold)}</w:p>' for line in str(text).split("\n"))
+                    + '</w:tc>')
 
         trs = ['<w:tr><w:trPr><w:tblHeader/></w:trPr>' +
                "".join(cell(h, w, rule, a, True) for h, w, a in zip(header, widths, align)) + "</w:tr>"]

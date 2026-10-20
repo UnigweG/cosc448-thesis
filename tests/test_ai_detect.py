@@ -446,3 +446,16 @@ def test_merged_scores_keeps_one_row_per_repeated_unit_id(tmp_path, monkeypatch)
     pd.DataFrame({"unit_id": ["a", "a", "b"], "binoculars": [1.0, 1.0, 2.0]}).to_csv(tmp_path / "zeroshot__repos.csv", index=False)
     m = ai.merged_scores("repos")
     assert m.unit_id.tolist() == ["a", "b"] and m.droid.tolist() == [0.1, 0.9] and m.binoculars.tolist() == [1.0, 2.0]
+
+
+def test_repo_estimate_reports_the_gate_status_and_uses_the_code_only():
+    import importlib
+    from pathlib import Path
+    demo = importlib.import_module("10b_ai_demo")
+    if not (Path(demo.ai.AI) / "ensemble.pkl").exists() or not (Path(demo.ai.SCORES) / "droid__repos.csv").exists():
+        pytest.skip("scores not computed on this machine")
+    r = demo.repo_estimate("R25-07", n_boot=50)
+    assert r["code"] == "R25-07" and r["units"] > 0 and 0 <= r["lo"] <= r["ai_share"] <= r["hi"] <= 1
+    assert r["gate_passed"] is False and r["traced_commits"] == 8
+    with pytest.raises(SystemExit):
+        demo.repo_estimate("R99-99")

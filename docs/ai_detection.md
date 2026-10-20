@@ -96,6 +96,22 @@ Cost guide: DetectCodeGPT needs 1 + `--n-perturb` forward passes per unit (defau
 on one 24 GB GPU with the 1.5B models, 100k units take a few hours. Use
 `--n-perturb 0` for a first pass.
 
+## What was run for D2, and what it showed
+
+Chosen before any result was seen: DroidDetect-Large-Binary; Binoculars with Qwen2.5-Coder 1.5B (observer) and
+1.5B-Instruct (performer), whose pass also gives log-likelihood, log-rank, entropy and Fast-DetectGPT; the stylometric
+model; `--n-perturb 0`. DetectCodeGPT and the fine-tuned UniXcoder classifier were **not run** (time). Scoring on one
+Mac (MPS, float16): about 3 units/s for the zero-shot pair, about 18 units/s for DroidDetect; all 10.9k units took
+about 70 minutes.
+
+Result: the validation gate **failed** for every detector and for the ensemble (`results/ai_validation_gate.csv`).
+Benchmark AUROC is 0.85 for the ensemble (and for the stylometric model alone), but only 0.59 on real agent-written
+code (AIDev) and 0.44 on the 58 AI-traced student units. False positives on 800 held-out pre-2022 human units are
+2.0 % for the ensemble. The year estimates were written with `estimate --exploratory` and are labelled
+"unvalidated (gate failed)"; they must not be reported as findings. `scripts/10b_ai_demo.py <code>` shows one
+repository's estimate. Cause of the gap between benchmark and real code is not established; the likely one is that the
+benchmark's AI units come from two small local models.
+
 ## References
 
 - Bao, G. et al. Fast-DetectGPT. ICLR 2024. arXiv:2310.05130
