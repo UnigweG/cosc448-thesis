@@ -114,6 +114,14 @@ def extract_code(reply):
     return (m.group(1) if m else reply).strip("\n")
 
 
+def split_model_url(model):
+    """'name@http://host:port/v1' -> ('name', url); a bare name has no URL of its own.
+
+    Lets two local servers (one per open model) be addressed from one --generator list."""
+    name, _, url = model.partition("@")
+    return name, (url or None)
+
+
 def generate(prompt, provider, model, temperature=0.7, max_tokens=2048):
     """One completion from an LLM API. Keys come from the environment
     (ANTHROPIC_API_KEY / OPENAI_API_KEY); `openai` also covers any OpenAI-compatible
@@ -126,7 +134,9 @@ def generate(prompt, provider, model, temperature=0.7, max_tokens=2048):
         return "".join(b.text for b in r.content if getattr(b, "type", "") == "text")
     if provider == "openai":
         import openai
-        client = openai.OpenAI(base_url=os.environ.get("OPENAI_BASE_URL"))
+        model, base_url = split_model_url(model)
+        client = openai.OpenAI(base_url=base_url or os.environ.get("OPENAI_BASE_URL"),
+                               api_key=os.environ.get("OPENAI_API_KEY") or "none")
         r = client.chat.completions.create(
             model=model, temperature=temperature, max_tokens=max_tokens,
             messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}])
@@ -156,3 +166,56 @@ def read_jsonl(path):
     import gzip
     with gzip.open(path, "rt") as f:
         return [json.loads(l) for l in f if l.strip()]
+
+
+def sample_units(by_repo, max_per_repo, max_total, seed=0):
+    """Pick units without letting large repositories dominate.
+
+    by_repo: {repo: [unit, ...]}. Each repository contributes at most max_per_repo units
+    (random, seeded), then the pool is cut to max_total by drawing round-robin across
+    repositories, so small repositories keep their share. Returns [(repo, unit)]."""
+    rng = np.random.default_rng(seed)
+    picked = {}
+    for repo in sorted(by_repo):
+        us = list(by_repo[repo])
+        order = rng.permutation(len(us))[:max_per_repo]
+        picked[repo] = [us[i] for i in order]
+    out, depth = [], 0
+    while len(out) < max_total and any(depth < len(v) for v in picked.values()):
+        for repo in sorted(picked):
+            if depth < len(picked[repo]) and len(out) < max_total:
+                out.append((repo, picked[repo][depth]))
+        depth += 1
+    return out
+
+
+def pick_mode(unit, index, modes):
+    """Rotate through the modes; 'reimplement' needs a signature, so only functions get it."""
+    mode = modes[index % len(modes)]
+    if mode == "reimplement" and unit.kind != "function":
+        others = [m for m in modes if m != "reimplement"]
+        mode = others[index % len(others)] if others else "refine"
+    return mode
+
+
+class GenerationCache:
+    """Append-only JSON-lines cache of generated code, keyed by (unit, mode, generator).
+
+    Generating counterparts takes hours; the cache lets an interrupted run resume."""
+
+    def __init__(self, path):
+        self.path = path
+        self.items = {}
+        if path.exists():
+            for line in path.read_text().splitlines():
+                if line.strip():
+                    r = json.loads(line)
+                    self.items[(r["unit_id"], r["mode"], r["generator"])] = r["code"]
+
+    def get(self, unit_id, mode, generator):
+        return self.items.get((unit_id, mode, generator))
+
+    def put(self, unit_id, mode, generator, code):
+        self.items[(unit_id, mode, generator)] = code
+        with open(self.path, "a") as f:
+            f.write(json.dumps({"unit_id": unit_id, "mode": mode, "generator": generator, "code": code}) + "\n")

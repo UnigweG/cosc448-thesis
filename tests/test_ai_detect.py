@@ -288,3 +288,100 @@ def test_device_can_be_forced(monkeypatch):
     assert pick_device(_FakeTorch(), "mps") == "mps"        # an explicit argument wins over the default
     monkeypatch.setenv("AI_DTYPE", "float32")
     assert pick_dtype(_FakeTorch(), "mps") == "float32"
+
+
+# ---- benchmark sampling and generation cache
+def _u(i, kind="function"):
+    from ai_detect.units import Unit
+    return Unit(f"u{i}", "a.py", "python", kind, 1, 9, 9, False, "x")
+
+
+def test_sample_units_caps_each_repo_and_round_robins():
+    from ai_detect import benchmark as bm
+    by_repo = {"big": [_u(i) for i in range(100)], "small": [_u(1000 + i) for i in range(3)]}
+    out = bm.sample_units(by_repo, max_per_repo=10, max_total=8, seed=1)
+    assert len(out) == 8
+    assert sum(1 for r, _ in out if r == "small") == 3          # the small repo keeps its share
+    assert sum(1 for r, _ in out if r == "big") == 5
+    assert out == bm.sample_units(by_repo, 10, 8, seed=1)       # deterministic
+    assert len({u.unit_id for _, u in out}) == 8
+
+
+def test_pick_mode_gives_reimplement_only_to_functions():
+    from ai_detect import benchmark as bm
+    modes = ["reimplement", "complete", "refine"]
+    assert bm.pick_mode(_u(0, "function"), 0, modes) == "reimplement"
+    assert bm.pick_mode(_u(0, "window"), 0, modes) in ("complete", "refine")
+    assert bm.pick_mode(_u(0, "window"), 1, modes) == "complete"
+    assert bm.pick_mode(_u(0, "window"), 0, ["reimplement"]) == "refine"
+
+
+def test_generation_cache_survives_a_restart(tmp_path):
+    from ai_detect import benchmark as bm
+    p = tmp_path / "gen.jsonl"
+    c = bm.GenerationCache(p)
+    assert c.get("u1", "refine", "openai:m") is None
+    c.put("u1", "refine", "openai:m", "def f():\n    return 1")
+    assert bm.GenerationCache(p).get("u1", "refine", "openai:m") == "def f():\n    return 1"
+    assert bm.GenerationCache(p).get("u1", "complete", "openai:m") is None
+
+
+def test_generator_spec_can_carry_its_own_server():
+    from ai_detect import benchmark as bm
+    assert bm.split_model_url("m@http://localhost:8081/v1") == ("m", "http://localhost:8081/v1")
+    assert bm.split_model_url("gpt-x") == ("gpt-x", None)
+
+
+# ---- real AI code from AIDev patches
+PATCH = """@@ -1,3 +1,14 @@
+ import os
++def alpha(x):
++    y = x + 1
++    z = y * 2
++    if z > 3:
++        z -= 1
++    for i in range(3):
++        z += i
++    return z
+ context line
++one
++two
+@@ -30,2 +41,3 @@
+ more context
++\\ No newline at end of file
+"""
+
+
+def test_added_runs_split_at_context_lines():
+    from ai_detect.wild import added_runs
+    runs = added_runs(PATCH)
+    assert [len(r) for r in runs] == [8, 2, 1]
+    assert runs[0][0] == "def alpha(x):" and runs[0][-1] == "    return z"
+    assert added_runs(None) == [] and added_runs(float("nan")) == [] and added_runs("+++ b/x\n") == []
+
+
+def test_patch_units_keep_long_added_runs_in_wanted_languages_only():
+    from ai_detect.wild import patch_units
+    us = patch_units("src/app.py", PATCH)
+    assert len(us) == 1 and us[0].language == "python" and us[0].sloc == 8 and us[0].kind == "window"
+    assert patch_units("src/app.go", PATCH) == []                 # language not used
+    assert patch_units("tests/test_app.py", PATCH) == []         # test files skipped
+    assert patch_units("node_modules/x/app.js", PATCH) == []
+    assert patch_units("src/app.py", PATCH)[0].unit_id == us[0].unit_id   # stable ids
+    assert patch_units(float("nan"), PATCH) == []
+
+
+def test_patch_units_split_long_runs_into_windows():
+    from ai_detect.wild import patch_units
+    patch = "@@ -0,0 +1,90 @@\n" + "\n".join(f"+x{i} = {i}" for i in range(90))
+    us = patch_units("a.js".replace("js", "py"), patch)
+    assert [u.sloc for u in us] == [40, 40, 10]
+
+
+def test_sample_per_group_is_capped_and_deterministic():
+    from ai_detect.wild import sample_per_group
+    groups = {"a": list(range(10)), "b": list(range(10, 12)), "c": [20]}
+    out = sample_per_group(groups, per_group=3, total=6, seed=2)
+    assert len(out) == 6
+    assert sum(1 for g, _ in out if g == "a") <= 3
+    assert out == sample_per_group(groups, 3, 6, seed=2)

@@ -91,47 +91,92 @@ def cmd_units(args):
 
 
 # ---------------------------------------------------------------- benchmark
-def cmd_benchmark(args):
-    """Human units from the repositories listed in --human-repos (org/repo per line, cloned
-    under data/repos/<year>/), then LLM counterparts."""
-    rng = random.Random(args.seed)
-    humans = []
-    for line in Path(args.human_repos).read_text().splitlines():
+EXTERNAL = ROOT / "data" / "external" / "human"
+
+
+def human_repo_path(year, org, repo):
+    """External clones live in data/external/human/<owner>__<repo>; COSC 499 clones in data/repos."""
+    ext = EXTERNAL / f"{org}__{repo}"
+    return ext if ext.exists() else DATA / str(year) / repo
+
+
+def collect_human_units(spec_file):
+    """Pre-Copilot units per repository (every line authored before 2022-06-21), cached."""
+    cache = AI / "human_units.jsonl.gz"
+    if cache.exists():
+        by_repo = {}
+        for r in bm.read_jsonl(cache):
+            by_repo.setdefault(r.pop("source"), []).append(Unit(**r))
+        return by_repo
+    by_repo = {}
+    for line in Path(spec_file).read_text().splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
             continue
         year, spec = line.split()  # "<year> <org>/<repo>"
         org, repo = spec.split("/", 1)
-        path = DATA / str(year) / repo
+        path = human_repo_path(year, org, repo)
+        if not path.exists():
+            print(f"skip {spec}: not cloned")
+            continue
         sha = bm._git(path, "rev-parse", "HEAD").strip()
         us = bm.pre_ai_units(path, sha, repo_units(path, sha))
-        humans += [(org, repo, u) for u in us]
-        print(f"{org}/{repo}: {len(us)} pre-Copilot units", flush=True)
-    rng.shuffle(humans)
-    humans = humans[:args.max_human]
+        by_repo[spec] = us
+        print(f"{spec}: {len(us)} pre-Copilot units", flush=True)
+    AI.mkdir(parents=True, exist_ok=True)
+    bm.write_jsonl([{**u.as_row(), "source": s} for s, us in by_repo.items() for u in us], cache)
+    return by_repo
+
+
+def cmd_benchmark(args):
+    """Human units from the repositories listed in --human-repos, then LLM counterparts."""
+    from concurrent.futures import ThreadPoolExecutor
+    by_repo = collect_human_units(args.human_repos)
+    by_repo = {r: [u for u in us if not u.is_test and 5 <= u.sloc <= args.max_sloc]
+               for r, us in by_repo.items()}
+    chosen = bm.sample_units(by_repo, args.max_per_repo, args.max_human, seed=args.seed)
     gens = [g.split(":", 1) for g in args.generator]
     modes = args.modes.split(",")
-    rows = []
-    for i, (org, repo, u) in enumerate(humans):
-        rows.append({**u.as_row(), "label": 0, "source": f"{org}/{repo}", "group": u.unit_id,
-                     "generator": "human", "mode": "human"})
+    cache = bm.GenerationCache(AI / "generations.jsonl")
+    jobs = []  # one per human unit: (index, spec, unit, provider, model, mode)
+    for i, (spec, u) in enumerate(chosen):
         provider, model = gens[i % len(gens)] if gens else (None, None)
-        mode = modes[i % len(modes)]
+        jobs.append((i, spec, u, provider, model, bm.pick_mode(u, i, modes)))
+
+    def generate_one(job):
+        i, spec, u, provider, model, mode = job
         if provider is None:
-            continue
-        try:
-            code = bm.extract_code(bm.generate(bm.prompt_for(u, mode), provider, model,
-                                               temperature=args.temperature))
-        except Exception as e:  # keep going; API errors are logged
-            print(f"generation failed for {u.unit_id}: {e}", file=sys.stderr)
+            return None
+        name = f"{provider}:{bm.split_model_url(model)[0]}"
+        code = cache.get(u.unit_id, mode, name)
+        if code is None:
+            try:
+                code = bm.extract_code(bm.generate(bm.prompt_for(u, mode), provider, model,
+                                                   temperature=args.temperature, max_tokens=args.max_tokens))
+            except Exception as e:  # keep going; the failure is logged
+                print(f"generation failed for {u.unit_id}: {e}", file=sys.stderr, flush=True)
+                return None
+            cache.put(u.unit_id, mode, name, code)
+        return code
+
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        codes = []
+        for n, code in enumerate(pool.map(generate_one, jobs), 1):
+            codes.append(code)
+            if n % 50 == 0:
+                print(f"generated {n}/{len(jobs)}", flush=True)
+
+    rows = []
+    for (i, spec, u, provider, model, mode), code in zip(jobs, codes):
+        rows.append({**u.as_row(), "label": 0, "source": spec, "group": u.unit_id,
+                     "generator": "human", "mode": "human"})
+        if not code or not code.strip():
             continue
         rows.append({"unit_id": u.unit_id + f"_{mode}", "path": u.path, "language": u.language,
                      "kind": u.kind, "start": 0, "end": 0,
                      "sloc": sum(1 for l in code.splitlines() if l.strip()),
-                     "is_test": u.is_test, "text": code, "label": 1, "source": f"{org}/{repo}",
-                     "group": u.unit_id, "generator": f"{provider}:{model}", "mode": mode})
-        if (i + 1) % 50 == 0:
-            print(f"generated {i + 1}/{len(humans)}", flush=True)
+                     "is_test": u.is_test, "text": code, "label": 1, "source": spec,
+                     "group": u.unit_id, "generator": f"{provider}:{bm.split_model_url(model)[0]}", "mode": mode})
     splits = bm.split_groups([r["group"] for r in rows], seed=args.seed)
     for r, s in zip(rows, splits):
         r["split"] = s
@@ -139,6 +184,52 @@ def cmd_benchmark(args):
     bm.write_jsonl(rows, BENCH)
     print(f"wrote {BENCH} ({sum(r['label'] for r in rows)} AI, "
           f"{sum(1 - r['label'] for r in rows)} human)")
+
+
+# ---------------------------------------------------------------- wild
+AIDEV = ROOT / "data" / "external" / "aidev"
+
+
+def cmd_wild(args):
+    """Real AI-written units from the AIDev dataset (see ai_detect/wild.py) -> data/ai/wild.jsonl.gz."""
+    import pyarrow.parquet as pq
+    from ai_detect import wild as wd
+    pr = pd.read_parquet(AIDEV / "pull_request.parquet", columns=["id", "agent", "repo_id"])
+    repo = pd.read_parquet(AIDEV / "repository.parquet", columns=["id", "license", "full_name"])
+    pr = pr[pr.agent.isin(wd.AGENT_AUTHORS)].merge(repo, left_on="repo_id", right_on="id", suffixes=("", "_r"))
+    pr = pr[pr.license.isin(wd.PERMISSIVE)]
+    cm = pd.read_parquet(AIDEV / "pr_commits.parquet", columns=["sha", "pr_id", "author"])
+    cm = cm.merge(pr[["id", "agent", "repo_id", "full_name"]], left_on="pr_id", right_on="id")
+    cm = cm[cm.author == cm.agent.map(wd.AGENT_AUTHORS)].drop_duplicates("sha")
+    cm = cm.sample(frac=1.0, random_state=args.seed)
+    # at most 8 commits per repository, then a pool of commits per agent
+    cm = cm.groupby("repo_id").head(8).groupby("agent").head(args.commits_per_agent)
+    meta = cm.set_index("sha")[["pr_id", "agent", "full_name"]].to_dict("index")
+    print(f"{len(meta)} candidate commits", cm.agent.value_counts().to_dict(), flush=True)
+
+    units = {}  # sha -> [Unit]
+    pf = pq.ParquetFile(AIDEV / "pr_commit_details.parquet")
+    for batch in pf.iter_batches(batch_size=20000, columns=["sha", "filename", "patch"]):
+        df = batch.to_pandas()
+        df = df[df.sha.isin(meta)]
+        for sha, fn, patch in zip(df.sha, df.filename, df.patch):
+            units.setdefault(sha, []).extend(wd.patch_units(fn, patch))
+    rows = []
+    for agent in wd.AGENT_AUTHORS:
+        by_commit = {s: us for s, us in units.items() if us and meta[s]["agent"] == agent}
+        for sha, u in wd.sample_per_group(by_commit, args.per_commit, args.per_agent, seed=args.seed):
+            rows.append({**u.as_row(), "label": 1, "source": f"aidev:{agent}", "group": f"pr{meta[sha]['pr_id']}",
+                         "generator": agent, "mode": "wild"})
+    splits = bm.split_groups([r["group"] for r in rows], seed=args.seed)
+    for r, s in zip(rows, splits):
+        r["split"] = s
+    AI.mkdir(parents=True, exist_ok=True)
+    bm.write_jsonl(rows, AI / "wild.jsonl.gz")
+    w = pd.DataFrame(rows)
+    summary = w.groupby(["generator", "language"]).agg(units=("unit_id", "size"), prs=("group", "nunique"),
+                                                      sloc=("sloc", "sum")).reset_index()
+    summary.to_csv(RESULTS / "ai_wild_selection.csv", index=False)
+    print(summary.to_string(index=False))
 
 
 # ---------------------------------------------------------------- traced
@@ -314,7 +405,16 @@ def main():
                    help="provider:model, repeatable (anthropic:..., openai:...)")
     p.add_argument("--modes", default="reimplement,complete,refine")
     p.add_argument("--max-human", type=int, default=1500)
+    p.add_argument("--max-per-repo", type=int, default=40)
+    p.add_argument("--max-sloc", type=int, default=120, help="skip longer units (prompt and generation cost)")
+    p.add_argument("--max-tokens", type=int, default=1024)
+    p.add_argument("--workers", type=int, default=4, help="concurrent generation requests")
     p.add_argument("--temperature", type=float, default=0.7)
+    p.add_argument("--seed", type=int, default=0)
+    p = sub.add_parser("wild")
+    p.add_argument("--commits-per-agent", type=int, default=1500)
+    p.add_argument("--per-commit", type=int, default=2)
+    p.add_argument("--per-agent", type=int, default=150)
     p.add_argument("--seed", type=int, default=0)
     sub.add_parser("traced")
     p = sub.add_parser("score")
@@ -335,7 +435,7 @@ def main():
     p = sub.add_parser("estimate")
     p.add_argument("--include-tests", action="store_true")
     args = ap.parse_args()
-    {"units": cmd_units, "benchmark": cmd_benchmark, "traced": cmd_traced, "score": cmd_score,
+    {"units": cmd_units, "benchmark": cmd_benchmark, "wild": cmd_wild, "traced": cmd_traced, "score": cmd_score,
      "validate": cmd_validate, "estimate": cmd_estimate}[args.cmd](args)
 
 

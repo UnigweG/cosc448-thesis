@@ -1,6 +1,57 @@
-# Human (pre-Copilot) source for the AI-detection benchmark: one "<year> <org>/<repo>" per line.
-# Use COSC 499 capstone repositories from cohorts that finished before 2022-06-21
-# (GitHub Copilot general availability). Clone them under data/repos/<year>/<repo>
-# with full history (git blame is used to keep only lines authored before that date).
-# Example:
-# 2021 COSC-499-W2021/capstone-team-1
+# External human (pre-Copilot) source for the AI-detection benchmark: one "<year> <owner>/<repo>" per line,
+# year = year the repository was created. Cloned with full history under data/external/human/<owner>__<repo>.
+# Found with: gh search repos, topics capstone / senior-design / course-project / university-project /
+# final-year-project / student-project / web-app / fullstack, language Python / JavaScript / TypeScript,
+# created 2018-01-01..2021-12-31, last pushed before 2022-06-01, 1-50 MB, 1-60 stars, not forks.
+# 16 candidates per language were drawn with random.seed(448) from the search hits (320 hits, 106 Python,
+# 154 JavaScript, 60 TypeScript); one failed to clone. Only units whose every line was last authored before
+# 2022-06-21 (GitHub Copilot general availability) are used (git blame), whatever the repository's age.
+# Limitations: public repositories can be in the training data of the code models used here; 27 of 47 carry no licence
+# (read locally for analysis only; no code is redistributed).
+2021 JoseFilipeFerreira/carage
+2020 LOG1CRS/React-CookBook
+2021 MasterGrant137/Arcade_Academy
+2021 MoPatel30/Fantasy-Markets
+2018 MohaElder/GPAC-W
+2021 MpiloNtombela/LMS-MajorProject
+2018 NumPoet/primer-servidor-express-by-fazt
+2020 Sagikakon/Biller
+2020 alessioverdolini/covid-19
+2021 alirezagholamii/fullstackopen
+2021 aniruddhha/MERN-Stack-Training-14e345a57db548238684-5600ee2153da
+2020 arwazkhan189/Weather-app
+2019 aut-shuttle/api
+2021 dulajkavinda/sl-githubstats
+2020 eltonlazzarin/candidate-manager
+2018 s1pierro/FiberFold
+2018 CodeMaxx/Safe-RL-Pacman
+2021 Diplomatica-HTN/ML-App
+2021 JagerScouser/Alex_Hulme_FYP_v2
+2020 KylinC/SJTU-CS489
+2020 Liam-Deacon/online-store-rest-api
+2018 agularrom/TFG
+2021 antcorreia/LosslessImageCompression
+2019 brunoharlein/rpg_python
+2019 flowdens/dns_server
+2018 henry32144/neural-style
+2020 jasonleelunn/Eye-Tracker
+2020 rharish101/AdvancedML
+2021 vanviethieuanh/ugp-se104
+2020 warlockJay/Sentiment-Analysis-on-ChatApp-with-Database-Integration-FULL-STACK-
+2019 wwt9829/CSEC-380-Project
+2020 BravoNatalie/Ecoleta
+2018 CSUMB-SCD/CST438_TeamMBPT
+2021 Davidcwh/friendly-link
+2018 FranzDiebold/numerus-textus
+2018 FrozenPeaSoftware/Photon-Ionic
+2018 Mrbzs/computer-inventory-webapp
+2019 NoQuarterTeam/split
+2021 VHarastei/WorldWideTickets
+2021 alaneparisot/ts-fullstack-starter
+2020 burevestnik-png/web-lab1
+2020 f4str/sauce-searcher
+2021 killvung/hn-govuk
+2018 poetapp/frost-web
+2020 simonwep/game-of-life
+2020 theoludwig/create-fullstack-app
+2018 unarix/docloud
