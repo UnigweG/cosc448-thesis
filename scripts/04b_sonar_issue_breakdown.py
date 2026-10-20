@@ -11,7 +11,8 @@ issues by severity). This script splits each category further so the report can 
       language of the issue       e.g. lang_py, lang_ts, lang_js
       hotspot category x probability (security hotspots to review)
   results/sonar_issue_rules.csv       long format: repository, group (bug / vulnerability /
-                                      code_smell / reliability / security / maintainability),
+                                      code_smell / reliability / security / maintainability /
+                                      severe = blocker + critical issues),
                                       rule key, rule name, count
   results/sonar_issue_tags.csv        long format: repository, group, tag, count
                                       (tags such as cwe, owasp-a3, suspicious, unused, convention)
@@ -80,6 +81,11 @@ def breakdown(session, year, org, repo):
             rules.append({**base, "group": name, "rule": r, "rule_name": rule_names.get(r, ""), "count": n})
         for tg, n in f.get("tags", []):
             tags.append({**base, "group": name, "tag": tg, "count": n})
+
+    # the rules behind the blocker + critical issues (the "severe" share in the year comparison)
+    f, rule_names = facets(session, key, ["rules"], severities="BLOCKER,CRITICAL")
+    for r, n in f.get("rules", [])[:TOP_RULES]:
+        rules.append({**base, "group": "severe", "rule": r, "rule_name": rule_names.get(r, ""), "count": n})
 
     f, _ = facets(session, key, ["cleanCodeAttributeCategories", "languages"])
     for v, n in f.get("cleanCodeAttributeCategories", []):

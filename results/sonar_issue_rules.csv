@@ -163,6 +163,16 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-1,cosc448_2023_year-long-project-team-1,maintainability,typescript:S6772,Spacing between inline elements should be explicit,1
 2023,COSC-499-W2023,year-long-project-team-1,cosc448_2023_year-long-project-team-1,maintainability,typescript:S7770,Wrapper functions around built-in type conversion functions should be avoided,1
 2023,COSC-499-W2023,year-long-project-team-1,cosc448_2023_year-long-project-team-1,maintainability,python:S8997,"Tests should use the ""monkeypatch"" fixture for temporary modifications",1
+2023,COSC-499-W2023,year-long-project-team-1,cosc448_2023_year-long-project-team-1,severe,typescript:S2699,Tests should include assertions,4
+2023,COSC-499-W2023,year-long-project-team-1,cosc448_2023_year-long-project-team-1,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,3
+2023,COSC-499-W2023,year-long-project-team-1,cosc448_2023_year-long-project-team-1,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,2
+2023,COSC-499-W2023,year-long-project-team-1,cosc448_2023_year-long-project-team-1,severe,typescript:S3504,"Variables should be declared with ""let"" or ""const""",2
+2023,COSC-499-W2023,year-long-project-team-1,cosc448_2023_year-long-project-team-1,severe,python:S5443,Temporary files should not be created in publicly writable directories,2
+2023,COSC-499-W2023,year-long-project-team-1,cosc448_2023_year-long-project-team-1,severe,python:S3776,Cognitive Complexity of functions should not be too high,1
+2023,COSC-499-W2023,year-long-project-team-1,cosc448_2023_year-long-project-team-1,severe,python:S5655,Arguments given to functions should be of an expected type,1
+2023,COSC-499-W2023,year-long-project-team-1,cosc448_2023_year-long-project-team-1,severe,css:S4654,CSS properties should be valid,1
+2023,COSC-499-W2023,year-long-project-team-1,cosc448_2023_year-long-project-team-1,severe,python:S5720,"""self"" should be the first argument to instance methods",1
+2023,COSC-499-W2023,year-long-project-team-1,cosc448_2023_year-long-project-team-1,severe,python:S930,The number and name of arguments passed to a function should match its parameters,1
 2023,COSC-499-W2023,year-long-project-team-2,cosc448_2023_year-long-project-team-2,bug,Web:S5256,Tables should have headers,477
 2023,COSC-499-W2023,year-long-project-team-2,cosc448_2023_year-long-project-team-2,bug,Web:UnsupportedTagsInHtml5Check,Elements deprecated in HTML5 should not be used,75
 2023,COSC-499-W2023,year-long-project-team-2,cosc448_2023_year-long-project-team-2,bug,Web:S5254,"""<html>"" or ""<body>"" element should have a language attribute",1
@@ -270,6 +280,9 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-3,cosc448_2023_year-long-project-team-3,maintainability,typescript:S6606,Nullish coalescing should be preferred,1
 2023,COSC-499-W2023,year-long-project-team-3,cosc448_2023_year-long-project-team-3,maintainability,typescript:S2301,Methods should not contain selector parameters,1
 2023,COSC-499-W2023,year-long-project-team-3,cosc448_2023_year-long-project-team-3,maintainability,typescript:S7723,"Built-in constructors should be called consistently with or without ""new""",1
+2023,COSC-499-W2023,year-long-project-team-3,cosc448_2023_year-long-project-team-3,severe,typescript:S2699,Tests should include assertions,10
+2023,COSC-499-W2023,year-long-project-team-3,cosc448_2023_year-long-project-team-3,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,3
+2023,COSC-499-W2023,year-long-project-team-3,cosc448_2023_year-long-project-team-3,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
 2023,COSC-499-W2023,year-long-project-team-4,cosc448_2023_year-long-project-team-4,bug,python:S1143,"Break, continue and return statements should not occur in ""finally"" blocks",6
 2023,COSC-499-W2023,year-long-project-team-4,cosc448_2023_year-long-project-team-4,bug,python:S930,The number and name of arguments passed to a function should match its parameters,2
 2023,COSC-499-W2023,year-long-project-team-4,cosc448_2023_year-long-project-team-4,bug,javascript:S8959,UI test debug commands should not be committed to version control,1
@@ -363,6 +376,17 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-4,cosc448_2023_year-long-project-team-4,maintainability,javascript:S6644,Ternary operator should not be used instead of simpler alternatives,1
 2023,COSC-499-W2023,year-long-project-team-4,cosc448_2023_year-long-project-team-4,maintainability,javascript:S3504,"Variables should be declared with ""let"" or ""const""",1
 2023,COSC-499-W2023,year-long-project-team-4,cosc448_2023_year-long-project-team-4,maintainability,javascript:S3776,Cognitive Complexity of functions should not be too high,1
+2023,COSC-499-W2023,year-long-project-team-4,cosc448_2023_year-long-project-team-4,severe,python:S3776,Cognitive Complexity of functions should not be too high,7
+2023,COSC-499-W2023,year-long-project-team-4,cosc448_2023_year-long-project-team-4,severe,python:S1192,String literals should not be duplicated,6
+2023,COSC-499-W2023,year-long-project-team-4,cosc448_2023_year-long-project-team-4,severe,python:S1143,"Break, continue and return statements should not occur in ""finally"" blocks",6
+2023,COSC-499-W2023,year-long-project-team-4,cosc448_2023_year-long-project-team-4,severe,javascript:S2699,Tests should include assertions,2
+2023,COSC-499-W2023,year-long-project-team-4,cosc448_2023_year-long-project-team-4,severe,python:S930,The number and name of arguments passed to a function should match its parameters,2
+2023,COSC-499-W2023,year-long-project-team-4,cosc448_2023_year-long-project-team-4,severe,python:S8510,Loop variables should not be reused in nested loops,2
+2023,COSC-499-W2023,year-long-project-team-4,cosc448_2023_year-long-project-team-4,severe,python:S5542,Encryption algorithms should be used with secure mode and padding scheme,2
+2023,COSC-499-W2023,year-long-project-team-4,cosc448_2023_year-long-project-team-4,severe,python:S4502,CSRF protections should not be disabled,1
+2023,COSC-499-W2023,year-long-project-team-4,cosc448_2023_year-long-project-team-4,severe,css:S4657,Shorthand properties that override related longhand properties should be avoided,1
+2023,COSC-499-W2023,year-long-project-team-4,cosc448_2023_year-long-project-team-4,severe,javascript:S3504,"Variables should be declared with ""let"" or ""const""",1
+2023,COSC-499-W2023,year-long-project-team-4,cosc448_2023_year-long-project-team-4,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,1
 2023,COSC-499-W2023,year-long-project-team-5,cosc448_2023_year-long-project-team-5,bug,Web:S5254,"""<html>"" or ""<body>"" element should have a language attribute",1
 2023,COSC-499-W2023,year-long-project-team-5,cosc448_2023_year-long-project-team-5,code_smell,javascript:S7724,ESLint disable comments should specify which rules to disable,21
 2023,COSC-499-W2023,year-long-project-team-5,cosc448_2023_year-long-project-team-5,code_smell,javascript:S2699,Tests should include assertions,13
@@ -424,6 +448,7 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-5,cosc448_2023_year-long-project-team-5,maintainability,css:S4666,Selectors should not be duplicated,1
 2023,COSC-499-W2023,year-long-project-team-5,cosc448_2023_year-long-project-team-5,maintainability,javascript:S6754,"The return value of ""useState"" should be destructured and named symmetrically",1
 2023,COSC-499-W2023,year-long-project-team-5,cosc448_2023_year-long-project-team-5,maintainability,javascript:S7787,Import and export statements should not have empty specifier lists,1
+2023,COSC-499-W2023,year-long-project-team-5,cosc448_2023_year-long-project-team-5,severe,javascript:S2699,Tests should include assertions,13
 2023,COSC-499-W2023,year-long-project-team-6,cosc448_2023_year-long-project-team-6,bug,javascript:S1082,Mouse events should have corresponding keyboard events,38
 2023,COSC-499-W2023,year-long-project-team-6,cosc448_2023_year-long-project-team-6,bug,javascript:S4822,"Promise rejections should not be caught by ""try"" blocks",6
 2023,COSC-499-W2023,year-long-project-team-6,cosc448_2023_year-long-project-team-6,bug,javascript:S3923,All branches in a conditional structure should not have exactly the same implementation,3
@@ -534,6 +559,13 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-6,cosc448_2023_year-long-project-team-6,maintainability,javascript:S6754,"The return value of ""useState"" should be destructured and named symmetrically",1
 2023,COSC-499-W2023,year-long-project-team-6,cosc448_2023_year-long-project-team-6,maintainability,python:S2208,Wildcard imports should not be used,1
 2023,COSC-499-W2023,year-long-project-team-6,cosc448_2023_year-long-project-team-6,maintainability,javascript:S7762,"DOM nodes should be removed using ""remove()"" instead of ""removeChild()""",1
+2023,COSC-499-W2023,year-long-project-team-6,cosc448_2023_year-long-project-team-6,severe,python:S5443,Temporary files should not be created in publicly writable directories,4
+2023,COSC-499-W2023,year-long-project-team-6,cosc448_2023_year-long-project-team-6,severe,javascript:S2004,Functions should not be nested too deeply,3
+2023,COSC-499-W2023,year-long-project-team-6,cosc448_2023_year-long-project-team-6,severe,python:S3776,Cognitive Complexity of functions should not be too high,1
+2023,COSC-499-W2023,year-long-project-team-6,cosc448_2023_year-long-project-team-6,severe,php:S6437,Credentials should not be hard-coded,1
+2023,COSC-499-W2023,year-long-project-team-6,cosc448_2023_year-long-project-team-6,severe,css:S4657,Shorthand properties that override related longhand properties should be avoided,1
+2023,COSC-499-W2023,year-long-project-team-6,cosc448_2023_year-long-project-team-6,severe,python:S2208,Wildcard imports should not be used,1
+2023,COSC-499-W2023,year-long-project-team-6,cosc448_2023_year-long-project-team-6,severe,javascript:S930,Function calls should not pass extra arguments,1
 2023,COSC-499-W2023,year-long-project-team-7,cosc448_2023_year-long-project-team-7,bug,Web:S7930,"HTML elements should have unique ""id"" attribute values",16
 2023,COSC-499-W2023,year-long-project-team-7,cosc448_2023_year-long-project-team-7,bug,Web:S5254,"""<html>"" or ""<body>"" element should have a language attribute",2
 2023,COSC-499-W2023,year-long-project-team-7,cosc448_2023_year-long-project-team-7,bug,Web:PageWithoutTitleCheck,"""<title>"" should be present in all pages",2
@@ -619,6 +651,15 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-7,cosc448_2023_year-long-project-team-7,maintainability,python:S1066,"Mergeable ""if"" statements should be combined",1
 2023,COSC-499-W2023,year-long-project-team-7,cosc448_2023_year-long-project-team-7,maintainability,docker:S6596,Specific version tag for image should be used,1
 2023,COSC-499-W2023,year-long-project-team-7,cosc448_2023_year-long-project-team-7,maintainability,python:S3457,String formatting should be used correctly,1
+2023,COSC-499-W2023,year-long-project-team-7,cosc448_2023_year-long-project-team-7,severe,Web:S7930,"HTML elements should have unique ""id"" attribute values",16
+2023,COSC-499-W2023,year-long-project-team-7,cosc448_2023_year-long-project-team-7,severe,python:S1192,String literals should not be duplicated,8
+2023,COSC-499-W2023,year-long-project-team-7,cosc448_2023_year-long-project-team-7,severe,javascript:S3504,"Variables should be declared with ""let"" or ""const""",7
+2023,COSC-499-W2023,year-long-project-team-7,cosc448_2023_year-long-project-team-7,severe,python:S3776,Cognitive Complexity of functions should not be too high,6
+2023,COSC-499-W2023,year-long-project-team-7,cosc448_2023_year-long-project-team-7,severe,python:S2208,Wildcard imports should not be used,4
+2023,COSC-499-W2023,year-long-project-team-7,cosc448_2023_year-long-project-team-7,severe,python:S5727,Comparison to None should not be constant,2
+2023,COSC-499-W2023,year-long-project-team-7,cosc448_2023_year-long-project-team-7,severe,python:S5754,"""SystemExit"" should be re-raised",2
+2023,COSC-499-W2023,year-long-project-team-7,cosc448_2023_year-long-project-team-7,severe,secrets:S6687,Django secret keys should not be disclosed,1
+2023,COSC-499-W2023,year-long-project-team-7,cosc448_2023_year-long-project-team-7,severe,python:S4502,CSRF protections should not be disabled,1
 2023,COSC-499-W2023,year-long-project-team-8,cosc448_2023_year-long-project-team-8,bug,javascript:S1534,Member names should not be duplicated within a class or object literal,4
 2023,COSC-499-W2023,year-long-project-team-8,cosc448_2023_year-long-project-team-8,bug,Web:InputWithoutLabelCheck,"""input"", ""select"" and ""textarea"" tags should be labeled",2
 2023,COSC-499-W2023,year-long-project-team-8,cosc448_2023_year-long-project-team-8,bug,Web:S5254,"""<html>"" or ""<body>"" element should have a language attribute",1
@@ -726,6 +767,11 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-8,cosc448_2023_year-long-project-team-8,maintainability,javascript:S3776,Cognitive Complexity of functions should not be too high,1
 2023,COSC-499-W2023,year-long-project-team-8,cosc448_2023_year-long-project-team-8,maintainability,javascript:S7726,Default exports should be named,1
 2023,COSC-499-W2023,year-long-project-team-8,cosc448_2023_year-long-project-team-8,maintainability,javascript:S2187,Test files should contain at least one test case,1
+2023,COSC-499-W2023,year-long-project-team-8,cosc448_2023_year-long-project-team-8,severe,python:S5797,Constants should not be used as conditions,1
+2023,COSC-499-W2023,year-long-project-team-8,cosc448_2023_year-long-project-team-8,severe,javascript:S2699,Tests should include assertions,1
+2023,COSC-499-W2023,year-long-project-team-8,cosc448_2023_year-long-project-team-8,severe,secrets:S6334,Google API keys should not be disclosed,1
+2023,COSC-499-W2023,year-long-project-team-8,cosc448_2023_year-long-project-team-8,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,1
+2023,COSC-499-W2023,year-long-project-team-8,cosc448_2023_year-long-project-team-8,severe,javascript:S2187,Test files should contain at least one test case,1
 2023,COSC-499-W2023,year-long-project-team-9,cosc448_2023_year-long-project-team-9,bug,typescript:S1082,Mouse events should have corresponding keyboard events,13
 2023,COSC-499-W2023,year-long-project-team-9,cosc448_2023_year-long-project-team-9,bug,typescript:S905,Non-empty statements should change control flow or have at least one side-effect,3
 2023,COSC-499-W2023,year-long-project-team-9,cosc448_2023_year-long-project-team-9,bug,typescript:S9115,Promises returned by Testing Library async events should be handled,1
@@ -872,6 +918,13 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-9,cosc448_2023_year-long-project-team-9,maintainability,typescript:S7754,"Use "".some()"" instead of "".filter().length"" checks or "".find()"" for existence testing",1
 2023,COSC-499-W2023,year-long-project-team-9,cosc448_2023_year-long-project-team-9,maintainability,javascript:S5914,Assertions should not be trivially true,1
 2023,COSC-499-W2023,year-long-project-team-9,cosc448_2023_year-long-project-team-9,maintainability,typescript:S7787,Import and export statements should not have empty specifier lists,1
+2023,COSC-499-W2023,year-long-project-team-9,cosc448_2023_year-long-project-team-9,severe,python:S5443,Temporary files should not be created in publicly writable directories,9
+2023,COSC-499-W2023,year-long-project-team-9,cosc448_2023_year-long-project-team-9,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,2
+2023,COSC-499-W2023,year-long-project-team-9,cosc448_2023_year-long-project-team-9,severe,typescript:S3516,Function returns should not be invariant,2
+2023,COSC-499-W2023,year-long-project-team-9,cosc448_2023_year-long-project-team-9,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
+2023,COSC-499-W2023,year-long-project-team-9,cosc448_2023_year-long-project-team-9,severe,typescript:S1186,Functions should not be empty,1
+2023,COSC-499-W2023,year-long-project-team-9,cosc448_2023_year-long-project-team-9,severe,python:S3776,Cognitive Complexity of functions should not be too high,1
+2023,COSC-499-W2023,year-long-project-team-9,cosc448_2023_year-long-project-team-9,severe,python:S2208,Wildcard imports should not be used,1
 2023,COSC-499-W2023,year-long-project-team-10,cosc448_2023_year-long-project-team-10,bug,typescript:S1082,Mouse events should have corresponding keyboard events,18
 2023,COSC-499-W2023,year-long-project-team-10,cosc448_2023_year-long-project-team-10,bug,javascript:S1862,"""if/else if"" chains and ""switch"" cases should not have the same condition",1
 2023,COSC-499-W2023,year-long-project-team-10,cosc448_2023_year-long-project-team-10,bug,typescript:S6638,Binary expressions should not always return the same value,1
@@ -995,6 +1048,14 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-10,cosc448_2023_year-long-project-team-10,maintainability,javascript:S4138,"""for of"" should be used with Iterables",1
 2023,COSC-499-W2023,year-long-project-team-10,cosc448_2023_year-long-project-team-10,maintainability,javascript:S6749,Redundant JSX fragments should be removed,1
 2023,COSC-499-W2023,year-long-project-team-10,cosc448_2023_year-long-project-team-10,maintainability,javascript:S6754,"The return value of ""useState"" should be destructured and named symmetrically",1
+2023,COSC-499-W2023,year-long-project-team-10,cosc448_2023_year-long-project-team-10,severe,javascript:S3504,"Variables should be declared with ""let"" or ""const""",9
+2023,COSC-499-W2023,year-long-project-team-10,cosc448_2023_year-long-project-team-10,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,4
+2023,COSC-499-W2023,year-long-project-team-10,cosc448_2023_year-long-project-team-10,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,2
+2023,COSC-499-W2023,year-long-project-team-10,cosc448_2023_year-long-project-team-10,severe,javascript:S2703,Variables should be declared explicitly,2
+2023,COSC-499-W2023,year-long-project-team-10,cosc448_2023_year-long-project-team-10,severe,secrets:S6290,Amazon Web Services credentials should not be disclosed,2
+2023,COSC-499-W2023,year-long-project-team-10,cosc448_2023_year-long-project-team-10,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,2
+2023,COSC-499-W2023,year-long-project-team-10,cosc448_2023_year-long-project-team-10,severe,typescript:S3504,"Variables should be declared with ""let"" or ""const""",1
+2023,COSC-499-W2023,year-long-project-team-10,cosc448_2023_year-long-project-team-10,severe,javascript:S128,"Switch cases should end with an unconditional ""break"" statement",1
 2023,COSC-499-W2023,year-long-project-team-11,cosc448_2023_year-long-project-team-11,bug,javascript:S1082,Mouse events should have corresponding keyboard events,3
 2023,COSC-499-W2023,year-long-project-team-11,cosc448_2023_year-long-project-team-11,bug,Web:InputWithoutLabelCheck,"""input"", ""select"" and ""textarea"" tags should be labeled",3
 2023,COSC-499-W2023,year-long-project-team-11,cosc448_2023_year-long-project-team-11,vulnerability,python:S4502,CSRF protections should not be disabled,4
@@ -1069,6 +1130,12 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-11,cosc448_2023_year-long-project-team-11,maintainability,javascript:S2486,Exceptions should not be ignored,1
 2023,COSC-499-W2023,year-long-project-team-11,cosc448_2023_year-long-project-team-11,maintainability,javascript:S6772,Spacing between inline elements should be explicit,1
 2023,COSC-499-W2023,year-long-project-team-11,cosc448_2023_year-long-project-team-11,maintainability,javascript:S3504,"Variables should be declared with ""let"" or ""const""",1
+2023,COSC-499-W2023,year-long-project-team-11,cosc448_2023_year-long-project-team-11,severe,python:S3776,Cognitive Complexity of functions should not be too high,7
+2023,COSC-499-W2023,year-long-project-team-11,cosc448_2023_year-long-project-team-11,severe,python:S4502,CSRF protections should not be disabled,4
+2023,COSC-499-W2023,year-long-project-team-11,cosc448_2023_year-long-project-team-11,severe,python:S1192,String literals should not be duplicated,3
+2023,COSC-499-W2023,year-long-project-team-11,cosc448_2023_year-long-project-team-11,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,2
+2023,COSC-499-W2023,year-long-project-team-11,cosc448_2023_year-long-project-team-11,severe,secrets:S6687,Django secret keys should not be disclosed,1
+2023,COSC-499-W2023,year-long-project-team-11,cosc448_2023_year-long-project-team-11,severe,javascript:S3504,"Variables should be declared with ""let"" or ""const""",1
 2023,COSC-499-W2023,year-long-project-team-12,cosc448_2023_year-long-project-team-12,bug,javascript:S1082,Mouse events should have corresponding keyboard events,10
 2023,COSC-499-W2023,year-long-project-team-12,cosc448_2023_year-long-project-team-12,bug,css:S4656,Properties should not be duplicated,5
 2023,COSC-499-W2023,year-long-project-team-12,cosc448_2023_year-long-project-team-12,bug,javascript:S9011,"""<button>"" elements should have a valid ""type"" attribute, explicitly set when associated with a ""<form>""",3
@@ -1203,6 +1270,13 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-12,cosc448_2023_year-long-project-team-12,maintainability,javascript:S6819,Prefer tag over ARIA role,1
 2023,COSC-499-W2023,year-long-project-team-12,cosc448_2023_year-long-project-team-12,maintainability,javascript:S2486,Exceptions should not be ignored,1
 2023,COSC-499-W2023,year-long-project-team-12,cosc448_2023_year-long-project-team-12,maintainability,docker:S6476,Instructions should be upper case,1
+2023,COSC-499-W2023,year-long-project-team-12,cosc448_2023_year-long-project-team-12,severe,javascript:S2699,Tests should include assertions,4
+2023,COSC-499-W2023,year-long-project-team-12,cosc448_2023_year-long-project-team-12,severe,javascript:S3504,"Variables should be declared with ""let"" or ""const""",4
+2023,COSC-499-W2023,year-long-project-team-12,cosc448_2023_year-long-project-team-12,severe,java:S1186,Methods should not be empty,3
+2023,COSC-499-W2023,year-long-project-team-12,cosc448_2023_year-long-project-team-12,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
+2023,COSC-499-W2023,year-long-project-team-12,cosc448_2023_year-long-project-team-12,severe,javascript:S4123,"""await"" should only be used with promises",1
+2023,COSC-499-W2023,year-long-project-team-12,cosc448_2023_year-long-project-team-12,severe,java:S3776,Cognitive Complexity of methods should not be too high,1
+2023,COSC-499-W2023,year-long-project-team-12,cosc448_2023_year-long-project-team-12,severe,java:S5443,Temporary files should not be created in publicly writable directories,1
 2023,COSC-499-W2023,year-long-project-team-13,cosc448_2023_year-long-project-team-13,bug,Web:ItemTagNotWithinContainerTagCheck,"""<li>"" and ""<dt>"" item tags should be in ""<ul>"", ""<ol>"" or ""<dl>"" container tags",108
 2023,COSC-499-W2023,year-long-project-team-13,cosc448_2023_year-long-project-team-13,bug,Web:DoctypePresenceCheck,"""<!DOCTYPE>"" declarations should appear before ""<html>"" tags",9
 2023,COSC-499-W2023,year-long-project-team-13,cosc448_2023_year-long-project-team-13,bug,Web:InputWithoutLabelCheck,"""input"", ""select"" and ""textarea"" tags should be labeled",9
@@ -1312,6 +1386,14 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-13,cosc448_2023_year-long-project-team-13,maintainability,javascript:S6661,"Object spread syntax should be used instead of ""Object.assign""",1
 2023,COSC-499-W2023,year-long-project-team-13,cosc448_2023_year-long-project-team-13,maintainability,javascript:S6660,If statements should not be the only statement in else blocks,1
 2023,COSC-499-W2023,year-long-project-team-13,cosc448_2023_year-long-project-team-13,maintainability,javascript:S1994,"""for"" loop increment clauses should modify the loops' counters",1
+2023,COSC-499-W2023,year-long-project-team-13,cosc448_2023_year-long-project-team-13,severe,python:S1192,String literals should not be duplicated,10
+2023,COSC-499-W2023,year-long-project-team-13,cosc448_2023_year-long-project-team-13,severe,css:S4651,"""linear-gradient"" directions should be valid",6
+2023,COSC-499-W2023,year-long-project-team-13,cosc448_2023_year-long-project-team-13,severe,javascript:S2703,Variables should be declared explicitly,4
+2023,COSC-499-W2023,year-long-project-team-13,cosc448_2023_year-long-project-team-13,severe,Web:S7930,"HTML elements should have unique ""id"" attribute values",2
+2023,COSC-499-W2023,year-long-project-team-13,cosc448_2023_year-long-project-team-13,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,2
+2023,COSC-499-W2023,year-long-project-team-13,cosc448_2023_year-long-project-team-13,severe,python:S3776,Cognitive Complexity of functions should not be too high,1
+2023,COSC-499-W2023,year-long-project-team-13,cosc448_2023_year-long-project-team-13,severe,secrets:S6687,Django secret keys should not be disclosed,1
+2023,COSC-499-W2023,year-long-project-team-13,cosc448_2023_year-long-project-team-13,severe,javascript:S1994,"""for"" loop increment clauses should modify the loops' counters",1
 2023,COSC-499-W2023,year-long-project-team-14,cosc448_2023_year-long-project-team-14,bug,Web:S5256,Tables should have headers,4
 2023,COSC-499-W2023,year-long-project-team-14,cosc448_2023_year-long-project-team-14,bug,Web:InputWithoutLabelCheck,"""input"", ""select"" and ""textarea"" tags should be labeled",4
 2023,COSC-499-W2023,year-long-project-team-14,cosc448_2023_year-long-project-team-14,bug,Web:S5254,"""<html>"" or ""<body>"" element should have a language attribute",1
@@ -1346,6 +1428,7 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-15,cosc448_2023_year-long-project-team-15,maintainability,javascript:S6844,Anchor tags should not be used as buttons,1
 2023,COSC-499-W2023,year-long-project-team-15,cosc448_2023_year-long-project-team-15,maintainability,javascript:S7732,"""instanceof"" should not be used with built-in objects",1
 2023,COSC-499-W2023,year-long-project-team-15,cosc448_2023_year-long-project-team-15,maintainability,javascript:S6481,React Context Provider values should have stable identities,1
+2023,COSC-499-W2023,year-long-project-team-15,cosc448_2023_year-long-project-team-15,severe,javascript:S2699,Tests should include assertions,6
 2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,bug,Web:InputWithoutLabelCheck,"""input"", ""select"" and ""textarea"" tags should be labeled",15
 2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,bug,css:S4656,Properties should not be duplicated,13
 2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,bug,Web:MouseEventWithoutKeyboardEquivalentCheck,Mouse events should have corresponding keyboard events,8
@@ -1474,6 +1557,19 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,maintainability,javascript:S7770,Wrapper functions around built-in type conversion functions should be avoided,1
 2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,maintainability,javascript:S878,Comma operator should not be used,1
 2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,maintainability,Web:S4084,Videos should have subtitles,1
+2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,severe,python:S3776,Cognitive Complexity of functions should not be too high,3
+2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,severe,python:S1192,String literals should not be duplicated,3
+2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,severe,python:S5754,"""SystemExit"" should be re-raised",3
+2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,severe,Web:S7930,"HTML elements should have unique ""id"" attribute values",2
+2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,severe,python:S4502,CSRF protections should not be disabled,2
+2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,severe,python:S6903,"Using timezone-aware ""datetime"" objects should be preferred over using ""datetime.datetime.utcnow"" and ""datetime.datetime.utcfromtimestamp""",2
+2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
+2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,severe,python:S5797,Constants should not be used as conditions,1
+2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,severe,python:S6779,Flask secret keys should not be disclosed,1
+2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,severe,python:S6418,Secrets should not be hard-coded,1
+2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,severe,javascript:S2004,Functions should not be nested too deeply,1
+2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,severe,secrets:S7013,OpenAI API keys should not be disclosed,1
+2023,COSC-499-W2023,year-long-project-team-16,cosc448_2023_year-long-project-team-16,severe,css:S4657,Shorthand properties that override related longhand properties should be avoided,1
 2023,COSC-499-W2023,year-long-project-team-17,cosc448_2023_year-long-project-team-17,bug,Web:MouseEventWithoutKeyboardEquivalentCheck,Mouse events should have corresponding keyboard events,17
 2023,COSC-499-W2023,year-long-project-team-17,cosc448_2023_year-long-project-team-17,bug,Web:InputWithoutLabelCheck,"""input"", ""select"" and ""textarea"" tags should be labeled",13
 2023,COSC-499-W2023,year-long-project-team-17,cosc448_2023_year-long-project-team-17,bug,Web:S7930,"HTML elements should have unique ""id"" attribute values",4
@@ -1615,6 +1711,17 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-17,cosc448_2023_year-long-project-team-17,maintainability,python:S2208,Wildcard imports should not be used,1
 2023,COSC-499-W2023,year-long-project-team-17,cosc448_2023_year-long-project-team-17,maintainability,python:S2638,Method overrides should not change contracts,1
 2023,COSC-499-W2023,year-long-project-team-17,cosc448_2023_year-long-project-team-17,maintainability,python:S1854,Unused assignments should be removed,1
+2023,COSC-499-W2023,year-long-project-team-17,cosc448_2023_year-long-project-team-17,severe,python:S1192,String literals should not be duplicated,20
+2023,COSC-499-W2023,year-long-project-team-17,cosc448_2023_year-long-project-team-17,severe,python:S3776,Cognitive Complexity of functions should not be too high,7
+2023,COSC-499-W2023,year-long-project-team-17,cosc448_2023_year-long-project-team-17,severe,Web:S7930,"HTML elements should have unique ""id"" attribute values",4
+2023,COSC-499-W2023,year-long-project-team-17,cosc448_2023_year-long-project-team-17,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,2
+2023,COSC-499-W2023,year-long-project-team-17,cosc448_2023_year-long-project-team-17,severe,python:S5797,Constants should not be used as conditions,1
+2023,COSC-499-W2023,year-long-project-team-17,cosc448_2023_year-long-project-team-17,severe,secrets:S6687,Django secret keys should not be disclosed,1
+2023,COSC-499-W2023,year-long-project-team-17,cosc448_2023_year-long-project-team-17,severe,python:S5754,"""SystemExit"" should be re-raised",1
+2023,COSC-499-W2023,year-long-project-team-17,cosc448_2023_year-long-project-team-17,severe,css:S4657,Shorthand properties that override related longhand properties should be avoided,1
+2023,COSC-499-W2023,year-long-project-team-17,cosc448_2023_year-long-project-team-17,severe,javascript:S1994,"""for"" loop increment clauses should modify the loops' counters",1
+2023,COSC-499-W2023,year-long-project-team-17,cosc448_2023_year-long-project-team-17,severe,python:S2208,Wildcard imports should not be used,1
+2023,COSC-499-W2023,year-long-project-team-17,cosc448_2023_year-long-project-team-17,severe,python:S2638,Method overrides should not change contracts,1
 2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,bug,Web:InputWithoutLabelCheck,"""input"", ""select"" and ""textarea"" tags should be labeled",14
 2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,bug,python:S7618,Network calls in AWS Lambda functions shouldn't be made without explicit timeout parameters,8
 2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,bug,php:S2003,"""require_once"" and ""include_once"" should be used instead of ""require"" and ""include""",8
@@ -1745,6 +1852,19 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,maintainability,python:S2208,Wildcard imports should not be used,1
 2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,maintainability,javascript:S3504,"Variables should be declared with ""let"" or ""const""",1
 2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,maintainability,javascript:S7726,Default exports should be named,1
+2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,severe,typescript:S3504,"Variables should be declared with ""let"" or ""const""",17
+2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,severe,typescript:S2970,Assertions should be complete,12
+2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,severe,python:S5443,Temporary files should not be created in publicly writable directories,6
+2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,severe,python:S1192,String literals should not be duplicated,3
+2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,severe,typescript:S1186,Functions should not be empty,2
+2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,severe,python:S5754,"""SystemExit"" should be re-raised",2
+2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,severe,secrets:S6290,Amazon Web Services credentials should not be disclosed,2
+2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,severe,python:S3776,Cognitive Complexity of functions should not be too high,1
+2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,severe,typescript:S3972,Conditionals should start on new lines,1
+2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,severe,css:S4657,Shorthand properties that override related longhand properties should be avoided,1
+2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,severe,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,1
+2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,severe,python:S2208,Wildcard imports should not be used,1
+2023,COSC-499-W2023,year-long-project-team-18,cosc448_2023_year-long-project-team-18,severe,javascript:S3504,"Variables should be declared with ""let"" or ""const""",1
 2023,COSC-499-W2023,year-long-project-team-19,cosc448_2023_year-long-project-team-19,bug,Web:FrameWithoutTitleCheck,"""<frames>"" should have a ""title"" attribute",3
 2023,COSC-499-W2023,year-long-project-team-19,cosc448_2023_year-long-project-team-19,bug,css:S8778,"""@import"" rules should precede all other statements",3
 2023,COSC-499-W2023,year-long-project-team-19,cosc448_2023_year-long-project-team-19,bug,Web:S5254,"""<html>"" or ""<body>"" element should have a language attribute",2
@@ -1794,6 +1914,8 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-19,cosc448_2023_year-long-project-team-19,maintainability,javascript:S6479,JSX list components should not use array indexes as key,2
 2023,COSC-499-W2023,year-long-project-team-19,cosc448_2023_year-long-project-team-19,maintainability,php:S113,Files should end with a newline,2
 2023,COSC-499-W2023,year-long-project-team-19,cosc448_2023_year-long-project-team-19,maintainability,php:S1135,"Track uses of ""TODO"" tags",1
+2023,COSC-499-W2023,year-long-project-team-19,cosc448_2023_year-long-project-team-19,severe,php:S6437,Credentials should not be hard-coded,6
+2023,COSC-499-W2023,year-long-project-team-19,cosc448_2023_year-long-project-team-19,severe,php:S6418,Secrets should not be hard-coded,2
 2023,COSC-499-W2023,year-long-project-team-20,cosc448_2023_year-long-project-team-20,bug,javascript:S1082,Mouse events should have corresponding keyboard events,4
 2023,COSC-499-W2023,year-long-project-team-20,cosc448_2023_year-long-project-team-20,bug,css:S4649,Font declarations should contain at least one generic font family,3
 2023,COSC-499-W2023,year-long-project-team-20,cosc448_2023_year-long-project-team-20,bug,python:S7618,Network calls in AWS Lambda functions shouldn't be made without explicit timeout parameters,2
@@ -1858,6 +1980,8 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-20,cosc448_2023_year-long-project-team-20,maintainability,javascript:S6478,React components should not be nested,1
 2023,COSC-499-W2023,year-long-project-team-20,cosc448_2023_year-long-project-team-20,maintainability,javascript:S6749,Redundant JSX fragments should be removed,1
 2023,COSC-499-W2023,year-long-project-team-20,cosc448_2023_year-long-project-team-20,maintainability,javascript:S2486,Exceptions should not be ignored,1
+2023,COSC-499-W2023,year-long-project-team-20,cosc448_2023_year-long-project-team-20,severe,javascript:S930,Function calls should not pass extra arguments,2
+2023,COSC-499-W2023,year-long-project-team-20,cosc448_2023_year-long-project-team-20,severe,python:S3776,Cognitive Complexity of functions should not be too high,1
 2023,COSC-499-W2023,year-long-project-team-21,cosc448_2023_year-long-project-team-21,bug,Web:S5254,"""<html>"" or ""<body>"" element should have a language attribute",1
 2023,COSC-499-W2023,year-long-project-team-21,cosc448_2023_year-long-project-team-21,bug,javascript:S1534,Member names should not be duplicated within a class or object literal,1
 2023,COSC-499-W2023,year-long-project-team-21,cosc448_2023_year-long-project-team-21,bug,typescript:S3923,All branches in a conditional structure should not have exactly the same implementation,1
@@ -1979,6 +2103,15 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-21,cosc448_2023_year-long-project-team-21,maintainability,python:S2208,Wildcard imports should not be used,1
 2023,COSC-499-W2023,year-long-project-team-21,cosc448_2023_year-long-project-team-21,maintainability,python:S6553,'null=True' should not be used on string-based fields in Django models,1
 2023,COSC-499-W2023,year-long-project-team-21,cosc448_2023_year-long-project-team-21,maintainability,java:S125,Sections of code should not be commented out,1
+2023,COSC-499-W2023,year-long-project-team-21,cosc448_2023_year-long-project-team-21,severe,python:S5754,"""SystemExit"" should be re-raised",13
+2023,COSC-499-W2023,year-long-project-team-21,cosc448_2023_year-long-project-team-21,severe,typescript:S2699,Tests should include assertions,3
+2023,COSC-499-W2023,year-long-project-team-21,cosc448_2023_year-long-project-team-21,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,2
+2023,COSC-499-W2023,year-long-project-team-21,cosc448_2023_year-long-project-team-21,severe,python:S1192,String literals should not be duplicated,2
+2023,COSC-499-W2023,year-long-project-team-21,cosc448_2023_year-long-project-team-21,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
+2023,COSC-499-W2023,year-long-project-team-21,cosc448_2023_year-long-project-team-21,severe,typescript:S2970,Assertions should be complete,1
+2023,COSC-499-W2023,year-long-project-team-21,cosc448_2023_year-long-project-team-21,severe,secrets:S6687,Django secret keys should not be disclosed,1
+2023,COSC-499-W2023,year-long-project-team-21,cosc448_2023_year-long-project-team-21,severe,python:S4502,CSRF protections should not be disabled,1
+2023,COSC-499-W2023,year-long-project-team-21,cosc448_2023_year-long-project-team-21,severe,python:S2208,Wildcard imports should not be used,1
 2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,bug,css:S4656,Properties should not be duplicated,6
 2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,bug,java:S2184,Math operands should be cast before assignment,4
 2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,bug,css:S4649,Font declarations should contain at least one generic font family,2
@@ -2087,6 +2220,18 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,maintainability,java:S2093,Try-with-resources should be used,1
 2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,maintainability,javascript:S7762,"DOM nodes should be removed using ""remove()"" instead of ""removeChild()""",1
 2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,maintainability,javascript:S7746,Promise.resolve() and Promise.reject() should not be used in async functions or promise callbacks,1
+2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,severe,python:S5443,Temporary files should not be created in publicly writable directories,4
+2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,severe,javascript:S2004,Functions should not be nested too deeply,3
+2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,severe,java:S1192,String literals should not be duplicated,2
+2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,severe,python:S3776,Cognitive Complexity of functions should not be too high,1
+2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,severe,java:S5361,"""String#replace"" should be preferred to ""String#replaceAll""",1
+2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,severe,java:S1186,Methods should not be empty,1
+2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,severe,java:S2696,"Instance methods should not write to ""static"" fields",1
+2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,severe,java:S5996,Regex boundaries should not be used in a way that can never be matched,1
+2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,severe,css:S4657,Shorthand properties that override related longhand properties should be avoided,1
+2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,severe,secrets:S6290,Amazon Web Services credentials should not be disclosed,1
+2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,severe,python:S2208,Wildcard imports should not be used,1
+2023,COSC-499-W2023,year-long-project-team-22,cosc448_2023_year-long-project-team-22,severe,java:S2093,Try-with-resources should be used,1
 2024,COSC-499-W2024,capstone-project-team-1-003,cosc448_2024_capstone-project-team-1-003,bug,javascript:S1082,Mouse events should have corresponding keyboard events,16
 2024,COSC-499-W2024,capstone-project-team-1-003,cosc448_2024_capstone-project-team-1-003,bug,javascript:S6534,Numbers should not lose precision,5
 2024,COSC-499-W2024,capstone-project-team-1-003,cosc448_2024_capstone-project-team-1-003,bug,ipython:S1763,All code should be reachable,3
@@ -2292,6 +2437,17 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-1-003,cosc448_2024_capstone-project-team-1-003,maintainability,ipython:S1515,Functions and lambdas should not reference variables defined in enclosing loops,1
 2024,COSC-499-W2024,capstone-project-team-1-003,cosc448_2024_capstone-project-team-1-003,maintainability,go:S3776,Cognitive Complexity of functions should not be too high,1
 2024,COSC-499-W2024,capstone-project-team-1-003,cosc448_2024_capstone-project-team-1-003,maintainability,python:S5890,Values assigned to variables should match their type annotations,1
+2024,COSC-499-W2024,capstone-project-team-1-003,cosc448_2024_capstone-project-team-1-003,severe,javascript:S3504,"Variables should be declared with ""let"" or ""const""",41
+2024,COSC-499-W2024,capstone-project-team-1-003,cosc448_2024_capstone-project-team-1-003,severe,javascript:S4123,"""await"" should only be used with promises",9
+2024,COSC-499-W2024,capstone-project-team-1-003,cosc448_2024_capstone-project-team-1-003,severe,ipython:S1192,String literals should not be duplicated,9
+2024,COSC-499-W2024,capstone-project-team-1-003,cosc448_2024_capstone-project-team-1-003,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,8
+2024,COSC-499-W2024,capstone-project-team-1-003,cosc448_2024_capstone-project-team-1-003,severe,ipython:S3776,Cognitive Complexity of functions should not be too high,5
+2024,COSC-499-W2024,capstone-project-team-1-003,cosc448_2024_capstone-project-team-1-003,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,3
+2024,COSC-499-W2024,capstone-project-team-1-003,cosc448_2024_capstone-project-team-1-003,severe,python:S1192,String literals should not be duplicated,3
+2024,COSC-499-W2024,capstone-project-team-1-003,cosc448_2024_capstone-project-team-1-003,severe,python:S3776,Cognitive Complexity of functions should not be too high,2
+2024,COSC-499-W2024,capstone-project-team-1-003,cosc448_2024_capstone-project-team-1-003,severe,go:S1192,String literals should not be duplicated,2
+2024,COSC-499-W2024,capstone-project-team-1-003,cosc448_2024_capstone-project-team-1-003,severe,javascript:S930,Function calls should not pass extra arguments,1
+2024,COSC-499-W2024,capstone-project-team-1-003,cosc448_2024_capstone-project-team-1-003,severe,go:S3776,Cognitive Complexity of functions should not be too high,1
 2024,COSC-499-W2024,capstone-project-team-04-003,cosc448_2024_capstone-project-team-04-003,bug,Web:MouseEventWithoutKeyboardEquivalentCheck,Mouse events should have corresponding keyboard events,9
 2024,COSC-499-W2024,capstone-project-team-04-003,cosc448_2024_capstone-project-team-04-003,bug,Web:PageWithoutTitleCheck,"""<title>"" should be present in all pages",8
 2024,COSC-499-W2024,capstone-project-team-04-003,cosc448_2024_capstone-project-team-04-003,bug,css:S4657,Shorthand properties that override related longhand properties should be avoided,5
@@ -2399,6 +2555,17 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-04-003,cosc448_2024_capstone-project-team-04-003,maintainability,typescript:S7770,Wrapper functions around built-in type conversion functions should be avoided,1
 2024,COSC-499-W2024,capstone-project-team-04-003,cosc448_2024_capstone-project-team-04-003,maintainability,javascript:S7726,Default exports should be named,1
 2024,COSC-499-W2024,capstone-project-team-04-003,cosc448_2024_capstone-project-team-04-003,maintainability,docker:S6476,Instructions should be upper case,1
+2024,COSC-499-W2024,capstone-project-team-04-003,cosc448_2024_capstone-project-team-04-003,severe,typescript:S7655,Angular classes should implement lifecycle interfaces for their lifecycle methods,9
+2024,COSC-499-W2024,capstone-project-team-04-003,cosc448_2024_capstone-project-team-04-003,severe,css:S4657,Shorthand properties that override related longhand properties should be avoided,5
+2024,COSC-499-W2024,capstone-project-team-04-003,cosc448_2024_capstone-project-team-04-003,severe,typescript:S1186,Functions should not be empty,2
+2024,COSC-499-W2024,capstone-project-team-04-003,cosc448_2024_capstone-project-team-04-003,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,2
+2024,COSC-499-W2024,capstone-project-team-04-003,cosc448_2024_capstone-project-team-04-003,severe,typescript:S7647,Empty Angular lifecycle methods should be removed,2
+2024,COSC-499-W2024,capstone-project-team-04-003,cosc448_2024_capstone-project-team-04-003,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
+2024,COSC-499-W2024,capstone-project-team-04-003,cosc448_2024_capstone-project-team-04-003,severe,typescript:S2699,Tests should include assertions,1
+2024,COSC-499-W2024,capstone-project-team-04-003,cosc448_2024_capstone-project-team-04-003,severe,typescript:S7059,Constructors should not contain asynchronous operations,1
+2024,COSC-499-W2024,capstone-project-team-04-003,cosc448_2024_capstone-project-team-04-003,severe,typescript:S3504,"Variables should be declared with ""let"" or ""const""",1
+2024,COSC-499-W2024,capstone-project-team-04-003,cosc448_2024_capstone-project-team-04-003,severe,typescript:S2187,Test files should contain at least one test case,1
+2024,COSC-499-W2024,capstone-project-team-04-003,cosc448_2024_capstone-project-team-04-003,severe,typescript:S7651,Output bindings should not be named as standard DOM events,1
 2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,bug,Web:InputWithoutLabelCheck,"""input"", ""select"" and ""textarea"" tags should be labeled",32
 2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,bug,Web:MouseEventWithoutKeyboardEquivalentCheck,Mouse events should have corresponding keyboard events,10
 2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,bug,Web:FrameWithoutTitleCheck,"""<frames>"" should have a ""title"" attribute",4
@@ -2529,6 +2696,19 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,maintainability,typescript:S6836,"""case"" and ""default"" clauses should not contain lexical declarations",1
 2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,maintainability,typescript:S7651,Output bindings should not be named as standard DOM events,1
 2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,maintainability,javascript:S7726,Default exports should be named,1
+2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,severe,typescript:S3504,"Variables should be declared with ""let"" or ""const""",18
+2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,severe,typescript:S7655,Angular classes should implement lifecycle interfaces for their lifecycle methods,8
+2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,severe,typescript:S7649,Input bindings should not be aliased,8
+2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,severe,typescript:S2187,Test files should contain at least one test case,6
+2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,severe,css:S4657,Shorthand properties that override related longhand properties should be avoided,4
+2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,severe,typescript:S6268,Angular built-in sanitization should not be disabled,4
+2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,severe,typescript:S7647,Empty Angular lifecycle methods should be removed,3
+2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,severe,typescript:S1186,Functions should not be empty,2
+2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,2
+2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
+2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,severe,typescript:S2970,Assertions should be complete,1
+2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,severe,css:S4654,CSS properties should be valid,1
+2024,COSC-499-W2024,capstone-project-team-10-002,cosc448_2024_capstone-project-team-10-002,severe,typescript:S7651,Output bindings should not be named as standard DOM events,1
 2024,COSC-499-W2024,capstone-project-team-11-003,cosc448_2024_capstone-project-team-11-003,bug,Web:S7930,"HTML elements should have unique ""id"" attribute values",24
 2024,COSC-499-W2024,capstone-project-team-11-003,cosc448_2024_capstone-project-team-11-003,bug,css:S4656,Properties should not be duplicated,9
 2024,COSC-499-W2024,capstone-project-team-11-003,cosc448_2024_capstone-project-team-11-003,bug,Web:InputWithoutLabelCheck,"""input"", ""select"" and ""textarea"" tags should be labeled",5
@@ -2643,6 +2823,17 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-11-003,cosc448_2024_capstone-project-team-11-003,maintainability,typescript:S7762,"DOM nodes should be removed using ""remove()"" instead of ""removeChild()""",1
 2024,COSC-499-W2024,capstone-project-team-11-003,cosc448_2024_capstone-project-team-11-003,maintainability,typescript:S7647,Empty Angular lifecycle methods should be removed,1
 2024,COSC-499-W2024,capstone-project-team-11-003,cosc448_2024_capstone-project-team-11-003,maintainability,javascript:S7726,Default exports should be named,1
+2024,COSC-499-W2024,capstone-project-team-11-003,cosc448_2024_capstone-project-team-11-003,severe,Web:S7930,"HTML elements should have unique ""id"" attribute values",24
+2024,COSC-499-W2024,capstone-project-team-11-003,cosc448_2024_capstone-project-team-11-003,severe,typescript:S2699,Tests should include assertions,3
+2024,COSC-499-W2024,capstone-project-team-11-003,cosc448_2024_capstone-project-team-11-003,severe,typescript:S7655,Angular classes should implement lifecycle interfaces for their lifecycle methods,3
+2024,COSC-499-W2024,capstone-project-team-11-003,cosc448_2024_capstone-project-team-11-003,severe,typescript:S2187,Test files should contain at least one test case,3
+2024,COSC-499-W2024,capstone-project-team-11-003,cosc448_2024_capstone-project-team-11-003,severe,typescript:S2004,Functions should not be nested too deeply,3
+2024,COSC-499-W2024,capstone-project-team-11-003,cosc448_2024_capstone-project-team-11-003,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,2
+2024,COSC-499-W2024,capstone-project-team-11-003,cosc448_2024_capstone-project-team-11-003,severe,typescript:S2970,Assertions should be complete,1
+2024,COSC-499-W2024,capstone-project-team-11-003,cosc448_2024_capstone-project-team-11-003,severe,typescript:S1186,Functions should not be empty,1
+2024,COSC-499-W2024,capstone-project-team-11-003,cosc448_2024_capstone-project-team-11-003,severe,typescript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",1
+2024,COSC-499-W2024,capstone-project-team-11-003,cosc448_2024_capstone-project-team-11-003,severe,typescript:S3516,Function returns should not be invariant,1
+2024,COSC-499-W2024,capstone-project-team-11-003,cosc448_2024_capstone-project-team-11-003,severe,typescript:S7647,Empty Angular lifecycle methods should be removed,1
 2024,COSC-499-W2024,capstone-project-team-12-003,cosc448_2024_capstone-project-team-12-003,bug,css:S4649,Font declarations should contain at least one generic font family,8
 2024,COSC-499-W2024,capstone-project-team-12-003,cosc448_2024_capstone-project-team-12-003,bug,Web:InputWithoutLabelCheck,"""input"", ""select"" and ""textarea"" tags should be labeled",3
 2024,COSC-499-W2024,capstone-project-team-12-003,cosc448_2024_capstone-project-team-12-003,bug,javascript:S1848,Objects should not be created to be dropped immediately without being used,1
@@ -2712,6 +2903,10 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-12-003,cosc448_2024_capstone-project-team-12-003,maintainability,javascript:S6660,If statements should not be the only statement in else blocks,1
 2024,COSC-499-W2024,capstone-project-team-12-003,cosc448_2024_capstone-project-team-12-003,maintainability,python:S8714,"Dedicated exception assertions should be used instead of ""try-except"" with ""fail()""",1
 2024,COSC-499-W2024,capstone-project-team-12-003,cosc448_2024_capstone-project-team-12-003,maintainability,javascript:S5914,Assertions should not be trivially true,1
+2024,COSC-499-W2024,capstone-project-team-12-003,cosc448_2024_capstone-project-team-12-003,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,2
+2024,COSC-499-W2024,capstone-project-team-12-003,cosc448_2024_capstone-project-team-12-003,severe,secrets:S6706,Cryptographic private keys should not be disclosed,2
+2024,COSC-499-W2024,capstone-project-team-12-003,cosc448_2024_capstone-project-team-12-003,severe,javascript:S2699,Tests should include assertions,1
+2024,COSC-499-W2024,capstone-project-team-12-003,cosc448_2024_capstone-project-team-12-003,severe,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,1
 2024,COSC-499-W2024,capstone-project-team-2-002,cosc448_2024_capstone-project-team-2-002,bug,typescript:S1082,Mouse events should have corresponding keyboard events,3
 2024,COSC-499-W2024,capstone-project-team-2-002,cosc448_2024_capstone-project-team-2-002,bug,typescript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",2
 2024,COSC-499-W2024,capstone-project-team-2-002,cosc448_2024_capstone-project-team-2-002,bug,typescript:S9115,Promises returned by Testing Library async events should be handled,1
@@ -2833,6 +3028,16 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-2-002,cosc448_2024_capstone-project-team-2-002,maintainability,typescript:S7762,"DOM nodes should be removed using ""remove()"" instead of ""removeChild()""",1
 2024,COSC-499-W2024,capstone-project-team-2-002,cosc448_2024_capstone-project-team-2-002,maintainability,typescript:S4144,Functions should not have identical implementations,1
 2024,COSC-499-W2024,capstone-project-team-2-002,cosc448_2024_capstone-project-team-2-002,maintainability,typescript:S6848,Non-interactive DOM elements should not have an interactive handler,1
+2024,COSC-499-W2024,capstone-project-team-2-002,cosc448_2024_capstone-project-team-2-002,severe,python:S3776,Cognitive Complexity of functions should not be too high,16
+2024,COSC-499-W2024,capstone-project-team-2-002,cosc448_2024_capstone-project-team-2-002,severe,python:S1192,String literals should not be duplicated,15
+2024,COSC-499-W2024,capstone-project-team-2-002,cosc448_2024_capstone-project-team-2-002,severe,typescript:S2699,Tests should include assertions,5
+2024,COSC-499-W2024,capstone-project-team-2-002,cosc448_2024_capstone-project-team-2-002,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,4
+2024,COSC-499-W2024,capstone-project-team-2-002,cosc448_2024_capstone-project-team-2-002,severe,python:S5754,"""SystemExit"" should be re-raised",3
+2024,COSC-499-W2024,capstone-project-team-2-002,cosc448_2024_capstone-project-team-2-002,severe,typescript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",2
+2024,COSC-499-W2024,capstone-project-team-2-002,cosc448_2024_capstone-project-team-2-002,severe,python:S4502,CSRF protections should not be disabled,2
+2024,COSC-499-W2024,capstone-project-team-2-002,cosc448_2024_capstone-project-team-2-002,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
+2024,COSC-499-W2024,capstone-project-team-2-002,cosc448_2024_capstone-project-team-2-002,severe,python:S3516,Functions returns should not be invariant,1
+2024,COSC-499-W2024,capstone-project-team-2-002,cosc448_2024_capstone-project-team-2-002,severe,secrets:S6706,Cryptographic private keys should not be disclosed,1
 2024,COSC-499-W2024,capstone-project-team-2-003-1,cosc448_2024_capstone-project-team-2-003-1,bug,typescript:S3923,All branches in a conditional structure should not have exactly the same implementation,1
 2024,COSC-499-W2024,capstone-project-team-2-003-1,cosc448_2024_capstone-project-team-2-003-1,vulnerability,typescript:S2245,Pseudorandom number generators (PRNGs) should not be used in security contexts,2
 2024,COSC-499-W2024,capstone-project-team-2-003-1,cosc448_2024_capstone-project-team-2-003-1,vulnerability,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
@@ -2915,6 +3120,10 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-2-003-1,cosc448_2024_capstone-project-team-2-003-1,maintainability,typescript:S6660,If statements should not be the only statement in else blocks,1
 2024,COSC-499-W2024,capstone-project-team-2-003-1,cosc448_2024_capstone-project-team-2-003-1,maintainability,typescript:S7762,"DOM nodes should be removed using ""remove()"" instead of ""removeChild()""",1
 2024,COSC-499-W2024,capstone-project-team-2-003-1,cosc448_2024_capstone-project-team-2-003-1,maintainability,javascript:S1607,Tests should not be skipped without providing a reason,1
+2024,COSC-499-W2024,capstone-project-team-2-003-1,cosc448_2024_capstone-project-team-2-003-1,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,6
+2024,COSC-499-W2024,capstone-project-team-2-003-1,cosc448_2024_capstone-project-team-2-003-1,severe,javascript:S2699,Tests should include assertions,4
+2024,COSC-499-W2024,capstone-project-team-2-003-1,cosc448_2024_capstone-project-team-2-003-1,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
+2024,COSC-499-W2024,capstone-project-team-2-003-1,cosc448_2024_capstone-project-team-2-003-1,severe,typescript:S4123,"""await"" should only be used with promises",1
 2024,COSC-499-W2024,capstone-project-team-3-002,cosc448_2024_capstone-project-team-3-002,bug,typescript:S1082,Mouse events should have corresponding keyboard events,7
 2024,COSC-499-W2024,capstone-project-team-3-002,cosc448_2024_capstone-project-team-3-002,bug,javascript:S1534,Member names should not be duplicated within a class or object literal,1
 2024,COSC-499-W2024,capstone-project-team-3-002,cosc448_2024_capstone-project-team-3-002,bug,typescript:S3923,All branches in a conditional structure should not have exactly the same implementation,1
@@ -3032,6 +3241,15 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-3-002,cosc448_2024_capstone-project-team-3-002,maintainability,typescript:S7723,"Built-in constructors should be called consistently with or without ""new""",1
 2024,COSC-499-W2024,capstone-project-team-3-002,cosc448_2024_capstone-project-team-3-002,maintainability,typescript:S2004,Functions should not be nested too deeply,1
 2024,COSC-499-W2024,capstone-project-team-3-002,cosc448_2024_capstone-project-team-3-002,maintainability,typescript:S6481,React Context Provider values should have stable identities,1
+2024,COSC-499-W2024,capstone-project-team-3-002,cosc448_2024_capstone-project-team-3-002,severe,javascript:S2187,Test files should contain at least one test case,18
+2024,COSC-499-W2024,capstone-project-team-3-002,cosc448_2024_capstone-project-team-3-002,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,3
+2024,COSC-499-W2024,capstone-project-team-3-002,cosc448_2024_capstone-project-team-3-002,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,2
+2024,COSC-499-W2024,capstone-project-team-3-002,cosc448_2024_capstone-project-team-3-002,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
+2024,COSC-499-W2024,capstone-project-team-3-002,cosc448_2024_capstone-project-team-3-002,severe,typescript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",1
+2024,COSC-499-W2024,capstone-project-team-3-002,cosc448_2024_capstone-project-team-3-002,severe,javascript:S4123,"""await"" should only be used with promises",1
+2024,COSC-499-W2024,capstone-project-team-3-002,cosc448_2024_capstone-project-team-3-002,severe,javascript:S6861,Mutable variables should not be exported,1
+2024,COSC-499-W2024,capstone-project-team-3-002,cosc448_2024_capstone-project-team-3-002,severe,typescript:S2004,Functions should not be nested too deeply,1
+2024,COSC-499-W2024,capstone-project-team-3-002,cosc448_2024_capstone-project-team-3-002,severe,typescript:S1143,"Jump statements should not occur in ""finally"" blocks",1
 2024,COSC-499-W2024,capstone-project-team-3-003,cosc448_2024_capstone-project-team-3-003,bug,typescript:S1082,Mouse events should have corresponding keyboard events,1
 2024,COSC-499-W2024,capstone-project-team-3-003,cosc448_2024_capstone-project-team-3-003,bug,typescript:S6443,React state setter function should not be called with its matching state variable,1
 2024,COSC-499-W2024,capstone-project-team-3-003,cosc448_2024_capstone-project-team-3-003,bug,typescript:S6959,"""Array.reduce()"" calls should include an initial value",1
@@ -3173,6 +3391,16 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-3-003,cosc448_2024_capstone-project-team-3-003,maintainability,typescript:S1940,Boolean checks should not be inverted,1
 2024,COSC-499-W2024,capstone-project-team-3-003,cosc448_2024_capstone-project-team-3-003,maintainability,typescript:S6848,Non-interactive DOM elements should not have an interactive handler,1
 2024,COSC-499-W2024,capstone-project-team-3-003,cosc448_2024_capstone-project-team-3-003,maintainability,javascript:S7741,"""typeof"" should not be used to check for ""undefined""",1
+2024,COSC-499-W2024,capstone-project-team-3-003,cosc448_2024_capstone-project-team-3-003,severe,javascript:S3504,"Variables should be declared with ""let"" or ""const""",13
+2024,COSC-499-W2024,capstone-project-team-3-003,cosc448_2024_capstone-project-team-3-003,severe,javascript:S2699,Tests should include assertions,3
+2024,COSC-499-W2024,capstone-project-team-3-003,cosc448_2024_capstone-project-team-3-003,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,2
+2024,COSC-499-W2024,capstone-project-team-3-003,cosc448_2024_capstone-project-team-3-003,severe,typescript:S4123,"""await"" should only be used with promises",2
+2024,COSC-499-W2024,capstone-project-team-3-003,cosc448_2024_capstone-project-team-3-003,severe,secrets:S6706,Cryptographic private keys should not be disclosed,2
+2024,COSC-499-W2024,capstone-project-team-3-003,cosc448_2024_capstone-project-team-3-003,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,1
+2024,COSC-499-W2024,capstone-project-team-3-003,cosc448_2024_capstone-project-team-3-003,severe,typescript:S2699,Tests should include assertions,1
+2024,COSC-499-W2024,capstone-project-team-3-003,cosc448_2024_capstone-project-team-3-003,severe,typescript:S3516,Function returns should not be invariant,1
+2024,COSC-499-W2024,capstone-project-team-3-003,cosc448_2024_capstone-project-team-3-003,severe,javascript:S4123,"""await"" should only be used with promises",1
+2024,COSC-499-W2024,capstone-project-team-3-003,cosc448_2024_capstone-project-team-3-003,severe,typescript:S3504,"Variables should be declared with ""let"" or ""const""",1
 2024,COSC-499-W2024,capstone-project-team-4-002,cosc448_2024_capstone-project-team-4-002,bug,javascript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",4
 2024,COSC-499-W2024,capstone-project-team-4-002,cosc448_2024_capstone-project-team-4-002,bug,python:S905,Non-empty statements should change control flow or have at least one side-effect,1
 2024,COSC-499-W2024,capstone-project-team-4-002,cosc448_2024_capstone-project-team-4-002,vulnerability,python:S2245,Pseudorandom number generators (PRNGs) should not be used in security contexts,15
@@ -3270,6 +3498,14 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-4-002,cosc448_2024_capstone-project-team-4-002,maintainability,javascript:S6861,Mutable variables should not be exported,1
 2024,COSC-499-W2024,capstone-project-team-4-002,cosc448_2024_capstone-project-team-4-002,maintainability,python:S6741,"The ""pandas.DataFrame.to_numpy()"" method should be preferred to the ""pandas.DataFrame.values"" attribute",1
 2024,COSC-499-W2024,capstone-project-team-4-002,cosc448_2024_capstone-project-team-4-002,maintainability,javascript:S7746,Promise.resolve() and Promise.reject() should not be used in async functions or promise callbacks,1
+2024,COSC-499-W2024,capstone-project-team-4-002,cosc448_2024_capstone-project-team-4-002,severe,javascript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",4
+2024,COSC-499-W2024,capstone-project-team-4-002,cosc448_2024_capstone-project-team-4-002,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,2
+2024,COSC-499-W2024,capstone-project-team-4-002,cosc448_2024_capstone-project-team-4-002,severe,javascript:S2004,Functions should not be nested too deeply,2
+2024,COSC-499-W2024,capstone-project-team-4-002,cosc448_2024_capstone-project-team-4-002,severe,python:S3516,Functions returns should not be invariant,2
+2024,COSC-499-W2024,capstone-project-team-4-002,cosc448_2024_capstone-project-team-4-002,severe,python:S3776,Cognitive Complexity of functions should not be too high,1
+2024,COSC-499-W2024,capstone-project-team-4-002,cosc448_2024_capstone-project-team-4-002,severe,python:S1192,String literals should not be duplicated,1
+2024,COSC-499-W2024,capstone-project-team-4-002,cosc448_2024_capstone-project-team-4-002,severe,secrets:S6706,Cryptographic private keys should not be disclosed,1
+2024,COSC-499-W2024,capstone-project-team-4-002,cosc448_2024_capstone-project-team-4-002,severe,javascript:S6861,Mutable variables should not be exported,1
 2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,bug,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,7
 2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,bug,javascript:S1082,Mouse events should have corresponding keyboard events,6
 2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,bug,css:S4656,Properties should not be duplicated,3
@@ -3427,6 +3663,20 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,maintainability,javascript:S2486,Exceptions should not be ignored,1
 2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,maintainability,javascript:S6772,Spacing between inline elements should be explicit,1
 2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,maintainability,javascript:S6851,Images should have a non-redundant alternate description,1
+2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,severe,python:S3776,Cognitive Complexity of functions should not be too high,12
+2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,severe,python:S1192,String literals should not be duplicated,9
+2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,severe,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,7
+2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,severe,python:S2208,Wildcard imports should not be used,5
+2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,severe,javascript:S2703,Variables should be declared explicitly,4
+2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,severe,ipython:S2208,Wildcard imports should not be used,4
+2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,4
+2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,severe,javascript:S3504,"Variables should be declared with ""let"" or ""const""",3
+2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,2
+2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,severe,ipython:S3776,Cognitive Complexity of functions should not be too high,1
+2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,severe,python:S3827,"Variables, classes and functions should be defined before being used",1
+2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,severe,javascript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",1
+2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,severe,ipython:S1192,String literals should not be duplicated,1
+2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,severe,python:S8510,Loop variables should not be reused in nested loops,1
 2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,bug,javascript:S1082,Mouse events should have corresponding keyboard events,12
 2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,bug,javascript:S1534,Member names should not be duplicated within a class or object literal,10
 2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,bug,css:S4656,Properties should not be duplicated,9
@@ -3584,6 +3834,18 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,maintainability,javascript:S7762,"DOM nodes should be removed using ""remove()"" instead of ""removeChild()""",1
 2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,maintainability,javascript:S3776,Cognitive Complexity of functions should not be too high,1
 2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,maintainability,javascript:S2187,Test files should contain at least one test case,1
+2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,severe,javascript:S3504,"Variables should be declared with ""let"" or ""const""",12
+2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,severe,javascript:S2703,Variables should be declared explicitly,6
+2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,severe,javascript:S2004,Functions should not be nested too deeply,4
+2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,severe,css:S4657,Shorthand properties that override related longhand properties should be avoided,3
+2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,2
+2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,severe,python:S3776,Cognitive Complexity of functions should not be too high,2
+2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,severe,javascript:S2699,Tests should include assertions,2
+2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,severe,python:S6985,"Models should not be loaded with ""torch.load"" without restricting deserialization",2
+2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,severe,javascript:S1186,Functions should not be empty,1
+2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,severe,javascript:S6859,Imports should not use absolute paths,1
+2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,1
+2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,severe,javascript:S2187,Test files should contain at least one test case,1
 2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,bug,Web:MouseEventWithoutKeyboardEquivalentCheck,Mouse events should have corresponding keyboard events,9
 2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,bug,Web:InputWithoutLabelCheck,"""input"", ""select"" and ""textarea"" tags should be labeled",6
 2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,bug,typescript:S3923,All branches in a conditional structure should not have exactly the same implementation,1
@@ -3708,6 +3970,17 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,maintainability,typescript:S7762,"DOM nodes should be removed using ""remove()"" instead of ""removeChild()""",1
 2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,maintainability,typescript:S1940,Boolean checks should not be inverted,1
 2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,maintainability,javascript:S7726,Default exports should be named,1
+2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,severe,typescript:S7655,Angular classes should implement lifecycle interfaces for their lifecycle methods,6
+2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,severe,typescript:S1186,Functions should not be empty,4
+2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,4
+2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,severe,typescript:S2187,Test files should contain at least one test case,3
+2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,severe,typescript:S7647,Empty Angular lifecycle methods should be removed,3
+2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,severe,secrets:S6703,Database passwords should not be disclosed,2
+2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,severe,typescript:S3972,Conditionals should start on new lines,2
+2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,severe,typescript:S7651,Output bindings should not be named as standard DOM events,2
+2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,severe,typescript:S7059,Constructors should not contain asynchronous operations,1
+2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,severe,typescript:S3504,"Variables should be declared with ""let"" or ""const""",1
+2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,severe,css:S4657,Shorthand properties that override related longhand properties should be avoided,1
 2024,COSC-499-W2024,capstone-project-team-7-1,cosc448_2024_capstone-project-team-7-1,bug,typescript:S1082,Mouse events should have corresponding keyboard events,9
 2024,COSC-499-W2024,capstone-project-team-7-1,cosc448_2024_capstone-project-team-7-1,bug,typescript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",4
 2024,COSC-499-W2024,capstone-project-team-7-1,cosc448_2024_capstone-project-team-7-1,bug,css:S8778,"""@import"" rules should precede all other statements",3
@@ -3861,6 +4134,13 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-7-1,cosc448_2024_capstone-project-team-7-1,maintainability,docker:S7019,Prefer Exec form for ENTRYPOINT and CMD instructions,1
 2024,COSC-499-W2024,capstone-project-team-7-1,cosc448_2024_capstone-project-team-7-1,maintainability,javascript:S7726,Default exports should be named,1
 2024,COSC-499-W2024,capstone-project-team-7-1,cosc448_2024_capstone-project-team-7-1,maintainability,javascript:S7778,Multiple consecutive calls to methods that accept multiple arguments should be combined,1
+2024,COSC-499-W2024,capstone-project-team-7-1,cosc448_2024_capstone-project-team-7-1,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,13
+2024,COSC-499-W2024,capstone-project-team-7-1,cosc448_2024_capstone-project-team-7-1,severe,typescript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",4
+2024,COSC-499-W2024,capstone-project-team-7-1,cosc448_2024_capstone-project-team-7-1,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,4
+2024,COSC-499-W2024,capstone-project-team-7-1,cosc448_2024_capstone-project-team-7-1,severe,secrets:S7013,OpenAI API keys should not be disclosed,3
+2024,COSC-499-W2024,capstone-project-team-7-1,cosc448_2024_capstone-project-team-7-1,severe,secrets:S6698,PostgreSQL database passwords should not be disclosed,2
+2024,COSC-499-W2024,capstone-project-team-7-1,cosc448_2024_capstone-project-team-7-1,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
+2024,COSC-499-W2024,capstone-project-team-7-1,cosc448_2024_capstone-project-team-7-1,severe,secrets:S6706,Cryptographic private keys should not be disclosed,1
 2024,COSC-499-W2024,capstone-project-team-8-002,cosc448_2024_capstone-project-team-8-002,bug,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,3
 2024,COSC-499-W2024,capstone-project-team-8-002,cosc448_2024_capstone-project-team-8-002,bug,javascript:S3812,"Parentheses should be used when negating ""in"" and ""instanceof"" operations",2
 2024,COSC-499-W2024,capstone-project-team-8-002,cosc448_2024_capstone-project-team-8-002,bug,javascript:S4158,Empty collections should not be accessed or iterated,1
@@ -3942,6 +4222,13 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-8-002,cosc448_2024_capstone-project-team-8-002,maintainability,docker:S7019,Prefer Exec form for ENTRYPOINT and CMD instructions,1
 2024,COSC-499-W2024,capstone-project-team-8-002,cosc448_2024_capstone-project-team-8-002,maintainability,javascript:S7741,"""typeof"" should not be used to check for ""undefined""",1
 2024,COSC-499-W2024,capstone-project-team-8-002,cosc448_2024_capstone-project-team-8-002,maintainability,javascript:S3776,Cognitive Complexity of functions should not be too high,1
+2024,COSC-499-W2024,capstone-project-team-8-002,cosc448_2024_capstone-project-team-8-002,severe,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,3
+2024,COSC-499-W2024,capstone-project-team-8-002,cosc448_2024_capstone-project-team-8-002,severe,javascript:S3812,"Parentheses should be used when negating ""in"" and ""instanceof"" operations",2
+2024,COSC-499-W2024,capstone-project-team-8-002,cosc448_2024_capstone-project-team-8-002,severe,javascript:S3504,"Variables should be declared with ""let"" or ""const""",2
+2024,COSC-499-W2024,capstone-project-team-8-002,cosc448_2024_capstone-project-team-8-002,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
+2024,COSC-499-W2024,capstone-project-team-8-002,cosc448_2024_capstone-project-team-8-002,severe,python:S3776,Cognitive Complexity of functions should not be too high,1
+2024,COSC-499-W2024,capstone-project-team-8-002,cosc448_2024_capstone-project-team-8-002,severe,python:S930,The number and name of arguments passed to a function should match its parameters,1
+2024,COSC-499-W2024,capstone-project-team-8-002,cosc448_2024_capstone-project-team-8-002,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,1
 2024,COSC-499-W2024,capstone-project-team10-003,cosc448_2024_capstone-project-team10-003,bug,Web:InputWithoutLabelCheck,"""input"", ""select"" and ""textarea"" tags should be labeled",32
 2024,COSC-499-W2024,capstone-project-team10-003,cosc448_2024_capstone-project-team10-003,bug,Web:MouseEventWithoutKeyboardEquivalentCheck,Mouse events should have corresponding keyboard events,17
 2024,COSC-499-W2024,capstone-project-team10-003,cosc448_2024_capstone-project-team10-003,bug,css:S4657,Shorthand properties that override related longhand properties should be avoided,2
@@ -4081,6 +4368,16 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team10-003,cosc448_2024_capstone-project-team10-003,maintainability,typescript:S6353,Regular expression quantifiers and character classes should be used concisely,1
 2024,COSC-499-W2024,capstone-project-team10-003,cosc448_2024_capstone-project-team10-003,maintainability,typescript:S6572,Enum member values should be either all initialized or none,1
 2024,COSC-499-W2024,capstone-project-team10-003,cosc448_2024_capstone-project-team10-003,maintainability,javascript:S7726,Default exports should be named,1
+2024,COSC-499-W2024,capstone-project-team10-003,cosc448_2024_capstone-project-team10-003,severe,typescript:S7655,Angular classes should implement lifecycle interfaces for their lifecycle methods,8
+2024,COSC-499-W2024,capstone-project-team10-003,cosc448_2024_capstone-project-team10-003,severe,typescript:S1186,Functions should not be empty,3
+2024,COSC-499-W2024,capstone-project-team10-003,cosc448_2024_capstone-project-team10-003,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,2
+2024,COSC-499-W2024,capstone-project-team10-003,cosc448_2024_capstone-project-team10-003,severe,css:S4657,Shorthand properties that override related longhand properties should be avoided,2
+2024,COSC-499-W2024,capstone-project-team10-003,cosc448_2024_capstone-project-team10-003,severe,typescript:S7652,"Output bindings should not be named ""on"" or prefixed with ""on""",2
+2024,COSC-499-W2024,capstone-project-team10-003,cosc448_2024_capstone-project-team10-003,severe,typescript:S2004,Functions should not be nested too deeply,2
+2024,COSC-499-W2024,capstone-project-team10-003,cosc448_2024_capstone-project-team10-003,severe,typescript:S7647,Empty Angular lifecycle methods should be removed,2
+2024,COSC-499-W2024,capstone-project-team10-003,cosc448_2024_capstone-project-team10-003,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
+2024,COSC-499-W2024,capstone-project-team10-003,cosc448_2024_capstone-project-team10-003,severe,javascript:S2703,Variables should be declared explicitly,1
+2024,COSC-499-W2024,capstone-project-team10-003,cosc448_2024_capstone-project-team10-003,severe,secrets:S6703,Database passwords should not be disclosed,1
 2024,COSC-499-W2024,capstone-project-team_6_section_002,cosc448_2024_capstone-project-team_6_section_002,bug,typescript:S1082,Mouse events should have corresponding keyboard events,3
 2024,COSC-499-W2024,capstone-project-team_6_section_002,cosc448_2024_capstone-project-team_6_section_002,bug,python:S5863,Assertions should not be given twice the same argument,1
 2024,COSC-499-W2024,capstone-project-team_6_section_002,cosc448_2024_capstone-project-team_6_section_002,bug,typescript:S8985,"Side effects should not be performed inside ""waitFor"" callbacks",1
@@ -4166,6 +4463,13 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team_6_section_002,cosc448_2024_capstone-project-team_6_section_002,maintainability,python:S2737,"""except"" clauses should do more than raise the same issue",1
 2024,COSC-499-W2024,capstone-project-team_6_section_002,cosc448_2024_capstone-project-team_6_section_002,maintainability,typescript:S6847,Non-interactive elements shouldn't have event handlers,1
 2024,COSC-499-W2024,capstone-project-team_6_section_002,cosc448_2024_capstone-project-team_6_section_002,maintainability,typescript:S6851,Images should have a non-redundant alternate description,1
+2024,COSC-499-W2024,capstone-project-team_6_section_002,cosc448_2024_capstone-project-team_6_section_002,severe,python:S4502,CSRF protections should not be disabled,26
+2024,COSC-499-W2024,capstone-project-team_6_section_002,cosc448_2024_capstone-project-team_6_section_002,severe,python:S3776,Cognitive Complexity of functions should not be too high,8
+2024,COSC-499-W2024,capstone-project-team_6_section_002,cosc448_2024_capstone-project-team_6_section_002,severe,python:S1192,String literals should not be duplicated,5
+2024,COSC-499-W2024,capstone-project-team_6_section_002,cosc448_2024_capstone-project-team_6_section_002,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,2
+2024,COSC-499-W2024,capstone-project-team_6_section_002,cosc448_2024_capstone-project-team_6_section_002,severe,python:S6437,Credentials should not be hard-coded,2
+2024,COSC-499-W2024,capstone-project-team_6_section_002,cosc448_2024_capstone-project-team_6_section_002,severe,secrets:S6687,Django secret keys should not be disclosed,1
+2024,COSC-499-W2024,capstone-project-team_6_section_002,cosc448_2024_capstone-project-team_6_section_002,severe,python:S5754,"""SystemExit"" should be re-raised",1
 2024,COSC-499-W2024,capstone-project-team_7_003,cosc448_2024_capstone-project-team_7_003,bug,typescript:S1082,Mouse events should have corresponding keyboard events,4
 2024,COSC-499-W2024,capstone-project-team_7_003,cosc448_2024_capstone-project-team_7_003,bug,css:S8773,Keyframe selectors should not be duplicated,1
 2024,COSC-499-W2024,capstone-project-team_7_003,cosc448_2024_capstone-project-team_7_003,bug,typescript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",1
@@ -4281,6 +4585,10 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team_7_003,cosc448_2024_capstone-project-team_7_003,maintainability,typescript:S6644,Ternary operator should not be used instead of simpler alternatives,1
 2024,COSC-499-W2024,capstone-project-team_7_003,cosc448_2024_capstone-project-team_7_003,maintainability,typescript:S1940,Boolean checks should not be inverted,1
 2024,COSC-499-W2024,capstone-project-team_7_003,cosc448_2024_capstone-project-team_7_003,maintainability,typescript:S7754,"Use "".some()"" instead of "".filter().length"" checks or "".find()"" for existence testing",1
+2024,COSC-499-W2024,capstone-project-team_7_003,cosc448_2024_capstone-project-team_7_003,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,7
+2024,COSC-499-W2024,capstone-project-team_7_003,cosc448_2024_capstone-project-team_7_003,severe,docker:S6472,Dockerfile ARG and ENV instructions should not be used to handle secrets,6
+2024,COSC-499-W2024,capstone-project-team_7_003,cosc448_2024_capstone-project-team_7_003,severe,secrets:S6706,Cryptographic private keys should not be disclosed,2
+2024,COSC-499-W2024,capstone-project-team_7_003,cosc448_2024_capstone-project-team_7_003,severe,typescript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",1
 2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,cosc448_2024_capstone-project-team-13-youry-1-003,bug,Web:MouseEventWithoutKeyboardEquivalentCheck,Mouse events should have corresponding keyboard events,26
 2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,cosc448_2024_capstone-project-team-13-youry-1-003,bug,Web:InputWithoutLabelCheck,"""input"", ""select"" and ""textarea"" tags should be labeled",11
 2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,cosc448_2024_capstone-project-team-13-youry-1-003,bug,css:S4656,Properties should not be duplicated,1
@@ -4395,6 +4703,16 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,cosc448_2024_capstone-project-team-13-youry-1-003,maintainability,typescript:S6644,Ternary operator should not be used instead of simpler alternatives,1
 2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,cosc448_2024_capstone-project-team-13-youry-1-003,maintainability,typescript:S7762,"DOM nodes should be removed using ""remove()"" instead of ""removeChild()""",1
 2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,cosc448_2024_capstone-project-team-13-youry-1-003,maintainability,javascript:S7726,Default exports should be named,1
+2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,cosc448_2024_capstone-project-team-13-youry-1-003,severe,typescript:S7655,Angular classes should implement lifecycle interfaces for their lifecycle methods,4
+2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,cosc448_2024_capstone-project-team-13-youry-1-003,severe,typescript:S1186,Functions should not be empty,2
+2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,cosc448_2024_capstone-project-team-13-youry-1-003,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,2
+2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,cosc448_2024_capstone-project-team-13-youry-1-003,severe,secrets:S6703,Database passwords should not be disclosed,2
+2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,cosc448_2024_capstone-project-team-13-youry-1-003,severe,typescript:S3504,"Variables should be declared with ""let"" or ""const""",2
+2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,cosc448_2024_capstone-project-team-13-youry-1-003,severe,typescript:S2187,Test files should contain at least one test case,2
+2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,cosc448_2024_capstone-project-team-13-youry-1-003,severe,typescript:S2004,Functions should not be nested too deeply,2
+2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,cosc448_2024_capstone-project-team-13-youry-1-003,severe,typescript:S7647,Empty Angular lifecycle methods should be removed,2
+2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,cosc448_2024_capstone-project-team-13-youry-1-003,severe,typescript:S6418,Secrets should not be hard-coded,1
+2024,COSC-499-W2024,capstone-project-team-13-youry-1-003,cosc448_2024_capstone-project-team-13-youry-1-003,severe,javascript:S6418,Secrets should not be hard-coded,1
 2024,COSC-499-W2024,capstone-project-team-15-003-,cosc448_2024_capstone-project-team-15-003-,bug,Web:InputWithoutLabelCheck,"""input"", ""select"" and ""textarea"" tags should be labeled",15
 2024,COSC-499-W2024,capstone-project-team-15-003-,cosc448_2024_capstone-project-team-15-003-,bug,Web:MouseEventWithoutKeyboardEquivalentCheck,Mouse events should have corresponding keyboard events,10
 2024,COSC-499-W2024,capstone-project-team-15-003-,cosc448_2024_capstone-project-team-15-003-,bug,css:S4657,Shorthand properties that override related longhand properties should be avoided,2
@@ -4477,6 +4795,13 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-15-003-,cosc448_2024_capstone-project-team-15-003-,maintainability,typescript:S6660,If statements should not be the only statement in else blocks,1
 2024,COSC-499-W2024,capstone-project-team-15-003-,cosc448_2024_capstone-project-team-15-003-,maintainability,typescript:S6572,Enum member values should be either all initialized or none,1
 2024,COSC-499-W2024,capstone-project-team-15-003-,cosc448_2024_capstone-project-team-15-003-,maintainability,javascript:S7726,Default exports should be named,1
+2024,COSC-499-W2024,capstone-project-team-15-003-,cosc448_2024_capstone-project-team-15-003-,severe,typescript:S2699,Tests should include assertions,4
+2024,COSC-499-W2024,capstone-project-team-15-003-,cosc448_2024_capstone-project-team-15-003-,severe,typescript:S7655,Angular classes should implement lifecycle interfaces for their lifecycle methods,3
+2024,COSC-499-W2024,capstone-project-team-15-003-,cosc448_2024_capstone-project-team-15-003-,severe,typescript:S7647,Empty Angular lifecycle methods should be removed,3
+2024,COSC-499-W2024,capstone-project-team-15-003-,cosc448_2024_capstone-project-team-15-003-,severe,typescript:S1186,Functions should not be empty,2
+2024,COSC-499-W2024,capstone-project-team-15-003-,cosc448_2024_capstone-project-team-15-003-,severe,secrets:S6703,Database passwords should not be disclosed,2
+2024,COSC-499-W2024,capstone-project-team-15-003-,cosc448_2024_capstone-project-team-15-003-,severe,css:S4657,Shorthand properties that override related longhand properties should be avoided,2
+2024,COSC-499-W2024,capstone-project-team-15-003-,cosc448_2024_capstone-project-team-15-003-,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,1
 2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,cosc448_2024_capstone-project-best-looking-project-team-9-002,bug,javascript:S1534,Member names should not be duplicated within a class or object literal,4
 2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,cosc448_2024_capstone-project-best-looking-project-team-9-002,bug,python:S930,The number and name of arguments passed to a function should match its parameters,2
 2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,cosc448_2024_capstone-project-best-looking-project-team-9-002,bug,javascript:S3923,All branches in a conditional structure should not have exactly the same implementation,2
@@ -4568,6 +4893,12 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,cosc448_2024_capstone-project-best-looking-project-team-9-002,maintainability,javascript:S2486,Exceptions should not be ignored,1
 2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,cosc448_2024_capstone-project-best-looking-project-team-9-002,maintainability,ipython:S6973,Important hyperparameters should be specified for machine learning libraries' estimators and optimizers,1
 2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,cosc448_2024_capstone-project-best-looking-project-team-9-002,maintainability,docker:S6476,Instructions should be upper case,1
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,cosc448_2024_capstone-project-best-looking-project-team-9-002,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,3
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,cosc448_2024_capstone-project-best-looking-project-team-9-002,severe,javascript:S2699,Tests should include assertions,3
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,cosc448_2024_capstone-project-best-looking-project-team-9-002,severe,ipython:S1192,String literals should not be duplicated,3
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,cosc448_2024_capstone-project-best-looking-project-team-9-002,severe,python:S930,The number and name of arguments passed to a function should match its parameters,2
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,cosc448_2024_capstone-project-best-looking-project-team-9-002,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,2
+2024,COSC-499-W2024,capstone-project-best-looking-project-team-9-002,cosc448_2024_capstone-project-best-looking-project-team-9-002,severe,secrets:S6689,GitHub tokens should not be disclosed,1
 2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,cosc448_2024_capstone-project-fellas2-002-team-1,bug,typescript:S3923,All branches in a conditional structure should not have exactly the same implementation,1
 2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,cosc448_2024_capstone-project-fellas2-002-team-1,bug,typescript:S1082,Mouse events should have corresponding keyboard events,1
 2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,cosc448_2024_capstone-project-fellas2-002-team-1,bug,css:S8778,"""@import"" rules should precede all other statements",1
@@ -4689,6 +5020,10 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,cosc448_2024_capstone-project-fellas2-002-team-1,maintainability,typescript:S6861,Mutable variables should not be exported,1
 2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,cosc448_2024_capstone-project-fellas2-002-team-1,maintainability,typescript:S6644,Ternary operator should not be used instead of simpler alternatives,1
 2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,cosc448_2024_capstone-project-fellas2-002-team-1,maintainability,typescript:S6848,Non-interactive DOM elements should not have an interactive handler,1
+2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,cosc448_2024_capstone-project-fellas2-002-team-1,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,12
+2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,cosc448_2024_capstone-project-fellas2-002-team-1,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,2
+2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,cosc448_2024_capstone-project-fellas2-002-team-1,severe,typescript:S5542,Encryption algorithms should be used with secure mode and padding scheme,1
+2024,COSC-499-W2024,capstone-project-fellas2-002-team-1,cosc448_2024_capstone-project-fellas2-002-team-1,severe,typescript:S6861,Mutable variables should not be exported,1
 2024,COSC-499-W2024,capstone-project-group-11-002,cosc448_2024_capstone-project-group-11-002,bug,javascript:S1082,Mouse events should have corresponding keyboard events,31
 2024,COSC-499-W2024,capstone-project-group-11-002,cosc448_2024_capstone-project-group-11-002,bug,python:S5807,"Only defined names should be listed in ""__all__""",2
 2024,COSC-499-W2024,capstone-project-group-11-002,cosc448_2024_capstone-project-group-11-002,bug,python:S1226,Function parameters initial values should not be ignored,1
@@ -4796,6 +5131,15 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-group-11-002,cosc448_2024_capstone-project-group-11-002,maintainability,docker:S6596,Specific version tag for image should be used,1
 2024,COSC-499-W2024,capstone-project-group-11-002,cosc448_2024_capstone-project-group-11-002,maintainability,javascript:S6772,Spacing between inline elements should be explicit,1
 2024,COSC-499-W2024,capstone-project-group-11-002,cosc448_2024_capstone-project-group-11-002,maintainability,python:S3415,Assertion argument order should be consistent within a file,1
+2024,COSC-499-W2024,capstone-project-group-11-002,cosc448_2024_capstone-project-group-11-002,severe,python:S6903,"Using timezone-aware ""datetime"" objects should be preferred over using ""datetime.datetime.utcnow"" and ""datetime.datetime.utcfromtimestamp""",19
+2024,COSC-499-W2024,capstone-project-group-11-002,cosc448_2024_capstone-project-group-11-002,severe,python:S1192,String literals should not be duplicated,10
+2024,COSC-499-W2024,capstone-project-group-11-002,cosc448_2024_capstone-project-group-11-002,severe,python:S8396,Optional Pydantic fields should have explicit default values,8
+2024,COSC-499-W2024,capstone-project-group-11-002,cosc448_2024_capstone-project-group-11-002,severe,python:S3776,Cognitive Complexity of functions should not be too high,4
+2024,COSC-499-W2024,capstone-project-group-11-002,cosc448_2024_capstone-project-group-11-002,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,2
+2024,COSC-499-W2024,capstone-project-group-11-002,cosc448_2024_capstone-project-group-11-002,severe,python:S5807,"Only defined names should be listed in ""__all__""",2
+2024,COSC-499-W2024,capstone-project-group-11-002,cosc448_2024_capstone-project-group-11-002,severe,python:S5754,"""SystemExit"" should be re-raised",2
+2024,COSC-499-W2024,capstone-project-group-11-002,cosc448_2024_capstone-project-group-11-002,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,2
+2024,COSC-499-W2024,capstone-project-group-11-002,cosc448_2024_capstone-project-group-11-002,severe,secrets:S6698,PostgreSQL database passwords should not be disclosed,1
 2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,cosc448_2024_capstone-project-shingetsu-team-8-003,bug,Web:InputWithoutLabelCheck,"""input"", ""select"" and ""textarea"" tags should be labeled",9
 2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,cosc448_2024_capstone-project-shingetsu-team-8-003,bug,Web:S7930,"HTML elements should have unique ""id"" attribute values",3
 2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,cosc448_2024_capstone-project-shingetsu-team-8-003,bug,Web:S5254,"""<html>"" or ""<body>"" element should have a language attribute",2
@@ -4892,6 +5236,14 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,cosc448_2024_capstone-project-shingetsu-team-8-003,maintainability,javascript:S1135,"Track uses of ""TODO"" tags",1
 2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,cosc448_2024_capstone-project-shingetsu-team-8-003,maintainability,javascript:S7757,Class properties should be declared as fields rather than assigned in constructors,1
 2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,cosc448_2024_capstone-project-shingetsu-team-8-003,maintainability,javascript:S3776,Cognitive Complexity of functions should not be too high,1
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,cosc448_2024_capstone-project-shingetsu-team-8-003,severe,python:S3776,Cognitive Complexity of functions should not be too high,6
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,cosc448_2024_capstone-project-shingetsu-team-8-003,severe,python:S1192,String literals should not be duplicated,5
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,cosc448_2024_capstone-project-shingetsu-team-8-003,severe,python:S6985,"Models should not be loaded with ""torch.load"" without restricting deserialization",4
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,cosc448_2024_capstone-project-shingetsu-team-8-003,severe,Web:S7930,"HTML elements should have unique ""id"" attribute values",3
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,cosc448_2024_capstone-project-shingetsu-team-8-003,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,2
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,cosc448_2024_capstone-project-shingetsu-team-8-003,severe,python:S4502,CSRF protections should not be disabled,2
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,cosc448_2024_capstone-project-shingetsu-team-8-003,severe,secrets:S6706,Cryptographic private keys should not be disclosed,1
+2024,COSC-499-W2024,capstone-project-shingetsu-team-8-003,cosc448_2024_capstone-project-shingetsu-team-8-003,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,1
 2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,cosc448_2024_capstone-project-team-9-Order-Of-Aesthetics,bug,javascript:S1082,Mouse events should have corresponding keyboard events,8
 2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,cosc448_2024_capstone-project-team-9-Order-Of-Aesthetics,bug,Web:S5254,"""<html>"" or ""<body>"" element should have a language attribute",1
 2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,cosc448_2024_capstone-project-team-9-Order-Of-Aesthetics,bug,css:S4656,Properties should not be duplicated,1
@@ -4968,6 +5320,13 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,cosc448_2024_capstone-project-team-9-Order-Of-Aesthetics,maintainability,css:S4666,Selectors should not be duplicated,1
 2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,cosc448_2024_capstone-project-team-9-Order-Of-Aesthetics,maintainability,Web:MetaRefreshCheck,Meta tags should not be used to refresh or redirect,1
 2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,cosc448_2024_capstone-project-team-9-Order-Of-Aesthetics,maintainability,javascript:S7762,"DOM nodes should be removed using ""remove()"" instead of ""removeChild()""",1
+2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,cosc448_2024_capstone-project-team-9-Order-Of-Aesthetics,severe,python:S4502,CSRF protections should not be disabled,8
+2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,cosc448_2024_capstone-project-team-9-Order-Of-Aesthetics,severe,python:S1192,String literals should not be duplicated,4
+2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,cosc448_2024_capstone-project-team-9-Order-Of-Aesthetics,severe,python:S3776,Cognitive Complexity of functions should not be too high,3
+2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,cosc448_2024_capstone-project-team-9-Order-Of-Aesthetics,severe,python:S2208,Wildcard imports should not be used,3
+2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,cosc448_2024_capstone-project-team-9-Order-Of-Aesthetics,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,2
+2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,cosc448_2024_capstone-project-team-9-Order-Of-Aesthetics,severe,python:S8392,Web servers should not bind to all network interfaces,1
+2024,COSC-499-W2024,capstone-project-team-9-Order-Of-Aesthetics,cosc448_2024_capstone-project-team-9-Order-Of-Aesthetics,severe,javascript:S6859,Imports should not use absolute paths,1
 2024,COSC-499-W2024,Capstone-Team16-003,cosc448_2024_Capstone-Team16-003,bug,javascript:S1082,Mouse events should have corresponding keyboard events,8
 2024,COSC-499-W2024,Capstone-Team16-003,cosc448_2024_Capstone-Team16-003,bug,javascript:S3923,All branches in a conditional structure should not have exactly the same implementation,2
 2024,COSC-499-W2024,Capstone-Team16-003,cosc448_2024_Capstone-Team16-003,bug,css:S4670,Selectors should be known,1
@@ -5055,6 +5414,9 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2024,COSC-499-W2024,Capstone-Team16-003,cosc448_2024_Capstone-Team16-003,maintainability,docker:S7020,Too long RUN instruction should be split into multiple lines,1
 2024,COSC-499-W2024,Capstone-Team16-003,cosc448_2024_Capstone-Team16-003,maintainability,javascript:S6594,"""RegExp.exec()"" should be preferred over ""String.match()""",1
 2024,COSC-499-W2024,Capstone-Team16-003,cosc448_2024_Capstone-Team16-003,maintainability,javascript:S7767,Bitwise operators should not be used to truncate numbers,1
+2024,COSC-499-W2024,Capstone-Team16-003,cosc448_2024_Capstone-Team16-003,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,3
+2024,COSC-499-W2024,Capstone-Team16-003,cosc448_2024_Capstone-Team16-003,severe,javascript:S4123,"""await"" should only be used with promises",1
+2024,COSC-499-W2024,Capstone-Team16-003,cosc448_2024_Capstone-Team16-003,severe,css:S4670,Selectors should be known,1
 2025,COSC-499-W2025,capstone-project-team-1,cosc448_2025_capstone-project-team-1,bug,python:S7497,Cancellation exceptions should be re-raised after cleanup,2
 2025,COSC-499-W2025,capstone-project-team-1,cosc448_2025_capstone-project-team-1,bug,python:S7493,Async functions should not contain synchronous file operations,1
 2025,COSC-499-W2025,capstone-project-team-1,cosc448_2025_capstone-project-team-1,vulnerability,typescript:S2245,Pseudorandom number generators (PRNGs) should not be used in security contexts,3
@@ -5158,6 +5520,11 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-1,cosc448_2025_capstone-project-team-1,maintainability,typescript:S6481,React Context Provider values should have stable identities,1
 2025,COSC-499-W2025,capstone-project-team-1,cosc448_2025_capstone-project-team-1,maintainability,python:S9084,pytest should be imported as a module,1
 2025,COSC-499-W2025,capstone-project-team-1,cosc448_2025_capstone-project-team-1,maintainability,python:S5958,Tests should check which exception is thrown,1
+2025,COSC-499-W2025,capstone-project-team-1,cosc448_2025_capstone-project-team-1,severe,python:S3776,Cognitive Complexity of functions should not be too high,36
+2025,COSC-499-W2025,capstone-project-team-1,cosc448_2025_capstone-project-team-1,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,19
+2025,COSC-499-W2025,capstone-project-team-1,cosc448_2025_capstone-project-team-1,severe,python:S1192,String literals should not be duplicated,18
+2025,COSC-499-W2025,capstone-project-team-1,cosc448_2025_capstone-project-team-1,severe,python:S8396,Optional Pydantic fields should have explicit default values,5
+2025,COSC-499-W2025,capstone-project-team-1,cosc448_2025_capstone-project-team-1,severe,python:S4790,Weak hashing algorithms should not be used,1
 2025,COSC-499-W2025,capstone-project-team-2,cosc448_2025_capstone-project-team-2,bug,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,4
 2025,COSC-499-W2025,capstone-project-team-2,cosc448_2025_capstone-project-team-2,bug,javascript:S1082,Mouse events should have corresponding keyboard events,3
 2025,COSC-499-W2025,capstone-project-team-2,cosc448_2025_capstone-project-team-2,bug,javascript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",3
@@ -5335,6 +5702,16 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-2,cosc448_2025_capstone-project-team-2,maintainability,python:S8714,"Dedicated exception assertions should be used instead of ""try-except"" with ""fail()""",1
 2025,COSC-499-W2025,capstone-project-team-2,cosc448_2025_capstone-project-team-2,maintainability,python:S2208,Wildcard imports should not be used,1
 2025,COSC-499-W2025,capstone-project-team-2,cosc448_2025_capstone-project-team-2,maintainability,python:S1854,Unused assignments should be removed,1
+2025,COSC-499-W2025,capstone-project-team-2,cosc448_2025_capstone-project-team-2,severe,python:S3776,Cognitive Complexity of functions should not be too high,50
+2025,COSC-499-W2025,capstone-project-team-2,cosc448_2025_capstone-project-team-2,severe,python:S1192,String literals should not be duplicated,13
+2025,COSC-499-W2025,capstone-project-team-2,cosc448_2025_capstone-project-team-2,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,10
+2025,COSC-499-W2025,capstone-project-team-2,cosc448_2025_capstone-project-team-2,severe,java:S1598,Package declaration should match source file directory,4
+2025,COSC-499-W2025,capstone-project-team-2,cosc448_2025_capstone-project-team-2,severe,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,4
+2025,COSC-499-W2025,capstone-project-team-2,cosc448_2025_capstone-project-team-2,severe,javascript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",3
+2025,COSC-499-W2025,capstone-project-team-2,cosc448_2025_capstone-project-team-2,severe,javascript:S4123,"""await"" should only be used with promises",1
+2025,COSC-499-W2025,capstone-project-team-2,cosc448_2025_capstone-project-team-2,severe,javascript:S2004,Functions should not be nested too deeply,1
+2025,COSC-499-W2025,capstone-project-team-2,cosc448_2025_capstone-project-team-2,severe,java:S1192,String literals should not be duplicated,1
+2025,COSC-499-W2025,capstone-project-team-2,cosc448_2025_capstone-project-team-2,severe,python:S2208,Wildcard imports should not be used,1
 2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,bug,javascript:S6324,Regular expressions should not contain control characters,54
 2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,bug,javascript:S1534,Member names should not be duplicated within a class or object literal,18
 2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,bug,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,18
@@ -5610,6 +5987,28 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,maintainability,javascript:S7734,Default imports and exports should use the dedicated syntax,1
 2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,maintainability,javascript:S4624,Template literals should not be nested,1
 2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,maintainability,javascript:S1874,Deprecated APIs should not be used,1
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,python:S3776,Cognitive Complexity of functions should not be too high,90
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,python:S1192,String literals should not be duplicated,25
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,22
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,18
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,javascript:S2703,Variables should be declared explicitly,16
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,javascript:S5852,Regular expressions should not cause catastrophic backtracking,6
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,python:S5754,"""SystemExit"" should be re-raised",5
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,javascript:S3504,"Variables should be declared with ""let"" or ""const""",5
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,5
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,javascript:S128,"Switch cases should end with an unconditional ""break"" statement",4
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,javascript:S930,Function calls should not pass extra arguments,3
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,javascript:S1523,Dynamic code execution should not use user-controlled data,2
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,python:S8392,Web servers should not bind to all network interfaces,2
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,javascript:S7059,Constructors should not contain asynchronous operations,1
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,typescript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",1
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,javascript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",1
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,python:S930,The number and name of arguments passed to a function should match its parameters,1
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,python:S4830,Server certificates should be verified during SSL/TLS connections,1
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,python:S5527,Server hostnames should be verified during SSL/TLS connections,1
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,python:S4423,Weak SSL/TLS protocols should not be used,1
+2025,COSC-499-W2025,capstone-project-team-3,cosc448_2025_capstone-project-team-3,severe,javascript:S6861,Mutable variables should not be exported,1
 2025,COSC-499-W2025,capstone-project-team-4,cosc448_2025_capstone-project-team-4,bug,javascript:S1082,Mouse events should have corresponding keyboard events,4
 2025,COSC-499-W2025,capstone-project-team-4,cosc448_2025_capstone-project-team-4,bug,javascript:S2189,Loops should not be infinite,2
 2025,COSC-499-W2025,capstone-project-team-4,cosc448_2025_capstone-project-team-4,bug,javascript:S6959,"""Array.reduce()"" calls should include an initial value",1
@@ -5742,6 +6141,17 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-4,cosc448_2025_capstone-project-team-4,maintainability,javascript:S7762,"DOM nodes should be removed using ""remove()"" instead of ""removeChild()""",1
 2025,COSC-499-W2025,capstone-project-team-4,cosc448_2025_capstone-project-team-4,maintainability,javascript:S6594,"""RegExp.exec()"" should be preferred over ""String.match()""",1
 2025,COSC-499-W2025,capstone-project-team-4,cosc448_2025_capstone-project-team-4,maintainability,python:S107,"Functions, methods and lambdas should not have too many parameters",1
+2025,COSC-499-W2025,capstone-project-team-4,cosc448_2025_capstone-project-team-4,severe,python:S3776,Cognitive Complexity of functions should not be too high,64
+2025,COSC-499-W2025,capstone-project-team-4,cosc448_2025_capstone-project-team-4,severe,python:S1192,String literals should not be duplicated,34
+2025,COSC-499-W2025,capstone-project-team-4,cosc448_2025_capstone-project-team-4,severe,python:S6903,"Using timezone-aware ""datetime"" objects should be preferred over using ""datetime.datetime.utcnow"" and ""datetime.datetime.utcfromtimestamp""",16
+2025,COSC-499-W2025,capstone-project-team-4,cosc448_2025_capstone-project-team-4,severe,javascript:S1186,Functions should not be empty,3
+2025,COSC-499-W2025,capstone-project-team-4,cosc448_2025_capstone-project-team-4,severe,javascript:S2699,Tests should include assertions,3
+2025,COSC-499-W2025,capstone-project-team-4,cosc448_2025_capstone-project-team-4,severe,secrets:S6698,PostgreSQL database passwords should not be disclosed,3
+2025,COSC-499-W2025,capstone-project-team-4,cosc448_2025_capstone-project-team-4,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,2
+2025,COSC-499-W2025,capstone-project-team-4,cosc448_2025_capstone-project-team-4,severe,javascript:S2189,Loops should not be infinite,2
+2025,COSC-499-W2025,capstone-project-team-4,cosc448_2025_capstone-project-team-4,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,2
+2025,COSC-499-W2025,capstone-project-team-4,cosc448_2025_capstone-project-team-4,severe,python:S8512,Class fields should not be defined multiple times,1
+2025,COSC-499-W2025,capstone-project-team-4,cosc448_2025_capstone-project-team-4,severe,python:S8392,Web servers should not bind to all network interfaces,1
 2025,COSC-499-W2025,capstone-project-team-5,cosc448_2025_capstone-project-team-5,bug,javascript:S1082,Mouse events should have corresponding keyboard events,6
 2025,COSC-499-W2025,capstone-project-team-5,cosc448_2025_capstone-project-team-5,bug,python:S930,The number and name of arguments passed to a function should match its parameters,5
 2025,COSC-499-W2025,capstone-project-team-5,cosc448_2025_capstone-project-team-5,bug,javascript:S2189,Loops should not be infinite,2
@@ -5857,6 +6267,15 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-5,cosc448_2025_capstone-project-team-5,maintainability,javascript:S7770,Wrapper functions around built-in type conversion functions should be avoided,1
 2025,COSC-499-W2025,capstone-project-team-5,cosc448_2025_capstone-project-team-5,maintainability,javascript:S6481,React Context Provider values should have stable identities,1
 2025,COSC-499-W2025,capstone-project-team-5,cosc448_2025_capstone-project-team-5,maintainability,javascript:S6819,Prefer tag over ARIA role,1
+2025,COSC-499-W2025,capstone-project-team-5,cosc448_2025_capstone-project-team-5,severe,python:S3776,Cognitive Complexity of functions should not be too high,64
+2025,COSC-499-W2025,capstone-project-team-5,cosc448_2025_capstone-project-team-5,severe,python:S1192,String literals should not be duplicated,50
+2025,COSC-499-W2025,capstone-project-team-5,cosc448_2025_capstone-project-team-5,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,7
+2025,COSC-499-W2025,capstone-project-team-5,cosc448_2025_capstone-project-team-5,severe,python:S930,The number and name of arguments passed to a function should match its parameters,5
+2025,COSC-499-W2025,capstone-project-team-5,cosc448_2025_capstone-project-team-5,severe,javascript:S2189,Loops should not be infinite,2
+2025,COSC-499-W2025,capstone-project-team-5,cosc448_2025_capstone-project-team-5,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
+2025,COSC-499-W2025,capstone-project-team-5,cosc448_2025_capstone-project-team-5,severe,javascript:S2004,Functions should not be nested too deeply,1
+2025,COSC-499-W2025,capstone-project-team-5,cosc448_2025_capstone-project-team-5,severe,javascript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",1
+2025,COSC-499-W2025,capstone-project-team-5,cosc448_2025_capstone-project-team-5,severe,python:S8392,Web servers should not bind to all network interfaces,1
 2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,bug,javascript:S8985,"Side effects should not be performed inside ""waitFor"" callbacks",22
 2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,bug,javascript:S1082,Mouse events should have corresponding keyboard events,15
 2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,bug,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,7
@@ -6046,6 +6465,18 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,maintainability,javascript:S7741,"""typeof"" should not be used to check for ""undefined""",1
 2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,maintainability,python:S3415,Assertion argument order should be consistent within a file,1
 2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,maintainability,python:S5958,Tests should check which exception is thrown,1
+2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,severe,python:S3776,Cognitive Complexity of functions should not be too high,94
+2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,severe,python:S1192,String literals should not be duplicated,38
+2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,19
+2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,severe,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,7
+2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,severe,javascript:S2189,Loops should not be infinite,5
+2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,severe,python:S5754,"""SystemExit"" should be re-raised",3
+2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
+2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,severe,javascript:S2004,Functions should not be nested too deeply,1
+2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,severe,javascript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",1
+2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,severe,python:S5727,Comparison to None should not be constant,1
+2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,severe,python:S8392,Web servers should not bind to all network interfaces,1
+2025,COSC-499-W2025,capstone-project-team-6,cosc448_2025_capstone-project-team-6,severe,javascript:S3516,Function returns should not be invariant,1
 2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,bug,typescript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",4
 2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,bug,typescript:S6443,React state setter function should not be called with its matching state variable,2
 2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,bug,python:S1244,Floating point numbers should not be tested for equality,1
@@ -6297,6 +6728,24 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,maintainability,java:S3012,Arrays and lists should not be copied using loops,1
 2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,maintainability,java:S100,Method names should comply with a naming convention,1
 2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,maintainability,python:S1871,Two branches in a conditional structure should not have exactly the same implementation,1
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,python:S3776,Cognitive Complexity of functions should not be too high,144
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,python:S1192,String literals should not be duplicated,60
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,42
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,python:S6903,"Using timezone-aware ""datetime"" objects should be preferred over using ""datetime.datetime.utcnow"" and ""datetime.datetime.utcfromtimestamp""",13
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,typescript:S6861,Mutable variables should not be exported,12
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,7
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,typescript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",4
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,java:S3776,Cognitive Complexity of methods should not be too high,4
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,javascript:S128,"Switch cases should end with an unconditional ""break"" statement",3
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,javascript:S3504,"Variables should be declared with ""let"" or ""const""",3
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,python:S4790,Weak hashing algorithms should not be used,2
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,javascript:S1523,Dynamic code execution should not use user-controlled data,1
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,python:S8414,CORSMiddleware should be added last in the middleware chain,1
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,java:S2696,"Instance methods should not write to ""static"" fields",1
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,python:S3516,Functions returns should not be invariant,1
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,python:S8392,Web servers should not bind to all network interfaces,1
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,1
+2025,COSC-499-W2025,capstone-project-team-7,cosc448_2025_capstone-project-team-7,severe,python:S6985,"Models should not be loaded with ""torch.load"" without restricting deserialization",1
 2025,COSC-499-W2025,capstone-project-team-8,cosc448_2025_capstone-project-team-8,bug,javascript:S1082,Mouse events should have corresponding keyboard events,17
 2025,COSC-499-W2025,capstone-project-team-8,cosc448_2025_capstone-project-team-8,bug,javascript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",2
 2025,COSC-499-W2025,capstone-project-team-8,cosc448_2025_capstone-project-team-8,bug,javascript:S2189,Loops should not be infinite,2
@@ -6444,6 +6893,16 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-8,cosc448_2025_capstone-project-team-8,maintainability,python:S3457,String formatting should be used correctly,1
 2025,COSC-499-W2025,capstone-project-team-8,cosc448_2025_capstone-project-team-8,maintainability,javascript:S6594,"""RegExp.exec()"" should be preferred over ""String.match()""",1
 2025,COSC-499-W2025,capstone-project-team-8,cosc448_2025_capstone-project-team-8,maintainability,python:S1854,Unused assignments should be removed,1
+2025,COSC-499-W2025,capstone-project-team-8,cosc448_2025_capstone-project-team-8,severe,python:S1192,String literals should not be duplicated,54
+2025,COSC-499-W2025,capstone-project-team-8,cosc448_2025_capstone-project-team-8,severe,python:S3776,Cognitive Complexity of functions should not be too high,52
+2025,COSC-499-W2025,capstone-project-team-8,cosc448_2025_capstone-project-team-8,severe,python:S5754,"""SystemExit"" should be re-raised",5
+2025,COSC-499-W2025,capstone-project-team-8,cosc448_2025_capstone-project-team-8,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,4
+2025,COSC-499-W2025,capstone-project-team-8,cosc448_2025_capstone-project-team-8,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,4
+2025,COSC-499-W2025,capstone-project-team-8,cosc448_2025_capstone-project-team-8,severe,javascript:S2004,Functions should not be nested too deeply,3
+2025,COSC-499-W2025,capstone-project-team-8,cosc448_2025_capstone-project-team-8,severe,javascript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",2
+2025,COSC-499-W2025,capstone-project-team-8,cosc448_2025_capstone-project-team-8,severe,javascript:S2189,Loops should not be infinite,2
+2025,COSC-499-W2025,capstone-project-team-8,cosc448_2025_capstone-project-team-8,severe,secrets:S6687,Django secret keys should not be disclosed,1
+2025,COSC-499-W2025,capstone-project-team-8,cosc448_2025_capstone-project-team-8,severe,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,1
 2025,COSC-499-W2025,capstone-project-team-9,cosc448_2025_capstone-project-team-9,bug,Web:InputWithoutLabelCheck,"""input"", ""select"" and ""textarea"" tags should be labeled",9
 2025,COSC-499-W2025,capstone-project-team-9,cosc448_2025_capstone-project-team-9,bug,javascript:S2189,Loops should not be infinite,4
 2025,COSC-499-W2025,capstone-project-team-9,cosc448_2025_capstone-project-team-9,bug,Web:MouseEventWithoutKeyboardEquivalentCheck,Mouse events should have corresponding keyboard events,3
@@ -6588,6 +7047,16 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-9,cosc448_2025_capstone-project-team-9,maintainability,python:S9081,Mocks should use return_value instead of patching with a lambda that only returns a value,1
 2025,COSC-499-W2025,capstone-project-team-9,cosc448_2025_capstone-project-team-9,maintainability,python:S1186,Functions and methods should not be empty,1
 2025,COSC-499-W2025,capstone-project-team-9,cosc448_2025_capstone-project-team-9,maintainability,python:S1854,Unused assignments should be removed,1
+2025,COSC-499-W2025,capstone-project-team-9,cosc448_2025_capstone-project-team-9,severe,python:S3776,Cognitive Complexity of functions should not be too high,72
+2025,COSC-499-W2025,capstone-project-team-9,cosc448_2025_capstone-project-team-9,severe,python:S1192,String literals should not be duplicated,34
+2025,COSC-499-W2025,capstone-project-team-9,cosc448_2025_capstone-project-team-9,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,9
+2025,COSC-499-W2025,capstone-project-team-9,cosc448_2025_capstone-project-team-9,severe,javascript:S2189,Loops should not be infinite,4
+2025,COSC-499-W2025,capstone-project-team-9,cosc448_2025_capstone-project-team-9,severe,python:S5754,"""SystemExit"" should be re-raised",2
+2025,COSC-499-W2025,capstone-project-team-9,cosc448_2025_capstone-project-team-9,severe,python:S8414,CORSMiddleware should be added last in the middleware chain,1
+2025,COSC-499-W2025,capstone-project-team-9,cosc448_2025_capstone-project-team-9,severe,python:S3516,Functions returns should not be invariant,1
+2025,COSC-499-W2025,capstone-project-team-9,cosc448_2025_capstone-project-team-9,severe,python:S5720,"""self"" should be the first argument to instance methods",1
+2025,COSC-499-W2025,capstone-project-team-9,cosc448_2025_capstone-project-team-9,severe,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,1
+2025,COSC-499-W2025,capstone-project-team-9,cosc448_2025_capstone-project-team-9,severe,python:S1186,Functions and methods should not be empty,1
 2025,COSC-499-W2025,capstone-project-team-10,cosc448_2025_capstone-project-team-10,bug,Web:S5254,"""<html>"" or ""<body>"" element should have a language attribute",1
 2025,COSC-499-W2025,capstone-project-team-10,cosc448_2025_capstone-project-team-10,bug,python:S905,Non-empty statements should change control flow or have at least one side-effect,1
 2025,COSC-499-W2025,capstone-project-team-10,cosc448_2025_capstone-project-team-10,bug,python:S1763,All code should be reachable,1
@@ -6678,6 +7147,13 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-10,cosc448_2025_capstone-project-team-10,maintainability,python:S101,Class names should comply with a naming convention,1
 2025,COSC-499-W2025,capstone-project-team-10,cosc448_2025_capstone-project-team-10,maintainability,java:S1172,Unused method parameters should be removed,1
 2025,COSC-499-W2025,capstone-project-team-10,cosc448_2025_capstone-project-team-10,maintainability,python:S107,"Functions, methods and lambdas should not have too many parameters",1
+2025,COSC-499-W2025,capstone-project-team-10,cosc448_2025_capstone-project-team-10,severe,python:S1192,String literals should not be duplicated,27
+2025,COSC-499-W2025,capstone-project-team-10,cosc448_2025_capstone-project-team-10,severe,python:S3776,Cognitive Complexity of functions should not be too high,26
+2025,COSC-499-W2025,capstone-project-team-10,cosc448_2025_capstone-project-team-10,severe,python:S1186,Functions and methods should not be empty,2
+2025,COSC-499-W2025,capstone-project-team-10,cosc448_2025_capstone-project-team-10,severe,python:S5717,Function parameters' default values should not be modified or assigned,2
+2025,COSC-499-W2025,capstone-project-team-10,cosc448_2025_capstone-project-team-10,severe,python:S5797,Constants should not be used as conditions,1
+2025,COSC-499-W2025,capstone-project-team-10,cosc448_2025_capstone-project-team-10,severe,python:S5720,"""self"" should be the first argument to instance methods",1
+2025,COSC-499-W2025,capstone-project-team-10,cosc448_2025_capstone-project-team-10,severe,python:S5754,"""SystemExit"" should be re-raised",1
 2025,COSC-499-W2025,capstone-project-team-11,cosc448_2025_capstone-project-team-11,bug,javascript:S1082,Mouse events should have corresponding keyboard events,6
 2025,COSC-499-W2025,capstone-project-team-11,cosc448_2025_capstone-project-team-11,bug,Web:S5254,"""<html>"" or ""<body>"" element should have a language attribute",1
 2025,COSC-499-W2025,capstone-project-team-11,cosc448_2025_capstone-project-team-11,bug,python:S3923,All branches in a conditional structure should not have exactly the same implementation,1
@@ -6785,6 +7261,13 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-11,cosc448_2025_capstone-project-team-11,maintainability,javascript:S7755,"Complex index access patterns should be replaced with "".at()"" method",1
 2025,COSC-499-W2025,capstone-project-team-11,cosc448_2025_capstone-project-team-11,maintainability,javascript:S6754,"The return value of ""useState"" should be destructured and named symmetrically",1
 2025,COSC-499-W2025,capstone-project-team-11,cosc448_2025_capstone-project-team-11,maintainability,javascript:S6594,"""RegExp.exec()"" should be preferred over ""String.match()""",1
+2025,COSC-499-W2025,capstone-project-team-11,cosc448_2025_capstone-project-team-11,severe,python:S3776,Cognitive Complexity of functions should not be too high,60
+2025,COSC-499-W2025,capstone-project-team-11,cosc448_2025_capstone-project-team-11,severe,python:S1192,String literals should not be duplicated,48
+2025,COSC-499-W2025,capstone-project-team-11,cosc448_2025_capstone-project-team-11,severe,python:S5655,Arguments given to functions should be of an expected type,11
+2025,COSC-499-W2025,capstone-project-team-11,cosc448_2025_capstone-project-team-11,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,8
+2025,COSC-499-W2025,capstone-project-team-11,cosc448_2025_capstone-project-team-11,severe,python:S6903,"Using timezone-aware ""datetime"" objects should be preferred over using ""datetime.datetime.utcnow"" and ""datetime.datetime.utcfromtimestamp""",3
+2025,COSC-499-W2025,capstone-project-team-11,cosc448_2025_capstone-project-team-11,severe,javascript:S2699,Tests should include assertions,1
+2025,COSC-499-W2025,capstone-project-team-11,cosc448_2025_capstone-project-team-11,severe,javascript:S930,Function calls should not pass extra arguments,1
 2025,COSC-499-W2025,capstone-project-team-12,cosc448_2025_capstone-project-team-12,bug,typescript:S1082,Mouse events should have corresponding keyboard events,7
 2025,COSC-499-W2025,capstone-project-team-12,cosc448_2025_capstone-project-team-12,bug,python:S7493,Async functions should not contain synchronous file operations,6
 2025,COSC-499-W2025,capstone-project-team-12,cosc448_2025_capstone-project-team-12,bug,python:S5796,New objects should not be created only to check their identity,2
@@ -6923,6 +7406,14 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-12,cosc448_2025_capstone-project-team-12,maintainability,typescript:S2004,Functions should not be nested too deeply,1
 2025,COSC-499-W2025,capstone-project-team-12,cosc448_2025_capstone-project-team-12,maintainability,typescript:S6481,React Context Provider values should have stable identities,1
 2025,COSC-499-W2025,capstone-project-team-12,cosc448_2025_capstone-project-team-12,maintainability,python:S1186,Functions and methods should not be empty,1
+2025,COSC-499-W2025,capstone-project-team-12,cosc448_2025_capstone-project-team-12,severe,python:S3776,Cognitive Complexity of functions should not be too high,28
+2025,COSC-499-W2025,capstone-project-team-12,cosc448_2025_capstone-project-team-12,severe,python:S1192,String literals should not be duplicated,5
+2025,COSC-499-W2025,capstone-project-team-12,cosc448_2025_capstone-project-team-12,severe,python:S5754,"""SystemExit"" should be re-raised",4
+2025,COSC-499-W2025,capstone-project-team-12,cosc448_2025_capstone-project-team-12,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,3
+2025,COSC-499-W2025,capstone-project-team-12,cosc448_2025_capstone-project-team-12,severe,python:S4790,Weak hashing algorithms should not be used,3
+2025,COSC-499-W2025,capstone-project-team-12,cosc448_2025_capstone-project-team-12,severe,python:S2208,Wildcard imports should not be used,2
+2025,COSC-499-W2025,capstone-project-team-12,cosc448_2025_capstone-project-team-12,severe,typescript:S2004,Functions should not be nested too deeply,1
+2025,COSC-499-W2025,capstone-project-team-12,cosc448_2025_capstone-project-team-12,severe,python:S1186,Functions and methods should not be empty,1
 2025,COSC-499-W2025,capstone-project-team-13,cosc448_2025_capstone-project-team-13,bug,javascript:S1082,Mouse events should have corresponding keyboard events,30
 2025,COSC-499-W2025,capstone-project-team-13,cosc448_2025_capstone-project-team-13,bug,python:S7493,Async functions should not contain synchronous file operations,4
 2025,COSC-499-W2025,capstone-project-team-13,cosc448_2025_capstone-project-team-13,bug,python:S930,The number and name of arguments passed to a function should match its parameters,2
@@ -7106,6 +7597,17 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-13,cosc448_2025_capstone-project-team-13,maintainability,python:S5890,Values assigned to variables should match their type annotations,1
 2025,COSC-499-W2025,capstone-project-team-13,cosc448_2025_capstone-project-team-13,maintainability,python:S5958,Tests should check which exception is thrown,1
 2025,COSC-499-W2025,capstone-project-team-13,cosc448_2025_capstone-project-team-13,maintainability,javascript:S2187,Test files should contain at least one test case,1
+2025,COSC-499-W2025,capstone-project-team-13,cosc448_2025_capstone-project-team-13,severe,python:S3776,Cognitive Complexity of functions should not be too high,84
+2025,COSC-499-W2025,capstone-project-team-13,cosc448_2025_capstone-project-team-13,severe,python:S1192,String literals should not be duplicated,64
+2025,COSC-499-W2025,capstone-project-team-13,cosc448_2025_capstone-project-team-13,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,19
+2025,COSC-499-W2025,capstone-project-team-13,cosc448_2025_capstone-project-team-13,severe,python:S5754,"""SystemExit"" should be re-raised",16
+2025,COSC-499-W2025,capstone-project-team-13,cosc448_2025_capstone-project-team-13,severe,javascript:S2699,Tests should include assertions,4
+2025,COSC-499-W2025,capstone-project-team-13,cosc448_2025_capstone-project-team-13,severe,javascript:S2004,Functions should not be nested too deeply,2
+2025,COSC-499-W2025,capstone-project-team-13,cosc448_2025_capstone-project-team-13,severe,python:S930,The number and name of arguments passed to a function should match its parameters,2
+2025,COSC-499-W2025,capstone-project-team-13,cosc448_2025_capstone-project-team-13,severe,python:S6903,"Using timezone-aware ""datetime"" objects should be preferred over using ""datetime.datetime.utcnow"" and ""datetime.datetime.utcfromtimestamp""",2
+2025,COSC-499-W2025,capstone-project-team-13,cosc448_2025_capstone-project-team-13,severe,python:S5655,Arguments given to functions should be of an expected type,1
+2025,COSC-499-W2025,capstone-project-team-13,cosc448_2025_capstone-project-team-13,severe,python:S4790,Weak hashing algorithms should not be used,1
+2025,COSC-499-W2025,capstone-project-team-13,cosc448_2025_capstone-project-team-13,severe,javascript:S2187,Test files should contain at least one test case,1
 2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,bug,typescript:S1082,Mouse events should have corresponding keyboard events,31
 2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,bug,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,2
 2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,bug,typescript:S3923,All branches in a conditional structure should not have exactly the same implementation,1
@@ -7261,6 +7763,19 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,maintainability,python:S2737,"""except"" clauses should do more than raise the same issue",1
 2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,maintainability,python:S8517,"""sorted()"" should not be used with indexing to find minimum or maximum values",1
 2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,maintainability,python:S8495,Functions should return tuples of consistent length,1
+2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,severe,python:S3776,Cognitive Complexity of functions should not be too high,82
+2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,severe,python:S1192,String literals should not be duplicated,42
+2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,6
+2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,severe,python:S5754,"""SystemExit"" should be re-raised",6
+2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,severe,python:S3516,Functions returns should not be invariant,2
+2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,severe,python:S8392,Web servers should not bind to all network interfaces,2
+2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,severe,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,2
+2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,severe,python:S8396,Optional Pydantic fields should have explicit default values,1
+2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,severe,python:S5361,`str.replace` should be preferred to `re.sub`,1
+2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,severe,python:S5655,Arguments given to functions should be of an expected type,1
+2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,severe,kotlin:S1186,Functions should not be empty,1
+2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,severe,python:S6903,"Using timezone-aware ""datetime"" objects should be preferred over using ""datetime.datetime.utcnow"" and ""datetime.datetime.utcfromtimestamp""",1
+2025,COSC-499-W2025,capstone-project-team-14,cosc448_2025_capstone-project-team-14,severe,python:S4790,Weak hashing algorithms should not be used,1
 2025,COSC-499-W2025,capstone-project-team-15,cosc448_2025_capstone-project-team-15,bug,python:S7493,Async functions should not contain synchronous file operations,5
 2025,COSC-499-W2025,capstone-project-team-15,cosc448_2025_capstone-project-team-15,vulnerability,docker:S6471,Docker containers should not run as a privileged user,3
 2025,COSC-499-W2025,capstone-project-team-15,cosc448_2025_capstone-project-team-15,vulnerability,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
@@ -7366,6 +7881,13 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-15,cosc448_2025_capstone-project-team-15,maintainability,docker:S7031,Reduce the amount of consecutive RUN instructions,1
 2025,COSC-499-W2025,capstone-project-team-15,cosc448_2025_capstone-project-team-15,maintainability,javascript:S7755,"Complex index access patterns should be replaced with "".at()"" method",1
 2025,COSC-499-W2025,capstone-project-team-15,cosc448_2025_capstone-project-team-15,maintainability,python:S1854,Unused assignments should be removed,1
+2025,COSC-499-W2025,capstone-project-team-15,cosc448_2025_capstone-project-team-15,severe,python:S1192,String literals should not be duplicated,37
+2025,COSC-499-W2025,capstone-project-team-15,cosc448_2025_capstone-project-team-15,severe,python:S3776,Cognitive Complexity of functions should not be too high,28
+2025,COSC-499-W2025,capstone-project-team-15,cosc448_2025_capstone-project-team-15,severe,python:S8396,Optional Pydantic fields should have explicit default values,8
+2025,COSC-499-W2025,capstone-project-team-15,cosc448_2025_capstone-project-team-15,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,3
+2025,COSC-499-W2025,capstone-project-team-15,cosc448_2025_capstone-project-team-15,severe,python:S3516,Functions returns should not be invariant,2
+2025,COSC-499-W2025,capstone-project-team-15,cosc448_2025_capstone-project-team-15,severe,python:S6729,np.nonzero should be preferred over np.where when only the condition parameter is set,2
+2025,COSC-499-W2025,capstone-project-team-15,cosc448_2025_capstone-project-team-15,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
 2025,COSC-499-W2025,capstone-project-team-16,cosc448_2025_capstone-project-team-16,bug,javascript:S1082,Mouse events should have corresponding keyboard events,3
 2025,COSC-499-W2025,capstone-project-team-16,cosc448_2025_capstone-project-team-16,bug,javascript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",3
 2025,COSC-499-W2025,capstone-project-team-16,cosc448_2025_capstone-project-team-16,bug,python:S5850,Alternatives in regular expressions should be grouped when used with anchors,2
@@ -7460,6 +7982,14 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-16,cosc448_2025_capstone-project-team-16,maintainability,python:S3457,String formatting should be used correctly,1
 2025,COSC-499-W2025,capstone-project-team-16,cosc448_2025_capstone-project-team-16,maintainability,javascript:S6594,"""RegExp.exec()"" should be preferred over ""String.match()""",1
 2025,COSC-499-W2025,capstone-project-team-16,cosc448_2025_capstone-project-team-16,maintainability,javascript:S7778,Multiple consecutive calls to methods that accept multiple arguments should be combined,1
+2025,COSC-499-W2025,capstone-project-team-16,cosc448_2025_capstone-project-team-16,severe,python:S3776,Cognitive Complexity of functions should not be too high,33
+2025,COSC-499-W2025,capstone-project-team-16,cosc448_2025_capstone-project-team-16,severe,python:S1192,String literals should not be duplicated,23
+2025,COSC-499-W2025,capstone-project-team-16,cosc448_2025_capstone-project-team-16,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,8
+2025,COSC-499-W2025,capstone-project-team-16,cosc448_2025_capstone-project-team-16,severe,javascript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",3
+2025,COSC-499-W2025,capstone-project-team-16,cosc448_2025_capstone-project-team-16,severe,python:S5754,"""SystemExit"" should be re-raised",3
+2025,COSC-499-W2025,capstone-project-team-16,cosc448_2025_capstone-project-team-16,severe,python:S5655,Arguments given to functions should be of an expected type,1
+2025,COSC-499-W2025,capstone-project-team-16,cosc448_2025_capstone-project-team-16,severe,python:S3516,Functions returns should not be invariant,1
+2025,COSC-499-W2025,capstone-project-team-16,cosc448_2025_capstone-project-team-16,severe,python:S8392,Web servers should not bind to all network interfaces,1
 2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,bug,python:S930,The number and name of arguments passed to a function should match its parameters,31
 2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,bug,Web:InputWithoutLabelCheck,"""input"", ""select"" and ""textarea"" tags should be labeled",12
 2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,bug,javascript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",3
@@ -7645,6 +8175,19 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,maintainability,javascript:S4138,"""for of"" should be used with Iterables",1
 2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,maintainability,python:S8517,"""sorted()"" should not be used with indexing to find minimum or maximum values",1
 2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,maintainability,python:S107,"Functions, methods and lambdas should not have too many parameters",1
+2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,severe,python:S3776,Cognitive Complexity of functions should not be too high,103
+2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,severe,python:S1192,String literals should not be duplicated,42
+2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,severe,python:S930,The number and name of arguments passed to a function should match its parameters,31
+2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,16
+2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,severe,python:S6903,"Using timezone-aware ""datetime"" objects should be preferred over using ""datetime.datetime.utcnow"" and ""datetime.datetime.utcfromtimestamp""",12
+2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,severe,javascript:S3735,"""void"" should not be used",4
+2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,severe,javascript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",3
+2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,severe,python:S3516,Functions returns should not be invariant,2
+2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,severe,javascript:S2189,Loops should not be infinite,2
+2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,severe,docker:S6470,Dockerfiles should not copy the build context using recursive or glob patterns,1
+2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,severe,python:S5797,Constants should not be used as conditions,1
+2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,severe,python:S7625,Long-term AWS access keys should not be used directly in code,1
+2025,COSC-499-W2025,capstone-project-team-17-1,cosc448_2025_capstone-project-team-17-1,severe,python:S5754,"""SystemExit"" should be re-raised",1
 2025,COSC-499-W2025,capstone-project-team-18,cosc448_2025_capstone-project-team-18,bug,typescript:S1082,Mouse events should have corresponding keyboard events,29
 2025,COSC-499-W2025,capstone-project-team-18,cosc448_2025_capstone-project-team-18,bug,typescript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",2
 2025,COSC-499-W2025,capstone-project-team-18,cosc448_2025_capstone-project-team-18,bug,typescript:S5850,Alternatives in regular expressions should be grouped when used with anchors,2
@@ -7814,6 +8357,14 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-18,cosc448_2025_capstone-project-team-18,maintainability,typescript:S6481,React Context Provider values should have stable identities,1
 2025,COSC-499-W2025,capstone-project-team-18,cosc448_2025_capstone-project-team-18,maintainability,python:S6729,np.nonzero should be preferred over np.where when only the condition parameter is set,1
 2025,COSC-499-W2025,capstone-project-team-18,cosc448_2025_capstone-project-team-18,maintainability,python:S5958,Tests should check which exception is thrown,1
+2025,COSC-499-W2025,capstone-project-team-18,cosc448_2025_capstone-project-team-18,severe,python:S3776,Cognitive Complexity of functions should not be too high,70
+2025,COSC-499-W2025,capstone-project-team-18,cosc448_2025_capstone-project-team-18,severe,python:S1192,String literals should not be duplicated,20
+2025,COSC-499-W2025,capstone-project-team-18,cosc448_2025_capstone-project-team-18,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,14
+2025,COSC-499-W2025,capstone-project-team-18,cosc448_2025_capstone-project-team-18,severe,python:S2208,Wildcard imports should not be used,3
+2025,COSC-499-W2025,capstone-project-team-18,cosc448_2025_capstone-project-team-18,severe,typescript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",2
+2025,COSC-499-W2025,capstone-project-team-18,cosc448_2025_capstone-project-team-18,severe,typescript:S2819,Origins should be verified during cross-origin communications,2
+2025,COSC-499-W2025,capstone-project-team-18,cosc448_2025_capstone-project-team-18,severe,python:S8392,Web servers should not bind to all network interfaces,1
+2025,COSC-499-W2025,capstone-project-team-18,cosc448_2025_capstone-project-team-18,severe,python:S6729,np.nonzero should be preferred over np.where when only the condition parameter is set,1
 2025,COSC-499-W2025,capstone-project-team-19,cosc448_2025_capstone-project-team-19,bug,typescript:S1082,Mouse events should have corresponding keyboard events,8
 2025,COSC-499-W2025,capstone-project-team-19,cosc448_2025_capstone-project-team-19,bug,python:S5855,Regex alternatives should not be redundant,3
 2025,COSC-499-W2025,capstone-project-team-19,cosc448_2025_capstone-project-team-19,bug,python:S1226,Function parameters initial values should not be ignored,3
@@ -7977,6 +8528,15 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-19,cosc448_2025_capstone-project-team-19,maintainability,typescript:S6481,React Context Provider values should have stable identities,1
 2025,COSC-499-W2025,capstone-project-team-19,cosc448_2025_capstone-project-team-19,maintainability,typescript:S7754,"Use "".some()"" instead of "".filter().length"" checks or "".find()"" for existence testing",1
 2025,COSC-499-W2025,capstone-project-team-19,cosc448_2025_capstone-project-team-19,maintainability,python:S5958,Tests should check which exception is thrown,1
+2025,COSC-499-W2025,capstone-project-team-19,cosc448_2025_capstone-project-team-19,severe,python:S3776,Cognitive Complexity of functions should not be too high,127
+2025,COSC-499-W2025,capstone-project-team-19,cosc448_2025_capstone-project-team-19,severe,python:S1192,String literals should not be duplicated,59
+2025,COSC-499-W2025,capstone-project-team-19,cosc448_2025_capstone-project-team-19,severe,typescript:S3776,Cognitive Complexity of functions should not be too high,12
+2025,COSC-499-W2025,capstone-project-team-19,cosc448_2025_capstone-project-team-19,severe,typescript:S1186,Functions should not be empty,3
+2025,COSC-499-W2025,capstone-project-team-19,cosc448_2025_capstone-project-team-19,severe,python:S5754,"""SystemExit"" should be re-raised",3
+2025,COSC-499-W2025,capstone-project-team-19,cosc448_2025_capstone-project-team-19,severe,python:S8396,Optional Pydantic fields should have explicit default values,1
+2025,COSC-499-W2025,capstone-project-team-19,cosc448_2025_capstone-project-team-19,severe,typescript:S2871,"""Array.prototype.sort()"" and ""Array.prototype.toSorted()"" should use a compare function",1
+2025,COSC-499-W2025,capstone-project-team-19,cosc448_2025_capstone-project-team-19,severe,python:S3516,Functions returns should not be invariant,1
+2025,COSC-499-W2025,capstone-project-team-19,cosc448_2025_capstone-project-team-19,severe,typescript:S2819,Origins should be verified during cross-origin communications,1
 2025,COSC-499-W2025,capstone-project-team-20,cosc448_2025_capstone-project-team-20,bug,javascript:S1082,Mouse events should have corresponding keyboard events,11
 2025,COSC-499-W2025,capstone-project-team-20,cosc448_2025_capstone-project-team-20,bug,javascript:S3923,All branches in a conditional structure should not have exactly the same implementation,1
 2025,COSC-499-W2025,capstone-project-team-20,cosc448_2025_capstone-project-team-20,bug,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,1
@@ -8102,3 +8662,11 @@ cohort_year,org,repo,project_key,group,rule,rule_name,count
 2025,COSC-499-W2025,capstone-project-team-20,cosc448_2025_capstone-project-team-20,maintainability,python:S8517,"""sorted()"" should not be used with indexing to find minimum or maximum values",1
 2025,COSC-499-W2025,capstone-project-team-20,cosc448_2025_capstone-project-team-20,maintainability,javascript:S5914,Assertions should not be trivially true,1
 2025,COSC-499-W2025,capstone-project-team-20,cosc448_2025_capstone-project-team-20,maintainability,javascript:S3776,Cognitive Complexity of functions should not be too high,1
+2025,COSC-499-W2025,capstone-project-team-20,cosc448_2025_capstone-project-team-20,severe,python:S3776,Cognitive Complexity of functions should not be too high,40
+2025,COSC-499-W2025,capstone-project-team-20,cosc448_2025_capstone-project-team-20,severe,python:S1192,String literals should not be duplicated,19
+2025,COSC-499-W2025,capstone-project-team-20,cosc448_2025_capstone-project-team-20,severe,javascript:S2699,Tests should include assertions,6
+2025,COSC-499-W2025,capstone-project-team-20,cosc448_2025_capstone-project-team-20,severe,python:S5754,"""SystemExit"" should be re-raised",3
+2025,COSC-499-W2025,capstone-project-team-20,cosc448_2025_capstone-project-team-20,severe,python:S3516,Functions returns should not be invariant,1
+2025,COSC-499-W2025,capstone-project-team-20,cosc448_2025_capstone-project-team-20,severe,python:S5720,"""self"" should be the first argument to instance methods",1
+2025,COSC-499-W2025,capstone-project-team-20,cosc448_2025_capstone-project-team-20,severe,python:S5779,Assertions should not be made within the try block of a try-except catching AssertionError,1
+2025,COSC-499-W2025,capstone-project-team-20,cosc448_2025_capstone-project-team-20,severe,javascript:S3776,Cognitive Complexity of functions should not be too high,1
