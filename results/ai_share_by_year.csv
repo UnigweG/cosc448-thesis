@@ -1,0 +1,5 @@
+cohort_year,units,sloc,flagged_share,ai_share,lo,hi,status
+2023,2564,79017.0000,0.0321,0.0000,0.0000,0.0139,unvalidated (gate failed)
+2024,2985,83756.0000,0.0777,0.0670,0.0000,0.1331,unvalidated (gate failed)
+2025,2400,72739.0000,0.0700,0.0486,0.0000,0.1147,unvalidated (gate failed)
+external pre-2022,800,20037.0000,0.0193,0.0000,0.0000,0.0000,unvalidated (gate failed)

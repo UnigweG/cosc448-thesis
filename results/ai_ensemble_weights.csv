@@ -1,0 +1,15 @@
+,coefficient
+stylometric,0.7327903145436279
+stylometric_missing,0.0
+loglik,0.12359162009931125
+loglik_missing,0.0
+logrank,-0.9779669702392734
+logrank_missing,0.0
+entropy,0.8255645403384435
+entropy_missing,0.0
+fast_detectgpt,0.369081931398949
+fast_detectgpt_missing,0.0
+binoculars,0.3375179457548678
+binoculars_missing,0.0
+droid,0.7833326864594579
+droid_missing,0.0

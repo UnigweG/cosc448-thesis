@@ -3,11 +3,13 @@
 Outputs (figures/, PNG at 220 dpi):
   fig1_characteristics.png  repository characteristics by year (median and IQR)
   fig2_languages.png        share of repositories using each language, by year
-  fig3_frameworks.png       frameworks and tooling (public repositories)
+  fig3_frameworks.png       frameworks and tooling (all repositories)
   fig4_effect_sizes.png     Cliff's delta 2025 vs 2023 for every metric, with 95% CI
   fig5_issue_breakdown.png  issue sub-categories per KLOC and severity mix, by year
   fig6_rate_ratios.png      size-adjusted issue rates relative to 2023 (negative binomial)
   fig7_review_merge.png     time to first review and time to merge, by year
+  fig8_ai_validation.png    AUROC of each AI detector on the three validation checks
+  fig9_ai_share.png         estimated AI share by year (unvalidated) and flagged share of Python units
 """
 import matplotlib
 
@@ -131,8 +133,8 @@ def fig_frameworks():
     t = pd.read_csv(RESULTS / "tech_stack.csv")
     n = t.groupby("cohort_year").repo.nunique()
     inv = pd.read_csv(RESULTS / "repo_inventory.csv")
-    n_pub = inv[inv.visibility == "PUBLIC"].groupby("cohort_year").size()
-    yrs = [y for y in YEARS if n_pub.get(y, 0) >= 10]
+    n_pub = inv.groupby("cohort_year").size()          # manifests are read from the local clones, so all repositories count
+    yrs = list(YEARS)
     c = t.groupby(["technology", "layer", "cohort_year"]).repo.nunique().unstack().reindex(columns=YEARS).fillna(0)
     pct = 100 * c[yrs] / n_pub[yrs]
     pct = pct[(c[yrs] >= 3).any(axis=1)]
@@ -141,14 +143,14 @@ def fig_frameworks():
     pct = pct.reset_index()
     pct["lo"] = pct.layer.map({k: i for i, k in enumerate(order)})
     pct = pct.sort_values(["lo", yrs[-1]], ascending=[False, True])
-    fig, ax = plt.subplots(figsize=(7.0, 0.22 * len(pct) + 0.9))
+    fig, ax = plt.subplots(figsize=(7.0, 0.3 * len(pct) + 0.9))
     y = np.arange(len(pct))
-    h = 0.38
+    h = 0.27
     for i, yr in enumerate(yrs):
-        ax.barh(y + (0.5 - i) * h, pct[yr], height=h - 0.04, color=YC[yr],
-                label=f"{yr} (n={n_pub[yr]} public)")
+        ax.barh(y + (1 - i) * h, pct[yr], height=h - 0.03, color=YC[yr],
+                label=f"{yr} (n={n_pub[yr]})")
     ax.set_yticks(y, [f"{r.technology}  ·  {r.layer}" for r in pct.itertuples()], fontsize=7.5)
-    ax.set_xlabel("% of public repositories with the technology in a dependency manifest")
+    ax.set_xlabel("% of repositories with the technology in a dependency manifest")
     ax.set_xlim(0, 100)
     ax.grid(axis="y", visible=False)
     h_, l_ = ax.get_legend_handles_labels()
@@ -285,6 +287,60 @@ def fig_review(proc):
     plt.close(fig)
 
 
+DET_NAMES = {"stylometric": "Stylometric", "loglik": "Log-likelihood", "logrank": "Log-rank", "entropy": "Entropy",
+             "fast_detectgpt": "Fast-DetectGPT", "binoculars": "Binoculars", "droid": "DroidDetect", "ensemble": "Ensemble"}
+
+
+def fig_ai_validation():
+    a = pd.read_csv(RESULTS / "ai_detector_accuracy.csv")
+    checks = [("all", "Benchmark test split\n(local models; gate: lower bound > 0.75)", 0.75),
+              ("real AI (AIDev) vs test human", "Real AI code from AIDev\n(reported, not gated)", None),
+              ("in-repo traced vs rest", "AI-traced units in student repos\n(gate: lower bound > 0.6)", 0.6)]
+    dets = list(DET_NAMES)
+    fig, axes = plt.subplots(1, 3, figsize=(7.4, 3.3), sharey=True)
+    for ax, (sub, title, gate) in zip(axes, checks):
+        d = a[a.subset == sub].set_index("detector").reindex(dets)
+        y = np.arange(len(dets))[::-1]
+        ax.hlines(y, d.auroc_lo, d.auroc_hi, color="#9a9992", lw=1.6)
+        ok = (d.auroc_lo > gate) if gate else pd.Series(False, index=d.index)
+        ax.scatter(d.auroc, y, s=26, zorder=3, edgecolor=INK, linewidth=0.6,
+                   color=["#1baf7a" if o else "#ffffff" for o in ok])
+        ax.axvline(0.5, color=INK2, lw=0.8, ls=":")
+        if gate:
+            ax.axvline(gate, color="#eb6834", lw=1.0)
+        ax.set_xlim(0, 1)
+        ax.set_title(title, fontsize=7.5)
+        ax.set_xlabel("AUROC (95% CI)")
+        ax.grid(axis="y", visible=False)
+    axes[0].set_yticks(np.arange(len(dets))[::-1], [DET_NAMES[x] for x in dets])
+    fig.tight_layout()
+    fig.savefig(FIG / "fig8_ai_validation.png")
+    plt.close(fig)
+
+
+def fig_ai_share():
+    yr = pd.read_csv(RESULTS / "ai_share_by_year.csv")
+    lang = pd.read_csv(RESULTS / "ai_share_by_year_language.csv")
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.2, 2.9), gridspec_kw={"width_ratios": [1.25, 1]})
+    x = np.arange(len(yr))
+    ax.bar(x - 0.18, 100 * yr.flagged_share, 0.34, color="#cfcdc7", label="share of lines flagged")
+    ax.errorbar(x + 0.18, 100 * yr.ai_share, yerr=[100 * (yr.ai_share - yr.lo), 100 * (yr.hi - yr.ai_share)],
+                fmt="o", color=INK, ms=4, capsize=3, label="corrected share (95% CI)")
+    ax.set_xticks(x, [str(c).replace("external pre-2022", "pre-2022\n(external)") for c in yr.cohort_year])
+    ax.set_ylabel("% of lines")
+    ax.set_title("All sampled units (unvalidated)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, fontsize=7)
+    py = lang[lang.language == "python"].set_index("cohort_year").reindex([2023, 2024, 2025])
+    bx.bar(np.arange(3), 100 * py.flagged_share, color=[YC[y] for y in YEARS])
+    bx.set_xticks(np.arange(3), [str(y) for y in YEARS])
+    bx.set_title("Python units only: share flagged")
+    for i, v in enumerate(100 * py.flagged_share):
+        bx.text(i, v + 0.3, f"{v:.1f}", ha="center", fontsize=7.5, color=INK2)
+    fig.tight_layout()
+    fig.savefig(FIG / "fig9_ai_share.png")
+    plt.close(fig)
+
+
 def main():
     FIG.mkdir(exist_ok=True)
     res, proc = load()
@@ -296,6 +352,10 @@ def main():
     fig_issues(res)
     fig_rates()
     fig_review(proc)
+    if (RESULTS / "ai_detector_accuracy.csv").exists():
+        fig_ai_validation()
+    if (RESULTS / "ai_share_by_year.csv").exists():
+        fig_ai_share()
     print("wrote", ", ".join(sorted(p.name for p in FIG.glob("*.png"))))
 
 

@@ -251,8 +251,8 @@ def main():
     tests["jt_p_holm"], tests["jt_p_holm_all"] = holm_by_tier(tests, "jt_p")
     vs = tests.apply(verdict, axis=1, result_type="expand")
     tests["verdict"], tests["pattern"] = vs[0], vs[1]
-    pd.DataFrame(summary).to_csv(RESULTS / "cohort_summary.csv", index=False, float_format="%.4g")
-    tests.to_csv(RESULTS / "cohort_tests.csv", index=False, float_format="%.4g")
+    pd.DataFrame(summary).to_csv(RESULTS / "cohort_summary.csv", index=False, float_format="%.6g")
+    tests.to_csv(RESULTS / "cohort_tests.csv", index=False, float_format="%.6g")
 
     # size-adjusted issue rates
     sonar = code[~code.partial]
@@ -266,7 +266,7 @@ def main():
                       **{f"total_{y}": tot.get(y) for y in YEARS}})
     rates = pd.DataFrame(rates)
     rates["lr_p_holm"] = st.holm(rates.lr_p)
-    rates.to_csv(RESULTS / "cohort_rate_models.csv", index=False, float_format="%.4g")
+    rates.to_csv(RESULTS / "cohort_rate_models.csv", index=False, float_format="%.6g")
 
     # yes/no properties
     ai = pd.read_csv(RESULTS / "ai_signals.csv")
@@ -292,7 +292,7 @@ def main():
     add("Any AI trace", ai_any, n_all)
     props = pd.DataFrame(props)
     props["ca_p_holm"] = st.holm(props.ca_p)
-    props.to_csv(RESULTS / "cohort_proportions.csv", index=False, float_format="%.4g")
+    props.to_csv(RESULTS / "cohort_proportions.csv", index=False, float_format="%.6g")
 
     out = tests.sort_values(["verdict", "kw_p"])
     print(out[["label", "median_2023", "median_2024", "median_2025", "kw_p_holm", "jt_p",
