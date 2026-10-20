@@ -80,3 +80,26 @@ def test_tech_stack_reads_utf16_and_bom_manifests():
     assert ts.decode_text(text.encode("utf-16")) == text
     assert ts.decode_text(b"\xef\xbb\xbf" + text.encode()) == text
     assert ts.decode_text(b"caf\xe9") == "caf�"
+
+
+def test_language_counts_and_testable_cells():
+    lc = importlib.import_module("09c_language_confound")
+    t = pd.DataFrame({"code": ["a", "b", "c", "d"], "cohort_year": [2023, 2023, 2025, 2025],
+                      "primary_language": ["Python", "Python", "Python", "Dart"]})
+    c = lc.language_counts(t, partial_codes={"d"})
+    allr = c[c.subset == "all repositories"].set_index("primary_language")
+    assert allr.loc["Python", 2023] == 2 and allr.loc["Python", 2024] == 0 and allr.loc["Dart", 2025] == 1
+    full = c[c.subset != "all repositories"].set_index("primary_language")
+    assert "Dart" not in full.index
+    assert lc.testable({2023: 5, 2024: 3, 2025: 19}) == [2023, 2025]
+
+
+def test_stratum_contrast_needs_five_per_cell():
+    lc = importlib.import_module("09c_language_confound")
+    rows = [{"primary_language": "Python", "cohort_year": 2023, "m": v} for v in (1, 2, 3, 4, 5)]
+    rows += [{"primary_language": "Python", "cohort_year": 2025, "m": v} for v in (6, 7, 8, 9, 10, 11)]
+    df = pd.DataFrame(rows)
+    r = lc.stratum_contrast(df, "m", "Python")
+    assert r["n_2023"] == 5 and r["n_2025"] == 6 and r["cliffs_delta"] == 1.0
+    assert lc.stratum_contrast(df.iloc[1:], "m", "Python") is None        # 4 repositories in 2023
+    assert lc.stratum_contrast(df, "m", "JavaScript") is None
