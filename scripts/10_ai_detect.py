@@ -553,7 +553,7 @@ def main():
     p.add_argument("--observer", default="Qwen/Qwen2.5-Coder-1.5B")
     p.add_argument("--performer", default="Qwen/Qwen2.5-Coder-1.5B-Instruct")
     p.add_argument("--n-perturb", type=int, default=20)
-    p.add_argument("--droid-model", default="project-droid/DroidDetect-Base")
+    p.add_argument("--droid-model", default="project-droid/DroidDetect-Large-Binary")
     p.add_argument("--finetune-base", default="microsoft/unixcoder-base")
     p.add_argument("--epochs", type=int, default=3)
     p.add_argument("--benchmark-only", action="store_true")
