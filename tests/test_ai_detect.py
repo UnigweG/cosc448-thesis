@@ -459,3 +459,24 @@ def test_repo_estimate_reports_the_gate_status_and_uses_the_code_only():
     assert r["gate_passed"] is False and r["traced_commits"] == 8
     with pytest.raises(SystemExit):
         demo.repo_estimate("R99-99")
+
+
+def test_control_never_contains_a_benchmark_human_unit_or_its_text():
+    import importlib
+    from ai_detect.units import Unit
+    ai = importlib.import_module("10_ai_detect")
+
+    def unit(uid, text, sloc=6):
+        return Unit(uid, "a.py", "python", "function", 1, 6, sloc, False, text)
+
+    bench = [{"label": 0, "unit_id": "h1", "group": "h1", "text": "x = 1\ny = 2\nz = 3\nw = 4\nv = 5\nu = 6"},
+             {"label": 1, "unit_id": "a1", "group": "h1", "text": "ai text"}]
+    pool = {"repo1": [unit("h1", bench[0]["text"]),                                    # same id as a benchmark human unit
+                      unit("h9", "    x = 1\n    y = 2\n    z = 3\n    w = 4\n    v = 5\n    u = 6"),   # same text, new id
+                      unit("h2", "p = 1\nq = 2\nr = 3\ns = 4\nt = 5\nu = 6"),
+                      unit("h3", "tiny", sloc=2)]}                                       # too short
+    chosen = ai.draw_control(pool, bench, per_repo=10, total=10)
+    assert [u.unit_id for _, u in chosen] == ["h2"]
+    rows = [{"unit_id": "h2", "text": "p = 1"}, {"unit_id": "h1", "text": "other"}]
+    assert ai.control_overlap(rows, bench) == 1
+    assert ai.control_overlap([rows[0]], bench) == 0

@@ -31,7 +31,7 @@ def check(path):
     paras, tables = read(path)
     text = "\n".join(paras) + "\n" + "\n".join(c for t in tables for row in t for c in row)
     problems = []
-    rows = {row[0]: row for t in tables for row in t if row}
+    rows = {row[0].removesuffix(" *"): row for t in tables for row in t if row}
     for m in HEADLINE:
         row = rows.get(SHORT[m])
         if row is None:
@@ -41,8 +41,9 @@ def check(path):
     by_label = {}
     for t in tables:
         for row in t:
-            if row and row[0] in SHORT.values():
-                by_label.setdefault(row[0], []).append(row)
+            key = row[0].removesuffix(" *") if row else ""
+            if key in SHORT.values():
+                by_label.setdefault(key, []).append(row)
     for m in HEADLINE:
         found = by_label.get(SHORT[m], [])
         if len(found) < 2:

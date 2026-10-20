@@ -259,22 +259,43 @@ def draw_sample(units, traced, cap, seed=0):
     return pd.DataFrame(out)
 
 
+def draw_control(by_repo, bench_rows, per_repo, total, seed=0):
+    """Held-out external human units for the false-positive control: never a unit (or a text) that is in the
+    benchmark, whichever split it fell into. by_repo: {source: [Unit]}; bench_rows: the benchmark rows."""
+    human = [r for r in bench_rows if r["label"] == 0]
+    ids = {r["unit_id"] for r in human} | {r["group"] for r in bench_rows}
+    texts = {bm.normalize_text(r["text"]) for r in human}
+    pool = {r: [u for u in us if not u.is_test and u.sloc >= 5 and u.unit_id not in ids
+                and bm.normalize_text(u.text) not in texts] for r, us in by_repo.items()}
+    return bm.sample_units(pool, per_repo, total, seed=seed)
+
+
+def control_overlap(control_rows, bench_rows):
+    """How many control units are also benchmark human units (same id or same normalised text); must be 0."""
+    human = [r for r in bench_rows if r["label"] == 0]
+    ids = {r["unit_id"] for r in human}
+    texts = {bm.normalize_text(r["text"]) for r in human}
+    return sum(r["unit_id"] in ids or bm.normalize_text(r["text"]) in texts for r in control_rows)
+
+
 def cmd_sample(args):
-    units = load_units(sampled=False)
-    tf = AI / "traced_units.csv"
-    traced = dict(zip(*pd.read_csv(tf)[["unit_id", "traced_share"]].T.values)) if tf.exists() else {}
-    s = draw_sample(units, traced, args.cap, seed=args.seed)
-    s.to_csv(AI / "sample.csv", index=False)
-    print(f"sampled {int(s.in_random.sum())} random + {int((~s.in_random).sum())} traced-only units "
-          f"from {s.repo.nunique()} repositories ({len(units)} units in total)")
+    if not args.control_only:
+        units = load_units(sampled=False)
+        tf = AI / "traced_units.csv"
+        traced = dict(zip(*pd.read_csv(tf)[["unit_id", "traced_share"]].T.values)) if tf.exists() else {}
+        s = draw_sample(units, traced, args.cap, seed=args.seed)
+        s.to_csv(AI / "sample.csv", index=False)
+        print(f"sampled {int(s.in_random.sum())} random + {int((~s.in_random).sum())} traced-only units "
+              f"from {s.repo.nunique()} repositories ({len(units)} units in total)")
     # held-out external human units (not in the benchmark): the false-positive control
-    bench = {r["group"] for r in bm.read_jsonl(BENCH)} if BENCH.exists() else set()
-    by_repo = collect_human_units(ROOT / "config" / "ai_human_repos.txt")
-    by_repo = {r: [u for u in us if not u.is_test and u.unit_id not in bench and u.sloc >= 5]
-               for r, us in by_repo.items()}
-    chosen = bm.sample_units(by_repo, args.control_per_repo, args.control_total, seed=args.seed)
+    if not BENCH.exists():
+        raise SystemExit("build the benchmark first: the control must exclude its units")
+    bench_rows = bm.read_jsonl(BENCH)
+    chosen = draw_control(collect_human_units(ROOT / "config" / "ai_human_repos.txt"), bench_rows,
+                          args.control_per_repo, args.control_total, seed=args.seed)
     rows = [{**u.as_row(), "label": 0, "source": spec, "group": u.unit_id, "generator": "human",
              "mode": "control"} for spec, u in chosen]
+    assert control_overlap(rows, bench_rows) == 0
     bm.write_jsonl(rows, AI / "control.jsonl.gz")
     print(f"control: {len(rows)} external pre-2022 human units from {len({r['source'] for r in rows})} repositories")
 
@@ -414,6 +435,9 @@ def real_ai_and_control(ens, dets, fit, test, thresholds, n_boot):
 
 
 def cmd_validate(args):
+    cf = AI / "control.jsonl.gz"
+    if cf.exists() and control_overlap(bm.read_jsonl(cf), bm.read_jsonl(BENCH)):
+        raise SystemExit("the control set overlaps the benchmark; redraw it with `sample --control-only` and rescore")
     b = pd.DataFrame(bm.read_jsonl(BENCH)).merge(merged_scores("benchmark"), on="unit_id")
     dets = [d for d in DETECTORS if d in b.columns]
     fit = b[b.split.isin(["train", "val"])] if args.fit_on_train else b[b.split == "val"]
@@ -548,6 +572,7 @@ def main():
     p.add_argument("--cap", type=int, default=120, help="random student units scored per repository")
     p.add_argument("--control-per-repo", type=int, default=25)
     p.add_argument("--control-total", type=int, default=800)
+    p.add_argument("--control-only", action="store_true", help="redraw only the control set (keeps sample.csv)")
     p.add_argument("--seed", type=int, default=0)
     sub.add_parser("traced")
     p = sub.add_parser("score")

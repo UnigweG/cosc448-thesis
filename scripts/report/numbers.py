@@ -65,6 +65,7 @@ class Numbers:
         self.loc = pd.read_csv(r / "loc_by_repo.csv")
         self.ai_signals = pd.read_csv(r / "ai_signals.csv")
         self.tech = pd.read_csv(r / "tech_stack.csv")
+        self.langs = pd.read_csv(r / "tech_stack_languages.csv")
         self.dead = pd.read_csv(r / "dead_code.csv")
         self.n_repos = self.inv.groupby("cohort_year").size().to_dict()
         self.acc = pd.read_csv(r / "ai_detector_accuracy.csv")
@@ -107,6 +108,14 @@ class Numbers:
     def tech_pct(self, tech, y):
         n = self.tech[(self.tech.technology == tech) & (self.tech.cohort_year == y)].repo.nunique()
         return 100 * n / self.n_repos[y]
+
+    def lang_pct(self, lang, y, min_share=0.05):
+        """% of the year's repositories in which `lang` is at least `min_share` of the code (GitHub bytes)."""
+        g = self.langs[(self.langs.cohort_year == y) & (self.langs.language == lang) & (self.langs.share >= min_share)]
+        return 100 * g.repo.nunique() / self.n_repos[y]
+
+    def tier2(self, m):
+        return self.tests.loc[m, "tier"] == "headline-2"
 
     # -- AI
     def det(self, detector, subset, col):

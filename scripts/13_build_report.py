@@ -29,6 +29,10 @@ EVID = {"stands out": "Stands out", "moderate evidence": "Moderate", "no differe
         "weak evidence (not robust to correction)": "Weak"}
 
 
+def mlabel(m):
+    return SHORT[m] + (" *" if N.tier2(m) else "")
+
+
 def base_tables(path):
     d = docx.Document(path)
     return [[[c.text.replace("\n", " ") for c in r.cells] for r in t.rows] for t in d.tables]
@@ -44,7 +48,19 @@ def ai_counts():
     out.update(sample=len(s), sample_repos=s.repo.nunique())
     tr = pd.read_csv(ai / "traced_units.csv")
     tr = tr[tr.traced_share >= 0.5]
-    out.update(traced_units=len(tr), traced_repos=tr.repo.nunique(), traced_in_sample=int((s.traced_share >= 0.5).sum()))
+    out.update(traced_units=len(tr), traced_repos=tr.repo.nunique(), traced_in_sample=int((s.traced_share >= 0.5).sum()),
+               traced_random=int(((s.traced_share >= 0.5) & s.in_random).sum()))
+    cr = pd.DataFrame(bm.read_jsonl(ai / "control.jsonl.gz"))
+    out.update(control_repos=cr.source.nunique())
+    # benchmark artefact: human units outside Python are 40-line windows cut mid-file, AI units are complete code
+    from sklearn.metrics import roc_auc_score
+    b["nl"] = b.text.str.count("\n") + 1
+    b["unbalanced"] = b.text.str.count(r"\{") != b.text.str.count(r"\}")
+    np_ = b[b.language != "python"]
+    t = np_[(np_.split == "test") & np_.language.isin(["javascript", "typescript"])]
+    out.update(unb_h=float(np_[np_.label == 0].unbalanced.mean()), unb_a=float(np_[np_.label == 1].unbalanced.mean()),
+               w40_h=float((np_[np_.label == 0].nl == 40).mean()), w40_a=float((np_[np_.label == 1].nl == 40).mean()),
+               unb_auroc=float(roc_auc_score(t.label, 1 - t.unbalanced.astype(int))))
     return out
 
 
@@ -64,9 +80,9 @@ def front(r):
         "metrics chosen because they cover the required topics (size, reliability, bugs, security, issues, code smells, "
         "dead code, review and merge time) or because they differ clearly between years; the other " + str(len(N.tests) - len(HEADLINE)) + " tests stay in "
         "Appendix B as exploratory. Second, every statistical test is defined (Table 3) and every metric is defined "
-        "(Appendix A). Third, issue counts are broken into sub-categories and dead code is measured. Fourth, the AI "
-        "detection tool was built, benchmarked on code from before AI assistants existed, and validated; this report "
-        "says plainly what that validation showed. Code metrics follow Dr. Hui's Metrics document (Hui). Such metrics "
+        "(Appendix A). Third, issue counts are broken into sub-categories and dead code is measured. Fourth, an AI "
+        "detection tool was built and tested on a benchmark of code from before AI assistants existed and on real "
+        "AI-written code; it did not pass its validation gate, and this report says plainly what the tests showed. Code metrics follow Dr. Hui's Metrics document (Hui). Such metrics "
         "help predict which code will need to change (Chowdhury et al.) and are linked to maintenance time (Antinyan "
         "et al.), but they can disagree with developers' own judgement (Pantiuchina et al.), so we use them to compare "
         "years, not to grade teams.")
@@ -83,13 +99,13 @@ def data_methods(r):
         "and bot accounts are removed. Three subsets are used, and every table names its subset:")
     t = N.tests
     r.bullets([
-        f"**Code measured by SonarQube 26.9:** {int(t.loc['sq_ncloc', 'n_2023'])} + {int(t.loc['sq_ncloc', 'n_2024'])} + "
+        f"**Code measured by SonarQube 26.9 (SonarSource):** {int(t.loc['sq_ncloc', 'n_2023'])} + {int(t.loc['sq_ncloc', 'n_2024'])} + "
         f"{int(t.loc['sq_ncloc', 'n_2025'])} = {int(t.loc['sq_ncloc', ['n_2023', 'n_2024', 'n_2025']].sum())} repositories "
-        "(19 per year). Eleven are left out because SonarQube could analyse them only in part: nine mainly C# "
-        "repositories (two from 2023, seven from 2024), one mainly Dart (2023), and one containing about 180,000 lines "
+        "(19 per year). Eleven are left out because SonarQube could analyse them only in part: nine with a large share of C# "
+        "code, 35 to 95 percent (two from 2023, seven from 2024), one mainly Dart (2023), and one containing about 180,000 lines "
         "of vendored grammar files (2025). Deliverable 1 included them in its medians; leaving them out avoids counting "
         "unanalysed C# code as zero, which mostly affected 2024.",
-        f"**Python measured by Radon, Pylint, and Bandit:** the {int(t.loc['py_sloc', ['n_2023', 'n_2024', 'n_2025']].sum())} "
+        f"**Python measured by Radon (Lacchia), Pylint (Pylint Contributors), and Bandit (PyCQA):** the {int(t.loc['py_sloc', ['n_2023', 'n_2024', 'n_2025']].sum())} "
         f"repositories with at least 500 lines of Python ({int(t.loc['py_sloc', 'n_2023'])} from 2023, "
         f"{int(t.loc['py_sloc', 'n_2024'])} from 2024, {int(t.loc['py_sloc', 'n_2025'])} from 2025).",
         f"**Process measured from git history and the GitHub API:** all {sum(N.n_repos.values())} repositories."])
@@ -122,6 +138,9 @@ def data_methods(r):
                  "values under the two versions; 1.00 means the same ranking. Lines, functions, complexity, and "
                  "vulnerabilities do not change (full comparison in results/sonar_version_comparison.csv).")
     r.h2("Repository characteristics")
+    r.p("Table 2 and Figure 1 describe the typical repository of each year: its size, the number of people and commits, and "
+        "its main language. The 2025 repository is about three and a half times as large as the 2023 one, and the main "
+        "language changes from JavaScript and TypeScript to Python.")
     rows = []
     for m, lab in (("sq_lines", "All lines"), ("sq_ncloc", "Lines of code (ncloc)"), ("sq_files", "Files"),
                    ("sq_functions", "Functions"), ("py_sloc", "Python SLOC"), ("team_commits", "Team commits"),
@@ -130,9 +149,10 @@ def data_methods(r):
     for m, lab in (("sq_lines", "Total lines, all repositories"), ("sq_ncloc", "Total lines of code")):
         rows.append([lab] + [num(N.total(m, y)) for y in YEARS])
     pl = N.lang_counts[N.lang_counts.subset == "all repositories"].set_index("primary_language")
-    rows.append(["Repositories (primary language: JS / TS / Python / C#)"] +
+    rows.append(["Repositories (primary language: JS / TS / Python / C# / other)"] +
                 [f"{N.n_repos[y]} ({int(pl.loc['JavaScript', str(y)])} / {int(pl.loc['TypeScript', str(y)])} / "
-                 f"{int(pl.loc['Python', str(y)])} / {int(pl.loc['C#', str(y)])})" for y in YEARS])
+                 f"{int(pl.loc['Python', str(y)])} / {int(pl.loc['C#', str(y)])} / "
+                 f"{N.n_repos[y] - sum(int(pl.loc[k, str(y)]) for k in ('JavaScript', 'TypeScript', 'Python', 'C#'))})" for y in YEARS])
     r.table("Repository Characteristics by Year: Median (Interquartile Range) and Cohort Total",
             ["Characteristic", "2023", "2024", "2025"], rows, [3360, 2000, 2000, 2000],
             note="Lines and files are SonarQube counts over all analysed languages for the 57 fully analysed repositories; "
@@ -169,7 +189,9 @@ def stats_section(r, tabs):
         "and 2023 is large (at least 0.474 in absolute value). Moderate evidence means significant after correction but with "
         "a smaller effect, or significant on both the Kruskal–Wallis and trend tests before correction; weak evidence "
         "means only one uncorrected test is significant. Each results section begins by naming the analysis it uses. "
-        "The code is scripts/09_cohort_comparison.py, with the method in docs/statistics.md.")
+        "The code is scripts/09_cohort_comparison.py, with the method in docs/statistics.md. Tier 2 metrics were chosen "
+        "because they stood out, so the Holm correction over 13 tests is optimistic for them; their results describe the "
+        "data and are not independent confirmations.")
 
 
 def headline(r):
@@ -179,14 +201,16 @@ def headline(r):
         "and time to merge), which makes 13 tests. Tier 1 metrics are required topics and are reported whether or not "
         "they stand out; tier 2 metrics were chosen because they stand out. Table 4 gives, for each year, the median "
         "with its interquartile range, the mean, the standard deviation, and the skewness, because a median alone hides "
-        "spread. Skewness above 1 means a long upper tail: a few repositories far above the rest.")
+        "spread. The interquartile range (IQR) is the span from the 25th to the 75th percentile, the standard deviation (SD) "
+        "measures spread around the mean, and skewness measures lopsidedness: above 1 means a long upper tail, a few "
+        "repositories far above the rest. Table 5 gives the tests that compare the years. Metrics marked * are tier 2.")
     rows = []
     for m in HEADLINE:
         cells = []
         for y in YEARS:
             s_ = N.srow(m, y)
             cells.append(f"{N.med_iqr(m, y)}\nmean {num(s_['mean'])}, SD {num(s_.sd)}, skew {num(s_['skew'], 2)}")
-        rows.append([SHORT[m]] + cells)
+        rows.append([mlabel(m)] + cells)
     r.table("Headline Metrics: Median (IQR), Mean, Standard Deviation, and Skewness by Year",
             ["Metric", "2023", "2024", "2025"], rows, [2400, 2320, 2320, 2320], size=15,
             align=["left", "right", "right", "right"],
@@ -196,7 +220,7 @@ def headline(r):
     rows = []
     for m in HEADLINE:
         x = t.loc[m]
-        rows.append([SHORT[m], pval(x.kw_p_holm), pval(x.jt_p), f"{delta(x.delta_2025_vs_2023)} [{delta(x.delta_ci_lo)}, "
+        rows.append([mlabel(m), pval(x.kw_p_holm), pval(x.jt_p), f"{delta(x.delta_2025_vs_2023)} [{delta(x.delta_ci_lo)}, "
                      f"{delta(x.delta_ci_hi)}]", x.pattern.replace("2025 differs from both earlier years", "2025 vs earlier")
                      if isinstance(x.pattern, str) else "–", EVID[x.verdict]])
     r.table("Headline Metrics: Tests Across Years", ["Metric", "Holm p", "Trend p", "Cliff's δ 2025 vs 2023 [95% CI]",
@@ -219,7 +243,7 @@ def headline(r):
     r.p(f"Analysis: Kruskal–Wallis, Jonckheere–Terpstra, Dunn, and Cliff's delta on per-repository counts; cohort totals are "
         "reported alongside medians.")
     r.p(f"The median 2025 repository has {N.med('sq_lines', 2025)} lines in total and {N.med('sq_ncloc', 2025)} lines of code "
-        f"(ncloc: lines that are neither blank nor only comment), about {t.loc['sq_ncloc', 'median_2025'] / t.loc['sq_ncloc', 'median_2023']:.1f} "
+        f"(ncloc: lines that are neither blank nor only comment), about {min(t.loc['sq_ncloc', 'median_2025'] / t.loc['sq_ncloc', 'median_2023'], t.loc['sq_lines', 'median_2025'] / t.loc['sq_lines', 'median_2023']):.1f} "
         f"times the 2023 medians of {N.med('sq_lines', 2023)} and {N.med('sq_ncloc', 2023)} (Table 2). Across the cohort, 2025 "
         f"teams wrote {num(N.total('sq_ncloc', 2025))} lines of code, against {num(N.total('sq_ncloc', 2023))} in 2023 and "
         f"{num(N.total('sq_ncloc', 2024))} in 2024. The median 2025 repository has {N.med('py_sloc', 2025)} source lines of "
@@ -251,7 +275,7 @@ def headline(r):
             note="Median count per repository. Rate ratios come from negative-binomial models of each count with an offset "
                  "for log KLOC; a ratio of 0.5 means half as many issues per thousand lines as 2023. Holm p is the "
                  "likelihood-ratio test for any year effect, adjusted across the nine models. Security issues under MQR "
-                 "equal vulnerabilities in 63 of 68 repositories and are not shown separately.")
+                 "are the vulnerabilities and are not shown separately.")
     rf = N.rates.loc
     r.p("Per thousand lines, 2025 code has fewer issues of most kinds, but a larger share of the issues it has are severe "
         "(Table 6, Figure 3):")
@@ -291,7 +315,8 @@ def headline(r):
         f"{two.iloc[0].rule} ({two.iloc[0].rule_name.lower()}; {two.iloc[0].share_pct:.1f} percent) and {two.iloc[1].rule} "
         f"({two.iloc[1].rule_name.lower()}; {two.iloc[1].share_pct:.1f} percent). Both are maintainability rules about code structure, and "
         f"{N.prop('Contains Python', 2025):.0f} percent of 2025 repositories contain Python (against {N.prop('Contains Python', 2023):.0f} percent in 2023), so "
-        "the rise in severe share is as much a language effect as a change in how students write code.")
+        "part of the rise in severe share may be a language effect. Within Python alone the share still rises (Table 9), but "
+        "with only five 2023 repositories that comparison is weak.")
     rows = []
     sc = N.subcat
     for key, lab in (("bug_major", "Bugs, major"), ("bug_minor", "Bugs, minor"), ("bug_critical", "Bugs, critical"),
@@ -324,7 +349,7 @@ def headline(r):
         "of every language in the corpus, which keeps the languages comparable. Commented-out code and unused function "
         "parameters are reported separately because the JavaScript and TypeScript profiles leave them off. SonarQube has "
         "no unused-import rule for Python, so Python is also measured with vulture (confidence of at least 60 percent, "
-        "unused imports, variables, functions, classes, and attributes across the whole project).")
+        "unused imports, variables, functions, classes, and attributes across the whole project; Seipp).")
     r.p(f"Dead-code issues per thousand lines fall from {N.med('dead_per_kloc', 2023)} to {N.med('dead_per_kloc', 2024)} to "
         f"{N.med('dead_per_kloc', 2025)} (Holm {pe(t.loc['dead_per_kloc', 'kw_p_holm'])}; Cliff's δ = "
         f"{delta(t.loc['dead_per_kloc', 'delta_2025_vs_2023'])}; rate ratio {N.rr('dead_total')}), so it stands out. "
@@ -361,15 +386,16 @@ def headline(r):
         f"and the Kruskal–Wallis p-value is {pval(t.loc['ttm_median_h', 'kw_p_holm'])} after Holm correction over the 13 headline "
         f"tests but {pval(t.loc['ttm_median_h', 'kw_p_holm_all'])} over all {len(t)} tests, so the evidence is moderate. The share of "
         f"merged pull requests reviewed by another person rises from {N.med('reviewed_pct', 2023)} to {N.med('reviewed_pct', 2025)} "
-        "percent (moderate evidence).")
+        "percent (moderate evidence). Figure 4 shows the spread between repositories.")
     r.figure("Time to First Review and Time to Merge by Year", FIG / "fig7_review_merge.png", 5.0,
              "Each dot is one repository's median (or 75th percentile); log scale.")
 
     # process
     r.h2("Team Process and Collaboration")
-    r.p("Analysis: the same four tests on process metrics from all 68 repositories.")
+    r.p("Analysis: the same four tests on process metrics from all 68 repositories, measured from GitHub logs as in earlier "
+        "work on student teams (Gitinabard et al.).")
     r.p(f"Teams opened more pull requests per week ({N.med('prs_per_week', 2023)}, {N.med('prs_per_week', 2024)}, "
-        f"{N.med('prs_per_week', 2025)}; Holm {pe(t.loc['prs_per_week', 'kw_p_holm'])}), and pull requests became a solo effort: "
+        f"{N.med('prs_per_week', 2025)}; Holm {pe(t.loc['prs_per_week', 'kw_p_holm'])}), and pull requests were less often joint work: "
         f"the share with commits from more than one person fell from {N.med('multi_author_prs_pct', 2023)} to "
         f"{N.med('multi_author_prs_pct', 2024)} to {N.med('multi_author_prs_pct', 2025)} percent, a change that had already "
         "happened by 2024. Among exploratory process measures, type-prefixed branch names (feature/, fix-) became common "
@@ -399,7 +425,9 @@ def tech_stack(r):
         f"({tp('Prisma', 2023):.0f}), and Webpack ({tp('Webpack', 2023):.0f}) rarely or never appear in 2025. Language-model SDKs "
         f"appear in every year (OpenAI in {tp('OpenAI SDK', 2023):.0f}, {tp('OpenAI SDK', 2024):.0f}, and {tp('OpenAI SDK', 2025):.0f} "
         f"percent of repositories; Google Gen AI in {tp('Google Gen AI', 2025):.0f} percent in 2025). Percentages use all "
-        "repositories of the year as the denominator (22, 26, and 20).")
+        "repositories of the year as the denominator (22, 26, and 20). Figure 5 shows languages by their share of a repository's "
+        f"code (at least 5 percent counts as used), so its Python bars ({N.lang_pct('Python', 2023):.0f}, {N.lang_pct('Python', 2024):.0f}, and {N.lang_pct('Python', 2025):.0f} percent) differ from the share of "
+        "repositories with at least 500 lines of Python given above; Figure 6 shows the frameworks.")
     r.figure("Share of Repositories Using Each Language, by Year", FIG / "fig2_languages.png", 4.8,
              "Languages shown are those used by at least 9 percent of repositories in some year.")
     r.h2("Language Confound")
@@ -432,8 +460,8 @@ def tech_stack(r):
 
 # ------------------------------------------------------------------ AI
 DEC = {"GPTSniffer": "Not run (time); recipe not used", "DetectCodeGPT": "Not run: needs many perturbed copies per unit",
-       "Fast-DetectGPT": "Run (analytic form, no perturbation)", "Binoculars": "Run and validated here",
-       "Stylometry": "Run (trained on our benchmark)", "DroidDetect": "Run (Large, binary) and validated here"}
+       "Fast-DetectGPT": "Run (analytic form, no perturbation)", "Binoculars": "Run and tested here",
+       "Stylometry": "Run (trained on our benchmark)", "DroidDetect": "Run (Large, binary) and tested here"}
 
 
 def ai_section(r, tabs, C):
@@ -461,6 +489,8 @@ def ai_section(r, tabs, C):
     rows = []
     for row in tabs[5][1:]:
         row = list(row)
+        row[3] = (row[3].replace("57 weighted F1", "weighted F1 0.57").replace("68–77 weighted F1", "weighted F1 0.68–0.77")
+                  .replace("91.6 F1", "F1 0.916").replace("0.48 recall", "recall 0.48").replace("0.10 recall", "recall 0.10"))
         for k, v in DEC.items():
             if row[0].startswith(k):
                 row[4] = v
@@ -470,7 +500,7 @@ def ai_section(r, tabs, C):
             [1500, 1900, 1900, 2200, 1860], size=14, align=["left"] * 5,
             note="AUROC = area under the ROC curve; F1 = harmonic mean of precision and recall. \"Disguised\" code was "
                  "rewritten to evade detection.")
-    r.p("Cross-referencing these studies gives two findings that shape our tool. First, no detector is accurate on code unlike "
+    r.p("Table 10 cross-references these studies. They give two findings that shape our tool. First, no detector is accurate on code unlike "
         "its training data: Suh et al. found every detector, including fine-tuned ones, fell to about 50 percent accuracy across "
         "datasets. Published numbers are therefore only a reason to try a detector, and accuracy has to be measured on code like "
         "ours. Second, the detectors fail in different ways: zero-shot methods weaken on high-temperature or rewritten code, "
@@ -506,13 +536,13 @@ def ai_section(r, tabs, C):
     r.table("Stages of the AI-Detection Tool", ["Stage", "What it does"], stages, [1600, 7760], size=15, align=["left", "left"])
     r.p(f"The benchmark has {C['bench']:,} units: {C['bench'] - C['bench_ai']:,} human and {C['bench_ai']:,} AI, split 60/20/20 "
         f"into training, validation, and test ({C['bench_test']} test units). Three further sets are used only for checking. "
-        f"Real AI code: {C['wild']} units from the AIDev dataset (Li et al.), taken from commits written by the coding agents' "
+        f"Real AI code: {C['wild']} units from the AIDev dataset (Li et al.; see also Watanabe et al.), taken from commits written by the coding agents' "
         "own accounts (Copilot, Cursor, Devin, and Jules) in permissively licensed Python, JavaScript, and TypeScript "
-        f"repositories. False-positive control: {C['control']} further human units from the same pre-2022 repositories, not in "
-        f"the benchmark. Student code: {C['sample']:,} units sampled from {C['sample_repos']} of the 68 repositories (at most 120 random "
-        f"units per repository, test files excluded) plus {C['traced_units']} units whose lines come mostly from AI-traced commits, "
-        f"of which {C['traced_in_sample']} fall in the random sample. Only {C['traced_units']} such units exist, so the in-repository "
-        "check has little power. Labels come only from authorship dates and generation: an early test that labelled 2023 code "
+        f"repositories. False-positive control: {C['control']} further human units from {C['control_repos']} of the same pre-2022 repositories, not in "
+        f"the benchmark (none of its units or texts appear there). Student code: {C['sample']:,} units sampled from {C['sample_repos']} of the 68 repositories "
+        f"(at most 120 random units per repository, test files excluded) plus extra units whose lines come mostly from AI-traced "
+        f"commits. Only {C['traced_units']} such units exist and {C['traced_in_sample']} of them are non-test units in the scored "
+        f"sample ({C['traced_random']} drawn at random, the rest added), so the in-repository check has {C['traced_in_sample']} positives and little power. Labels come only from authorship dates and generation: an early test that labelled 2023 code "
         "as human and 2025 code as AI let a stylometric model reach an AUROC of 0.97 from differences in team style alone, "
         "which is why cohort labels are never used for training.")
 
@@ -526,36 +556,52 @@ def ai_section(r, tabs, C):
                      pct(g.tpr_at_5pct_fpr), f"{d(k, 'real AI (AIDev) vs test human', 'auroc'):.2f}",
                      f"{g.traced_auroc:.2f} [{g.traced_auroc_lo:.2f}, {d(k, 'in-repo traced vs rest', 'auroc_hi'):.2f}]",
                      pct(d(k, 'external human control (false-positive rate)', 'fpr'), 1), "Pass" if g.passed else "Fail"])
-    r.table("Validation of Each Detector Against the Pre-Registered Gate",
+    r.table("Validation of Each Detector Against the Pre-Specified Gate",
             ["Detector", "Benchmark AUROC [95% CI]", "Detected at 5% FP (%)", "Real AI AUROC", "AI-traced AUROC [95% CI]",
              "False positives on control (%)", "Gate"], rows, [1500, 1700, 1100, 1000, 1700, 1360, 1000], size=15,
             note=f"Benchmark: {C['bench_test']} test units. Real AI: {C['wild']} AIDev units against the test human units. "
-                 f"AI-traced: {C['traced_units']} traced student units against the other sampled units of the same repositories. "
+                 f"AI-traced: {C['traced_in_sample']} traced student units against the other sampled units of the same repositories. "
                  f"Control: {C['control']} held-out pre-2022 human units at each detector's own threshold.")
     r.figure("AUROC of Each Detector on the Three Validation Checks", FIG / "fig8_ai_validation.png", 6.3,
              "Dots are AUROC, lines the 95% bootstrap interval; the dotted line is chance (0.5) and the orange line the gate. "
              "Filled dots pass the gate for that check.")
     ens = "ensemble"
-    r.p(f"No detector passed the gate, and the ensemble did not pass either. On the benchmark test split the ensemble reaches an AUROC of "
+    r.p(f"Table 12 and Figure 7 give the results. No detector passed the gate, and the ensemble did not pass either. On the benchmark test split the ensemble reaches an AUROC of "
         f"{d(ens, 'all', 'auroc'):.2f} (95% CI {d(ens, 'all', 'auroc_lo'):.2f} to {d(ens, 'all', 'auroc_hi'):.2f}), which clears the "
         f"0.75 bar, but it detects {pct(N.gate.loc[ens, 'tpr_at_5pct_fpr'], 1)} percent of AI units at 5 percent false positives, just "
         f"under the required 50 percent, and the stylometric model alone does as well ({N.gate.loc['stylometric', 'auroc']:.2f}), so "
-        f"combining adds little. The pre-trained detectors do much worse than their published scores: Binoculars and "
+        f"combining adds little. (Three detection rates appear in this report: {pct(N.gate.loc[ens, 'tpr_at_5pct_fpr'], 1)} percent is the share of AI "
+        f"units caught when the threshold flags exactly 5 percent of the test human units, which is what the gate uses; "
+        f"{pct(d(ens, 'all', 'thr_tpr'), 0)} percent is the share caught at the ensemble's own operating threshold, which was set on the "
+        f"validation split; and the Rogan–Gladen correction below uses the validation-split rates, {pct(E.tpr)} and {pct(E.fpr)} percent.) "
+        f"The pre-trained detectors do much worse than their published scores: Binoculars and "
         f"Fast-DetectGPT reach {N.gate.loc['binoculars', 'auroc']:.2f} and {N.gate.loc['fast_detectgpt', 'auroc']:.2f}, DroidDetect "
         f"{N.gate.loc['droid', 'auroc']:.2f} (published weighted F1 of 0.95 to 0.97 on its own data). This is the pattern Suh et al. "
         "predicted for detectors applied to unfamiliar data.")
+    r.p(f"The benchmark also favours the detectors in a way we found only in review. Human units outside Python are 40-line "
+        f"windows cut from the middle of files, while the model counterparts are complete code: {pct(C['unb_h'])} percent of the human "
+        f"units have unbalanced braces against {pct(C['unb_a'])} percent of the AI units, and {pct(C['w40_h'])} percent of the human units "
+        f"are exactly 40 lines against {pct(C['w40_a'])} percent. Brace balance alone separates the classes with an AUROC of "
+        f"{C['unb_auroc']:.2f} on the JavaScript and TypeScript test units, with no language model involved. Python units are whole "
+        f"functions on both sides and are the cleaner comparison: the ensemble's AUROC there is {d(ens, 'lang=python', 'auroc'):.2f} "
+        f"({d(ens, 'lang=python', 'auroc_lo'):.2f} to {d(ens, 'lang=python', 'auroc_hi'):.2f}) and the stylometric model's is "
+        f"{d('stylometric', 'lang=python', 'auroc'):.2f}. The benchmark AUROC is therefore partly an artefact of how the units were cut, "
+        "and it overstates what the detectors can do.")
     r.p(f"The two checks on real code are worse. On real agent-written code from AIDev the ensemble's AUROC is "
         f"{d(ens, 'real AI (AIDev) vs test human', 'auroc'):.2f} (95% CI {d(ens, 'real AI (AIDev) vs test human', 'auroc_lo'):.2f} to "
         f"{d(ens, 'real AI (AIDev) vs test human', 'auroc_hi'):.2f}), and at its threshold it detects "
         f"{pct(d(ens, 'real AI (AIDev) vs test human', 'thr_tpr'), 1)} percent of real AI units, against "
         f"{pct(d(ens, 'all', 'thr_tpr'), 0)} percent of benchmark units. Log-likelihood, log-rank, and entropy score real agent code as "
         f"more human than human code (AUROC {min(d(k, 'real AI (AIDev) vs test human', 'auroc') for k in ('loglik', 'logrank', 'entropy')):.2f} to "
-        f"{max(d(k, 'real AI (AIDev) vs test human', 'auroc') for k in ('loglik', 'logrank', 'entropy')):.2f}). On the {C['traced_units']} AI-traced student units the ensemble's AUROC is "
+        f"{max(d(k, 'real AI (AIDev) vs test human', 'auroc') for k in ('loglik', 'logrank', 'entropy')):.2f}). On the {C['traced_in_sample']} AI-traced student units the ensemble's AUROC is "
         f"{N.gate.loc[ens, 'traced_auroc']:.2f}, below chance, with an interval from {N.gate.loc[ens, 'traced_auroc_lo']:.2f} to "
         f"{d(ens, 'in-repo traced vs rest', 'auroc_hi'):.2f}; only the three simplest zero-shot scores pass that check "
         f"(AUROC {N.gate.loc['loglik', 'traced_auroc']:.2f} to {N.gate.loc['entropy', 'traced_auroc']:.2f}) and they fail the benchmark check. "
-        "The most likely reason is that the benchmark's AI units come from two small local models whose style the stylometric "
-        "model learns, whereas students' tools are larger and differ; we have not tested this explanation.")
+        "Two explanations are plausible and neither is tested beyond the artefact above: the benchmark's AI units come from two "
+        "small local models whose style the stylometric model learns, whereas students' tools are larger and differ; and the AIDev "
+        "units are added-line windows from other repositories, compared with pre-2022 human code, so domain, era, and language mix "
+        "differ together with authorship. What the result establishes is that the detectors are not shown to work on agent code; it "
+        "does not establish that they are at chance on all of it.")
     ag = N.agree
     zz = ag[(ag.a == "loglik") & (ag.b == "logrank")].iloc[0]
     sd = ag[(ag.a == "stylometric") & (ag.b == "droid")].iloc[0]
@@ -564,13 +610,17 @@ def ai_section(r, tabs, C):
         f"({sd.spearman:.2f}) and to the zero-shot scores, and Cohen's kappa for their flags is {sd.kappa:.2f}. Where the "
         "detectors agree is where the evidence is strongest, and they rarely agree.")
     fp = d(ens, "external human control (false-positive rate)", "fpr")
-    r.p(f"One check does hold up. On {C['control']} held-out human units written before 2022, the ensemble flags "
+    r.p(f"One check gives a usable number. On {C['control']} held-out human units written before 2022 (from {C['control_repos']} repositories, "
+        f"none of them in the benchmark; Table 12 and Table 13 report it), the ensemble flags "
         f"{pct(fp, 1)} percent (95% CI {pct(d(ens, 'external human control (false-positive rate)', 'fpr_lo'), 1)} to "
         f"{pct(d(ens, 'external human control (false-positive rate)', 'fpr_hi'), 1)}), and every single detector flags between "
         f"{pct(min(d(k, 'external human control (false-positive rate)', 'fpr') for k in names), 1)} and "
         f"{pct(max(d(k, 'external human control (false-positive rate)', 'fpr') for k in names), 1)} percent. Code written before AI "
-        "assistants existed is therefore rarely flagged, which gives the pre-AI comparison the grader asked for. The 2023 "
-        "cohort is not such a baseline, because it began in September 2023, after ChatGPT.")
+        "assistants existed is therefore rarely flagged. This is a false-positive control and no more: the threshold was set "
+        "to flag 5 percent of the validation human units, so a lower rate on unseen human code is expected, and it shows that "
+        "the threshold transfers to such code, not that the detector finds AI code. It is also not a pre-AI comparison of code "
+        "metrics (size, issues, complexity), which this report does not make. The 2023 cohort is not a pre-AI baseline, "
+        "because it began in September 2023, after ChatGPT.")
 
     r.h2("Year Estimates (Exploratory and Unvalidated)")
     r.p("Analysis: flagged share of lines per cohort, corrected with the Rogan–Gladen estimator using the ensemble's detection "
@@ -585,14 +635,17 @@ def ai_section(r, tabs, C):
     r.table("Estimated AI Share of Lines by Cohort", ["Cohort", "Units", "Lines", "Flagged (%)", "Corrected share (%) [95% CI]",
                                                       "Status"], rows, [2160, 900, 1100, 1100, 2200, 1900], size=15,
             note=f"Corrected with the ensemble's detection rate of {pct(E.tpr)} percent and false-positive rate of {pct(E.fpr)} percent "
-                 "from the validation split, truncated at 0. Student cohorts: random units from non-test files. Control: held-out external "
-                 "human units. Not a validated estimate.")
+                 "from the validation split, truncated at 0. The assumed false-positive rate is higher than the ensemble's measured rates "
+                 f"({pct(d(ens, 'all', 'thr_fpr'), 1)} percent on the test split, {pct(fp, 1)} percent on the held-out control), so the correction "
+                 "subtracts too much, and the corrected shares of 0 for 2023 and the control are partly produced by it; the flagged "
+                 "shares are the safer numbers. Student cohorts: random units from non-test files. Control: held-out external human "
+                 "units. Not a validated estimate.")
     r.figure("Estimated AI Share by Cohort and Flagged Share of Python Units", FIG / "fig9_ai_share.png", 6.2,
              "Left: share of lines flagged by the ensemble (bars) and the corrected share with its 95% interval (dots). Right: share "
              "of lines flagged in Python units only. Both panels are unvalidated.")
     st = N.share_tests
     tr = N.share_traces
-    r.p(f"The flagged share is {pct(N.share(2023, 'flagged_share'), 1)} percent in 2023, {pct(N.share(2024, 'flagged_share'), 1)} in 2024, "
+    r.p(f"Table 13 and Figure 8 give the estimates. The flagged share is {pct(N.share(2023, 'flagged_share'), 1)} percent in 2023, {pct(N.share(2024, 'flagged_share'), 1)} in 2024, "
         f"{pct(N.share(2025, 'flagged_share'), 1)} in 2025, and {pct(N.share('external pre-2022', 'flagged_share'), 1)} in the pre-2022 "
         f"control. After correction the 2023 and control shares are 0, and the 2024 and 2025 shares are "
         f"{pct(N.share(2024, 'ai_share'), 1)} and {pct(N.share(2025, 'ai_share'), 1)} percent, with intervals that all reach 0. "
@@ -603,12 +656,12 @@ def ai_section(r, tabs, C):
         f"{int(tr.n_repos)} repositories the Spearman correlation between estimated share and traced commits is "
         f"{tr.spearman_share_vs_traced_commits:.2f} ({pe(tr.p)}). The flagged share of Python units is "
         f"{pct(N.flagged_lang(2023, 'python'), 1)}, {pct(N.flagged_lang(2024, 'python'), 1)}, and {pct(N.flagged_lang(2025, 'python'), 1)} "
-        "percent in the three years, with no rise in 2025 (Figure 8, right), so the difference in the overall share comes mostly "
-        "from which languages each cohort wrote. And the correction assumes the detection rate measured on the benchmark applies "
+        "percent in the three years, with no rise in 2025 (Figure 8, right), so some of the difference in the overall share may "
+        "come from which languages each cohort wrote (not tested). And the correction assumes the detection rate measured on the benchmark applies "
         f"to student code, while on real agent code the ensemble detects about {pct(d(ens, 'real AI (AIDev) vs test human', 'thr_tpr'), 0)} "
         "percent. If the same is true of student code, the true share is not identified by this tool at all.")
-    r.p("What the tool can and cannot claim, then: it can say that code written before AI assistants existed is flagged about "
-        "2 percent of the time; it cannot say how much of any cohort's code is AI-generated. The only validated evidence of "
+    r.p(f"What the tool can and cannot claim, then: it can say that code written before AI assistants existed is flagged about "
+        f"{pct(fp, 1)} percent of the time (ensemble, held-out control); it cannot say how much of any cohort's code is AI-generated. The only validated evidence of "
         "AI use in these repositories is the trace count in the previous subsection, which is a lower bound.")
 
 
@@ -616,20 +669,21 @@ def closing(r, refs):
     t = N.tests
     r.h1("Discussion")
     r.p(f"The 2025 cohort differs from the two before it on a coherent set of measures: about "
-        f"{t.loc['sq_ncloc', 'median_2025'] / t.loc['sq_ncloc', 'median_2023']:.1f} times as much code (median), mostly Python on one shared stack; more complex code "
+        f"{min(t.loc['sq_ncloc', 'median_2025'] / t.loc['sq_ncloc', 'median_2023'], t.loc['sq_lines', 'median_2025'] / t.loc['sq_lines', 'median_2023']):.1f} times as much code (median), mostly Python on one shared stack; more complex code "
         f"per line (cyclomatic complexity per thousand lines {N.med('cx_per_kloc', 2023)}, {N.med('cx_per_kloc', 2024)}, "
         f"{N.med('cx_per_kloc', 2025)}); fewer bugs, vulnerabilities, and dead-code issues per line; more pull requests per week, "
-        "most of them written by one person; and the first widespread AI traces. 2024 usually cannot be separated from 2023: "
+        "fewer of them combining the work of more than one author; and the first widespread AI traces. 2024 usually cannot be separated from 2023: "
         "the change is a break in 2025, not a steady trend. The exceptions, complexity per line and multi-author pull requests, "
         "began changing in 2024. The one issue measure that depends on the SonarQube version, the share of severe issues, "
         "stands out under 26.9 and not under 26.10.")
     r.p("These differences cannot be attributed to AI tools. The traces are far too sparse to explain a threefold increase in "
         "code, and the change of tech stack, project scope, or course guidance could produce the same pattern; inside Python "
         "alone, some differences remain and others shrink. The content-based detectors, once tested on real AI code, did "
-        "not work well enough to say how much of the code is AI-generated. That negative result is itself useful: tools "
-        "with published accuracy above 0.9 fell to near chance on code from agents and students, and any later claim "
-        "about AI share in this course needs either a detector validated on such code or the within-repository comparison "
-        "over time planned for Deliverable 3.")
+        "not work well enough to say how much of the code is AI-generated. That negative result is itself useful: "
+        f"DroidDetect, whose authors report weighted F1 of 0.95 to 0.97 on its own data, reached an AUROC of {N.gate.loc['droid', 'auroc']:.2f} on our "
+        f"benchmark and {N.det('droid', 'real AI (AIDev) vs test human', 'auroc'):.2f} on agent-written code, so the tools are not shown to work on code like "
+        "this, and any later claim about AI share in this course needs either a detector validated on such code or the "
+        "within-repository comparison over time planned for Deliverable 3.")
     r.h1("Limitations")
     r.p("Each repository is measured at one snapshot. Three snapshots fall after the end of their course, one of which (in 2024) "
         "spans 354 days, so its rate-based process metrics are less comparable. With 19 to 26 repositories per year, only large "
@@ -638,13 +692,17 @@ def closing(r, refs):
         "course-staff account and one unrecognised agent account are counted as contributors. The Python metrics cover only Python, "
         "and eleven repositories are left out of the SonarQube comparisons. Issue counts depend on the SonarQube version and "
         "rule profile. Dead code covers only what SonarQube's rules and vulture can see. For AI detection: the benchmark's AI "
-        "units come from two small local models; the real-AI sets are small (540 agent units, 29 traced student units) and the "
+        "units come from two small local models and the benchmark's human units are cut differently from its AI units; "
+        "intervals for the AI shares resample units, not repositories, and are too narrow; the external pre-2022 repositories "
+        "serve only as a detector baseline, so the report does not compare the cohorts with pre-AI code on size or quality "
+        "metrics; the real-AI sets are small (540 agent units, 29 traced student units) and the "
         "agent set covers only four tools; two designed detectors were not run; and we cannot see autocomplete or chat use. "
         "As the Metrics document notes, these measures support comparison, not judgements of quality (Hui; Pantiuchina et al.).")
     r.h1("Next Steps")
     r.p("For the next deliverable we will add timestamped metrics at several commits per repository, each capped at the end of its "
         "course (Deliverable 3), which allows within-repository comparison and a test of whether AI traces precede changes in "
-        "the metrics. For AI detection we will ask for external baselines on student code, add real student AI code labelled by "
+        "the metrics, and a SonarQube scan of the pre-2022 repositories will give the pre-AI comparison on the code metrics "
+        "that this report lacks. For AI detection we will ask for external baselines on student code, add real student AI code labelled by "
         "the students themselves if they agree, and run the perturbation-based detector. The process-mining deliverable "
         "(Deliverable 4) will use the same repositories.")
     r.h1("Works Cited", new_page=True)
@@ -664,13 +722,18 @@ def appendices(r, tabs, defs_extra):
     rows = []
     for m, x in t.iterrows():
         rows.append([x.label + (" †" if m in HEADLINE else ""), x.category, num(x.median_2023), num(x.median_2024), num(x.median_2025),
-                     num(x.kw_H, 1), pval(x.kw_p_holm_all), pval(x.jt_p), delta(x.delta_2025_vs_2023), EVID[x.verdict]])
+                     num(x.kw_H, 1), pval(x.kw_p_holm) if m in HEADLINE else "–", pval(x.kw_p_holm_all), pval(x.jt_p),
+                     delta(x.delta_2025_vs_2023), EVID[x.verdict]])
     r.table("Kruskal–Wallis, Trend, and Effect Size for All Metrics (Medians by Year)",
-            ["Metric", "Category", "2023", "2024", "2025", "H", "Holm p", "Trend p", "δ", "Evidence"], rows,
-            [2600, 1000, 760, 760, 760, 560, 700, 700, 560, 960], size=13, align=["left", "left"] + ["right"] * 7 + ["left"],
-            note="† = headline metric. H = Kruskal–Wallis statistic; Holm p = Holm-adjusted over all tests; Trend p = "
-                 "Jonckheere–Terpstra permutation p-value; δ = Cliff's delta, 2025 vs 2023. All values, with Dunn's pairwise "
-                 "p-values and bootstrap intervals, are in results/cohort_tests.csv.")
+            ["Metric", "Category", "2023", "2024", "2025", "H", "Holm p (13)", "Holm p (all)", "Trend p", "δ", "Evidence"], rows,
+            [2150, 900, 640, 640, 640, 480, 640, 640, 640, 500, 1000], size=13,
+            align=["left", "left"] + ["right"] * 8 + ["left"],
+            note=f"† = headline metric. H = Kruskal–Wallis statistic. Holm p (13) = adjusted over the 13 headline tests (headline "
+                 f"metrics only); Holm p (all) = adjusted over all {len(t)} tests. The evidence label of a headline metric uses "
+                 "Holm p (13), as in Table 5, so a headline metric can stand out there and not in the other column (bugs per KLOC); "
+                 "other metrics use Holm p (all). Trend p = Jonckheere–Terpstra permutation p-value (unadjusted); δ = Cliff's "
+                 "delta, 2025 vs 2023. All values, with Dunn's pairwise p-values and bootstrap intervals, are in "
+                 "results/cohort_tests.csv.")
     r.h1("Appendix C: Lines of Code per Repository", new_page=True)
     codes = pd.read_csv(ROOT / "config" / "repo_codes.csv")
     part = pd.read_csv(ROOT / "config" / "partial_analysis.csv")
@@ -680,7 +743,7 @@ def appendices(r, tabs, defs_extra):
     recs = []
     for _, x in loc.iterrows():
         star = " ‡" if x.code in partial else ""
-        recs.append([x.code + star, num(x.all_lines), num(x.ncloc), num(x.py_sloc) if pd.notna(x.py_sloc) else "–",
+        recs.append([x.code + star, num(x.all_lines), num(x.ncloc), num(x.py_sloc, 0) if pd.notna(x.py_sloc) else "–",
                      abbr.get(x.primary_language, x.primary_language)])
     half = (len(recs) + 1) // 2
     left, right = recs[:half], recs[half:]
@@ -693,10 +756,26 @@ def appendices(r, tabs, defs_extra):
             note="Codes are the pseudonymous codes of D1 (R23, R24, R25 = cohort year). ‡ = SonarQube could analyse the "
                  "repository only in part, so its lines are not comparable and it is left out of the SonarQube comparisons. "
                  "All lines and ncloc are SonarQube counts at the snapshot; Py SLOC is Radon's count over tracked Python "
-                 "files (– = under 500 lines or none). Lang. = primary language (JS JavaScript, TS TypeScript, Py Python).")
+                 "files (– = no Python). Lang. = primary language (JS JavaScript, TS TypeScript, Py Python).")
 
 
-DEFS = [["Size", "KLOC", "Thousand lines of code (ncloc). Every \"per KLOC\" rate divides a repository's count by its own KLOC, "
+DEFS = [["Statistics", "Mean; SD; IQR; skewness", "Mean: the sum divided by the count. SD: the typical distance from the mean. IQR: the span "
+                                                  "from the 25th to the 75th percentile. Skewness: lopsidedness; above 1 means a long upper tail.", "This report"],
+        ["Statistics", "Spearman correlation", "Correlation of ranks, from −1 to 1; 1 means the two measures order the repositories the same way.", "This report"],
+        ["Statistics", "Bootstrap interval; permutation test; likelihood-ratio test", "Bootstrap: resample the data many times and take the middle 95 percent of the "
+                                                                                   "statistic. Permutation: shuffle the year labels 20,000 times to see how often chance matches the result. "
+                                                                                   "Likelihood-ratio: compares a model with a year effect to one without.", "This report"],
+        ["Statistics", "Mann–Whitney U", "Rank test of whether one of two groups tends to have larger values.", "This report"],
+        ["Tools", "Radon; Pylint; Bandit; vulture", "Radon measures Python complexity and size; Pylint scores Python style and errors; Bandit finds Python "
+                                                    "security issues; vulture finds unused Python code.", "Open source"],
+        ["AI", "ROC; AUROC", "The ROC curve plots the share of AI units caught against the share of human units wrongly flagged as the threshold "
+                             "moves; AUROC is the area under it (0.5 is guessing, 1 is perfect).", "ai_detect"],
+        ["AI", "Log-likelihood; log-rank; entropy", "How surprising code is to a language model: the average log-probability of its tokens; the average log rank of each "
+                                                   "token among the model's guesses; the average uncertainty of the model's predictions. AI code is usually less surprising.", "ai_detect"],
+        ["AI", "Binoculars; Fast-DetectGPT", "Zero-shot scores: Binoculars divides how surprising the code is to one model by how far two models disagree; "
+                                             "Fast-DetectGPT compares the code's probability with that of the model's own alternatives.", "Hans et al.; Bao et al."],
+        ["AI", "Cohen's kappa", "Agreement between two detectors' flags beyond chance; 0 is chance, 1 is perfect agreement.", "ai_detect"],
+        ["Size", "KLOC", "Thousand lines of code (ncloc). Every \"per KLOC\" rate divides a repository's count by its own KLOC, "
                          "so repositories of different size compare.", "SonarQube"],
         ["Quality", "Bug; vulnerability; code smell", "SonarQube issue types: code that is likely to behave wrongly; code open to "
                                                        "attack; code that is hard to maintain. Each has a severity from info to blocker.", "SonarQube"],

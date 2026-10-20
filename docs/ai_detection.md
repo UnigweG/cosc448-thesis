@@ -106,8 +106,8 @@ about 70 minutes.
 
 Result: the validation gate **failed** for every detector and for the ensemble (`results/ai_validation_gate.csv`).
 Benchmark AUROC is 0.85 for the ensemble (and for the stylometric model alone), but only 0.59 on real agent-written
-code (AIDev) and 0.44 on the 58 AI-traced student units. False positives on 800 held-out pre-2022 human units are
-2.0 % for the ensemble. The year estimates were written with `estimate --exploratory` and are labelled
+code (AIDev) and 0.44 on the 29 AI-traced student units in the scored sample (58 exist). The benchmark AUROC is inflated: non-Python human units are truncated 40-line windows, AI units are complete code. False positives on 800 held-out pre-2022 human units are
+1.5 % for the ensemble (control redrawn after an audit found the first one overlapped the benchmark; `validate` now refuses an overlapping control). The year estimates were written with `estimate --exploratory` and are labelled
 "unvalidated (gate failed)"; they must not be reported as findings. `scripts/10b_ai_demo.py <code>` shows one
 repository's estimate. Cause of the gap between benchmark and real code is not established; the likely one is that the
 benchmark's AI units come from two small local models.
