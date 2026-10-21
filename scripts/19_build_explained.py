@@ -57,7 +57,7 @@ own (BinoDroid) is built and tested.
 **What was found.** 2025 differs from 2023 and 2024 on a coherent set of measures: about {grow:.1f} times as much code, fewer bugs and vulnerabilities per line, more complex code per line, more severe issues among the issues
 that exist, more pull requests per week. The change is a break in 2025, not a steady trend. We cannot say that AI tools caused it.
 
-**What did not work, and what the report says about it.** See section 9 for the AI part, which has its own one-page summary.
+**What did not work, and what the report says about it.** See section 6 for the AI part, which has its own one-page summary, and section 12 for the list of what failed or was not done.
 
 ## 1. Data and Methods
 
@@ -126,8 +126,8 @@ smells, dead code, severe share, time to review and merge) plus three that stand
 week, multi-author pull requests). Pairs count as two tests, hence 13.
 
 **Lines of code (ncloc) and all lines.** What: size of the repository. How: SonarQube `ncloc` / `lines` at the snapshot. Why: size drives
-nearly everything else. Result: ncloc {line('sq_ncloc')}; all lines {line('sq_lines')}. Dunn cannot separate 2023 from 2024; the
-jump is in 2025. {stats_line('sq_ncloc')}
+nearly everything else. ncloc: {stats_line('sq_ncloc')} All lines: {stats_line('sq_lines')} Dunn cannot separate 2023 from 2024; the
+jump is in 2025.
 
 **Bugs per KLOC.** What: SonarQube issues of type bug (code likely to behave wrongly) per thousand lines. {stats_line('bugs_per_kloc')}
 The rate-ratio model gives {N.rr('sq_bugs')} for 2025 vs 2023. The raw medians stay at one to a few bugs per repository in every year.
@@ -141,7 +141,7 @@ The rate-ratio model gives {N.rr('sq_bugs')} for 2025 vs 2023. The raw medians s
 
 **Dead code per KLOC.** Issues from 26 SonarQube rules (unused variables, dead stores, unnecessary imports, unreachable code, unused
 private members and other unused declarations) per KLOC. {stats_line('dead_per_kloc')} **Caveat found in the audit:** no unused-import rule is
-active for Python and TypeScript has no unused-local-variable rule; imports were {int(N.dead_sens.loc['unused imports', 'total_2023'])} of
+active for Python and TypeScript has no unused-local-variable rule; unnecessary imports were {int(N.dead_sens.loc['unused imports', 'total_2023'])} of
 {int(N.dead_sens.loc['all concepts', 'total_2023'])} issues in 2023 and {int(N.dead_sens.loc['unused imports', 'total_2025'])} of
 {int(N.dead_sens.loc['all concepts', 'total_2025'])} in 2025. Without imports the fall remains
 ({num(N.dead_sens.loc['without unused imports', 'median_per_kloc_2023'])} / {num(N.dead_sens.loc['without unused imports', 'median_per_kloc_2024'])} /
@@ -152,7 +152,7 @@ and vulture (Python only) agrees.
 It is driven by two Python maintainability rules (cognitive complexity and duplicated string literals); under SonarQube 26.10 the effect
 disappears, so it is stated for 26.9 only.
 
-**Time to first review and time to merge.** {stats_line('first_review_h')} {stats_line('ttm_median_h')} Time to merge is significant over
+**Time to first review and time to merge.** First review: {stats_line('first_review_h')} Merge: {stats_line('ttm_median_h')} Time to merge is significant over
 the 13 headline tests (Holm) but not over all {len(t)} (Holm {pval(t.loc['ttm_median_h', 'kw_p_holm_all'])}), hence "moderate".
 
 **Cyclomatic complexity per KLOC** (tier 2). Number of independent paths through the code (1 + decision points per function, summed)
@@ -166,11 +166,11 @@ per KLOC. {stats_line('cx_per_kloc')}
 
 * *Size* (Table 2, Figure 1): the median 2025 repository has {N.med('sq_ncloc', 2025)} lines of code; Appendix C lists lines per
   repository by pseudonymous code (R25-07 = 2025, repository 7).
-* *Bugs, reliability, security, issues, smells* (Tables 6 and 7, Figures 3, 5, 6): Table 6 is the rate-ratio model; Table 7 splits issues
+* *Bugs, reliability, security, issues, smells* (Tables 6 and 7, Figure 3): Table 6 is the rate-ratio model; Table 7 splits issues
   by type × severity and by quality × impact. The severe-share rise is explained by two rules, and 2025 has more Python, so it is partly
   a language effect.
 * *Dead code*, *Complexity*, *Time to review and merge* (Figure 4), *Team process*: as in section 3.
-* *Tech stack and language confound* (Figures 2, 3; Tables 8, 9): by 2025 every repository contains Python and most share one stack
+* *Tech stack and language confound* (Figures 5, 6; Tables 8, 9): by 2025 every repository contains Python and most share one stack
   (React, FastAPI, pytest, Docker). Year and language are almost the same variable, so we cannot separate them statistically; Table 9
   compares only the Python repositories of 2023 (5) and 2025 (19): bugs, vulnerabilities and complexity still differ there, smells and
   dead code differ less.
@@ -179,7 +179,7 @@ per KLOC. {stats_line('cx_per_kloc')}
 
 **What.** The grader asked to extend the analysis to code from before AI. We scanned 47 public student-style repositories (created
 2018–2021, last pushed before June 2022) with the same SonarQube settings and computed the same per-KLOC measures (`14_preai_baseline.py`,
-`14b_preai_compare.py`). **How to read Table 10 (pre-2022 vs cohorts):** the columns are medians; δ compares each cohort with the pre-2022
+`14b_preai_compare.py`). **How to read Table 10 and Figure 7 (pre-2022 vs cohorts):** Figure 7 draws the same medians with whiskers (IQR) and one dot per repository. the columns are medians; δ compares each cohort with the pre-2022
 group (positive = cohort is higher) with a Holm p over 30 comparisons. **Findings.** The pre-2022 repositories look like 2023 and 2024
 on bugs, vulnerabilities, smells and complexity; 2025 departs from them on severe share (δ {delta(N.preai[(N.preai.group == 'all repositories') & (N.preai.metric == 'severe_share') & (N.preai.cohort == 2025)].iloc[0].cliffs_delta_cohort_vs_preai)})
 and complexity per line. **Warning to say aloud:** the pre-2022 repositories are tiny (median {num(N.preai_lang.loc['pre-2022 public', 'median_ncloc'])} lines

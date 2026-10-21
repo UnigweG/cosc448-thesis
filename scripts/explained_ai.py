@@ -33,7 +33,8 @@ def part_ai(N, C):
     sc6 = sup[(sup.check == "SC6") & (sup.detector == bd)].iloc[0]
     sc5 = sup[(sup.check == "SC5") & (sup.detector == bd)]
     gen = {r.subset.replace("generator=local:mlx-community/", "").replace("-Instruct-4bit", ""): r for r in sc5.itertuples()}
-    verdict = "**passed**" if passed else "**did not pass**"
+    verdict = "passed" if passed else "did not pass"
+    brow = lambda grp: N.bias[(N.bias.group == grp) & (N.bias.language == "all")].iloc[0]
     return f"""
 ## 6. The AI part, in one page
 
@@ -49,9 +50,9 @@ with nine other scorers on the same splits.
 **The gate.** Before looking at any result we fixed a pass/fail test for using a detector's year estimates: (1) AUROC 95% CI lower
 bound > 0.75 on the held-out benchmark test split; (2) at least half of AI functions caught when 5% of human functions are flagged;
 (3) on our own repositories, code from AI-traced commits scores above the other code of the same repositories (AUROC CI lower bound
-> 0.6). **BinoDroid {verdict} the gate**: criterion 1 {f2(g.loc[bd, 'auroc_lo'])} ({'pass' if g.loc[bd, 'auroc_lo_ok'] else 'fail'}),
-criterion 2 {f2(g.loc[bd, 'tpr_at_5pct_fpr'])} ({'pass' if g.loc[bd, 'tpr_ok'] else 'fail'}), criterion 3 {f2(g.loc[bd, 'traced_auroc_lo'])}
-({'pass' if g.loc[bd, 'traced_ok'] else 'fail'}). Estimates are therefore labelled **{'validated' if passed else 'unvalidated (gate failed)'}**.
+> 0.6). **BinoDroid {verdict} the gate**: criterion 1, AUROC lower bound {f2(g.loc[bd, 'auroc_lo'])} ({'pass' if g.loc[bd, 'auroc_lo_ok'] else 'fail'});
+criterion 2, detected at 5% false positives {f2(g.loc[bd, 'tpr_at_5pct_fpr'])} ({'pass' if g.loc[bd, 'tpr_ok'] else 'fail'}); criterion 3, AI-traced AUROC
+{f2(g.loc[bd, 'traced_auroc'])} with lower bound {f2(g.loc[bd, 'traced_auroc_lo'])} ({'pass' if g.loc[bd, 'traced_ok'] else 'fail'}). Estimates are therefore labelled **{'validated' if passed else 'unvalidated (gate failed)'}**.
 
 **Traces, the only direct evidence.** {traced} commits in {n_rep} repositories declare AI authorship (co-author trailer, agent account,
 explicit "generated with" line), all in 2025; repositories with any AI signal: {int(pr.count_2023)} of {int(pr.n_2023)} in 2023,
@@ -65,7 +66,7 @@ its author is an AI agent account, or a line starts with "generated/written/fixe
 claude/ or cursor/, agent config files and AI reviewers are counted as signals but not as traced commits. Product features that use an LLM
 (a chatbot) do not count.
 
-**Existing detectors (Table 10).** *Text* detectors (GPTZero and similar) are at chance on code, so not used. *GPTSniffer* is a fine-tuned
+**Existing detectors (Table 11).** *Text* detectors (GPTZero and similar) are at chance on code, so not used. *GPTSniffer* is a fine-tuned
 classifier; its recipe was not run. *DetectCodeGPT* needs about 21 passes per function; not run. *Fast-DetectGPT*, *Binoculars*,
 log-likelihood/log-rank/entropy are **zero-shot**: no training, they turn a language model's token probabilities into one score (AI code
 tends to be less surprising). *DroidDetect* is a **trained** model (ModernBERT, 1M+ samples, 43 generators) that we use as released.
@@ -110,7 +111,7 @@ interpretable one by one: the inputs are strongly correlated (log-perplexity, cr
 **Honest description.** Say "a stacked detector built from Binoculars-derived and DroidDetect-derived inputs, with our own extraction code, selection
 procedure and benchmark", not "a new detection method".
 
-**The comparison (Tables 12 and 13, Figure 8).** All detectors are scored on the same test functions; thresholds are set on the validation humans so that
+**The comparison (Tables 14 and 15, Figure 8).** All detectors are scored on the same test functions; thresholds are set on the validation humans so that
 5% of them are flagged. AUROC = the chance that a random AI function scores higher than a random human one (0.5 guessing, 1 perfect). "Detected at 5% FP"
 = share of AI functions caught at that threshold. Intervals resample **repositories**, so they are wide: the test split has {C['repos_test']} repositories.
 
@@ -151,16 +152,49 @@ corrected for the detector's misses and false alarms with the Rogan–Gladen for
 (TPR {pct(cand['tpr'], 0)}%, FPR {pct(cand['fpr'], 1)}%); the interval resamples **repositories** and includes uncertainty in those rates. Status:
 **{'validated' if passed else 'unvalidated (gate failed)'}**. Corrected share by year: {', '.join(f"{r.cohort_year}: {pct(r.ai_share, 1)}% [{pct(r.lo, 1)}, {pct(r.hi, 1)}]" for r in sy.itertuples())}.
 Repository-level shares: Jonckheere–Terpstra {pe(N.share_tests.jt_p)}, Kruskal–Wallis {pe(N.share_tests.kw_p)}; Spearman correlation with traced commits
-{tr.spearman_share_vs_traced_commits:.2f} ({pe(tr.p)}).
+{num(tr.spearman_share_vs_traced_commits, 2)} ({pe(tr.p)}; the wrong sign for a detector that follows the traces).
 
-**Bias check (`17_bias_check.py`, Figure 11).** BinoDroid is built on public pre-2022 code. If it flagged student code from 2023 far more than public human code of
+**Bias check (`17_bias_check.py`, Figure 9).** BinoDroid is built on public pre-2022 code. If it flagged student code from 2023 far more than public human code of
 the same language, that would show a course-style bias. The figure compares flag rates per language for public pre-2022 repositories (in-distribution, control, new),
 the three student years and public AI code. 2023 is not a clean human baseline (it started after ChatGPT), so a higher rate is an indicator, not proof.
+**Result:** over all languages {pct(brow('public pre-2022, out-of-sample repositories').flagged_share, 1)}% of new public human functions are flagged, against
+{pct(brow('student 2023').flagged_share, 1)}%, {pct(brow('student 2024').flagged_share, 1)}% and {pct(brow('student 2025').flagged_share, 1)}% of student functions in 2023, 2024 and 2025, and
+{pct(brow('public AI (trace-labelled, positives)').flagged_share, 1)}% of public AI-trace functions. So student code is flagged more than public human code, and 2024 as much as public AI code
+although 2024 has no traced commit. Two checks (starter-template functions shared between repositories; function length) did not explain it. Possible readings: a bias towards
+course style, or AI use we cannot see. The data cannot tell them apart; say exactly that.
 
-## 11. Likely questions, short answers
+## 11. How to read the AI tables and figures
 
-* **Did the detector work?** {'It passed the gate.' if passed else 'No: it did not pass the gate, and the report says so with the numbers.'} It separates AI from human on the held-out benchmark
-  (AUROC {ci(bd, 'all', N)}) but the gate also needs {'' if g.loc[bd, 'tpr_ok'] and g.loc[bd, 'traced_ok'] else 'the other two criteria; see the table. '}
+* **Table 11 (existing detectors).** Published accuracy and independent checks, with what we did with each. Published numbers are on the authors' own data.
+* **Table 12 (BinoDroid inputs).** What goes into the model. **Table 13 (data sets).** Every set, its size and what it is used for; the gate uses only the benchmark
+  test split (criteria 1, 2) and the AI-traced student functions (criterion 3).
+* **Table 14 (benchmark test split).** One row per detector: AUROC with a 95% interval, share of AI functions caught at 1% and 5% false positives, F1, and AUROC per
+  language. Compare rows, not decimals: the intervals resample only {C['repos_test']} repositories.
+* **Table 15 (the gate).** The three criteria with their thresholds in the header; "Fail (3)" lists which criteria failed. Read the last column first.
+* **Figure 8.** Same detectors on three checks (benchmark, AIDev, AI-traced student code). Filled dots pass the gate for that check. The orange line is the threshold.
+* **Table 16 (supplementary).** SC1–SC6 for BinoDroid and three comparators. Brackets are 95% intervals; blank interval = fewer than 30 positives.
+* **Figure 9 (bias check).** Bars = share of functions BinoDroid flags, per language. Grey = public human code (should be low, near the 5% target); blue/orange/green = student
+  2023/2024/2025; purple = public AI code (should be high). Student bars above the grey ones are the concern.
+* **Table 17 (process evidence).** Traced vs untraced pull requests and commits inside repositories that have traces; last column = in how many of those repositories traced is higher.
+* **Table 18 and Figure 10 (estimates).** Flagged share of lines, corrected share with interval, status. With a failed gate, treat as exploratory.
+
+## 12. What failed, what was not done, what is still open
+
+* **Gate failed (criterion 3).** BinoDroid is not validated for year estimates. No other detector passes either.
+* **Bias indicator.** Student code is flagged more often than public human code in every language and year; 2024 is flagged as often as public AI code although it has no traced
+  commit. The cause was not found (starter-template code and function length do not explain it).
+* **Benchmark.** The first version leaked shape (AUROC 0.70 on JS/TS from brace balance); the repair needed shape matching and the test split has only 10 repositories (4 with Python).
+* **Generators.** Two small local models, far from Claude/Cursor/Copilot; the Qwen family overlaps Binoculars (Qwen counterparts are easier: 0.93 vs 0.87).
+* **Not run:** DetectCodeGPT, UniXcoder fine-tune, by-year public repositories.
+* **Scope:** only Python, JavaScript and TypeScript functions are scored (C#, Java and code outside functions are not).
+* **Metric audit corrections:** per-KLOC denominator includes markup; dead-code rules cover languages unequally; comments per PR include bot comments; docs on Holm and comment density fixed.
+* **Left for the user:** upload the PDF to Canvas; send the draft message to Anubhav if you want to (not sent).
+
+## 13. Likely questions, short answers
+
+* **Did the detector work?** {'It passed the gate.' if passed else 'It did not pass the gate, and the report says so with the numbers.'} It separates model-written from human functions on the
+  held-out benchmark (AUROC {ci(bd, 'all', N)}) and ranks real public AI code above human code (AUROC {sc2a.auroc:.2f} on AIDev, {(f"{sc2p.iloc[0].auroc:.2f}" if len(sc2p) else "–")} on public
+  AI-trace functions), but the gate also needs AI-traced *student* code to rank above other student code, and it does not (AUROC {g.loc[bd, 'traced_auroc']:.2f}).
 * **Why is criterion 3 so hard?** Only {C['traced_in_sample']} AI-traced function units in {C['traced_sample_repos']} repositories exist in the scored sample; a repository-level interval on that is very wide.
 * **Is BinoDroid new?** No. It is a stacked detector with our own extraction, selection and benchmark; say that.
 * **Why not use Claude/GPT to make the AI side?** Student and public code must not leave the machine; the generator provider refuses non-local addresses. The local models are far
@@ -170,13 +204,21 @@ the three student years and public AI code. 2023 is not a clean human baseline (
 * **Did the pre-2022 comparison change the conclusions?** The pre-2022 repositories look like 2023 and 2024; 2025 departs from them on severe share and complexity per line. They are tiny and not a cohort.
 * **What was not done?** DetectCodeGPT and an end-to-end UniXcoder fine-tune; by-year public repositories; a validated detector on agent-written student code (none exists to test on).
 
-## 12. Where things are
+## 14. Where things are
 
 `scripts/ai_detect/binodroid.py` (model), `scripts/10c_binodroid.py` (fit/score), `scripts/10_ai_detect.py` (units, benchmark, score, validate, estimate), `docs/ai_detection.md`
 (frozen design), `tests/test_binodroid.py`; results in `results/ai_*.csv`, `results/binodroid_*.csv`, `results/preai_*.csv`, `results/layer3_*.csv`; the metric audit is
 `METRIC_DEFINITIONS_AUDIT.md`.
 
-## 13. Glossary
+## 15. Glossary
 
-AUROC, ROC, TPR/FPR, zero-shot, trained detector, benchmark, leak check, shape matching, gate, Rogan–Gladen, repository bootstrap, Holm, Cliff's δ, IQR, skewness, ncloc, KLOC, MQR, trace: see Appendix A of the report; each is defined once there.
+* **AUROC** – chance that a random AI function scores above a random human one; 0.5 = guessing, 1 = perfect. **ROC** – the curve of AI caught vs humans wrongly flagged as the threshold moves.
+* **TPR / FPR** – share of AI functions caught / share of human functions wrongly flagged at a threshold. "Detected at 5% FP" = TPR when FPR is 5%.
+* **Zero-shot detector** – no training; turns a language model's token probabilities into a score. **Trained detector** – a classifier fitted on labelled code.
+* **Benchmark** – human functions from before Copilot plus model-written counterparts. **Leak check** – a shape-only classifier must be at chance. **Shape matching** – keep only pairs with similar shape.
+* **Gate** – the three pass/fail criteria fixed before results. **Supplementary check** – extra evidence reported next to the gate that can never change it.
+* **Rogan–Gladen** – corrects a flagged share for the detector's misses and false alarms: (flagged − FPR) / (TPR − FPR).
+* **Repository bootstrap** – resample whole repositories to get an interval, because functions from one repository are not independent.
+* **Holm** – multiple-testing correction. **Cliff's δ** – effect size from −1 to 1. **IQR** – 25th to 75th percentile. **Skewness** – lopsidedness of a distribution.
+* **ncloc / KLOC** – lines of code (non-blank, non-comment) / thousand of them. **MQR** – SonarQube's quality-impact model. **Trace** – a commit that declares AI authorship.
 """
