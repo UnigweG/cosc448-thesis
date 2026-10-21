@@ -39,12 +39,13 @@ units ─► benchmark ─► score ─► validate ─► estimate
 
 | Stage | Module | What it does |
 |---|---|---|
-| units | `ai_detect/units.py` | Python functions (ast) and 40-line windows for other languages, read with `git show` at the snapshot commit; same exclusions as SonarQube plus generated/lock files |
-| benchmark | `ai_detect/benchmark.py` | **Human**: units whose every line was authored before 2022-06-21 (Copilot GA), from the 47 public pre-2022 student-style repositories listed in `config/ai_human_repos.txt` (not COSC 499 code). **AI**: for each human unit, an LLM writes a counterpart by *reimplementing* it from its signature and docstring, *completing* it from its first quarter, or *refining* it. Use several generators (a Claude model, a GPT model, an open model through an OpenAI-compatible server). Split 60/20/20 by original unit, so a unit and its rewrites are never on different sides |
+| units | `ai_detect/units.py` | Whole functions: Python by `ast`, JavaScript and TypeScript by tree-sitter (declarations, methods, named arrow and function expressions; outermost only). Code outside functions is cut into 40-line windows but only functions are scored. Read with `git show` at the snapshot commit; same exclusions as SonarQube plus generated/lock files |
+| benchmark | `ai_detect/benchmark.py` | **Human**: units whose every line was authored before 2022-06-21 (Copilot GA), from the 47 public pre-2022 student-style repositories listed in `config/ai_human_repos.txt` (not COSC 499 code). **AI**: for each human unit, an LLM writes a counterpart by *reimplementing* it from its signature and docstring, *completing* it from its first quarter, or *refining* it. Two local generators (Qwen2.5-Coder-7B and Llama-3.2-3B, 4-bit, through `mlx_lm.server` on 127.0.0.1; the provider refuses any other address). Whole functions only; shape matching and a leak check (section 5); split 60/20/20 by **repository** |
 | traced | `ai_detect/provenance.py` | Trace rules applied per commit, pushed to lines with `git blame`; units with ≥50% traced lines are real student-AI code |
-| score | `zero_shot.py`, `supervised.py`, `stylometric.py` | log-likelihood, log-rank, entropy, Fast-DetectGPT, Binoculars, DetectCodeGPT (Qwen2.5-Coder-1.5B base/instruct pair), DroidDetect, our fine-tuned UniXcoder, stylometric boosting |
-| validate | `ensemble.py`, `evaluate.py` | Isotonic calibration of each detector, logistic stacking (group-wise cross-validated), threshold at 5% FPR on human units; AUROC, TPR@1%/5% FPR, F1 with group-bootstrap CIs, by generation mode and language; in-repo check on traced units; cross-detector agreement |
-| estimate | `prevalence.py` | Share of SLOC flagged per repository, corrected with Rogan–Gladen using the ensemble's TPR/FPR, with intervals that include uncertainty in TPR/FPR; year comparison with the same tests as `09_cohort_comparison.py` |
+| score | `zero_shot.py`, `supervised.py`, `stylometric.py` | log-likelihood, log-rank, entropy, Fast-DetectGPT, Binoculars (Qwen2.5-Coder-1.5B base/instruct pair; the same pass writes BinoDroid's `bd_*` inputs), DroidDetect (also its logit and pooled embedding), stylometric boosting. DetectCodeGPT and the UniXcoder fine-tune exist in code but were not run |
+| BinoDroid | `binodroid.py`, `10c_binodroid.py` | our detector (section 5): fit on train with grouped CV, then score every set |
+| validate | `ensemble.py`, `evaluate.py`, `10_ai_detect.py` | stack of the existing detectors (isotonic + logistic) for comparison; thresholds at 5% FPR on validation humans; AUROC, TPR@1%/5% FPR, F1 with repository-bootstrap CIs, by mode, language and generator; in-repo traced check; the gate; the supplementary checks SC1-SC6; agreement |
+| estimate | `prevalence.py` | Share of SLOC flagged per repository, corrected with Rogan–Gladen using BinoDroid's TPR/FPR on the test split, with intervals that resample **repositories** and include uncertainty in TPR/FPR; year comparison with the same tests as `09_cohort_comparison.py`. Labelled validated only if the gate passed |
 
 ### Cross-referencing the detectors
 
@@ -73,24 +74,39 @@ in-repo traced units it ranks traced units above the rest of their repositories
   5% of it; the Rogan–Gladen correction removes this.
 - **Tests and generated code.** Test files are excluded from the estimate by default
   (`--include-tests` to keep them); Ji et al. found most flagged code sits in tests.
-- **Privacy.** Student code is only sent to an LLM API to *build the benchmark* from
-  earlier cohorts; check that this is covered by the course's ethics approval, or use an
-  open model through a local OpenAI-compatible server (`OPENAI_BASE_URL`). Scoring runs
-  locally.
+- **Privacy.** Student code never leaves the machine. The benchmark's human code is public and its AI
+  counterparts are written by local models only (the `local:` provider refuses any non-loopback address);
+  scoring runs locally; the only network use is reading public GitHub data.
 
 ## 4. Running it
 
 ```bash
-.venv/bin/pip install -r requirements-ai.txt          # GPU machine for neural detectors
+.venv/bin/pip install -r requirements-ai.txt          # Apple silicon or a GPU machine for the neural detectors
 .venv/bin/python scripts/10_ai_detect.py units
-# list pre-2022 public repositories in config/ai_human_repos.txt and clone them (full history)
-ANTHROPIC_API_KEY=... OPENAI_API_KEY=... .venv/bin/python scripts/10_ai_detect.py benchmark \
-    --generator anthropic:<model> --generator openai:<model> --max-human 1500
 .venv/bin/python scripts/10_ai_detect.py traced
-.venv/bin/python scripts/10_ai_detect.py score --detectors stylometric,zeroshot,droid,finetuned
-.venv/bin/python scripts/10_ai_detect.py validate
-.venv/bin/python scripts/10_ai_detect.py estimate
+# the public pre-2022 repositories of config/ai_human_repos.txt are cloned under data/external/human/ (full history)
+# two local generators, loopback only:
+HF_HUB_OFFLINE=1 .venv/bin/mlx_lm.server --model mlx-community/Qwen2.5-Coder-7B-Instruct-4bit --host 127.0.0.1 --port 8080 &
+HF_HUB_OFFLINE=1 .venv/bin/mlx_lm.server --model mlx-community/Llama-3.2-3B-Instruct-4bit --host 127.0.0.1 --port 8081 &
+.venv/bin/python scripts/10_ai_detect.py benchmark \
+    --generator "local:mlx-community/Qwen2.5-Coder-7B-Instruct-4bit@http://127.0.0.1:8080/v1" \
+    --generator "local:mlx-community/Llama-3.2-3B-Instruct-4bit@http://127.0.0.1:8081/v1"
+.venv/bin/python scripts/10_ai_detect.py wild        # AIDev agent code (needs data/external/aidev, see logs/aidev_download.log)
+.venv/bin/python scripts/10_ai_detect.py sample      # student sample and the disjoint control
+.venv/bin/python scripts/16_public_ai.py search && .venv/bin/python scripts/16_public_ai.py clone \
+    && .venv/bin/python scripts/16_public_ai.py units && .venv/bin/python scripts/16_public_ai.py thin
+.venv/bin/python scripts/16_public_ai.py oos-search && .venv/bin/python scripts/16_public_ai.py oos-clone \
+    && .venv/bin/python scripts/16_public_ai.py oos-units
+.venv/bin/python scripts/10_ai_detect.py score --detectors stylometric,droid,zeroshot --n-perturb 0
+.venv/bin/python scripts/10c_binodroid.py fit
+.venv/bin/python scripts/10c_binodroid.py score
+.venv/bin/python scripts/10_ai_detect.py validate    # the test split is evaluated here, once
+.venv/bin/python scripts/10_ai_detect.py estimate --exploratory   # drop --exploratory only if the gate passed
+.venv/bin/python scripts/17_bias_check.py
 ```
+
+Rerunning `score` skips files that exist; to redo a score file, move the old one away first (never overwrite with `--force`).
+From a clean checkout, `.venv/bin/python -m pytest tests` runs the BinoDroid tests offline on synthetic inputs.
 
 Cost guide: DetectCodeGPT needs 1 + `--n-perturb` forward passes per unit (default 21);
 on one 24 GB GPU with the 1.5B models, 100k units take a few hours. Use

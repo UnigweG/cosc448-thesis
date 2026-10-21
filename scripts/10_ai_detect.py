@@ -540,25 +540,33 @@ def supplementary(acc, b, test, ens, dets, thresholds, ref, traced_df, n_boot):
                     tpr=r["tpr_at_5pct_fpr"], tpr_lo=np.nan if small else r["tpr_at_5pct_fpr_lo"],
                     tpr_hi=np.nan if small else r["tpr_at_5pct_fpr_hi"],
                     note="point estimate only (fewer than 30 positives)" if small else "")
-        # SC3 known-human false-positive rate per language and per repository (in-distribution: the benchmark used these repos)
-        hum = pd.concat([b[b.label == 0].assign(origin="benchmark " + b.split)[["source", "language", "origin"] + names],
-                         c.assign(origin="control")[["source", "language", "origin"] + names]]) \
-            if all(n in b for n in names) else None
-        if hum is not None:
-            for d in ("binodroid", "droid", "binoculars", "stylometric", "ensemble"):
-                if d not in hum:
-                    continue
-                for lang, g in hum.groupby("language"):
+        # SC3 known-human false-positive rate per language and per repository. In-distribution: the benchmark used these
+        # repositories (the benchmark humans of every split and the disjoint control); out-of-sample: new repositories
+        oosf = AI / "oos_human.jsonl.gz"
+        parts = [b[b.label == 0].assign(origin="in-distribution")[["source", "language", "origin"] + names],
+                 c.assign(origin="in-distribution")[["source", "language", "origin"] + names]]
+        if oosf.exists() and list(SCORES.glob("*__oos_human.csv")):
+            o = load_scored("oos_human", pd.DataFrame(bm.read_jsonl(oosf)), ref)
+            o["ensemble"] = ens.predict_proba(o)
+            parts.append(o.assign(origin="out-of-sample")[["source", "language", "origin"] + names])
+        hum = pd.concat(parts)
+        for d in ("binodroid", "droid", "binoculars", "stylometric", "ensemble"):
+            if d not in hum:
+                continue
+            for origin, og in hum.groupby("origin"):
+                for lang, g in og.groupby("language"):
                     r = ev.flag_rate(g[d], thresholds[d], groups=g.source, n_boot=n_boot)
-                    add("SC3", d, f"language={lang} (pre-2022 repositories, in-distribution)", n=r["n"], n_repos=int(g.source.nunique()),
+                    add("SC3", d, f"{origin}, language={lang}", n=r["n"], n_repos=int(g.source.nunique()),
                         fpr=r["rate"], lo=r["lo"], hi=r["hi"])
-                for repo, g in hum.groupby("source"):
+                r = ev.flag_rate(og[d], thresholds[d], groups=og.source, n_boot=n_boot)
+                add("SC3", d, f"{origin}, all languages", n=r["n"], n_repos=int(og.source.nunique()), fpr=r["rate"], lo=r["lo"], hi=r["hi"])
+                for repo, g in og.groupby("source"):
                     flag = (g[d].astype(float) >= thresholds[d]).to_numpy()
-                    add("SC3", d, f"repo={repo}", n=len(g), n_repos=1, fpr=float(flag.mean()), note="in-distribution")
-            # SC4 control false-positive rate (also in ai_detector_accuracy.csv)
-            for d in names:
-                r = ev.flag_rate(c[d], thresholds[d], groups=c.source, n_boot=n_boot)
-                add("SC4", d, "disjoint control set", n=r["n"], n_repos=int(c.source.nunique()), fpr=r["rate"], lo=r["lo"], hi=r["hi"])
+                    add("SC3", d, f"{origin}, repo={repo}", n=len(g), n_repos=1, fpr=float(flag.mean()))
+        # SC4 control false-positive rate (also in ai_detector_accuracy.csv)
+        for d in names:
+            r = ev.flag_rate(c[d], thresholds[d], groups=c.source, n_boot=n_boot)
+            add("SC4", d, "disjoint control set", n=r["n"], n_repos=int(c.source.nunique()), fpr=r["rate"], lo=r["lo"], hi=r["hi"])
     # SC5 per generator and SC6 Python-only come straight from the benchmark test table
     for d in names:
         for sub in sorted(s for s in acc.subset.unique() if s.startswith("generator=")):
@@ -633,7 +641,7 @@ def cmd_validate(args):
                      "traced_auroc_lo": traced_rows[d]["auroc_lo"] if d in traced_rows else np.nan, **g})
     gate = pd.DataFrame(gate)
     gate.to_csv(RESULTS / "ai_validation_gate.csv", index=False, float_format="%.4f")
-    supplementary(acc, b, test, ens, dets, thresholds, ref, tdf, args.n_boot) \
+    supplementary(acc, b.assign(ensemble=ens.predict_proba(b)), test, ens, dets, thresholds, ref, tdf, args.n_boot) \
         .to_csv(RESULTS / "ai_supplementary.csv", index=False, float_format="%.4f")
     ev.agreement(test[dets + ["ensemble"]], y=test.label.to_numpy(), fpr=args.target_fpr) \
       .to_csv(RESULTS / "ai_detector_agreement.csv", index=False, float_format="%.3f")

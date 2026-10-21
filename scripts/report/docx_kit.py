@@ -93,6 +93,12 @@ class Report:
             self.add(para(runs(t), '<w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr>'
                                    '<w:spacing w:line="480" w:lineRule="auto"/>'))
 
+    def code(self, text, size=15):
+        """A block of source code: one single-spaced Courier paragraph per line, indentation kept."""
+        for line in text.rstrip("\n").split("\n"):
+            self.add(para(run_xml(line if line else " ", size=size, mono=True) if line.strip() else run_xml(" ", size=size),
+                          '<w:spacing w:after="0" w:before="0" w:line="220" w:lineRule="auto"/><w:ind w:left="360"/>'))
+
     def page_break(self):
         self.add(parse_xml(f'<w:p {W}><w:r><w:br w:type="page"/></w:r></w:p>'))
 
