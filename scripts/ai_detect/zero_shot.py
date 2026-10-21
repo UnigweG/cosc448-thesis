@@ -94,6 +94,27 @@ def binoculars_score(observer_logits, performer_logits, targets):
     return float(-(nll / x_ent.clamp_min(1e-8)))
 
 
+def binodroid_inputs(observer_logits, performer_logits, targets, ll, log_rank, entropy):
+    """The Binoculars-derived inputs of BinoDroid, from the passes already made for the zero-shot scores.
+
+    bd_obs_nll / bd_perf_nll  mean negative log-likelihood under the observer / performer (log-perplexity)
+    bd_xent                   cross-perplexity: the observer's next-token distribution scored by the performer
+    bd_ratio_perf, bd_ratio_obs  log-perplexity / cross-perplexity (bd_ratio_perf is the Binoculars statistic B)
+    bd_entropy                mean predictive entropy of the observer
+    bd_ll_std                 standard deviation of the per-token log-probability under the observer
+    bd_rank1                  share of tokens that the observer ranks first
+    """
+    torch = _torch()
+    perf_nll = float(torch.nn.functional.cross_entropy(performer_logits, targets, reduction="mean"))
+    xent = float(-(torch.softmax(observer_logits, -1) * torch.log_softmax(performer_logits, -1)).sum(-1).mean())
+    obs_nll = float(-ll.mean())
+    xent = max(xent, 1e-8)
+    return {"bd_obs_nll": obs_nll, "bd_perf_nll": perf_nll, "bd_xent": xent,
+            "bd_ratio_perf": perf_nll / xent, "bd_ratio_obs": obs_nll / xent,
+            "bd_entropy": float(entropy.mean()), "bd_ll_std": float(ll.std()),
+            "bd_rank1": float((log_rank == 0).float().mean())}
+
+
 def perturb_whitespace(text, rng, space_rate=0.5, newline_rate=0.5):
     """DetectCodeGPT perturbation: insert Poisson-many spaces (after existing spaces) or
     blank lines (after existing lines), choosing one kind per perturbation. Extra
@@ -134,6 +155,7 @@ class ZeroShotSuite:
                "entropy": float(-ent.mean())}
         if self.perf is not None:
             lp, _ = self.perf.logits(ids)
+            out.update(binodroid_inputs(lo, lp, tgt, ll, lr, ent))
             out["binoculars"] = binoculars_score(lo, lp, tgt)
             # sampling model = observer, scoring model = performer (Bao et al. use a pair too)
             out["fast_detectgpt"] = fast_detectgpt_score(lp, lo, tgt)

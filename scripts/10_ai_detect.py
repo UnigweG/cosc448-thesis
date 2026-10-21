@@ -52,6 +52,7 @@ import stats as st
 AI = ROOT / "data" / "ai"
 UNITS = AI / "units"
 SCORES = AI / "scores"
+FEATURES = AI / "features"
 BENCH = AI / "benchmark.jsonl.gz"
 DETECTORS = ["stylometric", "loglik", "logrank", "entropy", "fast_detectgpt", "binoculars",
              "detectcodegpt", "droid", "finetuned"]
@@ -136,23 +137,48 @@ def collect_human_units(spec_file):
     return by_repo
 
 
+def choose_units(by_repo, cache, caps, seed=0):
+    """Human units of benchmark v2: whole functions only, at most caps[language] per repository.
+
+    Functions that already have a generated counterpart come first, then the seeded random order, so earlier
+    generations are reused. Returns [(repo, unit)] in a stable order."""
+    rng = np.random.default_rng(seed)
+    have = cache.unit_ids()
+    out = []
+    for repo in sorted(by_repo):
+        for lang, cap in sorted(caps.items()):
+            fns = [u for u in by_repo[repo] if u.language == lang and u.kind == "function"]
+            order = [fns[i] for i in rng.permutation(len(fns))]
+            order.sort(key=lambda u: u.unit_id not in have)  # stable: cached first, then the seeded random order
+            out += [(repo, u) for u in order[:cap]]
+    return out
+
+
 def cmd_benchmark(args):
-    """Human units from the repositories listed in --human-repos, then LLM counterparts."""
+    """Benchmark v2: human units from --human-repos, LLM counterparts from local models, split by repository,
+    non-function windows cut to the human window's length, then the shape-only leak check."""
     from concurrent.futures import ThreadPoolExecutor
     by_repo = collect_human_units(args.human_repos)
     by_repo = {r: [u for u in us if not u.is_test and 5 <= u.sloc <= args.max_sloc]
                for r, us in by_repo.items()}
-    chosen = bm.sample_units(by_repo, args.max_per_repo, args.max_human, seed=args.seed)
+    cache = bm.GenerationCache(AI / "generations.jsonl")
+    chosen = choose_units(by_repo, cache, {"python": args.cap_python, "javascript": args.cap_js, "typescript": args.cap_js},
+                          seed=args.seed)
     gens = [g.split(":", 1) for g in args.generator]
     modes = args.modes.split(",")
-    cache = bm.GenerationCache(AI / "generations.jsonl")
-    jobs = []  # one per human unit: (index, spec, unit, provider, model, mode)
-    for i, (spec, u) in enumerate(chosen):
-        provider, model = gens[i % len(gens)] if gens else (None, None)
-        jobs.append((i, spec, u, provider, model, bm.pick_mode(u, i, modes)))
+    jobs, fresh = [], 0  # one per human unit: (spec, unit, provider, model, mode)
+    for spec, u in chosen:
+        old = cache.find(u.unit_id)
+        if old:
+            provider, model = old[1].split(":", 1)
+            jobs.append((spec, u, provider, model, old[0]))
+        else:
+            provider, model = gens[fresh % len(gens)] if gens else (None, None)
+            jobs.append((spec, u, provider, model, bm.pick_mode(u, fresh, modes)))
+            fresh += 1
 
     def generate_one(job):
-        i, spec, u, provider, model, mode = job
+        spec, u, provider, model, mode = job
         if provider is None:
             return None
         name = f"{provider}:{bm.split_model_url(model)[0]}"
@@ -167,31 +193,45 @@ def cmd_benchmark(args):
             cache.put(u.unit_id, mode, name, code)
         return code
 
+    print(f"{len(jobs)} human units, {fresh} need a new counterpart", flush=True)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         codes = []
         for n, code in enumerate(pool.map(generate_one, jobs), 1):
             codes.append(code)
-            if n % 50 == 0:
+            if n % 25 == 0:
                 print(f"generated {n}/{len(jobs)}", flush=True)
 
     rows = []
-    for (i, spec, u, provider, model, mode), code in zip(jobs, codes):
+    for (spec, u, provider, model, mode), code in zip(jobs, codes):
         rows.append({**u.as_row(), "label": 0, "source": spec, "group": u.unit_id,
                      "generator": "human", "mode": "human"})
         if not code or not code.strip():
             continue
+        if u.kind != "function":  # (no windows are chosen any more; kept so a window run stays comparable)
+            code = bm.match_window(code, u.text)
         rows.append({"unit_id": u.unit_id + f"_{mode}", "path": u.path, "language": u.language,
                      "kind": u.kind, "start": 0, "end": 0,
                      "sloc": sum(1 for l in code.splitlines() if l.strip()),
                      "is_test": u.is_test, "text": code, "label": 1, "source": spec,
                      "group": u.unit_id, "generator": f"{provider}:{bm.split_model_url(model)[0]}", "mode": mode})
-    splits = bm.split_groups([r["group"] for r in rows], seed=args.seed)
-    for r, s in zip(rows, splits):
-        r["split"] = s
+    # split by repository: a repository's style never sits on both sides; counterparts follow their source unit
+    weight = {}
+    for r in rows:
+        if r["label"] == 0:
+            weight[r["source"]] = weight.get(r["source"], 0) + (2 if r["language"] == "python" else 1)
+    which = bm.split_repos(weight, seed=args.seed)
+    for r in rows:
+        r["split"] = which[r["source"]]
+    check = bm.leak_check(rows, limit=args.leak_limit, seed=args.seed)
+    print("leak check (shape-only classifier, test AUROC):", check, flush=True)
     AI.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame([{**check, "stage": "benchmark v2 as built"}]).to_csv(RESULTS / "ai_leak_check.csv", index=False)
+    if not check["ok"] and not args.allow_leak:
+        raise SystemExit("leak check failed: a shape-only classifier separates the labels; benchmark not written")
     bm.write_jsonl(rows, BENCH)
     print(f"wrote {BENCH} ({sum(r['label'] for r in rows)} AI, "
-          f"{sum(1 - r['label'] for r in rows)} human)")
+          f"{sum(1 - r['label'] for r in rows)} human; repos per split "
+          f"{ {k: sum(1 for v in which.values() if v == k) for k in ('train', 'val', 'test')} })")
 
 
 # ---------------------------------------------------------------- wild
@@ -321,7 +361,7 @@ def cmd_traced(args):
 
 
 # ---------------------------------------------------------------- score
-def _score_frame(name, df, args, cache={}):
+def _score_frame(name, df, args, cache={}, set_name=None):
     texts, langs = [bm.normalize_text(x) for x in df.text], df.language.tolist()
     if name == "stylometric":
         import pickle
@@ -346,7 +386,10 @@ def _score_frame(name, df, args, cache={}):
         from ai_detect.supervised import DroidDetect
         if "droid" not in cache:
             cache["droid"] = DroidDetect(args.droid_model)
-        return pd.DataFrame({"droid": cache["droid"].score(texts, batch_size=1)})
+        p_ai, logit, emb = cache["droid"].features(texts, batch_size=1)
+        FEATURES.mkdir(parents=True, exist_ok=True)
+        np.save(FEATURES / f"droid_emb__{set_name}.npy", emb.astype(np.float32))  # row-aligned with the scores
+        return pd.DataFrame({"droid": p_ai, "droid_logit": logit})
     if name == "finetuned":
         from ai_detect.supervised import FineTunedClassifier
         mdir = AI / "finetuned"
@@ -387,7 +430,7 @@ def cmd_score(args):
                 print(f"{out.name} exists, skipping (use --force)")
                 continue
             t0 = time.time()
-            s = _score_frame(name, df, args)
+            s = _score_frame(name, df, args, set_name=set_name)
             s.insert(0, "unit_id", df.unit_id.to_numpy())
             s.to_csv(out, index=False)
             print(f"wrote {out.name} ({len(s)} units, {time.time() - t0:.0f} s)", flush=True)
@@ -554,10 +597,12 @@ def main():
     p = sub.add_parser("benchmark")
     p.add_argument("--human-repos", default=str(ROOT / "config" / "ai_human_repos.txt"))
     p.add_argument("--generator", action="append", default=[],
-                   help="provider:model, repeatable (anthropic:..., openai:...)")
+                   help="local:model@http://127.0.0.1:PORT/v1, repeatable (loopback servers only)")
     p.add_argument("--modes", default="reimplement,complete,refine")
-    p.add_argument("--max-human", type=int, default=1500)
-    p.add_argument("--max-per-repo", type=int, default=40)
+    p.add_argument("--cap-python", type=int, default=40, help="whole Python functions per repository")
+    p.add_argument("--cap-js", type=int, default=20, help="whole JavaScript / TypeScript functions per repository")
+    p.add_argument("--leak-limit", type=float, default=0.55)
+    p.add_argument("--allow-leak", action="store_true", help="write the benchmark although the leak check failed (never for results)")
     p.add_argument("--max-sloc", type=int, default=120, help="skip longer units (prompt and generation cost)")
     p.add_argument("--max-tokens", type=int, default=1024)
     p.add_argument("--workers", type=int, default=4, help="concurrent generation requests")

@@ -107,6 +107,75 @@ def python_units(path, text, min_sloc=5, max_lines=200):
     return units, rest
 
 
+_FUNC_DECL = {"function_declaration", "generator_function_declaration", "method_definition"}
+_FUNC_VALUE = {"arrow_function", "function_expression", "function", "generator_function"}
+_BINDERS = {"variable_declarator", "public_field_definition", "pair", "assignment_expression", "field_definition"}
+_PARSERS = {}
+
+
+def _js_parser(path, language):
+    """tree-sitter parser for a JavaScript, TypeScript or TSX file (cached)."""
+    key = "tsx" if path.lower().endswith(".tsx") else language
+    if key not in _PARSERS:
+        from tree_sitter import Language, Parser
+        if key == "javascript":
+            import tree_sitter_javascript as g
+            lang = g.language()
+        else:
+            import tree_sitter_typescript as g
+            lang = g.language_tsx() if key == "tsx" else g.language_typescript()
+        _PARSERS[key] = Parser(Language(lang))
+    return _PARSERS[key]
+
+
+def _outer(node):
+    """The declaration or export statement that carries the node (so `export const f = () => ...` is whole)."""
+    while node.parent is not None and node.parent.type in ("lexical_declaration", "variable_declaration", "export_statement"):
+        node = node.parent
+    return node
+
+
+def js_units(path, language, text, min_sloc=5, max_lines=200):
+    """Whole functions of a JavaScript/TypeScript file: declarations, methods and arrow/function expressions bound to a name.
+
+    Outermost only (a callback inside a function is part of it). Returns (units, uncovered line numbers) like
+    `python_units`, with the same min size and chunking of very long functions."""
+    lines = text.splitlines()
+    tree = _js_parser(path, language).parse(text.encode("utf-8", "replace"))
+    spans = []
+
+    def visit(node):
+        if node.type in _FUNC_DECL:
+            n = _outer(node)
+            spans.append((n.start_point[0] + 1, n.end_point[0] + 1))
+            return
+        if node.type in _BINDERS:
+            value = node.child_by_field_name("value") or node.child_by_field_name("right")
+            if value is not None and value.type in _FUNC_VALUE:
+                n = _outer(node)
+                spans.append((n.start_point[0] + 1, n.end_point[0] + 1))
+                return
+        for c in node.children:
+            visit(c)
+
+    visit(tree.root_node)
+    spans = sorted(set(spans))
+    kept = []
+    for s, e in spans:
+        if kept and s >= kept[-1][0] and e <= kept[-1][1]:
+            continue
+        kept.append((s, e))
+    units, covered = [], set()
+    for s, e in kept:
+        covered.update(range(s, e + 1))
+        if _sloc(lines[s - 1:e]) < min_sloc:
+            continue
+        for ws in range(s, e + 1, max_lines):
+            we = min(e, ws + max_lines - 1)
+            units.append(("function", ws, we, "\n".join(lines[ws - 1:we])))
+    return units, [i for i in range(1, len(lines) + 1) if i not in covered]
+
+
 def window_units(lines, line_numbers, window=40, min_sloc=8):
     """Group the given line numbers into windows of up to `window` consecutive lines."""
     units, run = [], []
@@ -132,6 +201,9 @@ def file_units(path, language, text, window=40):
     lines = text.splitlines()
     if language == "python":
         fn, rest = python_units(path, text)
+        raw = fn + window_units(lines, rest, window)
+    elif language in ("javascript", "typescript"):
+        fn, rest = js_units(path, language, text)
         raw = fn + window_units(lines, rest, window)
     else:
         raw = window_units(lines, range(1, len(lines) + 1), window)

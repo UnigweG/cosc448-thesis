@@ -163,7 +163,8 @@ def test_zero_shot_scores_are_finite(tiny_lms):
     from ai_detect.zero_shot import ZeroShotSuite
     obs, perf = tiny_lms
     s = ZeroShotSuite(obs, perf, n_perturb=3).score(PY[:180])
-    assert set(s) == {"loglik", "logrank", "entropy", "binoculars", "fast_detectgpt", "detectcodegpt"}
+    from ai_detect.binodroid import LM_COLS
+    assert set(s) == {"loglik", "logrank", "entropy", "binoculars", "fast_detectgpt", "detectcodegpt", *LM_COLS}
     assert all(np.isfinite(v) for v in s.values())
     assert ZeroShotSuite(obs, None, n_perturb=0).score("x") == {}
 
@@ -320,10 +321,10 @@ def test_generation_cache_survives_a_restart(tmp_path):
     from ai_detect import benchmark as bm
     p = tmp_path / "gen.jsonl"
     c = bm.GenerationCache(p)
-    assert c.get("u1", "refine", "openai:m") is None
-    c.put("u1", "refine", "openai:m", "def f():\n    return 1")
-    assert bm.GenerationCache(p).get("u1", "refine", "openai:m") == "def f():\n    return 1"
-    assert bm.GenerationCache(p).get("u1", "complete", "openai:m") is None
+    assert c.get("u1", "refine", "local:m") is None
+    c.put("u1", "refine", "local:m", "def f():\n    return 1")
+    assert bm.GenerationCache(p).get("u1", "refine", "local:m") == "def f():\n    return 1"
+    assert bm.GenerationCache(p).get("u1", "complete", "local:m") is None
 
 
 def test_generator_spec_can_carry_its_own_server():

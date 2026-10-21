@@ -145,9 +145,13 @@ def generate(prompt, provider, model, temperature=0.7, max_tokens=2048):
             model=model, max_tokens=max_tokens, temperature=temperature, system=SYSTEM,
             messages=[{"role": "user", "content": prompt}])
         return "".join(b.text for b in r.content if getattr(b, "type", "") == "text")
-    if provider == "openai":
+    if provider in ("openai", "local"):
         import openai
         model, base_url = split_model_url(model)
+        if provider == "local":  # D2 rule: student code and prompts never leave this machine
+            from urllib.parse import urlparse
+            if urlparse(base_url or "").hostname not in ("127.0.0.1", "localhost", "::1"):
+                raise ValueError("the local provider needs model@http://127.0.0.1:PORT/v1")
         client = openai.OpenAI(base_url=base_url or os.environ.get("OPENAI_BASE_URL"),
                                api_key=os.environ.get("OPENAI_API_KEY") or "none")
         r = client.chat.completions.create(
@@ -223,12 +227,89 @@ class GenerationCache:
             for line in path.read_text().splitlines():
                 if line.strip():
                     r = json.loads(line)
-                    self.items[(r["unit_id"], r["mode"], r["generator"])] = r["code"]
+                    # v1 called the same local servers "openai:"; they are the same generators
+                    gen = "local:" + r["generator"][len("openai:"):] if r["generator"].startswith("openai:") else r["generator"]
+                    self.items[(r["unit_id"], r["mode"], gen)] = r["code"]
 
     def get(self, unit_id, mode, generator):
         return self.items.get((unit_id, mode, generator))
+
+    def unit_ids(self):
+        return {k[0] for k in self.items}
+
+    def find(self, unit_id):
+        """(mode, generator) of the first cached counterpart of a unit, or None."""
+        for (uid, mode, gen) in self.items:
+            if uid == unit_id:
+                return mode, gen
+        return None
 
     def put(self, unit_id, mode, generator, code):
         self.items[(unit_id, mode, generator)] = code
         with open(self.path, "a") as f:
             f.write(json.dumps({"unit_id": unit_id, "mode": mode, "generator": generator, "code": code}) + "\n")
+
+
+# ---------------------------------------------------------------- v2: split by repository, matched windows
+def split_repos(weights, fractions=(0.6, 0.2, 0.2), seed=0):
+    """Assign whole repositories to train / val / test, balancing `weights` ({repo: n}).
+
+    Repositories are placed largest first into the split furthest below its share of the total weight, so a
+    split-by-repo still leaves every split with Python functions and with a similar number of units.
+    Ties break on a seeded shuffle. Returns {repo: split}."""
+    names = ["train", "val", "test"]
+    rng = np.random.default_rng(seed)
+    repos = sorted(weights)
+    rng.shuffle(repos)
+    repos.sort(key=lambda r: -weights[r])  # stable: ties keep the shuffled order
+    total = float(sum(weights.values())) or 1.0
+    load = dict.fromkeys(names, 0.0)
+    out = {}
+    for r in repos:
+        deficit = {n: fractions[i] - load[n] / total for i, n in enumerate(names)}
+        pick = max(names, key=lambda n: deficit[n])
+        out[r] = pick
+        load[pick] += weights[r]
+    return out
+
+
+def match_window(ai_text, human_text):
+    """Cut an AI counterpart to at most as many lines as the human unit it came from.
+
+    The human non-function units are fixed-size windows cut out of the middle of a file; the AI replies are
+    whole, closed pieces of code. Cutting the reply to the same number of lines removes length and a
+    closed ending as clues to the label. Whole Python functions are not cut."""
+    n = len(human_text.splitlines())
+    lines = ai_text.splitlines()
+    return "\n".join(lines[:n]) if len(lines) > n else ai_text
+
+
+def structure_features(text):
+    """Features that describe shape only, never style or content: used by the leak check."""
+    lines = text.splitlines() or [""]
+    last = lines[-1].strip()
+    first = lines[0].strip()
+    opens = sum(text.count(c) for c in "({[")
+    closes = sum(text.count(c) for c in ")}]")
+    return {"n_chars": len(text), "n_lines": len(lines), "brace_gap": opens - closes,
+            "brace_balanced": float(opens == closes),
+            "last_closes": float(last[:1] in ("}", ")", "]") or last.endswith(("}", "};", ");"))),
+            "last_semicolon": float(last.endswith(";")), "last_colon": float(last.endswith(":")),
+            "last_blank_or_short": float(len(last) <= 2), "first_is_def": float(first.startswith(("def ", "function", "async", "export", "class", "public", "private"))),
+            "first_indented": float(lines[0][:1] in (" ", "\t")), "max_line": max(len(l) for l in lines)}
+
+
+def leak_check(rows, limit=0.55, seed=0):
+    """Can shape alone tell the labels apart? Fits a classifier on the shape features of the train rows and
+    returns its AUROC on the test rows (must be <= limit before any detector is trained).
+
+    rows: dicts with text, label and split."""
+    import pandas as pd
+    from sklearn.ensemble import GradientBoostingClassifier
+    from sklearn.metrics import roc_auc_score
+    df = pd.DataFrame(rows)
+    X = pd.DataFrame([structure_features(normalize_text(t)) for t in df.text])  # what a detector sees
+    tr, te = (df.split == "train").to_numpy(), (df.split == "test").to_numpy()
+    clf = GradientBoostingClassifier(n_estimators=150, max_depth=3, random_state=seed).fit(X[tr], df.label[tr])
+    auc = float(roc_auc_score(df.label[te], clf.predict_proba(X[te])[:, 1]))
+    return {"test_auroc": auc, "limit": limit, "ok": bool(auc <= limit), "n_test": int(te.sum())}

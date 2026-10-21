@@ -1,0 +1,12 @@
+# public repositories with AI-trace commits in 2025 (found by commit search); owner/repo, search hits, language, size KB
+CambrianTech/sentinel-ai 8 Python 11844
+qckfx/assist 8 TypeScript 19049
+hackdays-io/toban-contribution-viewer 7 Python 1629
+dbieber/GoNoteGo 5 Python 815
+mzakany23/ncsh-agent 4 Python 2511
+dustyp/ai-agents 2 Python 16568
+mc-bench/mc-bench-backend 1 Python 823
+pm-trade/jpow 1 Python 29896
+alfasec77/openagents 1 TypeScript 79242
+basilesportif/hypermap-etl 1 TypeScript 236
+ltwlf/json-diff-ts 1 TypeScript 1941

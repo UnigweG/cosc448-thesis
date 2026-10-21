@@ -83,6 +83,26 @@ class DroidDetect:
     def score(self, texts, batch_size=16):
         return 1.0 - self.predict_proba(texts, batch_size)[:, 0]
 
+    def features(self, texts, batch_size=1):
+        """P(AI), the log-odds of P(AI), and the mean-pooled encoder state (the DroidDetect inputs of BinoDroid).
+
+        One forward pass gives all three. batch_size=1 keeps the pooling free of padding."""
+        torch = _torch()
+        p_ai, pooled = [], []
+        for i in range(0, len(texts), batch_size):
+            enc = self.tok(list(texts[i:i + batch_size]), return_tensors="pt", padding=True,
+                           truncation=True, max_length=self.max_tokens).to(self.device)
+            with torch.no_grad():
+                h = self.encoder(**enc).last_hidden_state
+                mask = enc["attention_mask"].unsqueeze(-1).float()
+                pool = (h * mask).sum(1) / mask.sum(1)
+                probs = torch.softmax(self.cls(torch.relu(self.proj(pool))), -1)
+            p_ai.append(1.0 - probs[:, 0].float().cpu().numpy())
+            pooled.append(pool.float().cpu().numpy())
+        p = np.concatenate(p_ai)
+        q = np.clip(p, 1e-6, 1 - 1e-6)
+        return p, np.log(q / (1 - q)), np.vstack(pooled)
+
 
 class FineTunedClassifier:
     """GPTSniffer-style detector: code encoder + classification head, fine-tuned by us.
