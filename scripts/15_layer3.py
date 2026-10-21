@@ -105,6 +105,10 @@ def compare(prs, metrics=("size", "files", "commits", "first_review_h", "ttm_h",
 
 
 # ---------------------------------------------------------------- commits (git log)
+# the trace itself (trailer, "generated with" footer) is not part of the message length it is compared on
+TRAILER = __import__("re").compile(r"^.*(co-authored-by:|generated with|\U0001F916).*$", __import__("re").I | __import__("re").M)
+
+
 def commit_table(path, snap, created, snap_t, traced_shas, pm):
     """One row per human non-merge commit in the window: lines and files changed, message length, traced or not."""
     import re
@@ -120,7 +124,7 @@ def commit_table(path, snap, created, snap_t, traced_shas, pm):
         dele = re.search(r"(\d+) deletions?", stat)
         rows.append({"traced": sha in traced_shas, "files": int(files.group(1)) if files else 0,
                      "lines": (int(ins.group(1)) if ins else 0) + (int(dele.group(1)) if dele else 0),
-                     "message_chars": len(body.strip())})
+                     "message_chars": len(TRAILER.sub("", body).strip())})
     return pd.DataFrame(rows)
 
 

@@ -1,4 +1,4 @@
 metric,n_traced,n_untraced,repos,median_traced,median_untraced,mannwhitney_p,repos_traced_higher,repos_with_both
 lines,25,6894,8,49,44,0.6656,4,8
 files,25,6894,8,1,1,0.9595,4,8
-message_chars,25,6894,8,380,94,4.786e-12,8,8
+message_chars,25,6894,8,323,94,6.978e-05,5,8
