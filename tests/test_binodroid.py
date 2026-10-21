@@ -283,3 +283,87 @@ def test_public_ai_thinning_dedupes_across_repositories_caps_and_drops_thin_repo
     by = pd.Series([r["source"] for r in out]).value_counts().to_dict()
     assert by == {"r1": 10, "r3": 8}                 # r1 capped; r2 lost its copy of r1's function and falls under the minimum
     assert len({r["text"] for r in out}) == len(out)
+
+
+# ---------------------------------------------------------------- the whole validate / estimate path on synthetic files
+def _toy_paths(ai10, tmp_path, monkeypatch):
+    ai = tmp_path / "ai"
+    (ai / "scores").mkdir(parents=True)
+    (ai / "units").mkdir()
+    (tmp_path / "results").mkdir()
+    for name, val in (("AI", ai), ("SCORES", ai / "scores"), ("FEATURES", ai / "features"), ("UNITS", ai / "units"),
+                      ("BENCH", ai / "benchmark.jsonl.gz"), ("RESULTS", tmp_path / "results")):
+        monkeypatch.setattr(ai10, name, val)
+    return ai
+
+
+def _toy_rows(n, label, source_prefix, split, lang="python", seed=0, prefix="u"):
+    return [{"unit_id": f"{prefix}{label}{i}", "path": "a.py", "language": lang, "kind": "function", "start": 1, "end": 9, "sloc": 9,
+             "is_test": False, "text": f"def {prefix}{label}x{i}():\n    return {i}", "label": label, "source": f"{source_prefix}{i % 4}",
+             "group": f"g{i}" if label == 0 else f"g{i}", "generator": "human" if label == 0 else "local:m",
+             "mode": "human" if label == 0 else "refine", "split": split} for i in range(n)]
+
+
+def _toy_scores(ai, set_name, rows, rng, shift):
+    y = np.array([r["label"] for r in rows])
+    ids = [r["unit_id"] for r in rows]
+    for det in ("stylometric", "loglik", "logrank", "entropy", "fast_detectgpt", "binoculars", "droid", "binodroid"):
+        pd.DataFrame({"unit_id": ids, det: rng.normal(size=len(y)) + shift * y}).to_csv(ai / "scores" / f"{det}__{set_name}.csv", index=False)
+
+
+def test_validate_and_estimate_run_end_to_end_and_label_the_gate_outcome(scripts, tmp_path, monkeypatch):
+    ai10 = scripts("10_ai_detect.py")
+    ai = _toy_paths(ai10, tmp_path, monkeypatch)
+    rng = np.random.default_rng(0)
+    bench = []
+    for split, n in (("train", 120), ("val", 80), ("test", 80)):
+        bench += _toy_rows(n, 0, f"{split}r", split, prefix=f"{split}") + _toy_rows(n, 1, f"{split}r", split, prefix=f"{split}")
+    for r in bench:
+        r["unit_id"] = r["unit_id"] + r["split"]
+    bm.write_jsonl(bench, ai / "benchmark.jsonl.gz")
+    _toy_scores(ai, "benchmark", bench, rng, 1.5)
+    wild = _toy_rows(40, 1, "w", "test", prefix="w")
+    bm.write_jsonl(wild, ai / "wild.jsonl.gz")
+    _toy_scores(ai, "wild", wild, rng, 0.8)
+    ctrl = _toy_rows(60, 0, "c", "control", prefix="c")
+    bm.write_jsonl(ctrl, ai / "control.jsonl.gz")
+    _toy_scores(ai, "control", ctrl, rng, 0.0)
+    pub = _toy_rows(35, 1, "p", "public", prefix="p")
+    bm.write_jsonl(pub, ai / "public_ai.jsonl.gz")
+    _toy_scores(ai, "public_ai", pub, rng, 1.0)
+    # student repositories: one with traced units (label by traced_share), one without
+    units, sample = [], []
+    for repo, traced in (("sr1", True), ("sr2", False)):
+        for i in range(60):
+            uid = f"s{repo}{i}"
+            units.append({"unit_id": uid, "path": "a.py", "language": "python", "kind": "function", "start": 1, "end": 9, "sloc": 9,
+                          "is_test": False, "text": f"def s{i}():\n    return {i}"})
+            sample.append({"unit_id": uid, "repo": repo, "in_random": True, "traced_share": 1.0 if traced and i < 15 else 0.0})
+    bm.write_jsonl(units[:60], ai / "units" / "2025__sr1.jsonl.gz")
+    bm.write_jsonl(units[60:], ai / "units" / "2025__sr2.jsonl.gz")
+    pd.DataFrame(sample).to_csv(ai / "sample.csv", index=False)
+    srows = [{**u, "label": int(s["traced_share"] > 0)} for u, s in zip(units, sample)]
+    _toy_scores(ai, "repos", srows, rng, 0.5)
+    pd.DataFrame({"cohort_year": [2025, 2025], "repo": ["sr1", "sr2"], "ai_any_signal": [True, False],
+                  "ai_traced_commits": [5, 0]}).to_csv(tmp_path / "results" / "ai_signals.csv", index=False)
+
+    class A:
+        target_fpr, n_boot, fit_on_train, exploratory = 0.05, 40, False, True
+    ai10.cmd_validate(A)
+    res = tmp_path / "results"
+    gate = pd.read_csv(res / "ai_validation_gate.csv").set_index("detector")
+    assert {"binodroid", "ensemble", "avg_bino_droid", "binoculars"} <= set(gate.index)
+    supp = pd.read_csv(res / "ai_supplementary.csv")
+    assert {"SC1", "SC2", "SC3", "SC4", "SC5", "SC6"} <= set(supp.check)
+    assert supp[(supp.check == "SC2") & supp.subset.str.contains("trace-labelled")].n_pos.iloc[0] == 35
+    cand = __import__("json").loads((ai / "candidate.json").read_text())
+    assert cand["detector"] == "binodroid" and cand["n_pos"] == 80 and 0 <= cand["fpr"] <= 1
+    ai10.cmd_estimate(A)
+    by_year = pd.read_csv(res / "ai_share_by_year.csv")
+    assert (by_year.status.str.startswith(("validated", "unvalidated"))).all() and "repos" in by_year.columns
+    if not cand["passed_gate"]:
+        assert (by_year.status == "unvalidated (gate failed)").all()
+        class B(A):
+            exploratory = False
+        with pytest.raises(SystemExit):
+            ai10.cmd_estimate(B)                                    # without --exploratory a failed gate stops the estimate
