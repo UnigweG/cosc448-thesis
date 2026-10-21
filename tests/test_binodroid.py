@@ -205,3 +205,44 @@ def test_typescript_and_tsx_parse_and_file_units_use_functions_for_js_ts():
     assert [u.kind for u in us] == ["function"] and us[0].start == 1 and us[0].end == 6
     tsx = "const C = ({ a }: { a: number }) => {\n  const b = a + 1;\n  const c = b * 2;\n  const d = c - 1;\n  return <p>{d}</p>;\n};\n"
     assert [u.kind for u in file_units("src/C.tsx", "typescript", tsx)] == ["function"]
+
+
+# ---------------------------------------------------------------- repository-level intervals, unit choice, derived column
+def test_repo_bootstrap_interval_is_wider_than_the_unit_bootstrap_when_repositories_differ():
+    from ai_detect import prevalence as pv
+    rng = np.random.default_rng(0)
+    repos = np.repeat(np.arange(20), 100)
+    rate = np.where(np.arange(20) % 2 == 0, 0.02, 0.4)            # two kinds of repository
+    flags = rng.random(len(repos)) < rate[repos]
+    w = np.ones(len(repos))
+    by_unit = pv.estimate(flags, w, 0.8, 0.02, n_pos=500, n_neg=500, n_boot=400)
+    by_repo = pv.estimate_repos(flags, w, repos, 0.8, 0.02, n_pos=500, n_neg=500, n_boot=400)
+    assert by_repo["repos"] == 20 and by_repo["flagged_share"] == pytest.approx(by_unit["flagged_share"])
+    assert (by_repo["hi"] - by_repo["lo"]) > (by_unit["hi"] - by_unit["lo"])
+
+
+def test_choose_units_takes_only_functions_caps_per_language_and_reuses_cached_ones(scripts, tmp_path):
+    from ai_detect.units import Unit
+    ai = scripts("10_ai_detect.py")
+
+    def u(i, lang, kind="function"):
+        return Unit(f"id{i}", "a.py", lang, kind, 1, 9, 9, False, "x")
+    by_repo = {"r": [u(i, "python") for i in range(10)] + [u(100 + i, "javascript") for i in range(10)]
+                    + [u(200, "python", "window"), u(201, "csharp")]}
+    p = tmp_path / "g.jsonl"
+    p.write_text('{"unit_id": "id7", "mode": "refine", "generator": "local:m", "code": "c"}\n')
+    chosen = ai.choose_units(by_repo, bm.GenerationCache(p), {"python": 3, "javascript": 2})
+    ids = [x.unit_id for _, x in chosen]
+    assert len(ids) == 5 and "id7" in ids                         # the cached unit is taken first
+    assert "id200" not in ids and "id201" not in ids              # no windows, no other languages
+
+
+def test_simple_average_uses_training_statistics_only(scripts):
+    ai = scripts("10_ai_detect.py")
+    ref = pd.DataFrame({"binoculars": [0.0, 2.0], "droid": [10.0, 20.0]})
+    df = pd.DataFrame({"binoculars": [1.0, 3.0], "droid": [15.0, 25.0]})
+    out = ai.add_derived(df, ref)
+    zb = (df.binoculars - 1.0) / ref.binoculars.std()
+    zd = (df.droid - 15.0) / ref.droid.std()
+    assert np.allclose(out.avg_bino_droid, (zb + zd) / 2)
+    assert "avg_bino_droid" not in df

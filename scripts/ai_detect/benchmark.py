@@ -251,21 +251,43 @@ class GenerationCache:
 
 
 # ---------------------------------------------------------------- v2: split by repository, matched windows
-def split_repos(weights, fractions=(0.6, 0.2, 0.2), seed=0):
+def split_repos(weights, fractions=(0.6, 0.2, 0.2), seed=0, first=None):
     """Assign whole repositories to train / val / test, balancing `weights` ({repo: n}).
 
     Repositories are placed largest first into the split furthest below its share of the total weight, so a
-    split-by-repo still leaves every split with Python functions and with a similar number of units.
-    Ties break on a seeded shuffle. Returns {repo: split}."""
+    split-by-repo still leaves every split with a similar number of units. Ties break on a seeded shuffle.
+    `first` ({repo: n}, optional) is a rarer kind of unit (Python functions): the repositories that have it are placed
+    first, balanced on that count alone, so the rare kind is spread over all three splits; the rest follow on `weights`.
+    Returns {repo: split}."""
     names = ["train", "val", "test"]
     rng = np.random.default_rng(seed)
-    repos = sorted(weights)
-    rng.shuffle(repos)
-    repos.sort(key=lambda r: -weights[r])  # stable: ties keep the shuffled order
-    total = float(sum(weights.values())) or 1.0
-    load = dict.fromkeys(names, 0.0)
     out = {}
-    for r in repos:
+    load = dict.fromkeys(names, 0.0)
+
+    def place(items, count, share_of):
+        order = sorted(items)
+        rng.shuffle(order)
+        order.sort(key=lambda r: -count[r])  # stable: ties keep the shuffled order
+        tally = dict.fromkeys(names, 0.0)
+        for r in order:
+            deficit = {n: fractions[i] - tally[n] / share_of for i, n in enumerate(names)}
+            pick = max(names, key=lambda n: deficit[n])
+            out[r] = pick
+            tally[pick] += count[r]
+        return tally
+
+    rare = {r: v for r, v in (first or {}).items() if v > 0 and r in weights}
+    if rare:
+        place(rare, rare, float(sum(rare.values())))
+    # the others are placed to even out the total weight, counting what the first pass already put in each split
+    for r, sp in out.items():
+        load[sp] += weights[r]
+    total = float(sum(weights.values())) or 1.0
+    rest = [r for r in weights if r not in out]
+    order = sorted(rest)
+    rng.shuffle(order)
+    order.sort(key=lambda r: -weights[r])
+    for r in order:
         deficit = {n: fractions[i] - load[n] / total for i, n in enumerate(names)}
         pick = max(names, key=lambda n: deficit[n])
         out[r] = pick
@@ -313,3 +335,35 @@ def leak_check(rows, limit=0.55, seed=0):
     clf = GradientBoostingClassifier(n_estimators=150, max_depth=3, random_state=seed).fit(X[tr], df.label[tr])
     auc = float(roc_auc_score(df.label[te], clf.predict_proba(X[te])[:, 1]))
     return {"test_auroc": auc, "limit": limit, "ok": bool(auc <= limit), "n_test": int(te.sum())}
+
+
+def shape_scores(rows, seed=0, n_splits=5):
+    """Cross-fitted P(AI | shape only) for every row: a gradient-boosting model on `structure_features` of the
+    normalised text, fitted with whole repositories held out, so a row is never scored by a model that saw its repository."""
+    import pandas as pd
+    from sklearn.ensemble import GradientBoostingClassifier
+    from sklearn.model_selection import GroupKFold
+    df = pd.DataFrame(rows)
+    X = pd.DataFrame([structure_features(normalize_text(t)) for t in df.text])
+    s = np.zeros(len(df))
+    for tr, te in GroupKFold(min(n_splits, df.source.nunique())).split(X, df.label, df.source):
+        clf = GradientBoostingClassifier(n_estimators=100, max_depth=3, random_state=seed).fit(X.iloc[tr], df.label.iloc[tr])
+        s[te] = clf.predict_proba(X.iloc[te])[:, 1]
+    return s
+
+
+def shape_match(rows, caliper=0.3, seed=0):
+    """Keep the (human, AI) pairs whose shape scores are within `caliper` of each other.
+
+    A shape-only model separates the labels by small differences that add up: AI replies are a little longer, end
+    differently, start differently. Pairs where that model sees no difference are kept; the others are dropped from
+    every split alike. Uses shape features and labels only, never a detector score. Returns (kept rows, info)."""
+    import pandas as pd
+    s = shape_scores(rows, seed)
+    df = pd.DataFrame(rows).assign(_s=s)
+    h = df[df.label == 0].set_index("group")._s
+    a = df[df.label == 1].set_index("group")._s
+    gap = (a - h.reindex(a.index)).abs()
+    keep = set(gap[gap <= caliper].index)
+    kept = [r for r, g in zip(rows, df.group) if g in keep]
+    return kept, {"pairs_before": int(len(a)), "pairs_after": len(keep), "caliper": caliper}

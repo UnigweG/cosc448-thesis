@@ -14,6 +14,7 @@ agent account, explicit attribution; scripts/ai_detect/provenance.py). Everythin
     python scripts/15_layer3.py
 """
 import ast
+import warnings
 import importlib.util
 import json
 from pathlib import Path
@@ -27,6 +28,7 @@ from ai_detect.provenance import traced_commits
 from common import RESULTS, ROOT, read_selection, repo_dir
 
 GITHUB = ROOT / "data" / "github"
+warnings.filterwarnings("ignore", category=SyntaxWarning)  # student code is parsed, not run
 UNITS = ROOT / "data" / "ai" / "units"
 HOUR = 3600
 
@@ -101,9 +103,9 @@ def compare(prs, metrics=("size", "files", "commits", "first_review_h", "ttm_h",
 # ---------------------------------------------------------------- code descriptives by year
 def docstring_len(text):
     try:
-        node = ast.parse(text.lstrip() if text.startswith((" ", "\t")) else text).body[0]
+        node = ast.parse(bm.normalize_text(text)).body[0]
         return len(ast.get_docstring(node) or "")
-    except (SyntaxError, IndexError, ValueError, IndentationError):
+    except (SyntaxError, IndexError, ValueError, TypeError):
         return np.nan
 
 
@@ -121,6 +123,8 @@ def code_by_year():
     for f in sorted(UNITS.glob("*.jsonl.gz")):
         year, repo = f.name[:-len(".jsonl.gz")].split("__", 1)
         u = pd.DataFrame(bm.read_jsonl(f))
+        if u.empty:
+            continue
         u = u[(u.kind == "function") & (~u.is_test)]
         if u.empty:
             continue

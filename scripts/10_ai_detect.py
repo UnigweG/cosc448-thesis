@@ -55,7 +55,9 @@ SCORES = AI / "scores"
 FEATURES = AI / "features"
 BENCH = AI / "benchmark.jsonl.gz"
 DETECTORS = ["stylometric", "loglik", "logrank", "entropy", "fast_detectgpt", "binoculars",
-             "detectcodegpt", "droid", "finetuned"]
+             "detectcodegpt", "droid", "finetuned", "avg_bino_droid", "binodroid"]
+OURS = ("binodroid", "avg_bino_droid")   # not inputs of the v1 stack, which stays "the ensemble of the existing detectors"
+CANDIDATE = "binodroid"                  # the single detector named for the year estimates
 YEARS = [2023, 2024, 2025]
 
 
@@ -214,18 +216,26 @@ def cmd_benchmark(args):
                      "sloc": sum(1 for l in code.splitlines() if l.strip()),
                      "is_test": u.is_test, "text": code, "label": 1, "source": spec,
                      "group": u.unit_id, "generator": f"{provider}:{bm.split_model_url(model)[0]}", "mode": mode})
-    # split by repository: a repository's style never sits on both sides; counterparts follow their source unit
-    weight = {}
+    # shape matching, then the split by repository: a repository's style never sits on both sides; counterparts follow
+    # their source unit. The leak check is run before and after matching and both numbers are kept.
+    probe = bm.split_repos({r["source"]: 1 for r in rows}, seed=args.seed)
+    before = bm.leak_check([{**r, "split": probe[r["source"]]} for r in rows], limit=args.leak_limit, seed=args.seed)
+    rows, match = bm.shape_match(rows, caliper=args.caliper, seed=args.seed)
+    weight, py = {}, {}
     for r in rows:
         if r["label"] == 0:
-            weight[r["source"]] = weight.get(r["source"], 0) + (2 if r["language"] == "python" else 1)
-    which = bm.split_repos(weight, seed=args.seed)
+            weight[r["source"]] = weight.get(r["source"], 0) + 1
+            py[r["source"]] = py.get(r["source"], 0) + (r["language"] == "python")
+    which = bm.split_repos(weight, seed=args.seed, first=py)
     for r in rows:
         r["split"] = which[r["source"]]
     check = bm.leak_check(rows, limit=args.leak_limit, seed=args.seed)
-    print("leak check (shape-only classifier, test AUROC):", check, flush=True)
+    print("leak check before matching (probe split):", before, flush=True)
+    print("shape matching:", match, flush=True)
+    print("leak check after matching (shape-only classifier, test AUROC):", check, flush=True)
     AI.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame([{**check, "stage": "benchmark v2 as built"}]).to_csv(RESULTS / "ai_leak_check.csv", index=False)
+    pd.DataFrame([{**before, "stage": "whole functions, before shape matching"},
+                  {**check, "stage": "after shape matching (the benchmark used)", **match}]).to_csv(RESULTS / "ai_leak_check.csv", index=False)
     if not check["ok"] and not args.allow_leak:
         raise SystemExit("leak check failed: a shape-only classifier separates the labels; benchmark not written")
     bm.write_jsonl(rows, BENCH)
@@ -305,7 +315,7 @@ def draw_control(by_repo, bench_rows, per_repo, total, seed=0):
     human = [r for r in bench_rows if r["label"] == 0]
     ids = {r["unit_id"] for r in human} | {r["group"] for r in bench_rows}
     texts = {bm.normalize_text(r["text"]) for r in human}
-    pool = {r: [u for u in us if not u.is_test and u.sloc >= 5 and u.unit_id not in ids
+    pool = {r: [u for u in us if not u.is_test and u.sloc >= 5 and u.kind == "function" and u.unit_id not in ids
                 and bm.normalize_text(u.text) not in texts] for r, us in by_repo.items()}
     return bm.sample_units(pool, per_repo, total, seed=seed)
 
@@ -321,6 +331,7 @@ def control_overlap(control_rows, bench_rows):
 def cmd_sample(args):
     if not args.control_only:
         units = load_units(sampled=False)
+        units = units[units.kind == "function"]      # the detectors are built and validated on whole functions
         tf = AI / "traced_units.csv"
         traced = dict(zip(*pd.read_csv(tf)[["unit_id", "traced_share"]].T.values)) if tf.exists() else {}
         s = draw_sample(units, traced, args.cap, seed=args.seed)
@@ -408,7 +419,8 @@ def _score_frame(name, df, args, cache={}, set_name=None):
 
 def score_sets(benchmark_only=False):
     sets = {}
-    for name, f in (("benchmark", BENCH), ("wild", AI / "wild.jsonl.gz"), ("control", AI / "control.jsonl.gz")):
+    for name, f in (("benchmark", BENCH), ("wild", AI / "wild.jsonl.gz"), ("control", AI / "control.jsonl.gz"),
+                    ("public_ai", AI / "public_ai.jsonl.gz")):
         if f.exists():
             sets[name] = pd.DataFrame(bm.read_jsonl(f))
     if not benchmark_only:
@@ -449,13 +461,27 @@ def merged_scores(set_name):
 
 
 # ---------------------------------------------------------------- validate
-def real_ai_and_control(ens, dets, fit, test, thresholds, n_boot):
+def add_derived(df, ref):
+    """avg_bino_droid: the simple average of the z-scored Binoculars and DroidDetect scores (z-scores from `ref`, the
+    benchmark training rows), the naive way to combine the two sources BinoDroid learns from."""
+    df = df.copy()
+    if "binoculars" in df and "droid" in df:
+        z = lambda c: (df[c] - ref[c].mean()) / ref[c].std()
+        df["avg_bino_droid"] = (z("binoculars") + z("droid")) / 2
+    return df
+
+
+def load_scored(set_name, rows, ref):
+    return add_derived(rows.merge(merged_scores(set_name), on="unit_id"), ref)
+
+
+def real_ai_and_control(ens, dets, test, thresholds, ref, n_boot):
     """Rows for the two extra checks: real AI (AIDev) caught at the benchmark thresholds, and the
     false-positive rate on held-out external human code."""
     rows = []
     wf, cf = AI / "wild.jsonl.gz", AI / "control.jsonl.gz"
     if wf.exists() and list(SCORES.glob("*__wild.csv")):
-        w = pd.DataFrame(bm.read_jsonl(wf)).merge(merged_scores("wild"), on="unit_id")
+        w = load_scored("wild", pd.DataFrame(bm.read_jsonl(wf)), ref)
         w["ensemble"] = ens.predict_proba(w)
         humans = test[test.label == 0]
         for d in dets + ["ensemble"]:
@@ -468,7 +494,7 @@ def real_ai_and_control(ens, dets, fit, test, thresholds, n_boot):
                 r = ev.bootstrap(part.label, part[d], groups=part.group, thr=thr, n_boot=n_boot)
                 rows.append({"detector": d, "subset": name, **r})
     if cf.exists() and list(SCORES.glob("*__control.csv")):
-        c = pd.DataFrame(bm.read_jsonl(cf)).merge(merged_scores("control"), on="unit_id")
+        c = load_scored("control", pd.DataFrame(bm.read_jsonl(cf)), ref)
         c["ensemble"] = ens.predict_proba(c)
         for d in dets + ["ensemble"]:
             r = ev.flag_rate(c[d], thresholds[d], groups=c.source, n_boot=n_boot)
@@ -477,16 +503,91 @@ def real_ai_and_control(ens, dets, fit, test, thresholds, n_boot):
     return rows
 
 
+def supplementary(acc, b, test, ens, dets, thresholds, ref, traced_df, n_boot):
+    """Supplementary (not gating) checks SC1 to SC6 of docs/ai_detection.md. Reported next to the gate, never instead of it."""
+    rows = []
+
+    def add(check, d, subset, **kw):
+        rows.append({"check": check, "detector": d, "subset": subset, **kw})
+
+    names = dets + ["ensemble"]
+    # SC1 traced vs rest, clustered by repository: units, repositories, per-repository AUROC
+    if traced_df is not None:
+        for d in names:
+            per = {r: ev.roc_auc(g.label, g[d]) for r, g in traced_df.groupby("repo") if g.label.nunique() == 2}
+            tr = acc[(acc.detector == d) & (acc.subset == "in-repo traced vs rest")].iloc[0]
+            add("SC1", d, "traced vs rest, repository bootstrap", n=int(tr.n), n_pos=int(tr.n_ai),
+                n_repos=int(traced_df.repo.nunique()), auroc=tr.auroc, lo=tr.auroc_lo, hi=tr.auroc_hi,
+                note="per-repository AUROC: " + ", ".join(f"{v:.2f}" for v in per.values()) + "; underpowered")
+    # SC2 labelled public AUROC: AIDev and trace-labelled public functions against pre-2022 control humans
+    cf = AI / "control.jsonl.gz"
+    if cf.exists() and list(SCORES.glob("*__control.csv")):
+        c = load_scored("control", pd.DataFrame(bm.read_jsonl(cf)), ref)
+        c["ensemble"] = ens.predict_proba(c)
+        for set_name, file, label in (("wild", AI / "wild.jsonl.gz", "AIDev agent code"),
+                                      ("public_ai", AI / "public_ai.jsonl.gz", "trace-labelled public functions")):
+            if not file.exists() or not list(SCORES.glob(f"*__{set_name}.csv")):
+                continue
+            pos = load_scored(set_name, pd.DataFrame(bm.read_jsonl(file)), ref)
+            pos["ensemble"] = ens.predict_proba(pos)
+            for d in names:
+                part = pd.concat([c[["source", "label", d]].rename(columns={"source": "group"}),
+                                  pos[["source", "label", d]].rename(columns={"source": "group"})])
+                r = ev.bootstrap(part.label, part[d], groups=part.group, thr=thresholds[d], n_boot=n_boot)
+                small = len(pos) < 30
+                add("SC2", d, f"{label} vs control humans", n=r["n"], n_pos=r["n_ai"], n_repos=int(pos.source.nunique()),
+                    auroc=r["auroc"], lo=np.nan if small else r["auroc_lo"], hi=np.nan if small else r["auroc_hi"],
+                    tpr=r["tpr_at_5pct_fpr"], tpr_lo=np.nan if small else r["tpr_at_5pct_fpr_lo"],
+                    tpr_hi=np.nan if small else r["tpr_at_5pct_fpr_hi"],
+                    note="point estimate only (fewer than 30 positives)" if small else "")
+        # SC3 known-human false-positive rate per language and per repository (in-distribution: the benchmark used these repos)
+        hum = pd.concat([b[b.label == 0].assign(origin="benchmark " + b.split)[["source", "language", "origin"] + names],
+                         c.assign(origin="control")[["source", "language", "origin"] + names]]) \
+            if all(n in b for n in names) else None
+        if hum is not None:
+            for d in ("binodroid", "droid", "binoculars", "stylometric", "ensemble"):
+                if d not in hum:
+                    continue
+                for lang, g in hum.groupby("language"):
+                    r = ev.flag_rate(g[d], thresholds[d], groups=g.source, n_boot=n_boot)
+                    add("SC3", d, f"language={lang} (pre-2022 repositories, in-distribution)", n=r["n"], n_repos=int(g.source.nunique()),
+                        fpr=r["rate"], lo=r["lo"], hi=r["hi"])
+                for repo, g in hum.groupby("source"):
+                    flag = (g[d].astype(float) >= thresholds[d]).to_numpy()
+                    add("SC3", d, f"repo={repo}", n=len(g), n_repos=1, fpr=float(flag.mean()), note="in-distribution")
+            # SC4 control false-positive rate (also in ai_detector_accuracy.csv)
+            for d in names:
+                r = ev.flag_rate(c[d], thresholds[d], groups=c.source, n_boot=n_boot)
+                add("SC4", d, "disjoint control set", n=r["n"], n_repos=int(c.source.nunique()), fpr=r["rate"], lo=r["lo"], hi=r["hi"])
+    # SC5 per generator and SC6 Python-only come straight from the benchmark test table
+    for d in names:
+        for sub in sorted(s for s in acc.subset.unique() if s.startswith("generator=")):
+            r = acc[(acc.detector == d) & (acc.subset == sub)]
+            if len(r):
+                r = r.iloc[0]
+                add("SC5", d, sub, n=int(r.n), n_pos=int(r.n_ai), auroc=r.auroc, lo=r.auroc_lo, hi=r.auroc_hi,
+                    tpr=r.tpr_at_5pct_fpr)
+        r = acc[(acc.detector == d) & (acc.subset == "lang=python")]
+        if len(r):
+            r = r.iloc[0]
+            add("SC6", d, "Python whole functions, benchmark test", n=int(r.n), n_pos=int(r.n_ai), auroc=r.auroc, lo=r.auroc_lo,
+                hi=r.auroc_hi, tpr=r.tpr_at_5pct_fpr, tpr_lo=r.tpr_at_5pct_fpr_lo, tpr_hi=r.tpr_at_5pct_fpr_hi)
+    return pd.DataFrame(rows)
+
+
 def cmd_validate(args):
     cf = AI / "control.jsonl.gz"
     if cf.exists() and control_overlap(bm.read_jsonl(cf), bm.read_jsonl(BENCH)):
         raise SystemExit("the control set overlaps the benchmark; redraw it with `sample --control-only` and rescore")
     b = pd.DataFrame(bm.read_jsonl(BENCH)).merge(merged_scores("benchmark"), on="unit_id")
+    ref = b[b.split == "train"]
+    b = add_derived(b, ref)
     dets = [d for d in DETECTORS if d in b.columns]
+    stack = [d for d in dets if d not in OURS]
     fit = b[b.split.isin(["train", "val"])] if args.fit_on_train else b[b.split == "val"]
     test = b[b.split == "test"]
-    # stylometric and finetuned were trained on "train"; the ensemble is fitted on "val"
-    ens = Ensemble(dets, target_fpr=args.target_fpr).fit(fit, fit.label.to_numpy(), groups=fit.group.to_numpy())
+    # stylometric and BinoDroid were trained on "train"; the stack is fitted on "val"; thresholds are set on "val" humans
+    ens = Ensemble(stack, target_fpr=args.target_fpr).fit(fit, fit.label.to_numpy(), groups=fit.group.to_numpy())
     test = test.assign(ensemble=ens.predict_proba(test))
     thresholds = {d: ev.threshold_at_fpr(fit.label, fit[d], args.target_fpr) for d in dets}
     thresholds["ensemble"] = ens.threshold
@@ -500,19 +601,21 @@ def cmd_validate(args):
                    for g in sorted(test.generator.unique()) if g != "human"]:
             if part.label.nunique() < 2:
                 continue
-            r = ev.bootstrap(part.label, part[d], groups=part.group, thr=thr, n_boot=args.n_boot)
+            r = ev.bootstrap(part.label, part[d], groups=part.source, thr=thr, n_boot=args.n_boot)
             rows.append({"detector": d, "subset": subset, **r})
-    rows += real_ai_and_control(ens, dets, fit, test, thresholds, args.n_boot)
+    rows += real_ai_and_control(ens, dets, test, thresholds, ref, args.n_boot)
     acc = pd.DataFrame(rows)
 
     # in-repo check: traced units should score higher than the other sampled units of the same repos
-    traced_rows = {}
-    u = load_units().merge(merged_scores("repos"), on="unit_id")
+    traced_rows, tdf = {}, None
+    u = load_scored("repos", load_units(), ref)
+    u = u[u.kind == "function"] if "kind" in u else u
     with_trace = u.groupby("repo").traced_share.transform(lambda s: (s >= 0.5).any())
     u = u[with_trace]
     if len(u) and (u.traced_share >= 0.5).any() and (u.traced_share < 0.5).any():
         u = u.assign(label=(u.traced_share >= 0.5).astype(int))
         u["ensemble"] = ens.predict_proba(u)
+        tdf = u
         for d in dets + ["ensemble"]:
             r = ev.bootstrap(u.label, u[d], groups=u.repo, n_boot=args.n_boot)
             traced_rows[d] = r
@@ -528,41 +631,56 @@ def cmd_validate(args):
                      "tpr_at_5pct_fpr": allrows.loc[d, "tpr_at_5pct_fpr"],
                      "traced_auroc": traced_rows[d]["auroc"] if d in traced_rows else np.nan,
                      "traced_auroc_lo": traced_rows[d]["auroc_lo"] if d in traced_rows else np.nan, **g})
-    pd.DataFrame(gate).to_csv(RESULTS / "ai_validation_gate.csv", index=False, float_format="%.4f")
+    gate = pd.DataFrame(gate)
+    gate.to_csv(RESULTS / "ai_validation_gate.csv", index=False, float_format="%.4f")
+    supplementary(acc, b, test, ens, dets, thresholds, ref, tdf, args.n_boot) \
+        .to_csv(RESULTS / "ai_supplementary.csv", index=False, float_format="%.4f")
     ev.agreement(test[dets + ["ensemble"]], y=test.label.to_numpy(), fpr=args.target_fpr) \
       .to_csv(RESULTS / "ai_detector_agreement.csv", index=False, float_format="%.3f")
     ens.weights().to_csv(RESULTS / "ai_ensemble_weights.csv", header=["coefficient"])
     ens.save(AI / "ensemble.pkl")
-    print(pd.DataFrame(gate).round(3).to_string(index=False))
-    print(f"ensemble threshold {ens.threshold:.3f}: TPR {ens.tpr:.3f}, FPR {ens.fpr:.3f}")
+    # rates of the single candidate at its validation threshold, measured on the untouched test split (for the estimate)
+    cand = test[CANDIDATE] if CANDIDATE in test else None
+    if cand is not None:
+        r = ev.rates(test.label, cand, thresholds[CANDIDATE])
+        import json
+        (AI / "candidate.json").write_text(json.dumps({
+            "detector": CANDIDATE, "threshold": thresholds[CANDIDATE], "tpr": r["tpr"], "fpr": r["fpr"],
+            "n_pos": int(test.label.sum()), "n_neg": int((1 - test.label).sum()),
+            "passed_gate": bool(gate.set_index("detector").loc[CANDIDATE, "passed"])}, indent=2))
+    print(gate.round(3).to_string(index=False))
+    print(f"stack threshold {ens.threshold:.3f}: TPR {ens.tpr:.3f}, FPR {ens.fpr:.3f}")
 
 
 # ---------------------------------------------------------------- estimate
 def cmd_estimate(args):
-    ens = Ensemble.load(AI / "ensemble.pkl")
-    gate_file = RESULTS / "ai_validation_gate.csv"
-    passed = bool(gate_file.exists() and pd.read_csv(gate_file).set_index("detector").loc["ensemble", "passed"])
+    import json
+    cand = json.loads((AI / "candidate.json").read_text())
+    det, passed = cand["detector"], bool(cand["passed_gate"])
     if not passed and not args.exploratory:
-        raise SystemExit("the ensemble did not pass the validation gate (results/ai_validation_gate.csv); "
+        raise SystemExit(f"{det} did not pass the validation gate (results/ai_validation_gate.csv); "
                          "run with --exploratory to write the estimates labelled as unvalidated")
-    u = load_units().merge(merged_scores("repos"), on="unit_id", how="left")
-    u = u[u.in_random & ~u.is_test]                      # traced-only extras would bias the share
-    u["p_ai"] = ens.predict_proba(u)
-    u["flag"] = u.p_ai >= ens.threshold
-    ctrl = pd.DataFrame(bm.read_jsonl(AI / "control.jsonl.gz")).merge(merged_scores("control"), on="unit_id") \
+    ref = pd.DataFrame(bm.read_jsonl(BENCH)).merge(merged_scores("benchmark"), on="unit_id")
+    ref = ref[ref.split == "train"]
+    u = load_scored("repos", load_units(), ref)
+    u = u[(u.kind == "function") & u.in_random & ~u.is_test]       # traced-only extras would bias the share
+    u["p_ai"] = u[det]
+    u["flag"] = u.p_ai >= cand["threshold"]
+    ctrl = load_scored("control", pd.DataFrame(bm.read_jsonl(AI / "control.jsonl.gz")), ref) \
         if (AI / "control.jsonl.gz").exists() else pd.DataFrame()
     if len(ctrl):
         ctrl = ctrl.assign(cohort_year="external pre-2022", repo=ctrl.source)
-        ctrl["p_ai"] = ens.predict_proba(ctrl)
-        ctrl["flag"] = ctrl.p_ai >= ens.threshold
+        ctrl["flag"] = ctrl[det] >= cand["threshold"]
     both = pd.concat([u, ctrl]) if len(ctrl) else u
     label = "validated" if passed else "unvalidated (gate failed)"
+    tpr, fpr, n_pos, n_neg = cand["tpr"], cand["fpr"], cand["n_pos"], cand["n_neg"]
     kw = dict(n_boot=args.n_boot)
-    per_repo = pv.by_group(both, ["cohort_year", "repo"], ens.tpr, ens.fpr, ens.n_pos, ens.n_neg, **kw)
-    per_year = pv.by_group(both, ["cohort_year"], ens.tpr, ens.fpr, ens.n_pos, ens.n_neg, **kw)
-    per_lang = pv.by_group(u, ["cohort_year", "language"], ens.tpr, ens.fpr, ens.n_pos, ens.n_neg, **kw)
+    per_repo = pv.by_group(both, ["cohort_year", "repo"], tpr, fpr, n_pos, n_neg, **kw)
+    per_year = pv.by_group_repos(both, ["cohort_year"], tpr, fpr, n_pos, n_neg, **kw)
+    per_lang = pv.by_group_repos(u, ["cohort_year", "language"], tpr, fpr, n_pos, n_neg, **kw)
     for df in (per_repo, per_year, per_lang):
         df["status"] = label
+        df["detector"] = det
     per_repo.to_csv(RESULTS / "ai_share_by_repo.csv", index=False, float_format="%.4f")
     per_year.to_csv(RESULTS / "ai_share_by_year.csv", index=False, float_format="%.4f")
     per_lang.to_csv(RESULTS / "ai_share_by_year_language.csv", index=False, float_format="%.4f")
@@ -572,7 +690,7 @@ def cmd_estimate(args):
     g = {y: v for y, v in g.items() if len(v)}
     h, p = st.kruskal_wallis(g)
     _, z, jp, direction = st.jonckheere([g[y] for y in sorted(g)])
-    tests = {"status": label, "kw_H": h, "kw_p": p, "jt_z": z, "jt_p": jp, "jt_direction": direction}
+    tests = {"status": label, "detector": det, "kw_H": h, "kw_p": p, "jt_z": z, "jt_p": jp, "jt_direction": direction}
     if 2023 in g and 2025 in g:
         tests["delta_2025_vs_2023"] = st.cliffs_delta(g[2025], g[2023])
     for a, b_, dz, _, padj in st.dunn(g):
@@ -584,7 +702,7 @@ def cmd_estimate(args):
     from scipy.stats import spearmanr
     rho = spearmanr(chk.ai_share, chk.ai_traced_commits)
     pd.DataFrame([{"n_repos": len(chk), "spearman_share_vs_traced_commits": rho.statistic, "p": rho.pvalue,
-                   "status": label}]).to_csv(RESULTS / "ai_share_vs_traces.csv", index=False, float_format="%.4g")
+                   "status": label, "detector": det}]).to_csv(RESULTS / "ai_share_vs_traces.csv", index=False, float_format="%.4g")
     print(per_year.to_string(index=False))
     print(tests)
 
@@ -602,6 +720,7 @@ def main():
     p.add_argument("--cap-python", type=int, default=40, help="whole Python functions per repository")
     p.add_argument("--cap-js", type=int, default=20, help="whole JavaScript / TypeScript functions per repository")
     p.add_argument("--leak-limit", type=float, default=0.55)
+    p.add_argument("--caliper", type=float, default=0.3, help="largest shape-score gap inside a kept human/AI pair")
     p.add_argument("--allow-leak", action="store_true", help="write the benchmark although the leak check failed (never for results)")
     p.add_argument("--max-sloc", type=int, default=120, help="skip longer units (prompt and generation cost)")
     p.add_argument("--max-tokens", type=int, default=1024)

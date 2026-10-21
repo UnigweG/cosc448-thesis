@@ -52,3 +52,39 @@ def by_group(df, group_cols, tpr, fpr, n_pos, n_neg, flag_col="flag", weight_col
         rows.append({**dict(zip(group_cols, key)),
                      **estimate(g[flag_col], g[weight_col], tpr, fpr, n_pos, n_neg, **kw)})
     return pd.DataFrame(rows)
+
+
+def estimate_repos(flags, weights, repos, tpr, fpr, n_pos, n_neg, n_boot=2000, seed=0):
+    """Like `estimate`, but the interval resamples whole repositories, not units.
+
+    Units of one repository share a team, a style and a language, so they are not independent draws; a group of
+    repositories is the unit of analysis for the year comparison. The pooled share of a resample is
+    sum(flagged SLOC) / sum(SLOC) over the resampled repositories."""
+    flags = np.asarray(flags, bool)
+    w = np.asarray(weights, float)
+    repos = np.asarray(repos)
+    if not len(flags) or w.sum() == 0:
+        return {"units": 0, "repos": 0, "flagged_share": np.nan, "ai_share": np.nan, "lo": np.nan, "hi": np.nan}
+    names, inv = np.unique(repos, return_inverse=True)
+    flagged = np.bincount(inv, weights=w * flags)
+    total = np.bincount(inv, weights=w)
+    obs = float(flagged.sum() / total.sum())
+    rng = np.random.default_rng(seed)
+    tp, fp = tpr * n_pos, fpr * n_neg
+    draws = np.empty(n_boot)
+    for i in range(n_boot):
+        idx = rng.integers(0, len(names), len(names))
+        p = flagged[idx].sum() / max(total[idx].sum(), 1e-9)
+        draws[i] = rogan_gladen(p, rng.beta(tp + 1, n_pos - tp + 1), rng.beta(fp + 1, n_neg - fp + 1))
+    lo, hi = np.nanquantile(draws, [0.025, 0.975])
+    return {"units": int(len(flags)), "repos": int(len(names)), "sloc": float(w.sum()), "flagged_share": obs,
+            "ai_share": rogan_gladen(obs, tpr, fpr), "lo": float(lo), "hi": float(hi)}
+
+
+def by_group_repos(df, group_cols, tpr, fpr, n_pos, n_neg, flag_col="flag", weight_col="sloc", repo_col="repo", **kw):
+    rows = []
+    for key, g in df.groupby(group_cols):
+        key = key if isinstance(key, tuple) else (key,)
+        rows.append({**dict(zip(group_cols, key)),
+                     **estimate_repos(g[flag_col], g[weight_col], g[repo_col], tpr, fpr, n_pos, n_neg, **kw)})
+    return pd.DataFrame(rows)

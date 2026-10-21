@@ -96,6 +96,93 @@ Cost guide: DetectCodeGPT needs 1 + `--n-perturb` forward passes per unit (defau
 on one 24 GB GPU with the 1.5B models, 100k units take a few hours. Use
 `--n-perturb 0` for a first pass.
 
+## 5. BinoDroid: the frozen design (written before any v2 score exists)
+
+Committed to git before `10_ai_detect.py score` was run on the v2 benchmark. Nothing below is changed after the test
+split is scored; the test split is evaluated once (`validate`), and a failure is reported, not retried.
+
+### What it is, honestly
+BinoDroid is **not a new detection algorithm**. It is a regularised logistic regression that re-parameterises the
+existing ensemble: instead of one number per detector, it reads more inputs from the two best-motivated sources
+(Binoculars: Hans et al. 2024; DroidDetect: Orel et al. 2025) and learns how to weigh them on our benchmark. The new
+parts are the input extraction (`ai_detect/zero_shot.py:binodroid_inputs`, `supervised.py:DroidDetect.features`), the
+combiner and its grouped cross-validation (`ai_detect/binodroid.py`), and the evaluation. Name: Bino(culars) + Droid.
+
+### Inputs (all computed locally)
+| Source | Inputs |
+|---|---|
+| Binoculars (Qwen2.5-Coder-1.5B observer, 1.5B-Instruct performer; 512 tokens) | `bd_obs_nll`, `bd_perf_nll` (log-perplexity), `bd_xent` (cross-perplexity), `bd_ratio_perf` (the Binoculars statistic B), `bd_ratio_obs`, `bd_entropy`, `bd_ll_std` (std of per-token log-probability), `bd_rank1` (share of rank-1 tokens) |
+| DroidDetect-Large-Binary (ModernBERT-large, 512 tokens, batch 1) | `droid_logit` (log-odds of P(AI)), the mean-pooled 1024-d encoder state reduced by PCA (fitted on the training rows only) |
+| Style features (optional) | 15 generic, language-independent, formatter-proof features (`binodroid.STYLE_COLS`). **Excluded by default** |
+
+Language-specific features (type-hint coverage, docstring ratio) never enter the pooled model. A unit too short for the
+language models (under 8 tokens) gets the training median and a missing-input indicator.
+
+### Model and selection (training rows only, whole repositories held out)
+Standardised features, L2 logistic regression. Number of PCA components from {0, 8, 16, 32} and C from {0.01, 0.1, 1, 10}
+are chosen by 5-fold GroupKFold over the **source repository** inside the training split; ties go to fewer components then
+smaller C. Seed 0. No test or validation row is used in selection.
+
+### Style-feature ablation rule (the 0.03 margin)
+Two variants are selected the same way: "LM + Droid" and "LM + Droid + style". Style features enter only if
+(a) the best grouped-CV AUROC of the style variant exceeds that of "LM + Droid" by **at least 0.03**, **and** (b) the
+AUROC on AIDev agent code against validation humans (not a gate input) does not fall. Otherwise they are dropped and
+reported as descriptives (Layer 3).
+
+### Threshold and rates
+The decision threshold is the 5%-FPR threshold on the validation-split human units. Its TPR and FPR, measured on the
+test split, are the rates used for the Rogan-Gladen correction. Share intervals resample **repositories**, not units.
+
+### Comparators, on the same splits and thresholds
+Binoculars alone, DroidDetect alone, Fast-DetectGPT, mean log-likelihood, log-rank, entropy, the stylometric model
+(trained on train), the simple average (mean of the z-scored Binoculars and DroidDetect scores, z from the training
+rows), and "the ensemble of the existing detectors" (isotonic + logistic stack of the seven, fitted on validation).
+AUROC, TPR at 1% and 5% FPR, F1, bootstrap CIs resampling repositories, by language, mode and generator, plus detector
+agreement. Published baselines are cited next to our measured numbers, never mixed with them.
+**Not run:** DetectCodeGPT (about 21 forward passes per unit) and an end-to-end UniXcoder fine-tune.
+
+### The gate (unchanged from before any result was seen) and supplementary checks
+A detector may be used for year estimates only if, on held-out data: (1) benchmark-test AUROC 95% CI lower bound > 0.75;
+(2) TPR at 5% FPR >= 0.5; (3) traced units rank above the rest of their repositories, AUROC CI lower bound > 0.6.
+Same thresholds for BinoDroid and every comparator. Estimates are labelled validated only if the gate passes.
+The designer had seen v1 results, so criterion 3 and AIDev are not blind to the design. Criterion 3 rests on very few
+traced units in a handful of repositories and is underpowered.
+
+Supplementary checks, defined here before scoring, reported in a table headed "Supplementary (not gating)". They are
+read, not thresholded, and none can turn a gate failure into a pass:
+SC1 traced-vs-rest with a repository bootstrap (plus units, repositories and per-repository AUROC);
+SC2 labelled public AUROC and TPR at 5% FPR on AIDev and on trace-labelled public functions, against pre-2022 control
+humans (point estimate only below 30 positives);
+SC3 known-human false-positive rate per repository and per language on the 47 pre-2022 repositories (in-distribution,
+the benchmark used them);
+SC4 false-positive rate on the disjoint control set, with CI;
+SC5 benchmark AUROC per generator (Llama-3.2-3B vs Qwen2.5-Coder-7B), to show the overlap of the Qwen family with Binoculars;
+SC6 Python-only benchmark AUROC (whole functions) with CI.
+
+### Benchmark v2, and why windows were dropped
+v1 used 40-line windows for non-Python human code and complete code for the AI side. A shape-only classifier (length,
+lines, bracket balance, last-line shape, first-line indentation) then separated the labels (test AUROC 0.71 on the first
+v2 draft, 0.77 on the window units), so detector AUROC partly measured the cut. The 0.55 limit for that classifier was
+set after the first failure, not before. Cutting the AI reply to the human window's length did not fix it. Decision: the
+benchmark uses **whole functions only** (Python by `ast`, JavaScript and TypeScript by tree-sitter), split 60/20/20 by
+**repository** (a repository's style never sits on both sides), and the leak check must pass before any detector is
+trained. Student-repository units are whole functions as well; code outside functions is not scored.
+Whole functions alone were not enough: the shape-only classifier still reached test AUROC 0.715 (AI replies are a little
+longer, end with a semicolon more often, and start differently; each cue is weak, together they add up). Second repair:
+**shape matching**. A shape-only model (cross-fitted with repositories held out) scores every unit; a (human, AI) pair is
+kept only if the two scores are within a caliper of 0.3. The caliper was chosen after seeing the leak AUROC at several
+values (0.5 gave 0.62, 0.3 gave about 0.51) and is the loosest one tried that passes; it uses shape features and labels
+only, never a detector score. 727 of 1,032 pairs remain. The leak AUROC on the final test split is 0.526 (limit 0.55).
+The cost is stated plainly: the kept AI replies are the ones whose shape resembles the human function, so the benchmark
+is harder than the unmatched one and not a sample of all generator output. Split 60/20/20 by repository, with the
+repositories that have Python functions placed first so Python appears in all three splits:
+train 436 pairs (25 repositories), validation 146 (12), test 145 (10); the test split has 48 Python, 46 JavaScript and
+51 TypeScript pairs (4, 6 and 4 repositories). Caps: 40 Python functions and 20 JS/TS functions per repository, 5 to 120 non-blank lines, no test files, every line
+authored before 2022-06-21 (`git blame`). Counterparts come from two **local** models (Qwen2.5-Coder-7B-Instruct 4-bit,
+Llama-3.2-3B-Instruct 4-bit) in three modes (reimplement, complete, refine); the generator provider refuses any
+non-loopback address. These generators are far from the tools students use (Claude, Cursor, Copilot) and the Qwen family
+overlaps Binoculars' models; both are limitations, not fixed here.
+
 ## What was run for D2, and what it showed
 
 Chosen before any result was seen: DroidDetect-Large-Binary; Binoculars with Qwen2.5-Coder 1.5B (observer) and

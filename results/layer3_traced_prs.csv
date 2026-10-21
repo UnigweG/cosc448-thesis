@@ -1,0 +1,7 @@
+metric,n_traced,n_untraced,median_traced,median_untraced,mannwhitney_p,repos_with_both,repos_traced_higher,median_within_repo_diff
+size,19,2367,1644,178,3.374e-07,9,9,2900
+files,19,2367,9,3,3.815e-07,9,9,16
+commits,19,2367,15,3,5.214e-08,9,9,14
+first_review_h,18,2314,0.8014,1.146,0.768,9,4,-0.09778
+ttm_h,19,2367,4.887,4.148,0.8112,9,6,5.463
+comments,19,2367,0,0,0.03072,9,4,0
