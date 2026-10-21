@@ -10,7 +10,7 @@ GPTSniffer-style fine-tuning (Nguyen et al., JSS 2024) is the recipe for our own
 pre-trained code encoder (CodeBERT, UniXcoder or ModernBERT) with a classification head,
 fine-tuned on labelled units. Suh et al. (2024) show such models score ~80% within their
 training distribution but ~50% on other datasets, which is why ours is trained on the
-in-domain benchmark built by benchmark.py (COSC 499 code + LLM counterparts).
+in-domain benchmark built by benchmark.py (public pre-2022 student-style code + LLM counterparts).
 
 Both return P(AI) for each text: higher = more likely AI-generated.
 """

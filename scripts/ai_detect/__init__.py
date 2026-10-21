@@ -11,7 +11,7 @@ Modules
   ensemble     calibration + stacking + threshold at a target false-positive rate
   evaluate     AUROC, TPR@FPR, F1 with bootstrap CIs; agreement between detectors
   prevalence   Rogan-Gladen corrected AI share per repository / year
-  benchmark    in-domain benchmark: pre-Copilot COSC 499 code + LLM counterparts
+  benchmark    in-domain benchmark: pre-Copilot public student-style code + LLM counterparts
 
 Run everything through scripts/10_ai_detect.py; the method is in docs/ai_detection.md.
 """

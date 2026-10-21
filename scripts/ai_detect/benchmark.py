@@ -3,9 +3,9 @@
 Why our own benchmark: published detectors lose most of their accuracy on data unlike
 their training set (Suh et al. 2024: ~80% within dataset, ~50% across), and student
 capstone code is unlike LeetCode or GitHub-library code. So accuracy has to be measured on
-COSC 499 code itself.
+student-style project code itself.
 
-  HUMAN  units from COSC 499 repositories whose every line was last changed by a commit
+  HUMAN  units from public pre-2022 student-style repositories whose every line was last changed by a commit
          authored before 2022-06-21 (GitHub Copilot general availability; ChatGPT followed
          on 2022-11-30). These are the earlier cohorts in the course's ten-year window.
   AI     for each human unit, an LLM writes a counterpart in one of three ways that mirror
