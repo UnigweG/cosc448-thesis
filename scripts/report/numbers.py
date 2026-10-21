@@ -1,6 +1,8 @@
 """Every number in the D2 report comes through here: the CSVs are read once, formatted once, and the
 same formatted strings are used by the report builder (13_build_report.py) and by the checker
 (12_check_report_numbers.py), so a number in the Word file cannot drift from results/*.csv."""
+import json
+
 import numpy as np
 import pandas as pd
 
@@ -68,6 +70,20 @@ class Numbers:
         self.langs = pd.read_csv(r / "tech_stack_languages.csv")
         self.dead = pd.read_csv(r / "dead_code.csv")
         self.n_repos = self.inv.groupby("cohort_year").size().to_dict()
+        res = pd.read_csv(r / "results.csv")
+        part = pd.read_csv(ROOT / "config" / "partial_analysis.csv")
+        res = res[~res.set_index(["org", "repo"]).index.isin(part.set_index(["org", "repo"]).index)]
+        self.bugs_total, self.rel_total = int(res.sq_bugs.sum()), int(res.sq_software_quality_reliability_issues.sum())
+        self.lang_share = {}
+        for y in YEARS:
+            tot, markup = 0, 0
+            for dist in res.loc[res.cohort_year == y, "sq_ncloc_language_distribution"].dropna():
+                for kv in dist.split(";"):
+                    if "=" in kv:
+                        k, v = kv.split("=")
+                        tot += int(v)
+                        markup += int(v) if k in ("css", "web", "xml") else 0
+            self.lang_share[str(y)] = 100 * markup / tot
         self.acc = pd.read_csv(r / "ai_detector_accuracy.csv")
         self.gate = pd.read_csv(r / "ai_validation_gate.csv").set_index("detector")
         self.agree = pd.read_csv(r / "ai_detector_agreement.csv")
@@ -75,6 +91,19 @@ class Numbers:
         self.share_lang = pd.read_csv(r / "ai_share_by_year_language.csv")
         self.share_tests = pd.read_csv(r / "ai_share_tests.csv").iloc[0]
         self.share_traces = pd.read_csv(r / "ai_share_vs_traces.csv").iloc[0]
+        self.supp = pd.read_csv(r / "ai_supplementary.csv")
+        self.bias = pd.read_csv(r / "ai_bias_check.csv")
+        self.leak = pd.read_csv(r / "ai_leak_check.csv")
+        self.design = pd.read_csv(r / "binodroid_design.csv")
+        self.bd_weights = pd.read_csv(r / "binodroid_weights.csv", index_col=0).iloc[:, 0]
+        self.cand = json.loads((ROOT / "data" / "ai" / "candidate.json").read_text())
+        self.preai = pd.read_csv(r / "preai_vs_cohorts.csv")
+        self.preai_lang = pd.read_csv(r / "preai_languages.csv").set_index("group")
+        self.dead_sens = pd.read_csv(r / "dead_code_sensitivity.csv").set_index("concept")
+        self.l3_prs = pd.read_csv(r / "layer3_traced_prs.csv").set_index("metric")
+        self.l3_commits = pd.read_csv(r / "layer3_traced_commits.csv").set_index("metric")
+        self.l3_year_commits = pd.read_csv(r / "layer3_commits_by_year.csv").set_index("metric")
+        self.l3_year_code = pd.read_csv(r / "layer3_code_by_year.csv").set_index("metric")
 
     # -- cohort tables
     def med(self, m, y, d=None):
@@ -125,6 +154,12 @@ class Numbers:
     def share(self, cohort, col):
         s = self.share_year
         return s[s.cohort_year.astype(str) == str(cohort)].iloc[0][col]
+
+    def sup(self, check, detector, subset_contains="", col="auroc"):
+        d = self.supp[(self.supp.check == check) & (self.supp.detector == detector)]
+        if subset_contains:
+            d = d[d.subset.str.contains(subset_contains, regex=False)]
+        return d.iloc[0][col]
 
     def flagged_lang(self, year, lang):
         s = self.share_lang

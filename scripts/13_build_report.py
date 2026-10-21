@@ -162,6 +162,27 @@ def data_methods(r):
     r.figure("Repository Characteristics by Year", FIG / "fig1_characteristics.png", 6.3,
              "Bars show the median repository, whiskers the interquartile range, and dots individual repositories. "
              "The first four panels use a log scale.")
+    r.h2("How the Measures Are Defined, and What They Cannot Compare")
+    ls = N.lang_share
+    ratio = N.rel_total / N.bugs_total
+    r.p("The definitions were checked against the code and the SonarQube 26.9 server (docs/metrics_definitions.md); four points "
+        "change how results should be read.")
+    r.bullets([
+        "**Lines.** \"All lines\" counts physical lines, including blank and comment lines. \"Lines of code\" is SonarQube's ncloc: "
+        "lines with at least one character that is neither whitespace nor part of a comment. Both cover every language SonarQube "
+        f"analyses, markup included: CSS, HTML, and XML are {ls['2023']:.0f} percent of the 2023 cohort's lines of code, {ls['2024']:.0f} "
+        f"percent of 2024's, and {ls['2025']:.0f} percent of 2025's. Every per-KLOC rate divides by this total, so a markup-heavy "
+        "repository has a lower rate for a reason unrelated to its code quality.",
+        "**Issue types and quality impacts.** Bugs, vulnerabilities, and code smells partition the open issues: in every repository "
+        "they add up to the total. SonarQube's quality impacts do not: one issue can affect several qualities, so reliability "
+        f"issues include code smells with a reliability impact and are {ratio:.1f} times as many as bugs in the 57 analysed repositories "
+        f"({N.rel_total:,} against {N.bugs_total:,}). The two are never added.",
+        "**Process medians.** A repository's time to first review is the median over its pull requests that have at least one "
+        "review by someone other than the author, excluding bot and AI-agent accounts; time to merge is the median, over its pull "
+        "requests merged by the snapshot, of the hours from opening to merging, draft time included. A cohort's value in a table "
+        "is the median over repositories of these repository medians.",
+        "**Language scope.** SonarQube measures cover the 57 repositories it analysed fully; Python measures cover the 40 with "
+        "at least 500 lines of Python; process measures cover all 68. The dead-code rules differ by language (see Dead Code)."])
 
 
 def stats_section(r, tabs):
@@ -343,16 +364,26 @@ def headline(r):
     r.p("Analysis: Kruskal–Wallis, Jonckheere–Terpstra, Dunn, and Cliff's delta on dead-code issues per thousand lines, "
         "with a negative-binomial rate ratio; the Python-only vulture measure is reported alongside.")
     dd = N.dead
+    ds = N.dead_sens
     r.p("We count dead code as SonarQube issues on the rules for unused local variables, unused assignments (dead stores), "
-        "unused imports, unreachable code, and unused private members (the list is in config/dead_code_rules.csv, each "
-        "key checked against the server), divided by thousand lines of code. These rules are active in the default profile "
-        "of every language in the corpus, which keeps the languages comparable. Commented-out code and unused function "
-        "parameters are reported separately because the JavaScript and TypeScript profiles leave them off. SonarQube has "
-        "no unused-import rule for Python, so Python is also measured with vulture (confidence of at least 60 percent, "
-        "unused imports, variables, functions, classes, and attributes across the whole project; Seipp).")
+        "unnecessary imports, unreachable code, and unused private members and other unused declarations (the list is in "
+        "config/dead_code_rules.csv, each key checked against the server), divided by thousand lines of code. Commented-out code "
+        "and unused function parameters are reported separately because the JavaScript and TypeScript profiles leave them off. "
+        "The rules do not cover the languages equally, which we found in the definitions audit: no rule for unused imports is "
+        "active for Python (python:S1128 exists on the server but is in no quality profile), and there is no TypeScript rule for "
+        "unused local variables. Python is therefore also measured with vulture (confidence of at least 60 percent; unused "
+        "imports, variables, functions, classes, and attributes across the whole project; Seipp).")
     r.p(f"Dead-code issues per thousand lines fall from {N.med('dead_per_kloc', 2023)} to {N.med('dead_per_kloc', 2024)} to "
         f"{N.med('dead_per_kloc', 2025)} (Holm {pe(t.loc['dead_per_kloc', 'kw_p_holm'])}; Cliff's δ = "
-        f"{delta(t.loc['dead_per_kloc', 'delta_2025_vs_2023'])}; rate ratio {N.rr('dead_total')}), so it stands out. "
+        f"{delta(t.loc['dead_per_kloc', 'delta_2025_vs_2023'])}; rate ratio {N.rr('dead_total')}), so it stands out. Because 2025 is "
+        f"mostly Python, part of this fall could be missing detection. Unnecessary imports are the largest concept in 2023 and 2024 "
+        f"({int(ds.loc['unused imports', 'total_2023'])} and {int(ds.loc['unused imports', 'total_2024'])} issues) and nearly absent in "
+        f"2025 ({int(ds.loc['unused imports', 'total_2025'])}). Without them the fall remains: "
+        f"{num(ds.loc['without unused imports', 'median_per_kloc_2023'])}, {num(ds.loc['without unused imports', 'median_per_kloc_2024'])}, "
+        f"and {num(ds.loc['without unused imports', 'median_per_kloc_2025'])} per thousand lines (uncorrected "
+        f"{pe(ds.loc['without unused imports', 'kruskal_p_uncorrected'])}), driven by dead stores "
+        f"({int(ds.loc['unused assignments stores', 'total_2023'])}, {int(ds.loc['unused assignments stores', 'total_2024'])}, "
+        f"{int(ds.loc['unused assignments stores', 'total_2025'])} issues), which Python's profile does report. "
         f"Vulture, on the {int(t.loc['vulture_per_kloc', 'n_2023'] + t.loc['vulture_per_kloc', 'n_2024'] + t.loc['vulture_per_kloc', 'n_2025'])} "
         f"Python repositories, shows the same fall ({N.med('vulture_per_kloc', 2023)}, {N.med('vulture_per_kloc', 2024)}, "
         f"{N.med('vulture_per_kloc', 2025)} items per Python KLOC). Commented-out code does not differ between years "
@@ -404,6 +435,67 @@ def headline(r):
         f"{N.med('contributors', 2025, 0)}), partly because of a course-staff account that made one commit in 13 of the 20 "
         "repositories from 2025. Pull request size, review rounds, comments per pull request, merge commits, and review "
         "network density do not differ between years: review is nearly universal and shared across the team in every cohort.")
+
+
+def pa(metric, cohort, col, group="all repositories"):
+    d = N.preai
+    return d[(d.group == group) & (d.metric == metric) & (d.cohort == cohort)].iloc[0][col]
+
+
+def preai_section(r):
+    L = N.preai_lang
+    r.h1("Comparison with Pre-2022 Public Repositories")
+    r.p("Analysis: Mann–Whitney U with Cliff's delta between each cohort and the pre-2022 repositories, Holm-adjusted over the "
+        "ten measures and three cohorts, for all repositories and within language groups. Descriptive: the pre-2022 repositories "
+        "are not a cohort, so a difference mixes time, course, team size, size of project, and language.")
+    r.p(f"Dr. Hui's grader asked for the analysis to be extended to code from before AI assistants. We scanned the "
+        f"{int(L.loc['pre-2022 public', 'repositories'])} public student-style repositories used as human code in the AI-detection benchmark "
+        "(created 2018 to 2021, last pushed before June 2022, so no coding assistant could have written them) with the same SonarQube "
+        "26.9 server, exclusions, and quality profile as the cohorts, and computed the same per-KLOC measures. Their median size is "
+        f"{num(L.loc['pre-2022 public', 'median_ncloc'])} lines of code, against {num(L.loc['2023', 'median_ncloc'])}, "
+        f"{num(L.loc['2024', 'median_ncloc'])}, and {num(L.loc['2025', 'median_ncloc'])} for the three cohorts (Cliff's δ "
+        f"{delta(pa('sq_ncloc', 2023, 'cliffs_delta_cohort_vs_preai'))} to {delta(pa('sq_ncloc', 2025, 'cliffs_delta_cohort_vs_preai'))}), "
+        "so size is the largest difference and every per-KLOC comparison below is also a comparison of small and large projects.")
+    rows = []
+    for m, lab in (("sq_ncloc", "Lines of code (ncloc)"), ("bugs_per_kloc", "Bugs per KLOC"),
+                   ("rel_issues_per_kloc", "Reliability issues per KLOC"), ("vulns_per_kloc", "Vulnerabilities per KLOC"),
+                   ("smells_per_kloc", "Code smells per KLOC"), ("dead_per_kloc", "Dead-code issues per KLOC"),
+                   ("severe_share", "Blocker + critical share of issues (%)"), ("cx_per_kloc", "Cyclomatic complexity per KLOC"),
+                   ("sq_comment_lines_density", "Comment density (%)"), ("sq_duplicated_lines_density", "Duplicated lines (%)")):
+        rows.append([lab, num(pa(m, 2025, "median_preai"))] + [num(pa(m, y, "median_cohort")) for y in YEARS] +
+                    [f"{delta(pa(m, y, 'cliffs_delta_cohort_vs_preai'))} ({pval(pa(m, y, 'p_holm'))})" for y in YEARS])
+    r.table("Pre-2022 Public Repositories and the Three Cohorts: Median per Repository",
+            ["Measure", "Pre-2022", "2023", "2024", "2025", "δ 2023 (Holm p)", "δ 2024 (Holm p)", "δ 2025 (Holm p)"], rows,
+            [2300, 800, 800, 800, 800, 1300, 1300, 1260], size=14, align=["left"] + ["right"] * 7,
+            note="Pre-2022: 47 public repositories. Cohorts: the 57 fully analysed repositories (19 per year). δ = Cliff's delta, "
+                 "cohort against pre-2022 (positive: the cohort is higher); Holm p over 30 comparisons. Medians are per repository.")
+    r.figure("Code Measures of the Pre-2022 Repositories Next to the Three Cohorts", FIG / "fig10_preai.png", 6.2,
+             "Bars show medians, whiskers the interquartile range, dots individual repositories (the vertical axis is cut at "
+             "the 97th percentile).")
+    r.p(f"The pre-2022 repositories look like the 2023 and 2024 cohorts, not like 2025. Their medians for bugs "
+        f"({num(pa('bugs_per_kloc', 2025, 'median_preai'))}), code smells ({num(pa('smells_per_kloc', 2025, 'median_preai'))}), "
+        f"vulnerabilities ({num(pa('vulns_per_kloc', 2025, 'median_preai'))}), and complexity "
+        f"({num(pa('cx_per_kloc', 2025, 'median_preai'))} per KLOC) lie within or next to the range of 2023 and 2024, and no "
+        "measure differs between them and 2023 or 2024 after correction except size and duplication (the 2023 cohort duplicates more code, "
+        f"Holm {pval(pa('sq_duplicated_lines_density', 2023, 'p_holm'))}). 2025 departs from them in two measures: its share of severe issues "
+        f"is higher ({num(pa('severe_share', 2025, 'median_cohort'))} against {num(pa('severe_share', 2025, 'median_preai'))} percent; "
+        f"δ = {delta(pa('severe_share', 2025, 'cliffs_delta_cohort_vs_preai'))}, Holm {pval(pa('severe_share', 2025, 'p_holm'))}) and so is "
+        f"its complexity per line (δ = {delta(pa('cx_per_kloc', 2025, 'cliffs_delta_cohort_vs_preai'))}, Holm "
+        f"{pval(pa('cx_per_kloc', 2025, 'p_holm'))}). The fall in bugs, vulnerabilities, and smells in 2025 is not a return to a "
+        "pre-AI level but a move below it, although none of those three differs from the pre-2022 repositories after correction.")
+    g = "Python-dominant (>= 50% of ncloc)"
+    j = "JavaScript/TypeScript-dominant (>= 50% of ncloc)"
+    r.p(f"Language and size confound this. Within language groups, the {int(L.loc['pre-2022 public', 'repos_js_ts_dominant'])} pre-2022 "
+        f"repositories that are mostly JavaScript or TypeScript against the {int(pa('bugs_per_kloc', 2023, 'n_cohort', j)) + int(pa('bugs_per_kloc', 2024, 'n_cohort', j))} "
+        "such repositories of 2023 and 2024 differ in size (ncloc δ above 0.8) and, before correction only, in dead code (higher in the cohorts), duplication, and complexity in 2024. "
+        f"Against the {int(pa('bugs_per_kloc', 2025, 'n_preai', g))} pre-2022 repositories that are mostly Python, 2025 has lower code-smell, "
+        f"dead-code, and comment-density rates (Holm {pval(pa('smells_per_kloc', 2025, 'p_holm', g))}, "
+        f"{pval(pa('dead_per_kloc', 2025, 'p_holm', g))}, {pval(pa('sq_comment_lines_density', 2025, 'p_holm', g))}); but those Python "
+        f"repositories have a median of {num(pa('sq_ncloc', 2025, 'median_preai', g))} lines of code against "
+        f"{num(pa('sq_ncloc', 2025, 'median_cohort', g))}, and the pre-2022 Python projects are very small, so we do "
+        "not read this as an effect of AI. What the comparison supports is narrower: before AI assistants, student-style projects of this kind "
+        "had issue rates like those of 2023 and 2024, so the 2025 differences are a change from both, and not a recovery of an earlier "
+        "state. It does not show what caused the change.")
 
 
 def tech_stack(r):
@@ -834,6 +926,7 @@ def main():
     data_methods(r)
     stats_section(r, tabs)
     headline(r)
+    preai_section(r)
     tech_stack(r)
     ai_section(r, tabs, C)
     closing(r, references(a.base))
