@@ -187,7 +187,7 @@ Whole functions alone were not enough: the shape-only classifier still reached t
 longer, end with a semicolon more often, and start differently; each cue is weak, together they add up). Second repair:
 **shape matching**. A shape-only model (cross-fitted with repositories held out) scores every unit; a (human, AI) pair is
 kept only if the two scores are within a caliper of 0.3. The caliper was chosen after seeing the leak AUROC at several
-values (0.5 gave 0.62, 0.3 gave about 0.51) and is the loosest one tried that passes; it uses shape features and labels
+values (0.5 gave 0.62, 0.4 gave 0.56, 0.3 gave 0.53; `results/ai_leak_calipers.csv`) and is the loosest one tried that passes; it uses shape features and labels
 only, never a detector score. 727 of 1,032 pairs remain. The leak AUROC on the final test split is 0.526 (limit 0.55).
 The cost is stated plainly: the kept AI replies are the ones whose shape resembles the human function, so the benchmark
 is harder than the unmatched one and not a sample of all generator output. Split 60/20/20 by repository, with the

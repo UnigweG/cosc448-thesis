@@ -101,6 +101,10 @@ class Numbers:
             self.cand = json.loads((ROOT / "data" / "ai" / "candidate.json").read_text())
         except FileNotFoundError:
             self.supp = self.bias = self.leak = self.design = self.bd_weights = self.cand = None
+        try:
+            self.leak_cal = pd.read_csv(r / "ai_leak_calipers.csv").set_index("caliper")
+        except FileNotFoundError:
+            self.leak_cal = None
         self.preai = pd.read_csv(r / "preai_vs_cohorts.csv")
         self.preai_lang = pd.read_csv(r / "preai_languages.csv").set_index("group")
         self.dead_sens = pd.read_csv(r / "dead_code_sensitivity.csv").set_index("concept")

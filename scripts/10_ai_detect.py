@@ -218,18 +218,30 @@ def cmd_benchmark(args):
                      "group": u.unit_id, "generator": f"{provider}:{bm.split_model_url(model)[0]}", "mode": mode})
     # shape matching, then the split by repository: a repository's style never sits on both sides; counterparts follow
     # their source unit. The leak check is run before and after matching and both numbers are kept.
+    def split_and_check(kept):
+        weight, py = {}, {}
+        for r in kept:
+            if r["label"] == 0:
+                weight[r["source"]] = weight.get(r["source"], 0) + 1
+                py[r["source"]] = py.get(r["source"], 0) + (r["language"] == "python")
+        which = bm.split_repos(weight, seed=args.seed, first=py)
+        kept = [{**r, "split": which[r["source"]]} for r in kept]
+        return kept, which, bm.leak_check(kept, limit=args.leak_limit, seed=args.seed)
+
+    # the caliper grid: what the leak check gives at several calipers (the choice of 0.3 was made after seeing it)
+    grid = []
+    for cal in (1.0, 0.5, 0.4, 0.3, 0.2):
+        kept_c, info = bm.shape_match(rows, caliper=cal, seed=args.seed)
+        chk = split_and_check(kept_c)[2]
+        grid.append({"caliper": cal, "pairs": info["pairs_after"], "test_auroc": chk["test_auroc"], "n_test": chk["n_test"]})
+    pd.DataFrame(grid).to_csv(RESULTS / "ai_leak_calipers.csv", index=False, float_format="%.4f")
+    if args.leak_grid_only:
+        print(pd.DataFrame(grid).to_string(index=False))
+        return
     probe = bm.split_repos({r["source"]: 1 for r in rows}, seed=args.seed)
     before = bm.leak_check([{**r, "split": probe[r["source"]]} for r in rows], limit=args.leak_limit, seed=args.seed)
     rows, match = bm.shape_match(rows, caliper=args.caliper, seed=args.seed)
-    weight, py = {}, {}
-    for r in rows:
-        if r["label"] == 0:
-            weight[r["source"]] = weight.get(r["source"], 0) + 1
-            py[r["source"]] = py.get(r["source"], 0) + (r["language"] == "python")
-    which = bm.split_repos(weight, seed=args.seed, first=py)
-    for r in rows:
-        r["split"] = which[r["source"]]
-    check = bm.leak_check(rows, limit=args.leak_limit, seed=args.seed)
+    rows, which, check = split_and_check(rows)
     print("leak check before matching (probe split):", before, flush=True)
     print("shape matching:", match, flush=True)
     print("leak check after matching (shape-only classifier, test AUROC):", check, flush=True)
@@ -728,6 +740,7 @@ def main():
     p.add_argument("--cap-python", type=int, default=40, help="whole Python functions per repository")
     p.add_argument("--cap-js", type=int, default=20, help="whole JavaScript / TypeScript functions per repository")
     p.add_argument("--leak-limit", type=float, default=0.55)
+    p.add_argument("--leak-grid-only", action="store_true", help="write results/ai_leak_calipers.csv and stop (no benchmark written)")
     p.add_argument("--caliper", type=float, default=0.3, help="largest shape-score gap inside a kept human/AI pair")
     p.add_argument("--allow-leak", action="store_true", help="write the benchmark although the leak check failed (never for results)")
     p.add_argument("--max-sloc", type=int, default=120, help="skip longer units (prompt and generation cost)")

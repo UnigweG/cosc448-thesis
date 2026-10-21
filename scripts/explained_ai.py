@@ -87,8 +87,8 @@ being AI: length, bracket balance, how the last line ends, first-line indentatio
 while AI replies were complete code. We train a shape-only classifier (no language model, no style) and require it to be at chance on
 the test split (AUROC ≤ 0.55; **this limit was set after the first failure, not before**). On whole functions it reached
 {leak0.test_auroc:.2f}, so the benchmark failed the check. The repair was **shape matching**: a cross-fitted shape model scores every
-function, and a human/AI pair is kept only if the two scores are within 0.3 (chosen after trying 0.5, which left 0.62, and 0.3, which gave
-about 0.51; it uses shapes and labels only, never a detector score). {int(leak1.pairs_after)} of {int(leak1.pairs_before)} pairs survive and the
+function, and a human/AI pair is kept only if the two scores are within 0.3 (chosen after trying 0.5, which left 0.62, and 0.4, which left 0.56; 0.3 gave
+0.53; it uses shapes and labels only, never a detector score). {int(leak1.pairs_after)} of {int(leak1.pairs_before)} pairs survive and the
 final shape-only AUROC on the test split is {leak1.test_auroc:.2f} (pass). **Cost:** the kept AI functions are those whose shape resembles the
 human one, so the benchmark is a harder, narrower sample of AI output than all generator output.
 
