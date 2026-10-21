@@ -22,7 +22,7 @@ Two lessons decide the design:
 
 1. **No detector is accurate on data unlike its training data.** Suh et al. found every
    detector fell to about 50% accuracy across datasets. So accuracy has to be measured on
-   COSC 499 code, and the published numbers above are only a reason to *try* a detector.
+   student-style project code, and the published numbers above are only a reason to *try* a detector.
 2. **Detectors fail in different ways** (zero-shot methods break on high-temperature or
    paraphrased code; trained classifiers break on unseen generators). Combining them
    and calibrating the combination on in-domain data is more reliable than any one.
@@ -32,15 +32,15 @@ Two lessons decide the design:
 ```
 units ─► benchmark ─► score ─► validate ─► estimate
            ▲            │          │            │
-  pre-Copilot COSC 499  │   accuracy, agreement  corrected AI share
-  code + LLM rewrites   │   ensemble threshold   per repo / year
+  pre-Copilot public    │   accuracy, agreement  corrected AI share
+  repos + LLM rewrites  │   ensemble threshold   per repo / year
                   traced units (provenance) = real positives for checking
 ```
 
 | Stage | Module | What it does |
 |---|---|---|
 | units | `ai_detect/units.py` | Python functions (ast) and 40-line windows for other languages, read with `git show` at the snapshot commit; same exclusions as SonarQube plus generated/lock files |
-| benchmark | `ai_detect/benchmark.py` | **Human**: units whose every line was authored before 2022-06-21 (Copilot GA), from earlier COSC 499 cohorts listed in `config/ai_human_repos.txt`. **AI**: for each human unit, an LLM writes a counterpart by *reimplementing* it from its signature and docstring, *completing* it from its first quarter, or *refining* it. Use several generators (a Claude model, a GPT model, an open model through an OpenAI-compatible server). Split 60/20/20 by original unit, so a unit and its rewrites are never on different sides |
+| benchmark | `ai_detect/benchmark.py` | **Human**: units whose every line was authored before 2022-06-21 (Copilot GA), from the 47 public pre-2022 student-style repositories listed in `config/ai_human_repos.txt` (not COSC 499 code). **AI**: for each human unit, an LLM writes a counterpart by *reimplementing* it from its signature and docstring, *completing* it from its first quarter, or *refining* it. Use several generators (a Claude model, a GPT model, an open model through an OpenAI-compatible server). Split 60/20/20 by original unit, so a unit and its rewrites are never on different sides |
 | traced | `ai_detect/provenance.py` | Trace rules applied per commit, pushed to lines with `git blame`; units with ≥50% traced lines are real student-AI code |
 | score | `zero_shot.py`, `supervised.py`, `stylometric.py` | log-likelihood, log-rank, entropy, Fast-DetectGPT, Binoculars, DetectCodeGPT (Qwen2.5-Coder-1.5B base/instruct pair), DroidDetect, our fine-tuned UniXcoder, stylometric boosting |
 | validate | `ensemble.py`, `evaluate.py` | Isotonic calibration of each detector, logistic stacking (group-wise cross-validated), threshold at 5% FPR on human units; AUROC, TPR@1%/5% FPR, F1 with group-bootstrap CIs, by generation mode and language; in-repo check on traced units; cross-detector agreement |
@@ -83,7 +83,7 @@ in-repo traced units it ranks traced units above the rest of their repositories
 ```bash
 .venv/bin/pip install -r requirements-ai.txt          # GPU machine for neural detectors
 .venv/bin/python scripts/10_ai_detect.py units
-# list pre-2022 COSC 499 repositories in config/ai_human_repos.txt and clone them (full history)
+# list pre-2022 public repositories in config/ai_human_repos.txt and clone them (full history)
 ANTHROPIC_API_KEY=... OPENAI_API_KEY=... .venv/bin/python scripts/10_ai_detect.py benchmark \
     --generator anthropic:<model> --generator openai:<model> --max-human 1500
 .venv/bin/python scripts/10_ai_detect.py traced
