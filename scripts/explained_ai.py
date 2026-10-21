@@ -19,7 +19,7 @@ def part_ai(N, C):
     passed = bool(cand["passed_gate"])
     leak0, leak1 = N.leak.iloc[0], N.leak.iloc[1]
     des = N.design.set_index("variant")
-    sup = N.sup
+    sup = N.supp
     sy = N.share_year
     tr = N.share_traces
     ai = N.ai_signals

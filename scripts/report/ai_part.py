@@ -27,7 +27,7 @@ def ai_section(r, tabs, C, N, FIG):
     d = N.det
     g = N.gate
     passed = bool(N.cand["passed_gate"])
-    sup = N.sup
+    sup = N.supp
 
     def sp(check, det, contains="", col="auroc"):
         x = sup[(sup.check == check) & (sup.detector == det)]
@@ -130,9 +130,9 @@ def ai_section(r, tabs, C, N, FIG):
         f"a function and its counterpart stay together: {C['train']}, {C['val']}, and {C['test']} pairs for training, validation, and "
         f"test, from {C['repos_train']}, {C['repos_val']}, and {C['repos_test']} repositories. The test split has {C['test_py']} Python "
         f"pairs from only {C['test_py_repos']} repositories, {C['test_js']} JavaScript, and {C['test_ts']} TypeScript.")
-    r.p(f"The first version of this benchmark, in the version of the report we submitted for review, cut human code outside Python into "
-        "40-line windows from the middle of files, while the model counterparts were complete code, and a reviewer found that brace "
-        "balance alone separated the classes. We rebuilt it and added a check that does not depend on any detector: a gradient-boosting "
+    r.p("An earlier version of this benchmark cut human code outside Python into 40-line windows from the middle of files, while the model "
+        "counterparts were complete code, and a review of that version found that brace balance alone separated the classes (AUROC 0.70 on the "
+        "JavaScript and TypeScript test units). We rebuilt it and added a check that does not depend on any detector: a gradient-boosting "
         "model that sees only shape features, trained on the training repositories, must reach an AUROC of at most 0.55 on the test "
         "repositories. The 0.55 limit was set after the first failure, not before. Even with whole functions the shape-only model reached "
         f"{leak0.test_auroc:.2f}: the model counterparts are slightly longer, end differently, and start differently, and each cue is weak but "
@@ -197,23 +197,43 @@ def ai_section(r, tabs, C, N, FIG):
         f"detects {pct(g.loc[BD, 'tpr_at_5pct_fpr'])} percent of model-written functions at 5 percent false positives. The best of the "
         f"other detectors by AUROC is {NAMES[best_other]} ({g.loc[best_other, 'auroc']:.2f}); the pre-trained scores Binoculars "
         f"({g.loc['binoculars', 'auroc']:.2f}), Fast-DetectGPT ({g.loc['fast_detectgpt', 'auroc']:.2f}), and DroidDetect "
-        f"({g.loc['droid', 'auroc']:.2f}) are well below what their authors report on their own data (weighted F1 of 0.95 to 0.97 for "
-        "DroidDetect), which is the pattern Suh et al. predicted for detectors applied to unfamiliar data. Because the intervals "
+        f"({g.loc['droid', 'auroc']:.2f}) are lower than the accuracy their authors report on their own data, which is the pattern Suh et al. "
+        "predicted for detectors applied to unfamiliar data. Because the intervals "
         "resample the " + str(C['repos_test']) + " test repositories, differences of a few hundredths between detectors are not distinguishable.")
+    r.p("For reference, the published figures, each on its authors' own data and with a different metric, are weighted F1 of 0.95 to 0.97 "
+        "for DroidDetect (Orel et al.), weighted F1 of 0.68 to 0.77 for Fast-DetectGPT on the DroidCollection domain split, more than 90 percent "
+        "of text detected at 0.01 percent false positives for Binoculars (Hans et al.; no code evaluation), and an F1 of 0.91 for stylometry "
+        "on GPT-4 against human Python solutions (Idialu et al.). They are shown here for orientation only and are not comparable with the "
+        "numbers measured on our benchmark.")
+    ag = N.agree
+    def agree(a, b_):
+        x = ag[((ag.a == a) & (ag.b == b_)) | ((ag.a == b_) & (ag.b == a))]
+        return x.iloc[0] if len(x) else None
+    zz, bs, bb = agree("loglik", "logrank"), agree(BD, "droid"), agree(BD, "binoculars")
+    if zz is not None and bs is not None and bb is not None:
+        r.p(f"The detectors also differ in what they detect. Log-likelihood and log-rank move together (Spearman correlation {zz.spearman:.2f}), "
+            f"while BinoDroid correlates {bs.spearman:.2f} with DroidDetect and {bb.spearman:.2f} with Binoculars on the test split, and "
+            f"Cohen's kappa for the flags is {bs.kappa:.2f} and {bb.kappa:.2f}. Where detectors agree the evidence is stronger; "
+            "results/ai_detector_agreement.csv lists every pair.")
     crit = ("1" if not g.loc[BD, "auroc_lo_ok"] else "") + (", 2" if not g.loc[BD, "tpr_ok"] else "") + (", 3" if not g.loc[BD, "traced_ok"] else "")
     crit = crit.lstrip(", ")
     if passed:
         r.p("BinoDroid passes all three criteria of the gate. Its year estimates are therefore labelled validated in the section below, with the "
             "caveats listed there: the gate's third criterion rests on very few traced functions in a handful of repositories.")
     else:
+        ok12 = [NAMES[k] for k in others if g.loc[k, "auroc_lo_ok"] and g.loc[k, "tpr_ok"]]
         r.p(f"BinoDroid does not pass the gate: it fails criterion {crit}. The first criterion is "
             f"{'met' if g.loc[BD, 'auroc_lo_ok'] else 'not met'} (lower bound {g.loc[BD, 'auroc_lo']:.2f}), the second is "
             f"{'met' if g.loc[BD, 'tpr_ok'] else 'not met'} ({g.loc[BD, 'tpr_at_5pct_fpr']:.2f}), and the third is "
             f"{'met' if g.loc[BD, 'traced_ok'] else 'not met'} (AUROC {g.loc[BD, 'traced_auroc']:.2f}, interval "
-            f"{g.loc[BD, 'traced_auroc_lo']:.2f} to {d(BD, 'in-repo traced vs rest', 'auroc_hi'):.2f}). No comparator passes either "
-            f"({', '.join(NAMES[k] for k in others if g.loc[k, 'passed']) or 'none'} passes). The estimates below are therefore labelled "
-            "unvalidated, and the traces remain the only validated evidence of AI use. The gate was not loosened. The designer had seen "
-            "the earlier results, so the third criterion and AIDev are not blind to the design.")
+            f"{g.loc[BD, 'traced_auroc_lo']:.2f} to {d(BD, 'in-repo traced vs rest', 'auroc_hi'):.2f}). "
+            + (f"The {' and the '.join(ok12)} also meet the first two criteria; " if ok12 else "No comparator meets the first two criteria; ")
+            + "no detector meets the third, so no detector passes the gate. "
+            "The estimates below are therefore labelled unvalidated, and the traces remain the only validated evidence of AI use. The gate was "
+            "not loosened and the other results do not change it. The designer had seen the earlier results, so the third criterion and AIDev "
+            "are not blind to the design. The third criterion is also a hard test for a reason the gate does not take into account: "
+            "the other functions of a repository with traced commits are not known to be human, since code written with AI help leaves a trace "
+            "only when the student declares it.")
 
     # ---------------------------------------------------------------- supplementary
     r.h2("Supplementary Checks (Not Gating)")
@@ -265,7 +285,7 @@ def ai_section(r, tabs, C, N, FIG):
     sc3i = sup[(sup.check == "SC3") & (sup.detector == BD) & sup.subset.str.contains("in-distribution, all languages")].iloc[0]
     sc3o = sup[(sup.check == "SC3") & (sup.detector == BD) & sup.subset.str.contains("out-of-sample, all languages")]
     sc6 = sup[(sup.check == "SC6") & (sup.detector == BD)].iloc[0]
-    r.p(f"Table {r.n_tab} shows how to read the gate result. SC1 is criterion 3 with its sample size: {int(sc1.n_pos)} traced functions in "
+    r.p(f"Table {r.n_tab} gives the supplementary checks next to the gate. SC1 is criterion 3 with its sample size: {int(sc1.n_pos)} traced functions in "
         f"{int(sc1.n_repos)} repositories ({sc1.note.replace('; underpowered', '')}), so it is underpowered whatever the point estimate. On real agent code "
         f"from AIDev, BinoDroid's AUROC against human control code is {sc2a.auroc:.2f} and it detects {pct(sc2a.tpr)} percent at 5 percent false "
         f"positives (SC2)" + (f"; on {int(pub.iloc[0].n_pos)} functions from public commits that declare AI authorship, in "
@@ -273,7 +293,9 @@ def ai_section(r, tabs, C, N, FIG):
         f". False positives are {pct(sc3i.fpr, 1)} percent on the pre-2022 repositories the benchmark used (SC3, in-distribution)" +
         (f" and {pct(sc3o.iloc[0].fpr, 1)} percent on {int(sc3o.iloc[0].n_repos)} new repositories (out-of-sample)" if len(sc3o) else "") +
         f", and {pct(sp('SC4', BD, '', 'fpr'), 1)} percent on the disjoint control (SC4). The per-generator AUROCs (SC5) show whether the "
-        "Qwen counterparts, from the same model family as Binoculars' observer, are easier than the Llama ones. On whole Python functions "
+        "Qwen counterparts, from the same model family as Binoculars' observer, are easier than the Llama ones (they are, for BinoDroid and for three of the four "
+        "scorers shown). On real code, BinoDroid is the best of the four shown, on AIDev and on the public AI-trace functions, a much smaller gap between benchmark and real "
+        "code than the earlier version of this work found. On whole Python functions "
         f"alone, the cleanest comparison, the AUROC is {sc6.auroc:.2f} ({sc6.lo:.2f} to {sc6.hi:.2f}; SC6), from "
         f"{C['test_py_repos']} test repositories, so the interval is wide. These results are not part of the gate and do not change it.")
 
@@ -301,10 +323,28 @@ def ai_section(r, tabs, C, N, FIG):
         if a is not None and h is not None:
             lines.append(f"{lab}: {pct(a.flagged_share, 1)} percent of 2023 student functions against {pct(h.flagged_share, 1)} percent of public human functions")
     cd = b[b.group.str.startswith("student 2023 vs")]
-    deltas = ", ".join(f"{x.language} {delta(x.cliffs_delta)}" for x in cd.itertuples())
-    r.p("Flagged shares: " + "; ".join(lines) + f". Cliff's delta of 2023 student scores against the public human reference: {deltas}. "
-        "2023 is not a clean human baseline, since the course began in September 2023, after ChatGPT, so a higher share there is an indicator of bias or of "
-        "AI use, not proof of either. Public AI code is flagged more often than any human group, which is the direction a working detector should show.")
+    deltas = ", ".join(f"{x.language.capitalize() if x.language != 'javascript' else 'JavaScript'} {delta(x.cliffs_delta)}".replace("Typescript", "TypeScript") for x in cd.itertuples())
+    sh = N.bias_shared.set_index(["cohort_year", "shared"])
+    ln = N.bias_length.assign(group=lambda x: x.group.astype(str)).set_index(["group", "lines_from"])
+    pubai = fl("public AI (trace-labelled, positives)", "python")
+    s24 = fl("student 2024", "python")
+    allrow = lambda grp: b[(b.group == grp) & (b.language == "all")].iloc[0]
+    ref_all = allrow(ref)
+    sa = {y: allrow(f"student {y}") for y in (2023, 2024, 2025)}
+    pa_all = allrow("public AI (trace-labelled, positives)")
+    r.p("Flagged shares: " + "; ".join(lines) + f". Over all languages, {pct(ref_all.flagged_share, 1)} percent of the public human functions of the reference group are flagged, against "
+        f"{pct(sa[2023].flagged_share, 1)}, {pct(sa[2024].flagged_share, 1)}, and {pct(sa[2025].flagged_share, 1)} percent of student functions in 2023, 2024, and "
+        f"2025, and {pct(pa_all.flagged_share, 1)} percent of public functions from commits that declare AI authorship. Cliff's delta of 2023 student scores "
+        f"against the new public human repositories: {deltas}. Student code is therefore flagged more often than public human code in every language and every year, and "
+        "2024 code is flagged as often as, or more often than, the public AI code. That pattern is the sign of a bias towards course "
+        "code, or of AI use or other shared properties that this study cannot measure, and the data cannot tell these apart. It is not what the traces "
+        f"show: the 2024 cohort has only {int(pr.count_2024)} repositories with any trace signal and no traced commit, and the AI-traced student functions "
+        "do not score higher than the rest of their repositories (criterion 3). The 2023 cohort began in September 2023, after ChatGPT, so it is not a clean "
+        "human baseline either. Two checks did not explain it: functions shared between repositories (starter-template code) are flagged less often than the others "
+        f"({pct(sh.loc[(2024, True), 'flagged_share'], 1)} against {pct(sh.loc[(2024, False), 'flagged_share'], 1)} percent in 2024), and the excess appears in every "
+        f"function-length band, from {pct(ln.loc[('2024', 1), 'flagged_share'], 1)} percent for functions of up to 8 lines to "
+        f"{pct(ln.loc[('2024', 41), 'flagged_share'], 1)} percent for those over 40, against {pct(ln.loc[('control', 1), 'flagged_share'], 1)} and "
+        f"{pct(ln.loc[('control', 41), 'flagged_share'], 1)} percent for public human control functions (which are all 120 lines or shorter). We did not establish the cause.")
 
     # ---------------------------------------------------------------- layer 3
     r.h2("Process Evidence Next to the Traces")
@@ -326,7 +366,7 @@ def ai_section(r, tabs, C, N, FIG):
             [3000, 1500, 1500, 1200, 2160], size=14, align=["left", "right", "right", "right", "right"],
             note=f"Pull requests: human-authored, merged by the snapshot, in the {int(L.loc['size', 'repos_with_both'])} repositories with a traced pull request. "
                  f"Commits: the {int(LC.loc['lines', 'n_traced'])} human-authored non-merge traced commits with git statistics, in {int(LC.loc['lines', 'repos'])} repositories "
-                 "(the 53 traced commits of Table 11 include merge and agent-account commits). Tests ignore clustering by repository; the last column "
+                 f"(the {traced} traced commits counted earlier include merge and agent-account commits). Tests ignore clustering by repository; the last column "
                  "gives the within-repository direction.")
     r.p(f"Traced pull requests are much larger than the other pull requests of the same repositories (median {num(L.loc['size', 'median_traced'])} against "
         f"{num(L.loc['size', 'median_untraced'])} lines changed; larger in {int(L.loc['size', 'repos_traced_higher'])} of {int(L.loc['size', 'repos_with_both'])} repositories) and "
@@ -359,7 +399,7 @@ def ai_section(r, tabs, C, N, FIG):
     cand = N.cand
     r.table("Estimated AI Share of Lines by Cohort", ["Cohort", "Functions", "Repos", "Lines", "Flagged (%)", "Corrected share (%) [95% CI]", "Status"],
             rows, [1900, 900, 650, 1000, 900, 2200, 1810], size=14, align=["left", "right", "right", "right", "right", "right", "left"],
-            note=f"BinoDroid threshold set on validation human functions; correction uses its test-split detection rate of {pct(cand['tpr'])} percent and "
+            note=f"Flagged (%) is the share of lines (the share of functions is in the bias check). BinoDroid threshold set on validation human functions; correction uses its test-split detection rate of {pct(cand['tpr'])} percent and "
                  f"false-positive rate of {pct(cand['fpr'], 1)} percent, truncated at 0. Student cohorts: random non-test functions. Control: held-out "
                  "pre-2022 human functions. Intervals resample repositories (the control has its own repositories).")
     r.figure("Estimated AI Share by Cohort and Flagged Share of Python Functions", FIG / "fig9_ai_share.png", 6.2,
@@ -374,15 +414,18 @@ def ai_section(r, tabs, C, N, FIG):
         f"shares give Jonckheere–Terpstra {pe(st.jt_p)} ({st.jt_direction}), Kruskal–Wallis {pe(st.kw_p)}, and Cliff's δ for 2025 against 2023 of "
         f"{delta(st.delta_2025_vs_2023)}; the smallest Dunn p after correction is "
         f"{pval(min(st['dunn_2023-2024_p'], st['dunn_2023-2025_p'], st['dunn_2024-2025_p']))}. The Spearman correlation between a repository's estimated "
-        f"share and its traced commits is {tr.spearman_share_vs_traced_commits:.2f} ({pe(tr.p)}; {int(tr.n_repos)} repositories).")
+        f"share and its traced commits is {num(tr.spearman_share_vs_traced_commits, 2)} ({pe(tr.p)}; {int(tr.n_repos)} repositories), the wrong sign for a detector that follows the traces.")
     if passed:
         r.p("Because the gate passed, these estimates are labelled validated. Three cautions apply: the third gate criterion rests on very few "
             "traced functions; the detection rate was measured on model-written code, not on students' tools; and the correction assumes it "
             "transfers.")
     else:
-        r.p("Because the gate failed, these estimates are exploratory and unvalidated, and the report does not claim that they measure AI use. The "
-            "traces, a lower bound, remain the only validated evidence. The correction also assumes that the detection rate on the "
-            "benchmark applies to student code, which the checks on real agent code do not support.")
+        r.p("Because the gate failed, these estimates are exploratory and unvalidated, and the report does not claim that they measure AI use. They "
+            f"do not follow the traces: the flagged share is highest in 2024 ({pct(share(2024, 'flagged_share'), 1)} percent), the cohort without a traced commit, "
+            f"and falls to {pct(share(2025, 'flagged_share'), 1)} percent in 2025, when the traces appear, and the bias check above shows that student code is "
+            "flagged more often than public human code even in 2023. The correction also assumes that the detection rate measured on the "
+            "benchmark applies to student code, and the correction subtracts a false-positive rate that is measured on public human code, not on student code. "
+            "The traces, a lower bound, remain the only validated evidence of AI use.")
 
     # ---------------------------------------------------------------- code appendix helper is in appendices()
 

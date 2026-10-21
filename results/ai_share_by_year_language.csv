@@ -1,19 +1,10 @@
-cohort_year,language,units,sloc,flagged_share,ai_share,lo,hi,status
-2023,cpp,3,89.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2023,csharp,234,7404.0000,0.0162,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2023,dart,116,4113.0000,0.0156,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2023,java,102,2657.0000,0.0452,0.0000,0.0000,0.1096,unvalidated (gate failed)
-2023,javascript,1077,35828.0000,0.0227,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2023,php,12,216.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2023,python,462,10987.0000,0.1175,0.1636,0.0000,0.3090,unvalidated (gate failed)
-2023,typescript,558,17723.0000,0.0073,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2024,csharp,544,14513.0000,0.1094,0.1440,0.0218,0.2327,unvalidated (gate failed)
-2024,go,1,34.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2024,javascript,827,25903.0000,0.0557,0.0139,0.0000,0.0815,unvalidated (gate failed)
-2024,python,657,13344.0000,0.1882,0.3350,0.1537,0.5014,unvalidated (gate failed)
-2024,typescript,956,29962.0000,0.0321,0.0000,0.0000,0.0200,unvalidated (gate failed)
-2025,cpp,1,22.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2025,java,1,37.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2025,javascript,524,17995.0000,0.0135,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2025,python,1651,46960.0000,0.1017,0.1253,0.0000,0.2164,unvalidated (gate failed)
-2025,typescript,223,7725.0000,0.0097,0.0000,0.0000,0.0000,unvalidated (gate failed)
+cohort_year,language,units,repos,sloc,flagged_share,ai_share,lo,hi,status,detector
+2023,javascript,847,17,46076.0000,0.1303,0.1695,0.0248,0.3783,unvalidated (gate failed),binodroid
+2023,python,408,15,9632.0000,0.1586,0.2195,0.0388,0.3989,unvalidated (gate failed),binodroid
+2023,typescript,546,7,23650.0000,0.1039,0.1227,0.0382,0.1714,unvalidated (gate failed),binodroid
+2024,javascript,736,17,28556.0000,0.4315,0.7020,0.5315,0.9012,unvalidated (gate failed),binodroid
+2024,python,681,12,14684.0000,0.3718,0.5964,0.4517,0.7482,unvalidated (gate failed),binodroid
+2024,typescript,1444,14,47916.0000,0.2431,0.3690,0.2236,0.5061,unvalidated (gate failed),binodroid
+2025,javascript,420,14,19197.0000,0.1470,0.1989,0.0317,0.3290,unvalidated (gate failed),binodroid
+2025,python,1803,20,53070.0000,0.1010,0.1176,0.0112,0.2103,unvalidated (gate failed),binodroid
+2025,typescript,177,7,8293.0000,0.1774,0.2527,0.0711,0.4231,unvalidated (gate failed),binodroid

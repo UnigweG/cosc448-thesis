@@ -13,7 +13,9 @@ and the median score between groups of code:
 Intervals resample repositories. Differences are descriptive; the 2023 cohort is not a clean human baseline (it began in
 September 2023, after ChatGPT), so a higher flagged share there is a bias indicator, not proof of bias.
 
-    results/ai_bias_check.csv
+    results/ai_bias_check.csv         flagged share and median score per group and language
+    results/ai_bias_shared.csv        student functions shared between repositories (starter-template code) vs unique ones
+    results/ai_bias_length.csv        flagged share by function length, public human control vs student years
     python scripts/17_bias_check.py [--detector binodroid]
 """
 import argparse
@@ -91,6 +93,24 @@ def main():
                           "mannwhitney_p": stats.mannwhitneyu(a, b).pvalue})
     out = pd.concat([out, pd.DataFrame(diffs)], ignore_index=True)
     out.to_csv(RESULTS / "ai_bias_check.csv", index=False, float_format="%.4f")
+    # is the student rate driven by starter-template code shared between repositories?
+    stu = pd.concat([g[f"student {y}"].assign(cohort_year=y) for y in (2023, 2024, 2025)])
+    norm = stu.text.map(bm.normalize_text)
+    shared = norm.map(stu.assign(_n=norm).groupby("_n").repo.nunique()) >= 2
+    sh = stu.assign(shared=shared.values, flag=(stu[det] >= thr).values)
+    sh.groupby(["cohort_year", "shared"]).flag.agg(flagged_share="mean", functions="size").reset_index() \
+        .to_csv(RESULTS / "ai_bias_shared.csv", index=False, float_format="%.4f")
+    # is it a function-length effect? the benchmark and control only hold functions of 5 to 120 lines
+    bins = [0, 8, 12, 20, 40, 1000]
+    names = {"control": g["public pre-2022, control (same repositories, other functions)"]}
+    names.update({str(y): stu[stu.cohort_year == y] for y in (2023, 2024, 2025)})
+    rows = []
+    for k, df in names.items():
+        df = df.assign(bin=pd.cut(df.sloc, bins))
+        for b_, x in df.groupby("bin", observed=True):
+            rows.append({"group": k, "lines_from": b_.left + 1, "lines_to": b_.right, "functions": len(x),
+                         "flagged_share": float((x[det] >= thr).mean())})
+    pd.DataFrame(rows).to_csv(RESULTS / "ai_bias_length.csv", index=False, float_format="%.4f")
     print(out.to_string(index=False))
 
 

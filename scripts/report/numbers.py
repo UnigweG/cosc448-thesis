@@ -102,6 +102,11 @@ class Numbers:
         except FileNotFoundError:
             self.supp = self.bias = self.leak = self.design = self.bd_weights = self.cand = None
         try:
+            self.bias_shared = pd.read_csv(r / "ai_bias_shared.csv")
+            self.bias_length = pd.read_csv(r / "ai_bias_length.csv")
+        except FileNotFoundError:
+            self.bias_shared = self.bias_length = None
+        try:
             self.leak_cal = pd.read_csv(r / "ai_leak_calipers.csv").set_index("caliper")
         except FileNotFoundError:
             self.leak_cal = None
@@ -184,10 +189,18 @@ def headline_checks(N):
         out.append((f"{m} delta", delta(N.t(m, "delta_2025_vs_2023"))))
     for g, v in (("traced commits", int(N.ai_signals.ai_traced_commits.sum())), ("repos", int(sum(N.n_repos.values())))):
         out.append((g, str(v)))
-    for d in ("stylometric", "binoculars", "droid", "ensemble"):
+    for d in ("stylometric", "binoculars", "droid", "ensemble", "binodroid", "avg_bino_droid"):
         out.append((f"{d} benchmark AUROC", f"{N.gate.loc[d, 'auroc']:.2f}"))
-    out.append(("gate not passed", "did not pass"))
-    out.append(("share status", "unvalidated"))
+        out.append((f"{d} gate AUROC lower bound", f"{N.gate.loc[d, 'auroc_lo']:.2f}"))
+    passed = bool(N.cand["passed_gate"])
+    out.append(("gate outcome", "passes all three criteria" if passed else "does not pass the gate"))
+    out.append(("share status", "Validated" if passed else "Unvalidated"))
     for c in (2023, 2024, 2025):
         out.append((f"AI share {c}", pct(N.share(c, 'ai_share'), 1)))
+        out.append((f"flagged share {c}", pct(N.share(c, 'flagged_share'), 1)))
+    out.append(("leak check after matching", f"{N.leak.iloc[1].test_auroc:.2f}"))
+    out.append(("leak check before matching", f"{N.leak.iloc[0].test_auroc:.2f}"))
+    for m in ("size", "files"):
+        out.append((f"layer 3 traced PR {m}", num(N.l3_prs.loc[m, "median_traced"])))
+    out.append(("pre-2022 median ncloc", num(N.preai_lang.loc["pre-2022 public", "median_ncloc"])))
     return out

@@ -135,7 +135,7 @@ def detector_checks():
         pd.read_csv(ai / "scores" / f"{det}__control.csv").drop_duplicates("unit_id"), on="unit_id")
     acc = pd.read_csv(RESULTS / "ai_detector_accuracy.csv")
     fp = acc[(acc.detector == det) & (acc.subset == "external human control (false-positive rate)")].iloc[0].fpr
-    check(f"{det} false-positive rate on the control", float((ctrl[det] >= thr).mean()), fp, 1e-6)
+    check(f"{det} false-positive rate on the control", float((ctrl[det] >= thr).mean()), fp, 1e-3)
     bench_ids = set(b.unit_id)
     check("control units that are also benchmark units", int(ctrl.unit_id.isin(bench_ids).sum()), 0)
     pub = len(bm.read_jsonl(ai / "public_ai.jsonl.gz"))

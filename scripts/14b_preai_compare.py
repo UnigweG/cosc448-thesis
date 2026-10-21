@@ -100,14 +100,14 @@ def main():
     res["p_holm"] = np.nan
     for g, idx in res.groupby("group").groups.items():
         res.loc[idx, "p_holm"] = st.holm(res.loc[idx, "mannwhitney_p"])
-    res.to_csv(RESULTS / "preai_vs_cohorts.csv", index=False, float_format="%.4g")
+    res.to_csv(RESULTS / "preai_vs_cohorts.csv", index=False, float_format="%.6g")
     lang = []
     for name, df in [("pre-2022 public", pre)] + [(str(y), coh[coh.cohort_year == y]) for y in YEARS]:
         lang.append({"group": name, "repositories": len(df), "median_ncloc": df.sq_ncloc.median(),
                      "median_share_js_ts": df.share_js_ts.median(), "median_share_py": df.share_py.median(),
                      "median_share_markup": df.share_markup.median(),
                      "repos_js_ts_dominant": int((df.share_js_ts >= .5).sum()), "repos_py_dominant": int((df.share_py >= .5).sum())})
-    pd.DataFrame(lang).to_csv(RESULTS / "preai_languages.csv", index=False, float_format="%.4g")
+    pd.DataFrame(lang).to_csv(RESULTS / "preai_languages.csv", index=False, float_format="%.6g")
     print(pd.DataFrame(lang).to_string(index=False))
     print(res[res.group == "all repositories"][["label", "cohort", "median_preai", "median_cohort", "cliffs_delta_cohort_vs_preai",
                                                   "p_holm"]].to_string(index=False))

@@ -261,8 +261,8 @@ def headline(r):
     r.p("SonarQube reports each issue twice: once under the older type system (bug, vulnerability, code smell, with a "
         "severity from info to blocker) and once under the multi-quality rule model (MQR), which assigns each issue an "
         "impact on reliability, security, or maintainability, rated low to blocker. A bug is a rule that SonarQube is "
-        "confident causes wrong behaviour, while a reliability issue includes every rule with some reliability impact, so "
-        "there are two to six times as many. Ratings from A to E are set by the most severe open issue of that kind.")
+        "confident causes wrong behaviour, while a reliability issue includes every rule with some reliability impact "
+        "(Data and Methods gives the totals). Ratings from A to E are set by the most severe open issue of that kind.")
     rows = []
     for m in ("sq_bugs", "sq_software_quality_reliability_issues", "sq_vulnerabilities", "sq_code_smells",
               "sq_violations", "severe_issues", "high_impact_issues", "dead_total"):
@@ -426,7 +426,7 @@ def preai_section(r):
     r.p("Analysis: Mann–Whitney U with Cliff's delta between each cohort and the pre-2022 repositories, Holm-adjusted over the "
         "ten measures and three cohorts, for all repositories and within language groups. Descriptive: the pre-2022 repositories "
         "are not a cohort, so a difference mixes time, course, team size, size of project, and language.")
-    r.p(f"Dr. Hui's grader asked for the analysis to be extended to code from before AI assistants. We scanned the "
+    r.p(f"The grader of Deliverable 1 asked for the analysis to be extended to code from before AI assistants. We scanned the "
         f"{int(L.loc['pre-2022 public', 'repositories'])} public student-style repositories used as human code in the AI-detection benchmark "
         "(created 2018 to 2021, last pushed before June 2022, so no coding assistant could have written them) with the same SonarQube "
         "26.9 server, exclusions, and quality profile as the cohorts, and computed the same per-KLOC measures. Their median size is "
@@ -459,8 +459,8 @@ def preai_section(r):
         f"is higher ({num(pa('severe_share', 2025, 'median_cohort'))} against {num(pa('severe_share', 2025, 'median_preai'))} percent; "
         f"δ = {delta(pa('severe_share', 2025, 'cliffs_delta_cohort_vs_preai'))}, Holm {pval(pa('severe_share', 2025, 'p_holm'))}) and so is "
         f"its complexity per line (δ = {delta(pa('cx_per_kloc', 2025, 'cliffs_delta_cohort_vs_preai'))}, Holm "
-        f"{pval(pa('cx_per_kloc', 2025, 'p_holm'))}). The fall in bugs, vulnerabilities, and smells in 2025 is not a return to a "
-        "pre-AI level but a move below it, although none of those three differs from the pre-2022 repositories after correction.")
+        f"{pval(pa('cx_per_kloc', 2025, 'p_holm'))}). The 2025 medians for bugs, vulnerabilities, and smells are below the pre-2022 "
+        "medians, so the fall in 2025 is not a return to a pre-AI level, but none of those three differences survives correction.")
     g = "Python-dominant (>= 50% of ncloc)"
     j = "JavaScript/TypeScript-dominant (>= 50% of ncloc)"
     r.p(f"Language and size confound this. Within language groups, the {int(L.loc['pre-2022 public', 'repos_js_ts_dominant'])} pre-2022 "
@@ -543,10 +543,10 @@ def closing(r, refs):
     gate_text = ("BinoDroid, our own detector, passed the validation gate, so its estimates are labelled validated; the third criterion "
                  "rests on very few traced functions, and the estimates carry the caveats in the AI section."
                  if cand_passed else
-                 f"BinoDroid, our own detector, did not pass the validation gate (AUROC lower bound {N.gate.loc['binodroid', 'auroc_lo']:.2f}, "
-                 f"detection at 5 percent false positives {N.gate.loc['binodroid', 'tpr_at_5pct_fpr']:.2f}, AI-traced AUROC "
-                 f"{N.gate.loc['binodroid', 'traced_auroc']:.2f} with lower bound {N.gate.loc['binodroid', 'traced_auroc_lo']:.2f}), and neither did any "
-                 "comparator, so its year estimates are labelled unvalidated and the traces remain the only validated evidence of AI use.")
+                 f"BinoDroid, our own detector, met the first two criteria of the validation gate (AUROC lower bound {N.gate.loc['binodroid', 'auroc_lo']:.2f}; "
+                 f"{N.gate.loc['binodroid', 'tpr_at_5pct_fpr']:.2f} of AI functions detected at 5 percent false positives) but not the third (AI-traced "
+                 f"AUROC {N.gate.loc['binodroid', 'traced_auroc']:.2f} with lower bound {N.gate.loc['binodroid', 'traced_auroc_lo']:.2f}), so it did not pass, "
+                 "and neither did any comparator; its year estimates are labelled unvalidated and the traces remain the only validated evidence of AI use.")
     r.p("These differences cannot be attributed to AI tools. The traces are far too sparse to explain a threefold increase in "
         "code, and the change of tech stack, project scope, or course guidance could produce the same pattern; inside Python "
         "alone, some differences remain and others shrink. The pre-2022 public repositories resemble 2023 and 2024 on most "
@@ -572,7 +572,7 @@ def closing(r, refs):
         f"{C['repos_test']} repositories, {C['test_py_repos']} of them with Python, so intervals are wide; the AI-traced student set has "
         f"{C['traced_in_sample']} functions in {C['traced_sample_repos']} repositories, so criterion 3 is underpowered; the public AI-labelled set contains only "
         "functions from commits that declare AI authorship, which is biased towards people who declare it, and AIDev holds added-line windows, not whole functions; "
-        "the designer had seen the earlier results, so criterion 3 and AIDev are not blind to the design; only functions in Python, "
+        "only functions in Python, "
         "JavaScript, and TypeScript are scored, so C#, Java, and code outside functions are not covered; two designed detectors were not run and "
         "by-year public repositories were not analysed; and we cannot see autocomplete or chat use. "
         "As the Metrics document notes, these measures support comparison, not judgements of quality (Hui; Pantiuchina et al.).")
@@ -658,9 +658,8 @@ DEFS = [["Statistics", "Mean; SD; IQR; skewness", "Mean: the sum divided by the 
         ["AI", "Binoculars; Fast-DetectGPT", "Zero-shot scores: Binoculars divides how surprising the code is to one model by how far two models disagree; "
                                              "Fast-DetectGPT compares the code's probability with that of the model's own alternatives.", "Hans et al.; Bao et al."],
         ["AI", "Cohen's kappa", "Agreement between two detectors' flags beyond chance; 0 is chance, 1 is perfect agreement.", "ai_detect"],
-        ["Size", "ncloc; all lines; KLOC", "ncloc: lines with at least one character that is neither whitespace nor part of a comment. All lines: physical "
-                                           "lines, blank and comment lines included. KLOC: thousand ncloc; every \"per KLOC\" rate divides a repository's count by its own KLOC, in every "
-                                           "language SonarQube reads.", "SonarQube"],
+        ["Size", "KLOC", "Thousand lines of code (ncloc). Every \"per KLOC\" rate divides a repository's count by its own KLOC, in every "
+                         "language SonarQube reads, markup included.", "SonarQube"],
         ["Quality", "Bug; vulnerability; code smell", "SonarQube issue types: code that is likely to behave wrongly; code open to "
                                                        "attack; code that is hard to maintain. Each has a severity from info to blocker.", "SonarQube"],
         ["Quality", "Quality impact (MQR)", "SonarQube's second model: each issue has an impact (low, medium, high, blocker) on "

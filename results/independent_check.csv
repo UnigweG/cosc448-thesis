@@ -2,18 +2,18 @@ check,independent,pipeline,ok
 median ncloc 2023 (server vs cohort_summary),10952,10952,True
 total ncloc 2023,215297,215297,True
 median bugs per KLOC 2023,1.24533,1.24533,True
-median vulnerabilities per KLOC 2023,1.2457,1.2457,False
-dead-code issues 2023 (server vs dead_code.csv),4714,886,False
+median vulnerabilities per KLOC 2023,1.2457,1.2457,True
+dead-code issues 2023 (server vs dead_code.csv),886,886,True
 median ncloc 2024 (server vs cohort_summary),13064,13064,True
 total ncloc 2024,247622,247622,True
-median bugs per KLOC 2024,1.19035,1.19035,False
+median bugs per KLOC 2024,1.19035,1.19035,True
 median vulnerabilities per KLOC 2024,1.15984,1.15984,True
-dead-code issues 2024 (server vs dead_code.csv),5218,925,False
+dead-code issues 2024 (server vs dead_code.csv),925,925,True
 median ncloc 2025 (server vs cohort_summary),40011,40011,True
 total ncloc 2025,769336,769336,True
 median bugs per KLOC 2025,0.527919,0.527919,True
 median vulnerabilities per KLOC 2025,0.135168,0.135168,True
-dead-code issues 2025 (server vs dead_code.csv),12133,406,False
+dead-code issues 2025 (server vs dead_code.csv),406,406,True
 pre-2022 median ncloc (server vs preai_languages),2319,2319,True
 pre-2022 repositories scanned,47,47,True
 median time to merge 2023 (own recomputation from prs.json),1.31653,1.3165,True
@@ -21,4 +21,11 @@ median time to merge 2024 (own recomputation from prs.json),3.96292,3.9629,True
 median time to merge 2025 (own recomputation from prs.json),4.50229,4.5023,True
 commits with an AI co-author trailer (git log vs ai_signals),34,34,True
 repositories in the study,68,68,True
-detector_checks raised FileNotFoundError: [Errno 2] No such file or directory: '/Users/igwe/Desktop/cosc448-thesis/data/ai/candidate.json',,,False
+binodroid benchmark test AUROC (sklearn),0.899453,0.8995,True
+"binodroid TPR at 5% FPR (sklearn roc_curve, interpolated)",0.696552,0.6966,True
+binodroid FPR on the benchmark test humans at the frozen threshold,0.0344828,0.0344828,True
+binodroid TPR on the benchmark test AI at the frozen threshold,0.6,0.6,True
+benchmark test pairs,145,145,True
+binodroid false-positive rate on the control,0.0174029,0.0174,True
+control units that are also benchmark units,0,0,True
+public trace-labelled positives (jsonl vs supplementary table),591,591,True

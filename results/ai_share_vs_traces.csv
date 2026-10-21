@@ -1,2 +1,2 @@
-n_repos,spearman_share_vs_traced_commits,p,status
-67,0.01083,0.9307,unvalidated (gate failed)
+n_repos,spearman_share_vs_traced_commits,p,status,detector
+65,-0.2891,0.01949,unvalidated (gate failed),binodroid

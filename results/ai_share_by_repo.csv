@@ -1,104 +1,111 @@
-cohort_year,repo,units,sloc,flagged_share,ai_share,lo,hi,status
-2023,year-long-project-team-1,120,3717.0000,0.0145,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2023,year-long-project-team-10,120,3691.0000,0.0087,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2023,year-long-project-team-11,120,3002.0000,0.0833,0.0807,0.0000,0.3037,unvalidated (gate failed)
-2023,year-long-project-team-12,120,3328.0000,0.0255,0.0000,0.0000,0.0384,unvalidated (gate failed)
-2023,year-long-project-team-13,120,3700.0000,0.0254,0.0000,0.0000,0.0517,unvalidated (gate failed)
-2023,year-long-project-team-14,120,3779.0000,0.0153,0.0000,0.0000,0.0033,unvalidated (gate failed)
-2023,year-long-project-team-15,120,4455.0000,0.0092,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2023,year-long-project-team-16,66,1442.0000,0.1969,0.3562,0.0201,0.7141,unvalidated (gate failed)
-2023,year-long-project-team-17,120,3490.0000,0.0341,0.0000,0.0000,0.1150,unvalidated (gate failed)
-2023,year-long-project-team-18,98,2792.0000,0.0111,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2023,year-long-project-team-19,120,3761.0000,0.0237,0.0000,0.0000,0.0138,unvalidated (gate failed)
-2023,year-long-project-team-2,120,4224.0000,0.0152,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2023,year-long-project-team-20,120,4587.0000,0.0174,0.0000,0.0000,0.0097,unvalidated (gate failed)
-2023,year-long-project-team-21,120,3661.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2023,year-long-project-team-22,120,3517.0000,0.0839,0.0821,0.0000,0.2282,unvalidated (gate failed)
-2023,year-long-project-team-3,120,3688.0000,0.0035,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2023,year-long-project-team-4,120,3974.0000,0.0289,0.0000,0.0000,0.0379,unvalidated (gate failed)
-2023,year-long-project-team-5,120,3964.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2023,year-long-project-team-6,120,3777.0000,0.0606,0.0258,0.0000,0.1633,unvalidated (gate failed)
-2023,year-long-project-team-7,120,2992.0000,0.1868,0.3317,0.0083,0.6873,unvalidated (gate failed)
-2023,year-long-project-team-8,120,3802.0000,0.0121,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2023,year-long-project-team-9,120,3674.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2024,Capstone-Team16-003,120,3515.0000,0.0882,0.0926,0.0000,0.2506,unvalidated (gate failed)
-2024,capstone-project-best-looking-project-team-9-002,120,3558.0000,0.0298,0.0000,0.0000,0.0513,unvalidated (gate failed)
-2024,capstone-project-fellas2-002-team-1,120,3807.0000,0.0683,0.0444,0.0000,0.1781,unvalidated (gate failed)
-2024,capstone-project-group-11-002,120,3591.0000,0.1727,0.2973,0.0815,0.5110,unvalidated (gate failed)
-2024,capstone-project-shingetsu-team-8-003,120,3263.0000,0.2565,0.5006,0.1366,0.8782,unvalidated (gate failed)
-2024,capstone-project-team-04-003,120,3305.0000,0.0581,0.0196,0.0000,0.1432,unvalidated (gate failed)
-2024,capstone-project-team-1-003,120,3459.0000,0.0127,0.0000,0.0000,0.0015,unvalidated (gate failed)
-2024,capstone-project-team-10-002,120,3445.0000,0.0491,0.0000,0.0000,0.1097,unvalidated (gate failed)
-2024,capstone-project-team-11-003,120,3174.0000,0.0942,0.1072,0.0000,0.2673,unvalidated (gate failed)
-2024,capstone-project-team-12-003,105,2479.0000,0.1190,0.1673,0.0000,0.3386,unvalidated (gate failed)
-2024,capstone-project-team-13-youry-1-003,120,3292.0000,0.0726,0.0548,0.0000,0.1968,unvalidated (gate failed)
-2024,capstone-project-team-15-003-,120,3339.0000,0.1213,0.1728,0.0076,0.3519,unvalidated (gate failed)
-2024,capstone-project-team-2-002,120,3294.0000,0.1594,0.2652,0.0251,0.5008,unvalidated (gate failed)
-2024,capstone-project-team-3-002,120,3728.0000,0.0494,0.0000,0.0000,0.1181,unvalidated (gate failed)
-2024,capstone-project-team-3-003,120,3899.0000,0.0382,0.0000,0.0000,0.0797,unvalidated (gate failed)
-2024,capstone-project-team-4-002,120,2291.0000,0.0275,0.0000,0.0000,0.0343,unvalidated (gate failed)
-2024,capstone-project-team-5-002,120,3524.0000,0.1564,0.2578,0.0000,0.5581,unvalidated (gate failed)
-2024,capstone-project-team-5-003,120,4125.0000,0.0599,0.0239,0.0000,0.1730,unvalidated (gate failed)
-2024,capstone-project-team-6-003,120,3105.0000,0.1246,0.1809,0.0000,0.3553,unvalidated (gate failed)
-2024,capstone-project-team-7-1,120,4014.0000,0.0242,0.0000,0.0000,0.0298,unvalidated (gate failed)
-2024,capstone-project-team-8-002,120,2622.0000,0.0385,0.0000,0.0000,0.1272,unvalidated (gate failed)
-2024,capstone-project-team-9-Order-Of-Aesthetics,120,2518.0000,0.0461,0.0000,0.0000,0.1155,unvalidated (gate failed)
-2024,capstone-project-team10-003,120,3190.0000,0.0270,0.0000,0.0000,0.0391,unvalidated (gate failed)
-2024,capstone-project-team_6_section_002,120,3488.0000,0.0344,0.0000,0.0000,0.0784,unvalidated (gate failed)
-2024,capstone-project-team_7_003,120,3731.0000,0.0273,0.0000,0.0000,0.0510,unvalidated (gate failed)
-2025,capstone-project-team-1,120,3720.0000,0.1124,0.1512,0.0000,0.3735,unvalidated (gate failed)
-2025,capstone-project-team-10,120,2866.0000,0.2320,0.4413,0.0947,0.8381,unvalidated (gate failed)
-2025,capstone-project-team-11,120,4037.0000,0.0850,0.0848,0.0000,0.3460,unvalidated (gate failed)
-2025,capstone-project-team-12,120,3308.0000,0.0163,0.0000,0.0000,0.0041,unvalidated (gate failed)
-2025,capstone-project-team-13,120,3165.0000,0.0973,0.1147,0.0000,0.3519,unvalidated (gate failed)
-2025,capstone-project-team-14,120,3527.0000,0.1350,0.2060,0.0000,0.4931,unvalidated (gate failed)
-2025,capstone-project-team-15,120,3436.0000,0.0905,0.0982,0.0000,0.3647,unvalidated (gate failed)
-2025,capstone-project-team-16,120,4539.0000,0.1148,0.1570,0.0000,0.4015,unvalidated (gate failed)
-2025,capstone-project-team-17-1,120,3641.0000,0.0533,0.0080,0.0000,0.3058,unvalidated (gate failed)
-2025,capstone-project-team-18,120,3363.0000,0.0169,0.0000,0.0000,0.0148,unvalidated (gate failed)
-2025,capstone-project-team-19,120,4264.0000,0.0096,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2025,capstone-project-team-2,120,3540.0000,0.0373,0.0000,0.0000,0.0940,unvalidated (gate failed)
-2025,capstone-project-team-20,120,3038.0000,0.0296,0.0000,0.0000,0.0687,unvalidated (gate failed)
-2025,capstone-project-team-3,120,4322.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-2025,capstone-project-team-4,120,3529.0000,0.0839,0.0821,0.0000,0.2472,unvalidated (gate failed)
-2025,capstone-project-team-5,120,3581.0000,0.0204,0.0000,0.0000,0.0102,unvalidated (gate failed)
-2025,capstone-project-team-6,120,3912.0000,0.0169,0.0000,0.0000,0.0046,unvalidated (gate failed)
-2025,capstone-project-team-7,120,3803.0000,0.1041,0.1312,0.0000,0.3814,unvalidated (gate failed)
-2025,capstone-project-team-8,120,3479.0000,0.0241,0.0000,0.0000,0.0322,unvalidated (gate failed)
-2025,capstone-project-team-9,120,3669.0000,0.1551,0.2547,0.0000,0.5282,unvalidated (gate failed)
-external pre-2022,BravoNatalie/Ecoleta,22,618.0000,0.0518,0.0043,0.0000,0.3099,unvalidated (gate failed)
-external pre-2022,CSUMB-SCD/CST438_TeamMBPT,25,671.0000,0.0402,0.0000,0.0000,0.1388,unvalidated (gate failed)
-external pre-2022,CodeMaxx/Safe-RL-Pacman,25,622.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,Davidcwh/friendly-link,25,682.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,FranzDiebold/numerus-textus,25,473.0000,0.0677,0.0428,0.0000,0.3895,unvalidated (gate failed)
-external pre-2022,FrozenPeaSoftware/Photon-Ionic,25,609.0000,0.0558,0.0141,0.0000,0.2133,unvalidated (gate failed)
-external pre-2022,JoseFilipeFerreira/carage,25,801.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,KylinC/SJTU-CS489,21,462.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,LOG1CRS/React-CookBook,25,865.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,Liam-Deacon/online-store-rest-api,25,567.0000,0.0811,0.0755,0.0000,0.4493,unvalidated (gate failed)
-external pre-2022,MasterGrant137/Arcade_Academy,25,799.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,MoPatel30/Fantasy-Markets,24,706.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,MohaElder/GPAC-W,11,387.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,MpiloNtombela/LMS-MajorProject,24,812.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,Mrbzs/computer-inventory-webapp,24,733.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,NoQuarterTeam/split,24,653.0000,0.0322,0.0000,0.0000,0.1551,unvalidated (gate failed)
-external pre-2022,Sagikakon/Biller,24,724.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,VHarastei/WorldWideTickets,24,703.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,agularrom/TFG,24,442.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,alaneparisot/ts-fullstack-starter,24,566.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,alirezagholamii/fullstackopen,24,607.0000,0.0511,0.0026,0.0000,0.2817,unvalidated (gate failed)
-external pre-2022,aniruddhha/MERN-Stack-Training-14e345a57db548238684-5600ee2153da,24,584.0000,0.0257,0.0000,0.0000,0.0895,unvalidated (gate failed)
-external pre-2022,antcorreia/LosslessImageCompression,15,213.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,aut-shuttle/api,24,820.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,burevestnik-png/web-lab1,1,40.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,f4str/sauce-searcher,24,539.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,flowdens/dns_server,22,207.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,henry32144/neural-style,24,815.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,jasonleelunn/Eye-Tracker,24,574.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,killvung/hn-govuk,3,80.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,poetapp/frost-web,24,551.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,rharish101/AdvancedML,24,806.0000,0.0447,0.0000,0.0000,0.2573,unvalidated (gate failed)
-external pre-2022,s1pierro/FiberFold,24,739.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,simonwep/game-of-life,24,701.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,theoludwig/create-fullstack-app,24,480.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
-external pre-2022,unarix/docloud,24,692.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed)
+cohort_year,repo,units,sloc,flagged_share,ai_share,lo,hi,status,detector
+2023,year-long-project-team-1,120,3517.0000,0.0398,0.0094,0.0000,0.1117,unvalidated (gate failed),binodroid
+2023,year-long-project-team-10,90,4908.0000,0.0927,0.1030,0.0000,0.3097,unvalidated (gate failed),binodroid
+2023,year-long-project-team-11,64,2560.0000,0.0813,0.0827,0.0000,0.2409,unvalidated (gate failed),binodroid
+2023,year-long-project-team-12,70,2919.0000,0.1346,0.1771,0.0000,0.4160,unvalidated (gate failed),binodroid
+2023,year-long-project-team-13,120,2011.0000,0.0134,0.0000,0.0000,0.0134,unvalidated (gate failed),binodroid
+2023,year-long-project-team-15,72,2843.0000,0.0911,0.1001,0.0000,0.2626,unvalidated (gate failed),binodroid
+2023,year-long-project-team-16,58,1180.0000,0.3703,0.5939,0.3064,0.9568,unvalidated (gate failed),binodroid
+2023,year-long-project-team-17,120,2646.0000,0.0673,0.0580,0.0000,0.1503,unvalidated (gate failed),binodroid
+2023,year-long-project-team-18,98,1828.0000,0.1160,0.1441,0.0122,0.2648,unvalidated (gate failed),binodroid
+2023,year-long-project-team-19,44,2176.0000,0.1608,0.2234,0.0099,0.4839,unvalidated (gate failed),binodroid
+2023,year-long-project-team-20,120,13300.0000,0.0279,0.0000,0.0000,0.0565,unvalidated (gate failed),binodroid
+2023,year-long-project-team-21,120,5441.0000,0.1130,0.1389,0.0000,0.3268,unvalidated (gate failed),binodroid
+2023,year-long-project-team-22,25,2338.0000,0.3687,0.5910,0.1947,1.0000,unvalidated (gate failed),binodroid
+2023,year-long-project-team-3,120,6072.0000,0.1059,0.1263,0.0000,0.3177,unvalidated (gate failed),binodroid
+2023,year-long-project-team-4,76,3791.0000,0.2123,0.3145,0.0972,0.5812,unvalidated (gate failed),binodroid
+2023,year-long-project-team-5,83,5141.0000,0.0136,0.0000,0.0000,0.0128,unvalidated (gate failed),binodroid
+2023,year-long-project-team-6,81,3795.0000,0.3534,0.5639,0.2466,0.8810,unvalidated (gate failed),binodroid
+2023,year-long-project-team-7,80,1874.0000,0.0229,0.0000,0.0000,0.0600,unvalidated (gate failed),binodroid
+2023,year-long-project-team-8,120,5853.0000,0.3451,0.5493,0.3130,0.8009,unvalidated (gate failed),binodroid
+2023,year-long-project-team-9,120,5165.0000,0.1086,0.1311,0.0000,0.3289,unvalidated (gate failed),binodroid
+2024,Capstone-Team16-003,120,3752.0000,0.3897,0.6281,0.3698,0.9247,unvalidated (gate failed),binodroid
+2024,capstone-project-best-looking-project-team-9-002,42,2399.0000,0.3468,0.5523,0.1992,0.9510,unvalidated (gate failed),binodroid
+2024,capstone-project-fellas2-002-team-1,120,5788.0000,0.3514,0.5604,0.3504,0.8117,unvalidated (gate failed),binodroid
+2024,capstone-project-group-11-002,120,6588.0000,0.4648,0.7609,0.4992,1.0000,unvalidated (gate failed),binodroid
+2024,capstone-project-shingetsu-team-8-003,95,2577.0000,0.4862,0.7988,0.5358,1.0000,unvalidated (gate failed),binodroid
+2024,capstone-project-team-04-003,120,1685.0000,0.1478,0.2003,0.0420,0.3668,unvalidated (gate failed),binodroid
+2024,capstone-project-team-1-003,120,5044.0000,0.2030,0.2980,0.1005,0.5112,unvalidated (gate failed),binodroid
+2024,capstone-project-team-10-002,120,1566.0000,0.0307,0.0000,0.0000,0.0509,unvalidated (gate failed),binodroid
+2024,capstone-project-team-11-003,120,1520.0000,0.1086,0.1310,0.0005,0.2489,unvalidated (gate failed),binodroid
+2024,capstone-project-team-12-003,84,1316.0000,0.5182,0.8554,0.6057,1.0000,unvalidated (gate failed),binodroid
+2024,capstone-project-team-13-youry-1-003,120,1546.0000,0.2536,0.3874,0.1948,0.6125,unvalidated (gate failed),binodroid
+2024,capstone-project-team-15-003-,120,1880.0000,0.2452,0.3726,0.1960,0.5736,unvalidated (gate failed),binodroid
+2024,capstone-project-team-2-002,120,4928.0000,0.4186,0.6793,0.4281,0.9825,unvalidated (gate failed),binodroid
+2024,capstone-project-team-3-002,120,7291.0000,0.4349,0.7081,0.4676,0.9659,unvalidated (gate failed),binodroid
+2024,capstone-project-team-3-003,120,4363.0000,0.0761,0.0736,0.0000,0.2727,unvalidated (gate failed),binodroid
+2024,capstone-project-team-4-002,120,2040.0000,0.3632,0.5813,0.3737,0.8369,unvalidated (gate failed),binodroid
+2024,capstone-project-team-5-002,120,3555.0000,0.4492,0.7334,0.4708,1.0000,unvalidated (gate failed),binodroid
+2024,capstone-project-team-5-003,120,4870.0000,0.4441,0.7244,0.4404,0.9952,unvalidated (gate failed),binodroid
+2024,capstone-project-team-6-003,120,1715.0000,0.0950,0.1071,0.0000,0.2242,unvalidated (gate failed),binodroid
+2024,capstone-project-team-7-1,120,7533.0000,0.3209,0.5064,0.2855,0.7404,unvalidated (gate failed),binodroid
+2024,capstone-project-team-8-002,120,1860.0000,0.2435,0.3697,0.1264,0.6263,unvalidated (gate failed),binodroid
+2024,capstone-project-team-9-Order-Of-Aesthetics,120,2988.0000,0.4418,0.7202,0.4367,1.0000,unvalidated (gate failed),binodroid
+2024,capstone-project-team10-003,120,1867.0000,0.1896,0.2743,0.1077,0.4695,unvalidated (gate failed),binodroid
+2024,capstone-project-team_6_section_002,120,4574.0000,0.3955,0.6384,0.3767,0.9029,unvalidated (gate failed),binodroid
+2024,capstone-project-team_7_003,120,7911.0000,0.1497,0.2037,0.0446,0.3807,unvalidated (gate failed),binodroid
+2025,capstone-project-team-1,120,3645.0000,0.1152,0.1428,0.0000,0.3668,unvalidated (gate failed),binodroid
+2025,capstone-project-team-10,120,2874.0000,0.0623,0.0492,0.0000,0.1415,unvalidated (gate failed),binodroid
+2025,capstone-project-team-11,120,5817.0000,0.0617,0.0482,0.0000,0.2127,unvalidated (gate failed),binodroid
+2025,capstone-project-team-12,120,3311.0000,0.0532,0.0330,0.0000,0.1266,unvalidated (gate failed),binodroid
+2025,capstone-project-team-13,120,3982.0000,0.0706,0.0638,0.0000,0.1600,unvalidated (gate failed),binodroid
+2025,capstone-project-team-14,120,3737.0000,0.2285,0.3431,0.1327,0.5662,unvalidated (gate failed),binodroid
+2025,capstone-project-team-15,120,4258.0000,0.0456,0.0196,0.0000,0.1637,unvalidated (gate failed),binodroid
+2025,capstone-project-team-16,120,5574.0000,0.2648,0.4073,0.1398,0.6710,unvalidated (gate failed),binodroid
+2025,capstone-project-team-17-1,120,3364.0000,0.0345,0.0000,0.0000,0.0931,unvalidated (gate failed),binodroid
+2025,capstone-project-team-18,120,5000.0000,0.0388,0.0076,0.0000,0.1462,unvalidated (gate failed),binodroid
+2025,capstone-project-team-19,120,3824.0000,0.0379,0.0061,0.0000,0.1230,unvalidated (gate failed),binodroid
+2025,capstone-project-team-2,120,3604.0000,0.0943,0.1058,0.0000,0.3213,unvalidated (gate failed),binodroid
+2025,capstone-project-team-20,120,3197.0000,0.0088,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+2025,capstone-project-team-3,120,1622.0000,0.0043,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+2025,capstone-project-team-4,120,3060.0000,0.1026,0.1205,0.0000,0.3521,unvalidated (gate failed),binodroid
+2025,capstone-project-team-5,120,3354.0000,0.0313,0.0000,0.0000,0.0647,unvalidated (gate failed),binodroid
+2025,capstone-project-team-6,120,6855.0000,0.2317,0.3487,0.1453,0.5613,unvalidated (gate failed),binodroid
+2025,capstone-project-team-7,120,4196.0000,0.1899,0.2749,0.0500,0.5194,unvalidated (gate failed),binodroid
+2025,capstone-project-team-8,120,5404.0000,0.2779,0.4305,0.1978,0.6687,unvalidated (gate failed),binodroid
+2025,capstone-project-team-9,120,3882.0000,0.1484,0.2014,0.0206,0.3919,unvalidated (gate failed),binodroid
+external pre-2022,BravoNatalie/Ecoleta,11,493.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,CSUMB-SCD/CST438_TeamMBPT,25,212.0000,0.0330,0.0000,0.0000,0.1333,unvalidated (gate failed),binodroid
+external pre-2022,CodeMaxx/Safe-RL-Pacman,25,374.0000,0.0134,0.0000,0.0000,0.0316,unvalidated (gate failed),binodroid
+external pre-2022,Davidcwh/friendly-link,25,897.0000,0.0056,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,Diplomatica-HTN/ML-App,2,26.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,FranzDiebold/numerus-textus,17,241.0000,0.0539,0.0344,0.0000,0.1991,unvalidated (gate failed),binodroid
+external pre-2022,FrozenPeaSoftware/Photon-Ionic,25,432.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,JagerScouser/Alex_Hulme_FYP_v2,5,75.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,JoseFilipeFerreira/carage,25,856.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,KylinC/SJTU-CS489,8,215.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,LOG1CRS/React-CookBook,25,1210.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,Liam-Deacon/online-store-rest-api,25,401.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,MasterGrant137/Arcade_Academy,6,188.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,MoPatel30/Fantasy-Markets,8,711.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,MohaElder/GPAC-W,22,376.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,MpiloNtombela/LMS-MajorProject,25,377.0000,0.0239,0.0000,0.0000,0.1024,unvalidated (gate failed),binodroid
+external pre-2022,Mrbzs/computer-inventory-webapp,25,321.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,NoQuarterTeam/split,25,554.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,Sagikakon/Biller,25,251.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,VHarastei/WorldWideTickets,25,842.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,agularrom/TFG,12,216.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,alaneparisot/ts-fullstack-starter,25,505.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,alessioverdolini/covid-19,3,19.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,alirezagholamii/fullstackopen,25,502.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,aniruddhha/MERN-Stack-Training-14e345a57db548238684-5600ee2153da,25,310.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,antcorreia/LosslessImageCompression,12,133.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,aut-shuttle/api,25,818.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,brunoharlein/rpg_python,2,14.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,burevestnik-png/web-lab1,3,19.0000,0.2632,0.4044,0.0000,1.0000,unvalidated (gate failed),binodroid
+external pre-2022,dulajkavinda/sl-githubstats,2,172.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,eltonlazzarin/candidate-manager,2,247.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,f4str/sauce-searcher,21,573.0000,0.0087,0.0000,0.0000,0.0143,unvalidated (gate failed),binodroid
+external pre-2022,flowdens/dns_server,16,154.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,henry32144/neural-style,25,622.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,jasonleelunn/Eye-Tracker,9,122.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,killvung/hn-govuk,8,109.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,poetapp/frost-web,25,443.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,rharish101/AdvancedML,25,820.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,s1pierro/FiberFold,25,757.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,simonwep/game-of-life,25,435.0000,0.0644,0.0528,0.0000,0.2074,unvalidated (gate failed),binodroid
+external pre-2022,theoludwig/create-fullstack-app,25,497.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,unarix/docloud,25,319.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,vanviethieuanh/ugp-se104,1,11.0000,1.0000,1.0000,1.0000,1.0000,unvalidated (gate failed),binodroid
+external pre-2022,warlockJay/Sentiment-Analysis-on-ChatApp-with-Database-Integration-FULL-STACK-,1,8.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid
+external pre-2022,wwt9829/CSEC-380-Project,1,10.0000,0.0000,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid

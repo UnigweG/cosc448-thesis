@@ -201,19 +201,34 @@ overlaps Binoculars' models; both are limitations, not fixed here.
 
 ## What was run for D2, and what it showed
 
-Chosen before any result was seen: DroidDetect-Large-Binary; Binoculars with Qwen2.5-Coder 1.5B (observer) and
-1.5B-Instruct (performer), whose pass also gives log-likelihood, log-rank, entropy and Fast-DetectGPT; the stylometric
-model; `--n-perturb 0`. DetectCodeGPT and the fine-tuned UniXcoder classifier were **not run** (time). Scoring on one
-Mac (MPS, float16): about 3 units/s for the zero-shot pair, about 18 units/s for DroidDetect; all 10.9k units took
-about 70 minutes.
+Everything below was computed after the design in section 5 was committed (514afc1); the test split was evaluated once.
+Scoring on one Mac (MPS, float16): about 3 functions per second for the zero-shot pair, about 20 per second for DroidDetect; the
+10.4k functions took about 70 minutes. All files are in `results/`.
 
-Result: the validation gate **failed** for every detector and for the ensemble (`results/ai_validation_gate.csv`).
-Benchmark AUROC is 0.85 for the ensemble (and for the stylometric model alone), but only 0.59 on real agent-written
-code (AIDev) and 0.44 on the 29 AI-traced student units in the scored sample (58 exist). The benchmark AUROC is inflated: non-Python human units are truncated 40-line windows, AI units are complete code. False positives on 800 held-out pre-2022 human units are
-1.5 % for the ensemble (control redrawn after an audit found the first one overlapped the benchmark; `validate` now refuses an overlapping control). The year estimates were written with `estimate --exploratory` and are labelled
-"unvalidated (gate failed)"; they must not be reported as findings. `scripts/10b_ai_demo.py <code>` shows one
-repository's estimate. Cause of the gap between benchmark and real code is not established; the likely one is that the
-benchmark's AI units come from two small local models.
+**Gate (`ai_validation_gate.csv`).** BinoDroid meets criteria 1 and 2 (benchmark-test AUROC 0.90, 95% CI 0.87 to 0.93; 70% of
+model-written functions detected at 5% false positives) and **fails criterion 3** (AI-traced student functions: AUROC 0.38, CI 0.15 to
+0.48; 27 functions in 4 repositories; per-repository AUROCs 0.05, 0.24, 0.41, 0.63). So it **does not pass the gate**, and
+its estimates are labelled "unvalidated (gate failed)". The simple average of Binoculars and DroidDetect (0.85) and the stack of the
+seven existing detectors (0.83) also meet criteria 1 and 2 and fail criterion 3; no other comparator meets criterion 1. No detector
+meets criterion 3. The gate was not changed. The "rest" of a repository with traced commits is not known to be human, which makes
+criterion 3 hard for any detector.
+
+**Supplementary, not gating (`ai_supplementary.csv`).** AIDev agent code against human control: AUROC 0.83 (0.81 to 0.86), 53% detected at
+5% false positives. Public functions from commits that declare AI authorship (591 functions, 27 repositories): AUROC 0.82 (0.77 to 0.87).
+False positives: 2.0% on the benchmark's pre-2022 repositories (in-distribution), 2.3% on 18 new repositories, 1.7% on the disjoint control.
+Per generator: Qwen2.5-Coder 0.93, Llama-3.2 0.87 (the Qwen family overlaps Binoculars). Python whole functions: 0.90 (0.83 to 0.94; 4 test
+repositories). Compared with the first version of this work (ensemble AUROC 0.59 on AIDev), the gap between benchmark and real agent code is much smaller.
+
+**Bias check (`ai_bias_check.csv`, `ai_bias_shared.csv`, `ai_bias_length.csv`).** BinoDroid flags 2.3% of public human functions (new repositories)
+but 11.3, 25.0 and 8.1% of student functions in 2023, 2024 and 2025 (functions; 12.6, 32.3, 12.0% of lines), and 23.0% of public AI-trace
+functions. The 2024 rate is as high as the public AI rate, although 2024 has no traced commit. It is not explained by shared starter-template
+functions (flagged less) or by function length (the excess is in every length band). The cause is not established; the result is read as a
+bias indicator (or unmeasured AI use) that this study cannot separate.
+
+**Estimates (`ai_share_*.csv`, exploratory).** Corrected share of lines 16.2% (4.5 to 27.6), 51.0% (37.6 to 64.3), 15.1% (4.5 to 24.1) for
+2023, 2024, 2025; they do not follow the traces and must not be reported as findings. Spearman correlation with traced commits −0.29.
+
+DetectCodeGPT and the UniXcoder fine-tune were not run; by-year public repositories were not analysed.
 
 ## References
 

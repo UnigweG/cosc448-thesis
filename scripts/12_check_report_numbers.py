@@ -14,7 +14,7 @@ from pathlib import Path
 
 import docx
 
-from report.numbers import HEADLINE, SHORT, YEARS, Numbers, delta, headline_checks, pval
+from report.numbers import HEADLINE, SHORT, YEARS, Numbers, delta, headline_checks, num, pval
 
 DEFAULT = Path.home() / "Desktop" / "COSC448_D2_OUTPUT" / "COSC-448-D2-report.docx"
 
@@ -65,11 +65,15 @@ def check(path):
     for what, s in headline_checks(N):
         if s not in text:
             problems.append(f"missing in report: {what} ({s!r})")
+    prose = text.split("Appendix D: BinoDroid")[0]            # the code listing legitimately contains braces
     for bad in ("TODO", "XXX", "nan", "NaN", "{", "}", "56 traced", "PLACEHOLDER"):
-        if re.search(rf"(?<![A-Za-z]){re.escape(bad)}(?![A-Za-z])", text):
+        if re.search(rf"(?<![A-Za-z]){re.escape(bad)}(?![A-Za-z])", prose):
             problems.append(f"unwanted text {bad!r}")
-    if "did not pass" not in text or "Unvalidated" not in text:
-        problems.append("AI estimates are not labelled as unvalidated / gate failure")
+    passed = bool(N.cand["passed_gate"])
+    if not passed and ("does not pass the gate" not in text or "Unvalidated" not in text):
+        problems.append("the gate failed but the AI estimates are not labelled unvalidated")
+    if passed and "Unvalidated" in text:
+        problems.append("the gate passed but some text still says Unvalidated")
     return problems
 
 
