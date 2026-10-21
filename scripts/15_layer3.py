@@ -5,6 +5,10 @@ other pull requests of the same repositories, and how plain code descriptives mo
 
   results/layer3_traced_prs.csv     per metric: traced vs untraced pull requests inside the repositories that have a
                                     trace (n, medians, Mann-Whitney p, and a within-repository comparison)
+  results/layer3_traced_commits.csv traced vs untraced commits inside the repositories that have a trace: lines changed,
+                                    files changed and message length per commit
+  results/layer3_commits_by_year.csv per year: median over repositories of each repository's median lines changed,
+                                    files changed and message length per commit (human, non-merge commits)
   results/layer3_code_by_year.csv   per year: median over repositories of each repository's median function length,
                                     docstring length (Python), cyclomatic complexity per Python function
 
@@ -100,6 +104,66 @@ def compare(prs, metrics=("size", "files", "commits", "first_review_h", "ttm_h",
     return pd.DataFrame(rows)
 
 
+# ---------------------------------------------------------------- commits (git log)
+def commit_table(path, snap, created, snap_t, traced_shas, pm):
+    """One row per human non-merge commit in the window: lines and files changed, message length, traced or not."""
+    import re
+    out = pm.git(path, "log", snap, "--no-merges", "--shortstat", "--format=%x1e%H%x1f%an%x1f%ae%x1f%at%x1f%B%x1f")
+    rows = []
+    for rec in out.split("\x1e")[1:]:
+        head, _, stat = rec.partition("\x1f")[0], None, rec.rsplit("\x1f", 1)[-1]
+        sha, name, email, at, body = rec.split("\x1f", 4)[:5]
+        if not (created <= int(at) <= snap_t) or pm.is_bot(name, email):
+            continue
+        files = re.search(r"(\d+) files? changed", stat)
+        ins = re.search(r"(\d+) insertions?", stat)
+        dele = re.search(r"(\d+) deletions?", stat)
+        rows.append({"traced": sha in traced_shas, "files": int(files.group(1)) if files else 0,
+                     "lines": (int(ins.group(1)) if ins else 0) + (int(dele.group(1)) if dele else 0),
+                     "message_chars": len(body.strip())})
+    return pd.DataFrame(rows)
+
+
+def commits(pm):
+    inv = pd.read_csv(RESULTS / "repo_inventory.csv").set_index("repo")
+    res = pd.read_csv(RESULTS / "results.csv").set_index("repo")
+    frames = []
+    for org, repo, year in read_selection():
+        path = repo_dir(year, repo)
+        if not path.exists():
+            continue
+        snap = res.loc[repo, "commit_sha"]
+        created = pm.ts(inv.loc[repo, "created_at"])
+        snap_t = int(pm.git(path, "show", "-s", "--format=%ct", snap))
+        t = commit_table(path, snap, created, snap_t, set(traced_commits(path, snap)), pm)
+        frames.append(t.assign(repo=repo, cohort_year=year))
+    return pd.concat(frames, ignore_index=True)
+
+
+def commits_by_year(c):
+    per = c.groupby(["cohort_year", "repo"])[["lines", "files", "message_chars"]].median().reset_index()
+    out = []
+    for m in ("lines", "files", "message_chars"):
+        g = {y: per.loc[per.cohort_year == y, m].dropna() for y in (2023, 2024, 2025)}
+        out.append({"metric": m + "_per_commit" if m != "message_chars" else m,
+                    **{f"n_repos_{y}": len(v) for y, v in g.items()}, **{f"median_{y}": v.median() for y, v in g.items()},
+                    "kruskal_p_uncorrected": stats.kruskal(*g.values()).pvalue})
+    return pd.DataFrame(out)
+
+
+def traced_commits_compare(c):
+    tr = c[c.repo.isin(c[c.traced].repo.unique())]
+    rows = []
+    for m in ("lines", "files", "message_chars"):
+        a, b = tr[tr.traced][m], tr[~tr.traced][m]
+        diffs = [g[g.traced][m].median() - g[~g.traced][m].median() for _, g in tr.groupby("repo") if g.traced.any() and (~g.traced).any()]
+        rows.append({"metric": m, "n_traced": len(a), "n_untraced": len(b), "repos": tr.repo.nunique(),
+                     "median_traced": a.median(), "median_untraced": b.median(),
+                     "mannwhitney_p": stats.mannwhitneyu(a, b).pvalue, "repos_traced_higher": int(sum(d > 0 for d in diffs)),
+                     "repos_with_both": len(diffs)})
+    return pd.DataFrame(rows)
+
+
 # ---------------------------------------------------------------- code descriptives by year
 def docstring_len(text):
     try:
@@ -150,6 +214,11 @@ def main():
     c.to_csv(RESULTS / "layer3_traced_prs.csv", index=False, float_format="%.4g")
     print(f"{int(prs.traced.sum())} traced and {int((~prs.traced).sum())} untraced merged PRs in {prs.repo.nunique()} repositories")
     print(c.to_string(index=False))
+    c = commits(_pm())
+    traced_commits_compare(c).to_csv(RESULTS / "layer3_traced_commits.csv", index=False, float_format="%.4g")
+    commits_by_year(c).to_csv(RESULTS / "layer3_commits_by_year.csv", index=False, float_format="%.4g")
+    print(traced_commits_compare(c).to_string(index=False))
+    print(commits_by_year(c).to_string(index=False))
     by_year, per_repo = code_by_year()
     by_year.to_csv(RESULTS / "layer3_code_by_year.csv", index=False, float_format="%.4g")
     print(by_year.to_string(index=False))
