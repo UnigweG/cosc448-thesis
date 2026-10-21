@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from report.ai_counts import ai_counts
 from report.numbers import HEADLINE, SHORT, YEARS, Numbers, delta, num, pct, pe, pval
 
 OUT = Path.home() / "Desktop" / "COSC448_D2_OUTPUT" / "REPORT_EXPLAINED.md"
@@ -35,6 +36,7 @@ def stats_line(m):
 def part1():
     t = N.tests
     n = N.n_repos
+    grow = min(t.loc['sq_ncloc', 'median_2025'] / t.loc['sq_ncloc', 'median_2023'], t.loc['sq_lines', 'median_2025'] / t.loc['sq_lines', 'median_2023'])
     return f"""# The D2 report, explained
 
 Written for Gurkirn and Gabriel. It follows the report section by section and says, in plain words, what each part does, how
@@ -52,9 +54,7 @@ repository is one observation of its year ({n[2023]} + {n[2024]} + {n[2025]} = {
 review and time to merge, team process, tech stack, and traces of AI coding tools in the git history. Then an AI-code detector of our
 own (BinoDroid) is built and tested.
 
-**What was found.** 2025 differs from 2023 and 2024 on a coherent set of measures: about
-{min(t.loc['sq_ncloc', 'median_2025'] / t.loc['sq_ncloc', 'median_2023'], t.loc['sq_lines', 'median_2025'] / t.loc['sq_lines', 'median_2023']):.1f}
-times as much code, fewer bugs and vulnerabilities per line, more complex code per line, more severe issues among the issues
+**What was found.** 2025 differs from 2023 and 2024 on a coherent set of measures: about {grow:.1f} times as much code, fewer bugs and vulnerabilities per line, more complex code per line, more severe issues among the issues
 that exist, more pull requests per week. The change is a break in 2025, not a steady trend. We cannot say that AI tools caused it.
 
 **What did not work, and what the report says about it.** See section 9 for the AI part, which has its own one-page summary.
@@ -192,7 +192,7 @@ def main():
     parts = [part1()]
     try:
         from explained_ai import part_ai
-        parts.append(part_ai(N))
+        parts.append(part_ai(N, ai_counts()))
     except ImportError:
         pass
     path.write_text("\n".join(parts))

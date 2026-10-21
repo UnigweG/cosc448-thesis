@@ -91,12 +91,16 @@ class Numbers:
         self.share_lang = pd.read_csv(r / "ai_share_by_year_language.csv")
         self.share_tests = pd.read_csv(r / "ai_share_tests.csv").iloc[0]
         self.share_traces = pd.read_csv(r / "ai_share_vs_traces.csv").iloc[0]
-        self.supp = pd.read_csv(r / "ai_supplementary.csv")
-        self.bias = pd.read_csv(r / "ai_bias_check.csv")
-        self.leak = pd.read_csv(r / "ai_leak_check.csv")
-        self.design = pd.read_csv(r / "binodroid_design.csv")
-        self.bd_weights = pd.read_csv(r / "binodroid_weights.csv", index_col=0).iloc[:, 0]
-        self.cand = json.loads((ROOT / "data" / "ai" / "candidate.json").read_text())
+        # outputs of the AI validation run; missing until `validate` and `17_bias_check.py` have run
+        try:
+            self.supp = pd.read_csv(r / "ai_supplementary.csv")
+            self.bias = pd.read_csv(r / "ai_bias_check.csv")
+            self.leak = pd.read_csv(r / "ai_leak_check.csv")
+            self.design = pd.read_csv(r / "binodroid_design.csv")
+            self.bd_weights = pd.read_csv(r / "binodroid_weights.csv", index_col=0).iloc[:, 0]
+            self.cand = json.loads((ROOT / "data" / "ai" / "candidate.json").read_text())
+        except FileNotFoundError:
+            self.supp = self.bias = self.leak = self.design = self.bd_weights = self.cand = None
         self.preai = pd.read_csv(r / "preai_vs_cohorts.csv")
         self.preai_lang = pd.read_csv(r / "preai_languages.csv").set_index("group")
         self.dead_sens = pd.read_csv(r / "dead_code_sensitivity.csv").set_index("concept")
