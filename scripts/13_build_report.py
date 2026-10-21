@@ -18,6 +18,7 @@ from ai_detect import benchmark as bm
 from common import ROOT
 from report.docx_kit import Report
 from report.ai_counts import ai_counts
+from report.ai_part import ai_section, binodroid_listing
 from report.numbers import HEADLINE, SHORT, YEARS, Numbers, delta, num, pct, pe, pval
 
 BASE = Path.home() / "Desktop" / "COSC448_D2_INPUTS" / "COSC-448-metrics-report-revised.docx"
@@ -49,13 +50,17 @@ def front(r):
         "repository counts as one observation of its year, and every result is a statement about years, not about "
         "individual teams. Per-repository results are kept in the project repository (results/) rather than in this "
         "report, except for lines of code per repository (Appendix C).")
-    r.p("This second deliverable (D2) changes four things since D1. First, the analysis is cut to eleven headline "
+    passed = bool(N.cand["passed_gate"]) if N.cand else False
+    r.p("This second deliverable (D2) changes five things since D1. First, the analysis is cut to eleven headline "
         "metrics chosen because they cover the required topics (size, reliability, bugs, security, issues, code smells, "
         "dead code, review and merge time) or because they differ clearly between years; the other " + str(len(N.tests) - len(HEADLINE)) + " tests stay in "
-        "Appendix B as exploratory. Second, every statistical test is defined (Table 3) and every metric is defined "
-        "(Appendix A). Third, issue counts are broken into sub-categories and dead code is measured. Fourth, an AI "
-        "detection tool was built and tested on a benchmark of code from before AI assistants existed and on real "
-        "AI-written code; it did not pass its validation gate, and this report says plainly what the tests showed. Code metrics follow Dr. Hui's Metrics document (Hui). Such metrics "
+        "Appendix B as exploratory. Second, every statistical test is defined (Table 3), every metric is defined "
+        "(Appendix A), and the definitions were checked against the code and the SonarQube server. Third, issue counts are broken into "
+        "sub-categories, dead code is measured, and the code measures are compared with 47 public repositories from before AI assistants. "
+        "Fourth, an AI-detection tool of our own, BinoDroid, was built from two published detectors, compared with the existing detectors on "
+        "the same data, tested on our repositories and on public ones, and checked for bias towards our repositories; "
+        + ("it passed its validation gate." if passed else "it did not pass its validation gate, and this report says plainly what the tests showed.")
+        + " Fifth, process evidence is shown next to the AI traces. Code metrics follow Dr. Hui's Metrics document (Hui). Such metrics "
         "help predict which code will need to change (Chowdhury et al.) and are linked to maintenance time (Antinyan "
         "et al.), but they can disagree with developers' own judgement (Pantiuchina et al.), so we use them to compare "
         "years, not to grade teams.")
@@ -523,213 +528,6 @@ def tech_stack(r):
              "dependency manifest at the snapshot commit.")
 
 
-# ------------------------------------------------------------------ AI
-DEC = {"GPTSniffer": "Not run (time); recipe not used", "DetectCodeGPT": "Not run: needs many perturbed copies per unit",
-       "Fast-DetectGPT": "Run (analytic form, no perturbation)", "Binoculars": "Run and tested here",
-       "Stylometry": "Run (trained on our benchmark)", "DroidDetect": "Run (Large, binary) and tested here"}
-
-
-def ai_section(r, tabs, C):
-    A = N.acc
-    d = N.det
-    r.h1("AI-Assisted Development")
-    r.h2("Definition and Traces")
-    r.p("Analysis: counts of repositories with each trace, and a Cochran–Armitage test for a trend in the share of repositories "
-        "with any trace.")
-    pr = N.props.loc["Any AI trace"]
-    traced = int(N.ai_signals.ai_traced_commits.sum())
-    mx = N.ai_signals.ai_traced_pct.max()
-    r.p("We define AI-assisted development as code, commits, branches, or reviews produced with an AI coding tool, such as GitHub "
-        "Copilot, Claude, Codex, or Cursor. Building AI features into a product does not count. Deliverable 1 counted the "
-        "traces such tools leave: co-author trailers, commits by agent accounts, branches named by agents, explicit attribution "
-        f"in commit messages, agent configuration files, and reviews by AI reviewer accounts. {int(pr.count_2023)} of "
-        f"{int(pr.n_2023)} repositories from 2023 have a trace, {int(pr.count_2024)} of {int(pr.n_2024)} from 2024, and "
-        f"{int(pr.count_2025)} of {int(pr.n_2025)} from 2025 (Cochran–Armitage z = {pr.ca_z:.1f}, Holm {pe(pr.ca_p_holm)}). The "
-        f"{traced} traced commits (all in 2025) are never more than {mx:.1f} percent of a repository's commits. Traces are a lower "
-        "bound: autocomplete, chat, and pasted code leave none. To measure how much of the code itself is AI-generated, a "
-        "content-based detector is needed.")
-    r.h2("Existing Detectors and Their Accuracy")
-    r.p("Analysis: a review of AI-code detectors with published accuracy, cross-referenced against independent evaluations, to "
-        "decide which can be adopted.")
-    rows = []
-    for row in tabs[5][1:]:
-        row = list(row)
-        row[3] = (row[3].replace("57 weighted F1", "weighted F1 0.57").replace("68–77 weighted F1", "weighted F1 0.68–0.77")
-                  .replace("91.6 F1", "F1 0.916").replace("0.48 recall", "recall 0.48").replace("0.10 recall", "recall 0.10"))
-        for k, v in DEC.items():
-            if row[0].startswith(k):
-                row[4] = v
-        rows.append(row)
-    r.table("AI-Code Detectors: Published Accuracy, Independent Checks, and What We Ran",
-            ["Detector", "How it works", "Published accuracy on code", "Independent evaluation", "What we did"], rows,
-            [1500, 1900, 1900, 2200, 1860], size=14, align=["left"] * 5,
-            note="AUROC = area under the ROC curve; F1 = harmonic mean of precision and recall. \"Disguised\" code was "
-                 "rewritten to evade detection.")
-    r.p("Table 10 cross-references these studies. They give two findings that shape our tool. First, no detector is accurate on code unlike "
-        "its training data: Suh et al. found every detector, including fine-tuned ones, fell to about 50 percent accuracy across "
-        "datasets. Published numbers are therefore only a reason to try a detector, and accuracy has to be measured on code like "
-        "ours. Second, the detectors fail in different ways: zero-shot methods weaken on high-temperature or rewritten code, "
-        "while trained classifiers weaken on unseen generators. We therefore combine detectors and test the combination.")
-    r.h2("Our Detection Tool and Benchmark")
-    r.p("Analysis: detectors scored on a benchmark with known labels, combined by logistic regression, and checked against two "
-        "kinds of real AI code before any estimate is made.")
-    r.p("scripts/10_ai_detect.py and the ai_detect package implement the tool in five stages (Table 11) and run on one laptop. "
-        "Three choices were fixed before any result was seen and were not changed afterwards: DroidDetect's Large binary "
-        "model (Orel et al.); Binoculars with Qwen2.5-Coder 1.5B as observer and its instruct version as performer (Binyuan "
-        "Hui et al.), whose single pass also yields log-likelihood, log-rank, entropy, and Fast-DetectGPT scores; and a "
-        "stylometric gradient-boosting model. DetectCodeGPT and a fine-tuned code classifier were designed but not run, for "
-        "time. A detector may be used for the year comparison only if it passes the validation gate: the lower end of its "
-        "AUROC interval on the benchmark test split above 0.75, at least half of AI units detected at a 5 percent false-positive "
-        "rate, and, on real AI-traced student code, an AUROC interval lower end above 0.6.")
-    stages = [["1. Units", "Splits each snapshot into Python functions (ast) and 40-line windows for other languages, read with "
-                            "git show at the snapshot commit, excluding vendored, generated, and lock files. Text is "
-                            "de-indented before scoring so that indentation cannot separate human from model output."],
-              ["2. Benchmark", f"Human units from {C['bench_repos']} public repositories that are not from the course, keeping only "
-                               "units whose every line was authored before 21 June 2022, when GitHub Copilot became generally "
-                               f"available (git blame). For each human unit, one of {C['gens']} local language models (Qwen2.5-Coder 7B "
-                               "and Llama 3.2 3B, both quantised) writes a counterpart by reimplementing it from its signature, "
-                               "completing it from its first quarter, or refining it. Splits keep a unit and its counterpart together."],
-              ["3. Score", "Stylometric model; Binoculars pair (log-likelihood, log-rank, entropy, Fast-DetectGPT, Binoculars); "
-                           "DroidDetect. About 3 units per second for the zero-shot pair on the laptop's GPU."],
-              ["4. Validate", "Combines detectors with logistic regression fitted on the validation split, sets the threshold "
-                              "that flags 5 percent of human units, and reports AUROC and detection rate with bootstrap "
-                              "intervals on the test split, on real AI code, on AI-traced student code, and the false-positive "
-                              "rate on held-out pre-2022 human code. Applies the gate."],
-              ["5. Estimate", "Flags units, weights by lines, and corrects the flagged share for false positives and misses "
-                              "with the Rogan–Gladen estimator (Rogan and Gladen), with intervals that include the uncertainty "
-                              "in the detection rates. Compares years with the tests of Table 3."]]
-    r.table("Stages of the AI-Detection Tool", ["Stage", "What it does"], stages, [1600, 7760], size=15, align=["left", "left"])
-    r.p(f"The benchmark has {C['bench']:,} units: {C['bench'] - C['bench_ai']:,} human and {C['bench_ai']:,} AI, split 60/20/20 "
-        f"into training, validation, and test ({C['bench_test']} test units). Three further sets are used only for checking. "
-        f"Real AI code: {C['wild']} units from the AIDev dataset (Li et al.; see also Watanabe et al.), taken from commits written by the coding agents' "
-        "own accounts (Copilot, Cursor, Devin, and Jules) in permissively licensed Python, JavaScript, and TypeScript "
-        f"repositories. False-positive control: {C['control']} further human units from {C['control_repos']} of the same pre-2022 repositories, not in "
-        f"the benchmark (none of its units or texts appear there). Student code: {C['sample']:,} units sampled from {C['sample_repos']} of the 68 repositories "
-        f"(at most 120 random units per repository, test files excluded) plus extra units whose lines come mostly from AI-traced "
-        f"commits. Only {C['traced_units']} such units exist and {C['traced_in_sample']} of them are non-test units in the scored "
-        f"sample ({C['traced_random']} drawn at random, the rest added), so the in-repository check has {C['traced_in_sample']} positives and little power. Labels come only from authorship dates and generation: an early test that labelled 2023 code "
-        "as human and 2025 code as AI let a stylometric model reach an AUROC of 0.97 from differences in team style alone, "
-        "which is why cohort labels are never used for training.")
-
-    r.h2("Validation Results")
-    names = {"stylometric": "Stylometric", "loglik": "Log-likelihood", "logrank": "Log-rank", "entropy": "Entropy",
-             "fast_detectgpt": "Fast-DetectGPT", "binoculars": "Binoculars", "droid": "DroidDetect", "ensemble": "Ensemble"}
-    rows = []
-    for k, lab in names.items():
-        g = N.gate.loc[k]
-        rows.append([lab, f"{g.auroc:.2f} [{d(k, 'all', 'auroc_lo'):.2f}, {d(k, 'all', 'auroc_hi'):.2f}]",
-                     pct(g.tpr_at_5pct_fpr), f"{d(k, 'real AI (AIDev) vs test human', 'auroc'):.2f}",
-                     f"{g.traced_auroc:.2f} [{g.traced_auroc_lo:.2f}, {d(k, 'in-repo traced vs rest', 'auroc_hi'):.2f}]",
-                     pct(d(k, 'external human control (false-positive rate)', 'fpr'), 1), "Pass" if g.passed else "Fail"])
-    r.table("Validation of Each Detector Against the Pre-Specified Gate",
-            ["Detector", "Benchmark AUROC [95% CI]", "Detected at 5% FP (%)", "Real AI AUROC", "AI-traced AUROC [95% CI]",
-             "False positives on control (%)", "Gate"], rows, [1500, 1700, 1100, 1000, 1700, 1360, 1000], size=15,
-            note=f"Benchmark: {C['bench_test']} test units. Real AI: {C['wild']} AIDev units against the test human units. "
-                 f"AI-traced: {C['traced_in_sample']} traced student units against the other sampled units of the same repositories. "
-                 f"Control: {C['control']} held-out pre-2022 human units at each detector's own threshold.")
-    r.figure("AUROC of Each Detector on the Three Validation Checks", FIG / "fig8_ai_validation.png", 6.3,
-             "Dots are AUROC, lines the 95% bootstrap interval; the dotted line is chance (0.5) and the orange line the gate. "
-             "Filled dots pass the gate for that check.")
-    ens = "ensemble"
-    r.p(f"Table 12 and Figure 7 give the results. No detector passed the gate, and the ensemble did not pass either. On the benchmark test split the ensemble reaches an AUROC of "
-        f"{d(ens, 'all', 'auroc'):.2f} (95% CI {d(ens, 'all', 'auroc_lo'):.2f} to {d(ens, 'all', 'auroc_hi'):.2f}), which clears the "
-        f"0.75 bar, but it detects {pct(N.gate.loc[ens, 'tpr_at_5pct_fpr'], 1)} percent of AI units at 5 percent false positives, just "
-        f"under the required 50 percent, and the stylometric model alone does as well ({N.gate.loc['stylometric', 'auroc']:.2f}), so "
-        f"combining adds little. (Three detection rates appear in this report: {pct(N.gate.loc[ens, 'tpr_at_5pct_fpr'], 1)} percent is the share of AI "
-        f"units caught when the threshold flags exactly 5 percent of the test human units, which is what the gate uses; "
-        f"{pct(d(ens, 'all', 'thr_tpr'), 0)} percent is the share caught at the ensemble's own operating threshold, which was set on the "
-        f"validation split; and the Rogan–Gladen correction below uses the validation-split rates, {pct(E.tpr)} and {pct(E.fpr)} percent.) "
-        f"The pre-trained detectors do much worse than their published scores: Binoculars and "
-        f"Fast-DetectGPT reach {N.gate.loc['binoculars', 'auroc']:.2f} and {N.gate.loc['fast_detectgpt', 'auroc']:.2f}, DroidDetect "
-        f"{N.gate.loc['droid', 'auroc']:.2f} (published weighted F1 of 0.95 to 0.97 on its own data). This is the pattern Suh et al. "
-        "predicted for detectors applied to unfamiliar data.")
-    r.p(f"The benchmark also favours the detectors in a way we found only in review. Human units outside Python are 40-line "
-        f"windows cut from the middle of files, while the model counterparts are complete code: {pct(C['unb_h'])} percent of the human "
-        f"units have unbalanced braces against {pct(C['unb_a'])} percent of the AI units, and {pct(C['w40_h'])} percent of the human units "
-        f"are exactly 40 lines against {pct(C['w40_a'])} percent. Brace balance alone separates the classes with an AUROC of "
-        f"{C['unb_auroc']:.2f} on the JavaScript and TypeScript test units, with no language model involved. Python units are whole "
-        f"functions on both sides and are the cleaner comparison: the ensemble's AUROC there is {d(ens, 'lang=python', 'auroc'):.2f} "
-        f"({d(ens, 'lang=python', 'auroc_lo'):.2f} to {d(ens, 'lang=python', 'auroc_hi'):.2f}) and the stylometric model's is "
-        f"{d('stylometric', 'lang=python', 'auroc'):.2f}. The benchmark AUROC is therefore partly an artefact of how the units were cut, "
-        "and it overstates what the detectors can do.")
-    r.p(f"The two checks on real code are worse. On real agent-written code from AIDev the ensemble's AUROC is "
-        f"{d(ens, 'real AI (AIDev) vs test human', 'auroc'):.2f} (95% CI {d(ens, 'real AI (AIDev) vs test human', 'auroc_lo'):.2f} to "
-        f"{d(ens, 'real AI (AIDev) vs test human', 'auroc_hi'):.2f}), and at its threshold it detects "
-        f"{pct(d(ens, 'real AI (AIDev) vs test human', 'thr_tpr'), 1)} percent of real AI units, against "
-        f"{pct(d(ens, 'all', 'thr_tpr'), 0)} percent of benchmark units. Log-likelihood, log-rank, and entropy score real agent code as "
-        f"more human than human code (AUROC {min(d(k, 'real AI (AIDev) vs test human', 'auroc') for k in ('loglik', 'logrank', 'entropy')):.2f} to "
-        f"{max(d(k, 'real AI (AIDev) vs test human', 'auroc') for k in ('loglik', 'logrank', 'entropy')):.2f}). On the {C['traced_in_sample']} AI-traced student units the ensemble's AUROC is "
-        f"{N.gate.loc[ens, 'traced_auroc']:.2f}, below chance, with an interval from {N.gate.loc[ens, 'traced_auroc_lo']:.2f} to "
-        f"{d(ens, 'in-repo traced vs rest', 'auroc_hi'):.2f}; only the three simplest zero-shot scores pass that check "
-        f"(AUROC {N.gate.loc['loglik', 'traced_auroc']:.2f} to {N.gate.loc['entropy', 'traced_auroc']:.2f}) and they fail the benchmark check. "
-        "Two explanations are plausible and neither is tested beyond the artefact above: the benchmark's AI units come from two "
-        "small local models whose style the stylometric model learns, whereas students' tools are larger and differ; and the AIDev "
-        "units are added-line windows from other repositories, compared with pre-2022 human code, so domain, era, and language mix "
-        "differ together with authorship. What the result establishes is that the detectors are not shown to work on agent code; it "
-        "does not establish that they are at chance on all of it.")
-    ag = N.agree
-    zz = ag[(ag.a == "loglik") & (ag.b == "logrank")].iloc[0]
-    sd = ag[(ag.a == "stylometric") & (ag.b == "droid")].iloc[0]
-    r.p(f"The detectors also disagree. The scores of the zero-shot methods move together (Spearman correlation {zz.spearman:.2f} "
-        f"between log-likelihood and log-rank), but the stylometric model and DroidDetect are almost unrelated to each other "
-        f"({sd.spearman:.2f}) and to the zero-shot scores, and Cohen's kappa for their flags is {sd.kappa:.2f}. Where the "
-        "detectors agree is where the evidence is strongest, and they rarely agree.")
-    fp = d(ens, "external human control (false-positive rate)", "fpr")
-    r.p(f"One check gives a usable number. On {C['control']} held-out human units written before 2022 (from {C['control_repos']} repositories, "
-        f"none of them in the benchmark; Table 12 and Table 13 report it), the ensemble flags "
-        f"{pct(fp, 1)} percent (95% CI {pct(d(ens, 'external human control (false-positive rate)', 'fpr_lo'), 1)} to "
-        f"{pct(d(ens, 'external human control (false-positive rate)', 'fpr_hi'), 1)}), and every single detector flags between "
-        f"{pct(min(d(k, 'external human control (false-positive rate)', 'fpr') for k in names), 1)} and "
-        f"{pct(max(d(k, 'external human control (false-positive rate)', 'fpr') for k in names), 1)} percent. Code written before AI "
-        "assistants existed is therefore rarely flagged. This is a false-positive control and no more: the threshold was set "
-        "to flag 5 percent of the validation human units, so a lower rate on unseen human code is expected, and it shows that "
-        "the threshold transfers to such code, not that the detector finds AI code. It is also not a pre-AI comparison of code "
-        "metrics (size, issues, complexity), which this report does not make. The 2023 cohort is not a pre-AI baseline, "
-        "because it began in September 2023, after ChatGPT.")
-
-    r.h2("Year Estimates (Exploratory and Unvalidated)")
-    r.p("Analysis: flagged share of lines per cohort, corrected with the Rogan–Gladen estimator using the ensemble's detection "
-        "rate on the validation split; Kruskal–Wallis, Jonckheere–Terpstra, and Dunn on repository-level shares; Spearman correlation "
-        "with the traced commits. Because the gate failed, every number in this section is exploratory.")
-    sy = N.share_year
-    rows = []
-    for _, x in sy.iterrows():
-        lab = str(x.cohort_year).replace("external pre-2022", "Pre-2022 control (external)")
-        rows.append([lab, f"{int(x.units):,}", num(x.sloc), pct(x.flagged_share, 1), f"{pct(x.ai_share, 1)} [{pct(x.lo, 1)}, {pct(x.hi, 1)}]",
-                     "Unvalidated (gate failed)"])
-    r.table("Estimated AI Share of Lines by Cohort", ["Cohort", "Units", "Lines", "Flagged (%)", "Corrected share (%) [95% CI]",
-                                                      "Status"], rows, [2160, 900, 1100, 1100, 2200, 1900], size=15,
-            note=f"Corrected with the ensemble's detection rate of {pct(E.tpr)} percent and false-positive rate of {pct(E.fpr)} percent "
-                 "from the validation split, truncated at 0. The assumed false-positive rate is higher than the ensemble's measured rates "
-                 f"({pct(d(ens, 'all', 'thr_fpr'), 1)} percent on the test split, {pct(fp, 1)} percent on the held-out control), so the correction "
-                 "subtracts too much, and the corrected shares of 0 for 2023 and the control are partly produced by it; the flagged "
-                 "shares are the safer numbers. Student cohorts: random units from non-test files. Control: held-out external human "
-                 "units. Not a validated estimate.")
-    r.figure("Estimated AI Share by Cohort and Flagged Share of Python Units", FIG / "fig9_ai_share.png", 6.2,
-             "Left: share of lines flagged by the ensemble (bars) and the corrected share with its 95% interval (dots). Right: share "
-             "of lines flagged in Python units only. Both panels are unvalidated.")
-    st = N.share_tests
-    tr = N.share_traces
-    r.p(f"Table 13 and Figure 8 give the estimates. The flagged share is {pct(N.share(2023, 'flagged_share'), 1)} percent in 2023, {pct(N.share(2024, 'flagged_share'), 1)} in 2024, "
-        f"{pct(N.share(2025, 'flagged_share'), 1)} in 2025, and {pct(N.share('external pre-2022', 'flagged_share'), 1)} in the pre-2022 "
-        f"control. After correction the 2023 and control shares are 0, and the 2024 and 2025 shares are "
-        f"{pct(N.share(2024, 'ai_share'), 1)} and {pct(N.share(2025, 'ai_share'), 1)} percent, with intervals that all reach 0. "
-        f"Repository-level shares show a weak upward trend (Jonckheere–Terpstra {pe(st.jt_p)}; Kruskal–Wallis p = "
-        f"{pval(st.kw_p)}; Cliff's δ for 2025 against 2023 = {delta(st.delta_2025_vs_2023)}), and no pair of years differs after "
-        f"correction (smallest Dunn {pe(min(st['dunn_2023-2024_p'], st['dunn_2023-2025_p'], st['dunn_2024-2025_p']))}). "
-        f"Three things argue against reading this as a rise in AI use. The estimates do not follow the traces: across "
-        f"{int(tr.n_repos)} repositories the Spearman correlation between estimated share and traced commits is "
-        f"{tr.spearman_share_vs_traced_commits:.2f} ({pe(tr.p)}). The flagged share of Python units is "
-        f"{pct(N.flagged_lang(2023, 'python'), 1)}, {pct(N.flagged_lang(2024, 'python'), 1)}, and {pct(N.flagged_lang(2025, 'python'), 1)} "
-        "percent in the three years, with no rise in 2025 (Figure 8, right), so some of the difference in the overall share may "
-        "come from which languages each cohort wrote (not tested). And the correction assumes the detection rate measured on the benchmark applies "
-        f"to student code, while on real agent code the ensemble detects about {pct(d(ens, 'real AI (AIDev) vs test human', 'thr_tpr'), 0)} "
-        "percent. If the same is true of student code, the true share is not identified by this tool at all.")
-    r.p(f"What the tool can and cannot claim, then: it can say that code written before AI assistants existed is flagged about "
-        f"{pct(fp, 1)} percent of the time (ensemble, held-out control); it cannot say how much of any cohort's code is AI-generated. The only validated evidence of "
-        "AI use in these repositories is the trace count in the previous subsection, which is a lower bound.")
-
-
 def closing(r, refs):
     t = N.tests
     r.h1("Discussion")
@@ -741,35 +539,50 @@ def closing(r, refs):
         "the change is a break in 2025, not a steady trend. The exceptions, complexity per line and multi-author pull requests, "
         "began changing in 2024. The one issue measure that depends on the SonarQube version, the share of severe issues, "
         "stands out under 26.9 and not under 26.10.")
+    cand_passed = bool(N.cand["passed_gate"])
+    gate_text = ("BinoDroid, our own detector, passed the validation gate, so its estimates are labelled validated; the third criterion "
+                 "rests on very few traced functions, and the estimates carry the caveats in the AI section."
+                 if cand_passed else
+                 f"BinoDroid, our own detector, did not pass the validation gate (AUROC lower bound {N.gate.loc['binodroid', 'auroc_lo']:.2f}, "
+                 f"detection at 5 percent false positives {N.gate.loc['binodroid', 'tpr_at_5pct_fpr']:.2f}, AI-traced AUROC "
+                 f"{N.gate.loc['binodroid', 'traced_auroc']:.2f} with lower bound {N.gate.loc['binodroid', 'traced_auroc_lo']:.2f}), and neither did any "
+                 "comparator, so its year estimates are labelled unvalidated and the traces remain the only validated evidence of AI use.")
     r.p("These differences cannot be attributed to AI tools. The traces are far too sparse to explain a threefold increase in "
         "code, and the change of tech stack, project scope, or course guidance could produce the same pattern; inside Python "
-        "alone, some differences remain and others shrink. The content-based detectors, once tested on real AI code, did "
-        "not work well enough to say how much of the code is AI-generated. That negative result is itself useful: "
-        f"DroidDetect, whose authors report weighted F1 of 0.95 to 0.97 on its own data, reached an AUROC of {N.gate.loc['droid', 'auroc']:.2f} on our "
-        f"benchmark and {N.det('droid', 'real AI (AIDev) vs test human', 'auroc'):.2f} on agent-written code, so the tools are not shown to work on code like "
-        "this, and any later claim about AI share in this course needs either a detector validated on such code or the "
+        "alone, some differences remain and others shrink. The pre-2022 public repositories resemble 2023 and 2024 on most "
+        "per-line measures, so the 2025 differences are a change from both, not a return to an earlier state, but those repositories "
+        "are small and not a cohort. " + gate_text + f" DroidDetect, whose authors report weighted F1 of 0.95 to 0.97 on its own data, "
+        f"reached an AUROC of {N.gate.loc['droid', 'auroc']:.2f} on our benchmark, so detectors built elsewhere should be tested on code like "
+        "ours before they are trusted; any later claim about AI share in this course needs a detector validated on real student AI code, or the "
         "within-repository comparison over time planned for Deliverable 3.")
     r.h1("Limitations")
+    C = ai_counts()
     r.p("Each repository is measured at one snapshot. Three snapshots fall after the end of their course, one of which (in 2024) "
         "spans 354 days, so its rate-based process metrics are less comparable. With 19 to 26 repositories per year, only large "
         "differences can be detected, and cohort differences may reflect changes in the course as well as in student practice; "
-        "year and language are confounded. Review metrics see only GitHub activity, and alias merging is heuristic; a "
-        "course-staff account and one unrecognised agent account are counted as contributors. The Python metrics cover only Python, "
-        "and eleven repositories are left out of the SonarQube comparisons. Issue counts depend on the SonarQube version and "
-        "rule profile. Dead code covers only what SonarQube's rules and vulture can see. For AI detection: the benchmark's AI "
-        "units come from two small local models and the benchmark's human units are cut differently from its AI units; "
-        "intervals for the AI shares resample units, not repositories, and are too narrow; the external pre-2022 repositories "
-        "serve only as a detector baseline, so the report does not compare the cohorts with pre-AI code on size or quality "
-        "metrics; the real-AI sets are small (540 agent units, 29 traced student units) and the "
-        "agent set covers only four tools; two designed detectors were not run; and we cannot see autocomplete or chat use. "
+        "year and language are confounded. Per-KLOC rates divide by lines of code in every language, markup included, whose share "
+        "differs by year, and the dead-code rules cover languages unequally. Review metrics see only GitHub activity, and alias merging is "
+        "heuristic; a course-staff account and one unrecognised agent account are counted as contributors, and comments per pull request include "
+        "bot comments. The Python metrics cover only Python, and eleven repositories are left out of the SonarQube comparisons. Issue counts "
+        "depend on the SonarQube version and rule profile. Dead code covers only what SonarQube's rules and vulture can see. The pre-2022 "
+        "repositories are not a cohort: they are small, public, and chosen by topic.")
+    r.p(f"For AI detection: the benchmark's model-written functions come from two small local models that are far from the tools students use, "
+        f"and the Qwen family overlaps the models inside Binoculars (the per-generator results are in the supplementary table); shape matching keeps "
+        f"{int(N.leak.iloc[1].pairs_after)} of {int(N.leak.iloc[1].pairs_before)} pairs and makes the benchmark harder and narrower; the test split has only "
+        f"{C['repos_test']} repositories, {C['test_py_repos']} of them with Python, so intervals are wide; the AI-traced student set has "
+        f"{C['traced_in_sample']} functions in {C['traced_sample_repos']} repositories, so criterion 3 is underpowered; the public AI-labelled set contains only "
+        "functions from commits that declare AI authorship, which is biased towards people who declare it, and AIDev holds added-line windows, not whole functions; "
+        "the designer had seen the earlier results, so criterion 3 and AIDev are not blind to the design; only functions in Python, "
+        "JavaScript, and TypeScript are scored, so C#, Java, and code outside functions are not covered; two designed detectors were not run and "
+        "by-year public repositories were not analysed; and we cannot see autocomplete or chat use. "
         "As the Metrics document notes, these measures support comparison, not judgements of quality (Hui; Pantiuchina et al.).")
     r.h1("Next Steps")
     r.p("For the next deliverable we will add timestamped metrics at several commits per repository, each capped at the end of its "
         "course (Deliverable 3), which allows within-repository comparison and a test of whether AI traces precede changes in "
-        "the metrics, and a SonarQube scan of the pre-2022 repositories will give the pre-AI comparison on the code metrics "
-        "that this report lacks. For AI detection we will ask for external baselines on student code, add real student AI code labelled by "
-        "the students themselves if they agree, and run the perturbation-based detector. The process-mining deliverable "
-        "(Deliverable 4) will use the same repositories.")
+        "the metrics. For AI detection, the most useful additions are real student AI code labelled by the students themselves, if they agree, "
+        "which is the only way to test criterion 3 with enough power; counterparts from the tools students use, written without sending code "
+        "off the machine; the perturbation-based detector; and public repositories sampled by year as a further bias check. The process-mining "
+        "deliverable (Deliverable 4) will use the same repositories.")
     r.h1("Works Cited", new_page=True)
     for x in refs:
         r.reference(x, compact=True)
@@ -822,6 +635,11 @@ def appendices(r, tabs, defs_extra):
                  "repository only in part, so its lines are not comparable and it is left out of the SonarQube comparisons. "
                  "All lines and ncloc are SonarQube counts at the snapshot; Py SLOC is Radon's count over tracked Python "
                  "files (– = no Python). Lang. = primary language (JS JavaScript, TS TypeScript, Py Python).")
+    r.h1("Appendix D: BinoDroid, the Core Code", new_page=True)
+    r.p("The functions below are the core of our detector, as in scripts/ai_detect/binodroid.py and scripts/ai_detect/zero_shot.py: the Binoculars-derived "
+        "inputs, the model with its standardisation and component analysis, the repository-level cross-validation, the grid search, and the rule "
+        "for admitting style features. The command-line front end is scripts/10c_binodroid.py; the tests are in tests/test_binodroid.py.")
+    r.code(binodroid_listing())
 
 
 DEFS = [["Statistics", "Mean; SD; IQR; skewness", "Mean: the sum divided by the count. SD: the typical distance from the mean. IQR: the span "
@@ -840,8 +658,9 @@ DEFS = [["Statistics", "Mean; SD; IQR; skewness", "Mean: the sum divided by the 
         ["AI", "Binoculars; Fast-DetectGPT", "Zero-shot scores: Binoculars divides how surprising the code is to one model by how far two models disagree; "
                                              "Fast-DetectGPT compares the code's probability with that of the model's own alternatives.", "Hans et al.; Bao et al."],
         ["AI", "Cohen's kappa", "Agreement between two detectors' flags beyond chance; 0 is chance, 1 is perfect agreement.", "ai_detect"],
-        ["Size", "KLOC", "Thousand lines of code (ncloc). Every \"per KLOC\" rate divides a repository's count by its own KLOC, "
-                         "so repositories of different size compare.", "SonarQube"],
+        ["Size", "ncloc; all lines; KLOC", "ncloc: lines with at least one character that is neither whitespace nor part of a comment. All lines: physical "
+                                           "lines, blank and comment lines included. KLOC: thousand ncloc; every \"per KLOC\" rate divides a repository's count by its own KLOC, in every "
+                                           "language SonarQube reads.", "SonarQube"],
         ["Quality", "Bug; vulnerability; code smell", "SonarQube issue types: code that is likely to behave wrongly; code open to "
                                                        "attack; code that is hard to maintain. Each has a severity from info to blocker.", "SonarQube"],
         ["Quality", "Quality impact (MQR)", "SonarQube's second model: each issue has an impact (low, medium, high, blocker) on "
@@ -849,16 +668,25 @@ DEFS = [["Statistics", "Mean; SD; IQR; skewness", "Mean: the sum divided by the 
         ["Quality", "Severe share", "Blocker plus critical issues as a percentage of all open issues in a repository.", "SonarQube"],
         ["Quality", "Rating (A–E)", "Reliability or security rating set by the most severe open issue of that kind; D or E means at "
                                     "least one high-severity issue.", "SonarQube"],
-        ["Dead code", "Dead-code issues; vulture items", "Issues on rules for unused variables, dead stores, unused imports, unreachable "
-                                                          "code, and unused private members, per KLOC; for Python, items reported "
+        ["Dead code", "Dead-code issues; vulture items", "Issues on rules for unused variables, dead stores, unnecessary imports, unreachable "
+                                                          "code, and unused private members and other unused declarations, per KLOC; for Python, items reported "
                                                           "by vulture per Python KLOC.", "SonarQube, vulture"],
         ["Statistics", "Evidence labels", "Stands out: Holm p < 0.05 and |δ| ≥ 0.474; moderate: significant after correction with a "
                                           "smaller effect, or significant on both tests before correction; weak: one uncorrected "
                                           "test significant.", "This report"],
         ["AI", "Trace; traced commit", "A commit with a co-author trailer, an agent author, an explicit attribution, or an agent "
                                        "branch; traced commits are counted per repository.", "Git, GitHub API"],
-        ["AI", "Unit; flagged share", "A Python function or a 40-line window of code; the share of lines in units the detector "
+        ["AI", "Unit; flagged share", "A whole function in Python, JavaScript, or TypeScript; the share of lines in functions the detector "
                                       "flags at its threshold.", "ai_detect"],
+        ["AI", "BinoDroid", "Our detector: a regularised logistic regression over Binoculars-derived and DroidDetect-derived inputs, "
+                            "fitted on the benchmark training split. Not a new algorithm.", "This report"],
+        ["AI", "Leak check; shape matching", "A classifier that sees only the shape of a function (length, bracket balance, how it starts and "
+                                              "ends) must be at chance on the test split; shape matching keeps only human and model pairs whose shape scores are close.", "This report"],
+        ["AI", "Validation gate", "Three criteria fixed in advance for using a detector's estimates: AUROC interval lower bound above 0.75 on the "
+                                  "benchmark test split, at least half of AI functions detected at 5 percent false positives, and AI-traced student code ranked "
+                                  "above other student code with an interval lower bound above 0.6.", "This report"],
+        ["AI", "Repository bootstrap", "Resample whole repositories (not single functions) many times and take the middle 95 percent; units of one "
+                                       "repository are not independent.", "This report"],
         ["AI", "AUROC; detection rate at 5% FP", "Chance that an AI unit scores above a human unit; share of AI units flagged when "
                                                  "5 percent of human units are.", "ai_detect"],
         ["AI", "Corrected share", "Flagged share adjusted for the detector's misses and false alarms (Rogan–Gladen), truncated "
