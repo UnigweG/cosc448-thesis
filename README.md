@@ -71,7 +71,21 @@ bash scripts/02_clone.sh
 .venv/bin/python scripts/09b_issue_breakdown_by_year.py
 .venv/bin/python scripts/11_figures.py
 # AI-generated code estimate (see docs/ai_detection.md)
-.venv/bin/python scripts/10_ai_detect.py units   # then benchmark, traced, score, validate, estimate
+.venv/bin/python scripts/10_ai_detect.py units
+.venv/bin/python scripts/10_ai_detect.py traced
+# benchmark needs two local generators (mlx_lm.server on 127.0.0.1:8080 and :8081), see docs/ai_detection.md
+.venv/bin/python scripts/10_ai_detect.py benchmark --generator "local:<model>@http://127.0.0.1:8080/v1" --generator "local:<model>@http://127.0.0.1:8081/v1"
+.venv/bin/python scripts/10_ai_detect.py sample
+.venv/bin/python scripts/10_ai_detect.py score --detectors stylometric,droid,zeroshot --n-perturb 0
+.venv/bin/python scripts/10c_binodroid.py fit      # BinoDroid: our detector (hyperparameters by grouped CV on train only)
+.venv/bin/python scripts/10c_binodroid.py score
+.venv/bin/python scripts/10_ai_detect.py validate  # gate + supplementary checks, test split evaluated once
+.venv/bin/python scripts/10_ai_detect.py estimate --exploratory   # without the flag only if the gate passed
+# pre-AI public repositories, public AI-labelled repositories, bias check, layer-3 process evidence
+.venv/bin/python scripts/14_preai_baseline.py && .venv/bin/python scripts/14b_preai_compare.py
+.venv/bin/python scripts/16_public_ai.py search && .venv/bin/python scripts/16_public_ai.py clone && .venv/bin/python scripts/16_public_ai.py units
+.venv/bin/python scripts/17_bias_check.py
+.venv/bin/python scripts/15_layer3.py
 ```
 
 | Script                | What it does                                          | Output                                                                     |
@@ -91,6 +105,11 @@ bash scripts/02_clone.sh
 | `09_cohort_comparison.py` | Year comparison: Kruskal-Wallis, Jonckheere-Terpstra, Dunn, Cliff's delta, Holm, negative-binomial rates | `results/cohort_*.csv` |
 | `09b_issue_breakdown_by_year.py` | Year comparison of the issue sub-categories and top rules | `results/cohort_issue_subcategories.csv`, `cohort_top_rules.csv`, `cohort_tags.csv` |
 | `10_ai_detect.py`     | AI-generated code: units, benchmark, detectors, validation, corrected share | `data/ai/`, `results/ai_*.csv` |
+| `10c_binodroid.py`    | BinoDroid, our detector: fit (grouped CV, style ablation) and score | `data/ai/binodroid.pkl`, `results/binodroid_*.csv` |
+| `14_preai_baseline.py`, `14b_preai_compare.py` | SonarQube scan of 47 pre-2022 public repositories and comparison with the cohorts | `results/preai_*.csv` |
+| `15_layer3.py`        | Traced vs untraced pull requests and commits; code descriptives by year | `results/layer3_*.csv` |
+| `16_public_ai.py`     | Public repositories with AI-trace commits (positives) and new pre-2022 repositories (out-of-sample negatives) | `data/ai/public_ai.jsonl.gz`, `config/*_repos.txt` |
+| `17_bias_check.py`    | Flag rates of the candidate detector on public vs student code | `results/ai_bias_check.csv` |
 | `10b_ai_demo.py`      | One repository's estimated AI share from the saved scores (by pseudonymous code) | printed |
 | `11_figures.py`       | Report figures                                        | `figures/*.png` |
 | `12_check_report_numbers.py` | Reads the Word report back and compares its numbers with `results/*.csv` | printed |

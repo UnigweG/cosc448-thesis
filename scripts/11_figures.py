@@ -10,6 +10,8 @@ Outputs (figures/, PNG at 220 dpi):
   fig7_review_merge.png     time to first review and time to merge, by year
   fig8_ai_validation.png    AUROC of each AI detector on the three validation checks
   fig9_ai_share.png         estimated AI share by year (unvalidated) and flagged share of Python units
+  fig10_preai.png           code metrics of the pre-2022 public repositories next to the three cohorts
+  fig11_ai_bias.png         share of units flagged by the candidate detector: public human code vs student cohorts
 """
 import matplotlib
 
@@ -288,7 +290,8 @@ def fig_review(proc):
 
 
 DET_NAMES = {"stylometric": "Stylometric", "loglik": "Log-likelihood", "logrank": "Log-rank", "entropy": "Entropy",
-             "fast_detectgpt": "Fast-DetectGPT", "binoculars": "Binoculars", "droid": "DroidDetect", "ensemble": "Ensemble"}
+             "fast_detectgpt": "Fast-DetectGPT", "binoculars": "Binoculars", "droid": "DroidDetect",
+             "avg_bino_droid": "Average of the two", "ensemble": "Stack of existing", "binodroid": "BinoDroid (ours)"}
 
 
 def fig_ai_validation():
@@ -296,8 +299,8 @@ def fig_ai_validation():
     checks = [("all", "Benchmark test split\n(local models; gate: lower bound > 0.75)", 0.75),
               ("real AI (AIDev) vs test human", "Real AI code from AIDev\n(reported, not gated)", None),
               ("in-repo traced vs rest", "AI-traced units in student repos\n(gate: lower bound > 0.6)", 0.6)]
-    dets = list(DET_NAMES)
-    fig, axes = plt.subplots(1, 3, figsize=(7.4, 3.3), sharey=True)
+    dets = [d for d in DET_NAMES if d in set(a.detector)]
+    fig, axes = plt.subplots(1, 3, figsize=(7.4, 3.6), sharey=True)
     for ax, (sub, title, gate) in zip(axes, checks):
         d = a[a.subset == sub].set_index("detector").reindex(dets)
         y = np.arange(len(dets))[::-1]
@@ -315,6 +318,66 @@ def fig_ai_validation():
     axes[0].set_yticks(np.arange(len(dets))[::-1], [DET_NAMES[x] for x in dets])
     fig.tight_layout()
     fig.savefig(FIG / "fig8_ai_validation.png")
+    plt.close(fig)
+
+
+def fig_preai():
+    from importlib import import_module
+    c14 = import_module("14b_preai_compare")
+    pre = c14.derive(c14.add_language(pd.read_csv(RESULTS / "preai_baseline.csv").query("scan_ok")))
+    coh = c14.derive(c14.add_language(c14._cohort_frame()))
+    labels = ["pre-2022", "2023", "2024", "2025"]
+    cols = ["#9a9992", YC[2023], YC[2024], YC[2025]]
+    panels = [("bugs_per_kloc", "Bugs per KLOC", "{:.1f}"), ("vulns_per_kloc", "Vulnerabilities per KLOC", "{:.2f}"),
+              ("smells_per_kloc", "Code smells per KLOC", "{:.0f}"), ("dead_per_kloc", "Dead-code issues per KLOC", "{:.1f}"),
+              ("severe_share", "Blocker + critical share (%)", "{:.0f}"), ("cx_per_kloc", "Complexity per KLOC", "{:.0f}")]
+    rng = np.random.default_rng(0)
+    fig, axes = plt.subplots(2, 3, figsize=(7.2, 4.2))
+    for ax, (m, t, fmt) in zip(axes.flat, panels):
+        groups = [pre[m].dropna()] + [coh.loc[coh.cohort_year == y, m].dropna() for y in YEARS]
+        for i, (v, c) in enumerate(zip(groups, cols)):
+            v = np.asarray(v, float)
+            med, q1, q3 = np.median(v), np.quantile(v, .25), np.quantile(v, .75)
+            ax.bar(i, med, width=0.62, color=c, alpha=0.9, zorder=2)
+            ax.errorbar(i, med, yerr=[[med - q1], [q3 - med]], color=INK, capsize=3, lw=1, zorder=3)
+            ax.scatter(i + rng.uniform(-0.2, 0.2, len(v)), v, s=5, color=INK, alpha=0.3, zorder=4, lw=0)
+            ax.annotate(fmt.format(med), (i, max(q3, med)), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7, color=INK)
+        ax.set_xticks(range(4), labels, fontsize=7)
+        ax.set_title(t, loc="left")
+        ax.grid(axis="x", visible=False)
+        ax.set_ylim(0, np.quantile(np.concatenate([np.asarray(g, float) for g in groups]), .97) * 1.15)
+    fig.tight_layout(h_pad=1.4)
+    fig.savefig(FIG / "fig10_preai.png")
+    plt.close(fig)
+
+
+def fig_ai_bias():
+    b = pd.read_csv(RESULTS / "ai_bias_check.csv")
+    b = b[b.language.isin(["python", "javascript", "typescript"]) & b.flagged_share.notna()]
+    order = [g for g in ["public pre-2022, benchmark repositories (train/val/test humans)",
+                         "public pre-2022, control (same repositories, other functions)",
+                         "public pre-2022, out-of-sample repositories", "student 2023", "student 2024", "student 2025",
+                         "public AI (trace-labelled, positives)"] if g in set(b.group)]
+    names = {"public pre-2022, benchmark repositories (train/val/test humans)": "Public pre-2022\n(benchmark repos)",
+             "public pre-2022, control (same repositories, other functions)": "Public pre-2022\n(control)",
+             "public pre-2022, out-of-sample repositories": "Public pre-2022\n(new repos)", "student 2023": "Student\n2023",
+             "student 2024": "Student\n2024", "student 2025": "Student\n2025",
+             "public AI (trace-labelled, positives)": "Public AI\n(trace-labelled)"}
+    langs = [("python", "Python"), ("javascript", "JavaScript"), ("typescript", "TypeScript")]
+    fig, axes = plt.subplots(1, 3, figsize=(7.4, 3.0), sharey=True)
+    for ax, (lang, title) in zip(axes, langs):
+        d = b[b.language == lang].set_index("group").reindex(order)
+        x = np.arange(len(order))
+        cols = ["#9a9992"] * 3 + [YC[2023], YC[2024], YC[2025]] + ["#7a3b9e"]
+        ax.bar(x, 100 * d.flagged_share, color=cols[:len(order)])
+        ax.errorbar(x, 100 * d.flagged_share, yerr=[100 * (d.flagged_share - d.lo).clip(lower=0), 100 * (d.hi - d.flagged_share).clip(lower=0)],
+                    fmt="none", color=INK, capsize=2, lw=0.9)
+        ax.set_xticks(x, [names[g] for g in order], fontsize=5.5, rotation=90)
+        ax.set_title(title, loc="left")
+        ax.grid(axis="x", visible=False)
+    axes[0].set_ylabel("% of units flagged")
+    fig.tight_layout()
+    fig.savefig(FIG / "fig11_ai_bias.png")
     plt.close(fig)
 
 
@@ -356,6 +419,10 @@ def main():
         fig_ai_validation()
     if (RESULTS / "ai_share_by_year.csv").exists():
         fig_ai_share()
+    if (RESULTS / "preai_baseline.csv").exists():
+        fig_preai()
+    if (RESULTS / "ai_bias_check.csv").exists():
+        fig_ai_bias()
     print("wrote", ", ".join(sorted(p.name for p in FIG.glob("*.png"))))
 
 

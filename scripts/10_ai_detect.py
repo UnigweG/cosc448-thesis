@@ -420,7 +420,7 @@ def _score_frame(name, df, args, cache={}, set_name=None):
 def score_sets(benchmark_only=False):
     sets = {}
     for name, f in (("benchmark", BENCH), ("wild", AI / "wild.jsonl.gz"), ("control", AI / "control.jsonl.gz"),
-                    ("public_ai", AI / "public_ai.jsonl.gz")):
+                    ("public_ai", AI / "public_ai.jsonl.gz"), ("oos_human", AI / "oos_human.jsonl.gz")):
         if f.exists():
             sets[name] = pd.DataFrame(bm.read_jsonl(f))
     if not benchmark_only:

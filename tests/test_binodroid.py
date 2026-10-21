@@ -246,3 +246,40 @@ def test_simple_average_uses_training_statistics_only(scripts):
     zd = (df.droid - 15.0) / ref.droid.std()
     assert np.allclose(out.avg_bino_droid, (zb + zd) / 2)
     assert "avg_bino_droid" not in df
+
+
+# ---------------------------------------------------------------- pre-AI comparison, layer 3, public repositories
+def test_preai_derive_uses_the_same_per_kloc_definitions_as_the_cohort_script(scripts):
+    c14 = scripts("14b_preai_compare.py")
+    df = pd.DataFrame({"sq_ncloc": [2000], "sq_lines": [3000], "sq_complexity": [300], "sq_bugs": [4], "sq_vulnerabilities": [2],
+                       "sq_code_smells": [40], "sq_violations": [46], "sq_software_quality_reliability_issues": [10],
+                       "sq_comment_lines_density": [5.0], "sq_duplicated_lines_density": [1.0], "sq_issues_sev_blocker": [1],
+                       "sq_issues_sev_critical": [3], "dead_total": [6]})
+    out = c14.derive(df).iloc[0]
+    assert out.bugs_per_kloc == pytest.approx(2.0) and out.cx_per_kloc == pytest.approx(150.0)
+    assert out.severe_share == pytest.approx(100 * 4 / 46) and out.dead_per_kloc == pytest.approx(3.0)
+    assert c14.language_shares("js=60;css=30;py=10") == pytest.approx({"js": .6, "css": .3, "py": .1})
+
+
+def test_layer3_compare_counts_traced_and_untraced_prs_and_repositories(scripts):
+    l3 = scripts("15_layer3.py")
+    rows = []
+    for repo in ("a", "b", "c"):
+        rows += [{"repo": repo, "traced": True, "size": 900, "files": 9, "commits": 9, "first_review_h": 1.0, "ttm_h": 5.0, "comments": 0}]
+        rows += [{"repo": repo, "traced": False, "size": 100 + i, "files": 2, "commits": 3, "first_review_h": 1.0, "ttm_h": 4.0, "comments": 0}
+                 for i in range(6)]
+    out = l3.compare(pd.DataFrame(rows)).set_index("metric")
+    assert out.loc["size", "n_traced"] == 3 and out.loc["size", "n_untraced"] == 18
+    assert out.loc["size", "repos_with_both"] == 3 and out.loc["size", "repos_traced_higher"] == 3
+    assert out.loc["ttm_h", "median_within_repo_diff"] == pytest.approx(1.0)
+
+
+def test_public_ai_thinning_dedupes_across_repositories_caps_and_drops_thin_repositories(scripts):
+    pub = scripts("16_public_ai.py")
+    rows = [{"source": "r1", "text": f"def f{i}():\n    return {i}"} for i in range(50)]
+    rows += [{"source": "r2", "text": "def f0():\n    return 0"}] + [{"source": "r2", "text": f"def g{i}():\n    return {i}"} for i in range(3)]
+    rows += [{"source": "r3", "text": f"def h{i}():\n    return {i}"} for i in range(8)]
+    out = pub.thin_rows(rows, cap=10, min_per_repo=5)
+    by = pd.Series([r["source"] for r in out]).value_counts().to_dict()
+    assert by == {"r1": 10, "r3": 8}                 # r1 capped; r2 lost its copy of r1's function and falls under the minimum
+    assert len({r["text"] for r in out}) == len(out)
