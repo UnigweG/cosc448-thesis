@@ -11,7 +11,7 @@ observation and the cohort year as the group.
 | Is there a steady trend 2023 → 2024 → 2025? | **Jonckheere–Terpstra**, p-value by 20,000 permutations of year labels | tests the ordered alternative directly; more powerful than Kruskal–Wallis when change is gradual |
 | Which years differ? | **Dunn's test** on pooled ranks, Holm-adjusted within the three pairs | the standard post-hoc for Kruskal–Wallis; uses the same ranks |
 | How big is the difference? | **Cliff's delta** (2025 vs 2023, also 2024 vs 2023 and 2025 vs 2024) with a 95% bootstrap CI | the probability a 2025 repository is higher minus the probability it is lower, from −1 to 1; abs(δ) ≥ 0.474 is large, ≥ 0.33 medium, ≥ 0.147 small (Romano et al. 2006) |
-| Many metrics tested at once | **Holm** correction across all 48 Kruskal–Wallis tests | controls the chance of *any* false positive, without Bonferroni's loss of power |
+| Many metrics tested at once | **Holm** correction: over the 13 headline tests for the headline metrics, and over all 51 Kruskal–Wallis tests for the rest (both adjusted p-values are stored) | controls the chance of *any* false positive, without Bonferroni's loss of power |
 | Are issue counts higher only because code is bigger? | **Negative-binomial regression**, count ~ year + offset(log KLOC), likelihood-ratio test | models issues *per thousand lines* while handling over-dispersed counts; gives rate ratios with 95% CIs |
 | Yes/no properties (e.g. "has an AI trace") | **Cochran–Armitage** trend test | trend in a proportion across ordered years |
 

@@ -11,11 +11,11 @@ The server used for the report is SonarQube 26.9.0 (the version of D1).
 
 | Concept | Rule keys (language:rule) | What it finds |
 |---|---|---|
-| Unused local variables | `S1481` (Python, Java, JavaScript/TypeScript, C#) | a variable (or, in JS/TS, a function) declared in a scope and never read |
+| Unused local variables | `S1481` (Python, Java, JavaScript, C#) | a variable (or, in JavaScript, a function) declared in a scope and never read. **No TypeScript rule exists on the server** (checked with `/api/rules/search`; `javascript:S1481` only reports files of language `js`), so TypeScript files contribute nothing to this concept |
 | Unused assignments (dead stores) | `S1854` (Python, Java, JavaScript, TypeScript) | a value assigned and then overwritten or never read |
-| Unused imports | `S1128` (Java, JavaScript, TypeScript) | an import that is never referenced; SonarQube has no Python rule, see vulture below |
+| Unused imports | `S1128` (Java, JavaScript, TypeScript) | an import that is never referenced (the rule's title is "Unnecessary imports"). `python:S1128` exists on the server but is in no quality profile, so Python imports are not counted; see vulture below |
 | Unreachable code | `S1763` (Python, JavaScript, TypeScript), `S2583` (Java) | statements after return/throw/break, and branches whose condition is constant |
-| Unused private members | `S1068`, `S1144`, `S3985`, `S4487`, `S5603`, `S1065`, `S2326`, `S6441` | private fields, methods, classes, attributes, labels, type parameters and React methods nothing uses |
+| Unused private members and other unused declarations (column `dead_unused_private_members`) | `S1068`, `S1144`, `S3985`, `S4487`, `S5603`, `S1065`, `S2326`, `S6441` | private fields, methods, classes, attributes, labels, type parameters and React methods nothing uses |
 
 **Headline total** = the issues on the concepts above. They were chosen because the rule is
 active in the default quality profile of *every* language in the corpus. Two further dead-code
