@@ -1,0 +1,13 @@
+year,reason_group,files
+2022,empty,11
+2023,empty,45
+2023,generated_marker_in_header,86
+2023,minified_or_data,1
+2023,sonar_exclusion,4199
+2024,empty,30
+2024,generated_marker_in_header,1
+2024,sonar_exclusion,100
+2025,empty,60
+2025,generated_marker_in_header,27
+2025,too_short,25
+2026,empty,7
