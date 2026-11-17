@@ -28,8 +28,8 @@ listed at the bottom.
   DroidCollection has 1M+ samples, 43 coding models, three domains. DroidDetect sizes: Base 149M, Large 396M parameters,
   both ModernBERT. Reported in 2-class and 3-class settings; Large reached an average of 97.00 (2-class) and 88.78
   (3-class). Fast-DetectGPT was "the strongest zero-shot baseline" (average weighted F1 67.85 / 77.85 in two tables),
-  still far below DroidDetect. GPTZero did badly on code. **Binoculars is not mentioned in the text we could read**
-  (the last ~18k characters of the page were not read).
+  still far below DroidDetect. GPTZero also scored far below DroidDetect. **Binoculars does not appear anywhere in the paper**
+  (full PDF text searched on 17 Nov 2026).
   The paper's text lists six languages (C/C++, C#, Go, Java, JavaScript, Python) while its abstract says seven.
 - **Hugging Face `project-droid`**: six models (DroidDetect-Base / -Base-Binary / -Base-Ternary and the same three for
   Large), updated Jun-Aug 2025. Model cards for `-Large-Binary` and `-Large-Ternary`: base `answerdotai/ModernBERT-large`,
@@ -44,7 +44,7 @@ listed at the bottom.
   Repo default model `codellama/CodeLlama-7b-hf`.
 - **ATC** (Ashkenazi et al., ECML-PKDD 2025, arXiv 2506.06069): claims state of the art on benchmarks and generalisation
   to Python, C++ and Java. Numbers not checked beyond the abstract.
-- **Suh et al., ICSE 2025** (arXiv 2411.04299): existing AI-code detectors "perform poorly and lack sufficient
+- **Suh et al.** (arXiv 2411.04299; venue not confirmed from the arXiv page): existing AI-code detectors "perform poorly and lack sufficient
   generalizability"; their best model reached F1 82.55 and beat GPTSniffer. Dataset and languages not stated on the
   arXiv page.
 - **CoDet-M4** (Orel, Azizov, Nakov, arXiv 2503.13733, Findings of ACL 2025 per the earlier draft; the arXiv page

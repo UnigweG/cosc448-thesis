@@ -38,10 +38,12 @@ adapted to this repo's real `20_file_detect.py`. Nothing in the existing pipelin
 
 ## What the numbers say (descriptive only)
 
-- Removing comments **raises** DroidDetect's score on average: mean p(AI) 0.717 (all) → 0.807 (inline only) → 0.789 (none). Files with nothing to remove do not move (mean change −0.007, n = 231), so the shift comes from the removal itself. Roughly half the files move up and half down; the average is pulled up by a large block that goes up. How much is removed is only weakly related to how far the score moves (Spearman 0.05-0.08). A plausible reading is that comments and docstrings are cues DroidDetect associates with *human* code, so taking them out makes the file look more machine-like; this is an interpretation, not tested.
+- Removing comments **raises** DroidDetect's score on average: mean p(AI) 0.717 (all) → 0.807 (inline only) → 0.789 (none). Files with nothing to remove do not move (mean change −0.007, n = 231), so the shift comes from the removal itself.
+- **It is not the same for every file or every year.** Per file, `inline_only`: 48% of files go up, 27% go down, 25% do not change. `no_comments`: 51% up, 42% down, 7% unchanged. Mean change by year (inline / none): 2022 +0.05 / +0.02, 2023 +0.04 / +0.03, **2024 +0.01 / −0.05**, 2025 +0.09 / +0.08, 2026 +0.33 / +0.35. 2024 does not rise because its files already score about 0.99 as committed (nothing left to gain); with no comments it falls.
+- How much is removed (lines) is barely related to how far the score moves (|Spearman| ≤ 0.05 among files that lost something). A plausible reading is that comments and docstrings are cues DroidDetect associates with *human* code, so taking them out makes the file look more machine-like; this is an interpretation, not tested.
 - The year pattern **depends on the comment version**. As committed, 2024 is highest (mean 0.90) and 2026 lowest (0.43). With comments removed, 2026 jumps to 0.76-0.78, about the level of 2025, and 2022 is then the lowest year in both stripped variants (0.61-0.63; 0.58 as committed, where only 2026 is lower).
 - 2026 is one repository and moves the most (+0.33 mean); read it as that repo's own commenting style, not a cohort effect.
-- Inline-only and no-comments are close to each other everywhere; most of the movement happens when docstrings, headers and big blocks go.
+- Inline-only and no-comments give similar overall means (0.807 vs 0.789); most of the rise is already there at `inline_only` (+0.09 vs +0.07 for `no_comments`), i.e. when docstrings, headers and big blocks go. The exception is 2024, where `no_comments` is lower than `inline_only` (0.855 vs 0.906).
 
 Tables: `variant_by_year_summary.csv`, `ecdf_summary.csv`. How to read the cumulative graphs: `CUMULATIVE_GRAPHS.md`.
 
