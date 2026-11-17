@@ -20,7 +20,7 @@ listed at the bottom.
 | **Code-rewriting detector** (Ye et al.) | zero-shot + trained similarity model | APPS, MBPP; AAAI 2025 | No official repo found on the arXiv page: *unverified* | One LLM rewrite per file | Skip: no confirmed code, expensive |
 | **GPTSniffer** | supervised, CodeBERT | ChatGPT-written code, tested in the same group's papers | Code and datasets on GitHub `MDEGroup/GPTSniffer`; trained weights not seen in the repo | Small model | Old; the authors report it fails when train and test data come from independent sources. Skip |
 | **CodeGPTSensor** | supervised, UniXcoder + contrastive learning | HMCorp: ~550K human/ChatGPT pairs, Python and Java, human code from CodeSearchNet, ChatGPT = gpt-3.5-turbo (Apr 2023). TOSEM | Replication repo listed in the paper: `doriscullen/CodeGPTSensor` (contents not inspected); weights *unverified* | Small model | Trained only on single functions written by GPT-3.5 from a docstring, so it is far from student repos. Skip |
-| **CoDet-M4** | supervised, fine-tuned UniXcoder (best) | ~500K samples (499,467), Python/Java/C++; out-of-domain C#, JS, Go, PHP; 5 generators | Paper says data, code and pre-trained models are at HF `DaniilOr/CoDET-M4` | Small model | Superseded by DroidDetect. Its own result is a warning: F1 fell to about 55 on unseen domains |
+| **CoDet-M4** | supervised, fine-tuned UniXcoder (best) | ~500K samples (499,467), Python/Java/C++; out-of-domain C#, JS, Go, PHP; 5 generators | Paper says data, code and pre-trained models are at HF `datasets/DaniilOr/CoDET-M4` (the page loads; whether it also hosts model weights was not checked) | Small model | Superseded by DroidDetect. Its own result is a warning: F1 fell to about 55 on unseen domains |
 
 ## What was verified, per source
 
