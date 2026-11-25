@@ -1,0 +1,80 @@
+Build downloadable exam/course analytics reports (Feat6-FR5).
+CSV reports are "raw data" — a small Metric,Value summary block followed by
+one table per analytics section, separated by blank lines. PDF reports are a
+"formatted summary" of the same data, rendered with reportlab.
+Per-student rows (when included) are pseudonymized to student_number only —
+first/last name and email are never written into these reports, since they
+may be shared or archived outside the app (unlike the roster CSV export,
+which is an internal enrollment-management tool for the instructor).
+Render a value for a CSV cell — None becomes an empty string.
+Cell values that start with one of these are prefixed with a leading `'`
+before being written, so spreadsheet apps (Excel, Sheets, LibreOffice)
+render them as literal text instead of evaluating them as a formula.
+Question text, selected/correct answers, and student/course/exam names all
+flow into these reports and are not under our control (CSV formula
+injection — OWASP). Applied uniformly to every cell rather than only
+"text" columns so no new field can slip through unsanitized by omission.
+Integer and floating-point objects bypass this string check, so negative
+measurements stay usable as spreadsheet numbers. A string beginning with
+`-` remains untrusted text and is still neutralized.
+Detailed question analytics report — shared presentation
+Keep exported metrics readable without inventing extra precision.
+Detailed question analytics report — CSV
+Return aggregate question analytics with normalized choice rows.
+The export intentionally excludes student identities and the legacy
+binary correct-rate metric. Average score percentage is derived from
+marks earned, so it remains meaningful for multiple-select questions.
+Exam report — CSV
+variant_code is always shown — blank when the report isn't scoped to a
+variant — so it's never ambiguous whether a report covers the whole exam
+or just one variant (matters most for summary_only, which has no
+per-student rows to show variant_code on).
+" — Variant {code}" when the report is scoped to a variant, else "".
+Return a CSV report for one exam: summary stats, score distribution,
+per-question stats, and — when student_rows is not None — per-student
+rows pseudonymized to student_number (no name, no email).
+Exam checks report — shared data presentation
+Return the plain-language review data shown by the Exam Checks tab.
+Course report — CSV
+Return a CSV report for a course: course-wide summary stats followed
+by the per-exam breakdown table. No per-student rows — course-level
+reports stay at the exam-rollup level, matching FR3's scope boundary.
+PDF rendering helpers
+Detailed question analytics report — PDF
+Return a printable aggregate report for one or more questions.
+Exam report — PDF
+Return a printable companion to the plain-language Exam Checks tab.
+Course report — PDF
+Team result reports — one exam
+Team marks and individual exam scores are deliberately kept in separate
+sections. Member rows are pseudonymized to student_number; callers never
+provide names or email addresses to these builders.
+Return the aggregate All Teams summary and breakdown as CSV.
+Return one previewable aggregate All Teams PDF report.
+Return one team's summary and pseudonymized member rows as CSV.
+Return one team's formatted, pseudonymized PDF report.
+Return selected team summaries and pseudonymized members in one CSV.
+Individual student report — one exam (Feat6-FR6)
+Unlike the bulk exports below, these cover a single, already-identified
+student, so the summary may include their name (never included in bulk
+exports, which stay pseudonymized to student_number like FR5).
+Use a visible dash for result fields scanner-based grading cannot fill.
+Return a CSV report for one student's result on one exam: identity and
+score summary followed by a per-question breakdown of their answers.
+Individual student report — whole course (Feat6-FR6)
+Return a CSV report for one student's performance across every exam
+they've taken in the course — the student-centric rollup FR5's course
+export deliberately left out.
+Bulk student reports — CSV (Feat6-FR6)
+One wide row per student. Pseudonymized to student_number only, same as
+FR5's bulk exports — no name or email, since these may cover an entire
+roster and be shared or archived outside the app.
+Wide CSV: one row per student, base score columns followed by
+Q{n} Selected/Correct/Marks columns for every question number observed
+across the exam's variants (blank where a variant has fewer questions).
+Wide CSV: one row per student, course-wide summary columns followed by
+Score/Percentage columns for every exam in the course (in exam order).
+`exams` is the ordered [{"exam_id", "exam_name"}, ...] list defining the
+columns; each row's `exams` entries are matched by exam_id. Columns are
+labeled "{exam_name} (#{exam_id})" so two exams sharing a name in the
+same course still get distinct, unambiguous columns.

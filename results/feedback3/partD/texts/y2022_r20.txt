@@ -1,0 +1,19 @@
+contains templates for widgets that will be used in other classes
+makes a standard drop down menu widget
+(upper sensors)
+makes a standard slider layout with: label, slider, box, and toggle
+(upper + lower sensors)
+creates label
+creates slider
+creates entry box
+button for toggling the sliders on/off
+set a command when user clicks
+change the status, text when user clicks, add command params
+returns current status
+radio button widgets layout - located inside its own labelframe
+(lower sensors)
+takes a list of names for radio widgets and puts them next
+to each other inside of the label frame
+table layout created using Labels and Text
+(results)
+takes in list and makes table

@@ -1,0 +1,43 @@
+Table extraction methods:
+    extract_tables_from_pdf(pdf_path):
+Takes in a pdf_path,
+opens the PDf at the path,
+iterates over every page and looks for tables in those pages
+adds those tables to a list called "extracted_tables"
+extracted_tables list structure:
+        [                             List of all tables in document
+            [                         First table
+                [item, item],         First row of first table
+                [item, item]          Second row of first table
+            [                         Second table
+                [item, item],         First row of second table
+                [item, item]          Second row of second table
+             .                        ...and so on
+extract_tables_from_page(page):
+a helper function to extract tables from a specific page.
+Useful if you need to extract tables while performing other functions on a PDF.
+Opens and reads a PDf document block-by-block (paragraph blocks), and reads data, adding it to a list of JSON variables, which can be written into a JSON file.
+iterate through every page in the document
+get data by paragraph blocks
+Find and ignore all pages that start with a number (because they are a part of the table of contents)
+Ignore page if it has table of contents
+If the block has page number text, clean it
+turn data to a dictionary format and store in list
+Checks if a block is in a tabular format.
+checks if a piece of text has page number info in it
+removes page numbers from a string
+Replace all matches of the pattern with an empty string
+Clean up extra spaces caused by removal
+check if a set of blocks (symbolizing a page) contains table of contents
+check if a page starts with a digit
+Go through an extracted table and clean all gibberish text
+Go through a piece of extracted text and clean up all kinds of gibberish text
+extract data from a pdf and save to a txt file
+    for row in table:
+else:
+Replace with the path to your PDF file
+Path for the output .txt file
+CODE TO PRINT LIST (for testing purposes or to understand nature of output)
+for table in extracted_tables:
+Code to create JSON
+Ensure the directory exists

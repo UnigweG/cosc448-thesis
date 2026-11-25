@@ -1,0 +1,87 @@
+SCAN PROGRESS OUTPUT MANAGER
+Centralized, clean scan output manager for consistent CLI display
+Print a section header
+Print a real-time progress bar (updates in place)
+Print a simple item line
+Store a result for later display in summary
+Print scan complete summary with moderate detail
+Global progress instance for use across functions
+Get or create the global scan progress instance (set reset=True to start fresh)
+Try to import contribution metrics module; support running as package or standalone
+Try to import project_info_output (gather & write summaries)
+Convert ZipInfo.date_time (Y, M, D, h, m, s) to a POSIX timestamp.
+Note: The tuple has no timezone info; treated as local time.
+Single-line filling progress bar.
+- When `total` > 0: shows a fixed-width bar that fills proportionally.
+- When `total` is 0 or unknown: shows a simple counter.
+This intentionally avoids printing individual filenames.
+determine basic strings
+Write with carriage return and flush (single-line)
+When complete, terminate the line
+Return True if the path or filename is a macOS metadata file/dir we should ignore.
+Display skipped files categorized by file extension.
+Categorize by extension
+Display summary
+Determine if a project is collaborative or individual.
+Returns 'Collaborative' if the project is a git repo with multiple authors,
+otherwise returns 'Individual'.
+Detect all git repos under the path; fall back to single-root check.
+Given a directory where an archive was extracted, attempt to pick the actual project root.
+If the extraction produced a single non-junk directory, descend into it so downstream
+detectors operate on the real project folder (rather than the container directory).
+Return all git repository roots under base_path (non-recursive into each repo).
+Do not descend into this repo to avoid nested duplicates
+Skip macOS junk dirs early
+Create a directory under parent_root where a nested archive should be extracted.
+We suffix with '__unzipped' to avoid collisions with existing directories.
+Join root/relative_path while preventing traversal outside the extraction root.
+Internal: scan an already-open ZipFile and collect/print entries.
+- display_prefix: the accumulated path like "/path/to.zip" or "/path/to.zip:inner.zip"
+- files_found: list of tuples (display_path, size, mtime)
+- show_collaboration: whether to display collaboration info for files
+- extract_root: the root directory where the zip contents are extracted
+Skip directories
+Skip macOS junk files
+Skip unsupported file formats (track them)
+Respect non-recursive by including only root-level entries (no '/')
+update progress bar if provided (label with zip basename only)
+Do not print per-file collaboration info here to avoid exposing filenames
+If recursive and this entry itself is a .zip, descend into it
+Persist a scan and its file records to the database using db.save_scan.
+This now also attempts to persist detected languages, skills and contributors
+if they are provided by the caller or can be detected prior to calling.
+Delegate to db.save_scan which handles transactions and upserts
+Delegate to db.save_scan which handles transactions and upserts
+Run `func(*args, **kwargs)` in a background thread while showing a filling progress bar.
+animate until finished
+ensure final 100%
+Prints file names inside a zip archive.
+Use only an in-place progress display; avoid printing individual file names
+determine total matching entries for progress
+show initial progress line (label with archive basename only)
+Display skipped files summary
+Optionally persist results to DB (collect metadata first)
+prepare placeholder for file metadata in case of failures
+detect languages/skills/contributors from extracted tree
+Run language detection under the progress/capture helper to avoid noisy prints
+Run skill detection using the same runner so output is captured
+Build per-file metadata (owner) where possible
+also infer language from filename extension
+fallback: use display name (may include zip metadata)
+Detect all project roots (BOTH git repo folders and non-git folders)
+Multiple or single repo detected - save per-repo
+No git repos - save as generic project
+Concise file statistics (do not show file paths)
+Determine and display collaboration status
+Analyze a filesystem path or zip archive for contribution metrics.
+If path is a zip archive, extract to a temporary directory and run analysis there.
+Returns the metrics dict for a single repo, a list of metrics dicts for multiple repos,
+or None if analysis couldn't run.
+Directory or repo path
+Return the path to the git repository root for start_path or None.
+Return a unique list of contributors from metrics (single or multi-repo).
+Map each file to its parent git repo root. Returns dict[repo_root] -> files.
+Extract inner part for zip display paths, use as-is for normal filesystem paths
+Skip Windows drive letter colons (position 1), only split on zip-style colons
+Assign unmapped files to the first repo (as fallback)
+Remove empty repos from mapping

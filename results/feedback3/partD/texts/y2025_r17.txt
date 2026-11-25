@@ -1,0 +1,81 @@
+Return whether callers require ML-only project summaries.
+Reset per-run project-summary state before portfolio generation.
+Reserved for compatibility with existing call sites.
+Read a float env var with safe fallback.
+Create stable hash for summary cache.
+Allow disabling cache for strict per-run ML generation checks.
+Normalize model output artifacts to plain summary text.
+Fix tokenization artifacts in percentages (e.g., "42. 86%" -> "42.86%").
+Fix common tokenizer artifacts in technology names.
+Align percentage mentions in summary text with canonical fact values.
+This preserves model wording but ensures displayed percentages are consistent
+with stats used elsewhere (e.g., resume section).
+Keep aliases specific to contribution activity; avoid broad
+nouns like "development" that can appear in general prose.
+Prefer exact/base activity terms before variants.
+Normalize mentions like "coding (42.86%)" / "testing activities" to include
+the canonical percentage from facts while preserving surrounding ML phrasing.
+Replace existing percentages bound to an activity phrase
+(e.g., "code development (27%)", "testing activities (20%)").
+Remove redundant repeated percentage annotations for the same metric.
+Keeps the first percentage mention for each canonical metric/activity and
+strips later duplicate parenthetical percentages to avoid noisy repetition.
+Activity metrics
+Commits metric
+Remove conflicting/duplicate generic contribution percentages when activity
+percentages are already grounded in the sentence.
+Normalize common noisy constructions while preserving activity percentages.
+Collapse repetitive contribution phrasing such as:
+"focuses on coding and testing, with a significant emphasis on code development".
+Remove duplicated "remaining X%" when activity phrase already has "(X%)".
+Remove duplicate parenthetical percentages like:
+"72% ... documentation (72%) and 28% ... coding (28%)"
+while keeping one grounded percentage mention per activity.
+If sentence already has "<pct>% ... <alias>", drop trailing "(<pct>%)" on that alias.
+Normalize "<activity> NN%" to canonical value.
+Normalize awkward placement/duplication:
+"coding (28%) efforts (27.78%)" -> "coding efforts (28%)"
+Collapse duplicate "decimal + rounded" percentage forms:
+"61.54% to coding (62%)" -> "62% to coding"
+"coding (28%) accounts for 27.78%" -> "coding (28%)"
+"documentation (72%), comprising 72.22% of the activity" -> "documentation (72%)"
+"with a commitment of 61.54% to coding (62%)" -> "with a commitment of 62% to coding"
+Drop immediate duplicate trailing percentage after efforts phrase.
+Final canonicalization pass for decimal percentages tied to activities.
+"61.62% to coding" -> "62% to coding"
+"coding accounts for 27.78%" -> "coding accounts for 28%"
+"coding ... comprising 27.78% of the activity" -> canonical value.
+Drop redundant "comprising NN% of the activity" clause when activity
+already has a parenthetical percentage in the same phrase.
+Global cleanup for decimal cases that can be fragmented by sentence split.
+Remove "while <activity> ... <decimal>%" if canonical "(NN%)" is already present.
+Remove duplicate decimal "% to <activity>" when canonical "(NN%)" already exists for that activity.
+Drop orphan percentage inserted between two activity phrases.
+Improve readability for paired activity phrasing.
+Collapse accidental immediate duplicate percentages.
+Collapse mixed decimal+rounded duplicates around activity labels, e.g.:
+"42.86% coding 43%" -> "43% coding"
+Remove all percentage mentions for cases where contribution ratios are unavailable.
+Repair common leftovers after percentage removal.
+Gate percentage mentions to avoid inventing contribution ratios.
+Percentages are considered reliable only when explicit contribution metrics
+are present (commit or line percentages), or an explicit allow flag is set.
+Minimum activity percentage to mention in project summary prose.
+Mirror resume visibility logic for activity percentages:
+- include only activity domains above threshold
+- require at least two visible domains
+Keep activity percentages aligned with resume-visible activity split only.
+If resume would not show an activity split, remove all activity percentages.
+Remove "3% documentation" / "documentation 3%" / "documentation (3%)"
+Remove list-style fragments: ", and 3% documentation"
+Decide whether activity percentages are reliable enough to surface in prose.
+Accept typical percentage distributions (tolerate rounding noise).
+Match resume behavior: only surface activity percentages when at least two
+activity domains carry meaningful share (>5%).
+Remove parenthetical percentage formatting, e.g.:
+"documentation (72%)" -> "72% documentation"
+Keep wording stable: convert "coding (62%)" -> "coding 62%" without
+moving percentages in front of arbitrary phrases.
+Remove leftover parenthetical percentages if any remain.
+Guard against malformed reorder artifacts.
+Collapse "documentation 38% 38%"-style duplication.

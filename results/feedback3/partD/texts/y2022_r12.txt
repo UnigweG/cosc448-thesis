@@ -1,0 +1,19 @@
+Step that applies coarse alignment.
+Create optimization step.
+Depends on loading step to get the output path.
+Depends on contrast step to apply contrast adjustments to preview.
+Depends on transform step to get bulk transforms.
+Run the coarse alignment pass and save the results.
+Restore the results from a previous coarse alignment pass.
+Perform the alignment pass.
+transform from the previous step and the shift are combined
+and applied in one go to avoid accidentally clipping the
+edges of the images.
+Get the affine transform adjusted by a binning factor.
+Save the coarse aligned image file.
+Files are saved to disk here to because computing the image shift is
+an expensive operation. Don't want to do it continuously.
+Returns the number of frames in the sequence.
+Load from the files saved by save_image.
+Render the aligned image, only if it has been saved.
+Coarse alignment is done when all aligned images have been saved.

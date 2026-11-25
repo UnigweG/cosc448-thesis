@@ -1,0 +1,41 @@
+Contains functionality that was shared between softwares when developed.
+It has now been copied into each project.
+A handler spins off another theread and returns immediately.
+Used with sliders and other GUI components to prevent laggy behaviour.
+Wraps a handler and returns an asynchronous handler.
+there will be only one async thread being executed at any given time
+indicates whether a call to handler is currently queued/delayed
+these variables will store arguments in-case a call to the handler
+must be delayed
+a lock that prevents any weird edge cases
+the handler is the only thing not executed in it
+Calls the async handler which either spins off a thread,
+or delays the call if one is already running.
+The main method to be run by the thread.
+this will loop until there are no more delayed calls to make
+no delayed calls, get out of here
+A link between a slider and a spinbox.
+Creates a link between an existing slider and spinbox.
+Sets the command to be called when updated.
+Enables or disables (greys out) the slider and spinbox.
+Returns value represeneted by the link.
+Sets the value of the link.
+Updated the value of the spinbox independent from the slider.
+Called when the slider is moved.
+Called when the spinbox is updated.
+Sets a custom mapping for the value in the spinbox, while keeping
+the underlying slider values the same.
+For example the underlying slider values may be (0, 1).
+But you might want map that onto the range (0, 100).
+Or you may want to use and even more complicated mapping function.
+A spinbox with a validated numeric range and type.
+Creates a numeric spinbox.
+Returns the numeric value of the spinbox.
+Sets the numeric value of the spinbox.
+Sets the command to be called when the spinbox in updated.
+Updates the range of values allowed in the spinbox.
+Runs on any value change.
+Calls validate, but does not call on_invalid to correct value.
+Returns validaty of the spinbox.
+Calls the command if the value is updated and it is valid.
+Updates the value to a previous valid value when invalid.

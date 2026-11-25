@@ -1,0 +1,74 @@
+Update a base exam question mark and matching generated variant marks.
+Matching generated variant questions are intentionally updated as part of
+the base-question edit, including any marks previously customized through
+the variant-only mark endpoint.
+Maps variant_question_id -> (ScoringQuestion, ordered choices for that variant).
+The ordered choices list lets callers translate a decoded answer label
+(e.g. "B") back to the underlying QuestionChoice it refers to in this
+variant's shuffled display order.
+Selecting fewer answers is already reflected by fewer
+correct hits. Only selections above the correct-answer
+count receive an additional penalty, which discourages
+selecting every option. Round half-up to 0.5 marks.
+Overlay an instructor-awarded mark without changing the stored answer.
+The provenance flag is authoritative: a stray nullable value without the
+flag does not alter scoring. A flagged row without a value is likewise
+treated as unedited so partially migrated or externally modified data
+cannot replace a valid computed mark with ``None``.
+Full marks are reported as correct and positive marks below the maximum as
+partial. Zero keeps an unanswered/invalid classification when applicable;
+otherwise it is reported as incorrect.
+Question-level statistics (Feat6-FR1)
+None when variants included in this aggregate use different marks for this question
+Like _build_variant_scoring_context, but for many variants at once.
+Four queries total regardless of len(variant_ids) — VariantQuestion,
+Question, VariantChoice, QuestionChoice each loaded in one shot and
+joined in Python — instead of four queries PER variant. Used by the
+aggregate stats functions below, which can cover every variant of an exam;
+build_variant_scoring_scheme (single-variant scoring/validation) keeps
+using the original single-variant _build_variant_scoring_context, since
+that call site never needs more than one variant at a time.
+Batch-load Question rows and their tags for a set of question_ids.
+Classify every response and accumulate per-key statistic dictionaries.
+Seed every choice at 0 so unselected distractors still show up —
+an option nobody picks is itself diagnostic (e.g. an implausible distractor).
+Convert accumulator dicts into QuestionStatistics, keyed the same way as `accumulators`.
+observed_marks has one element for a single-variant scope. When aggregating
+across variants, disagreement on a question's marks produces a None value.
+Aggregate OMR-question performance across imported results for an exam.
+A question can appear in multiple variants, so results are grouped by
+question_id, not variant_question_id. Base correctness is recomputed per
+response using the same classification rules as score_responses, then any
+persisted instructor correction is applied to the effective marks and
+status. Written questions are deliberately excluded from analytics,
+including legacy response rows that predate OMR-only persistence.
+max_marks is read from VariantQuestion.marks (the same source earned marks
+are computed from) rather than the base ExamQuestion.marks, since per-variant
+marks can be edited independently via update_variant_question_mark. When the
+variants contributing to an aggregate disagree on a question's marks, max_marks
+is reported as None rather than picking one value that would misrepresent
+avg_marks_earned for the other variant(s) — callers should scope by variant_id
+to see an unambiguous value in that case.
+included_result_ids, when given, restricts aggregation to that specific
+set of result_ids instead of every scored result for the exam/variant —
+used by get_exam_quality to stay in sync with the same population used
+for its percentile/quartile/histogram/outlier fields when cross-variant
+normalization excludes some results (see get_exam_quality).
+Item-level score matrix & grading completeness (Feat326 exam quality)
+Per-student, per-item earned-marks matrix, used for Cronbach's alpha.
+student_ids/result_ids/item_scores are all in the same student order;
+item_scores[i] is student i's earned marks per item, in item_question_ids
+order (every row has exactly len(item_question_ids) entries).
+Build a per-student, per-item earned-marks matrix for reliability analysis.
+Cronbach's alpha needs every respondent scored on the SAME set of items in
+the SAME order — nothing else in this module aggregates at that
+granularity (compute_exam_question_statistics collapses across students
+per question; this collapses across questions per student).
+Items are restricted to OMR-compatible questions (multiple_choice/
+multiple_select/true_false). Written questions (short_answer/cloze) are
+excluded entirely rather than included as always-zero columns — the OMR-
+only import path never persists a per-item mark for them (see the
+earned-marks paragraph below), so a zero column wouldn't reflect anything
+a student actually did; it would just be a fixed value diluting item
+variance and skewing Cronbach's alpha for every exam that mixes question
+types.

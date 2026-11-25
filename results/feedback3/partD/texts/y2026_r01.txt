@@ -1,0 +1,74 @@
+Core backup/restore logic for Feature 7 FR4/FR5 (UC-39: Backup and Restore Data).
+Both the manual "Create Backup" endpoint (app/api/v1/routers/backup.py) and
+the automatic scheduler (app/services/backup_scheduler.py) call the same
+create_backup() function here — the only difference between a manual and a
+scheduled backup is the `trigger_type` and whether an admin User is attached
+as the actor. Keeping one code path means the dump/restore logic only has
+to be correct (and tested) once.
+Snapshots are gzip-compressed, Fernet-encrypted JSON files on disk under
+BACKUP_STORAGE_DIR, built from SQLAlchemy's own table metadata rather than a
+database-specific tool like pg_dump. This keeps backup/restore testable
+against the SQLite database used in test/backend/conftest.py, exactly like
+every other feature in this codebase, while still working unchanged against
+the Postgres database used in docker-compose.yml.
+Disaster recovery: each snapshot file has a companion plaintext
+`<filename>.manifest.json` sidecar containing the same metadata as the
+`backups` table row. If the database itself is lost but BACKUP_STORAGE_DIR
+survives, rescan_storage_directory() rebuilds the `backups` rows from these
+manifests — without them, a surviving backup volume would be undiscoverable
+through the API after a full database loss.
+Known limitation: a restore assumes the table schema (columns) has not
+changed since the backup was taken. Restoring a snapshot from before a
+migration that added/removed columns is out of scope here — that's the same
+limitation any snapshot-based backup tool has without also versioning schema
+migrations alongside the data.
+Portable backup packages: build_backup_package()/import_backup_package()
+below implement export/import of a single backup as a self-contained ZIP
+(the encrypted snapshot + a package.json manifest), so a backup can be
+moved to a different deployment or restored after this deployment's own
+database *and* BACKUP_STORAGE_DIR have both been lost — see each
+function's docstring for the validation/atomicity guarantees.
+Unversioned snapshots created by the original implementation are treated
+as format 1. Format 2 adds an explicit version marker and restore-time row
+normalization so schema changes can be handled deliberately instead of
+surfacing later as an opaque database insertion failure.
+Guards create_backup/restore_backup/delete_backup so a restore never runs
+while a backup is mid-write, and two mutating operations can't touch
+storage at once. An RLock (not a plain Lock) is used because
+prune_scheduled_backups() calls delete_backup() in a loop from within its
+own lock-holding thread — a plain Lock would deadlock on that reentrant
+call. Same-thread nested acquisition succeeds; a genuinely concurrent
+call from another thread/request is still correctly rejected.
+Suffix used to "quarantine" a backup's files during deletion — see
+_quarantine_for_deletion() and delete_backup() below.
+Infix used for temp files written during import_backup_package() before
+they're linked into place under their real name (see
+_write_new_backup_files_atomically()). Recognizable so
+cleanup_quarantined_files() can also reap any left behind by a process
+that crashed mid-import, the same way it already reaps stray
+PENDING_DELETE_SUFFIX files.
+How long an orphaned import temp file must sit before cleanup_quarantined_
+files() will remove it — see that function's docstring.
+Raised when a backup/restore/delete is attempted while another is running.
+Raised when a snapshot file's checksum doesn't match its recorded
+value, or the file fails to decrypt (corrupted or tampered).
+Raised when an intact snapshot cannot be mapped to this app schema.
+Raised when a user snapshot references missing shared application data.
+Raised for any structural, size-limit, schema, or integrity problem
+with an uploaded portable backup package (see import_backup_package()
+below). Callers (the router) turn this into a 400 — it always means
+"this upload is invalid," never a server-side failure.
+Every mapped table except `backups` itself, in FK-safe dependency order.
+Base.metadata.sorted_tables already performs the same topological sort
+SQLAlchemy uses internally for create_all/drop_all, so this list can't
+drift out of sync with the foreign keys declared across app/modules/*.py
+as new tables are added. Used for the *dump* — a full snapshot includes
+activity_logs too, so an admin can still get a complete offline copy.
+Tables that actually get wiped-and-reloaded during a *restore*.
+Deliberately excludes `activity_logs`: the audit trail must stay
+append-only and independent of whichever snapshot gets restored (code
+review feedback) — restoring an old backup should never erase audit
+events recorded after that backup was taken. activity_logs is still
+captured in the dump itself (see _ordered_tables) for completeness,
+it's simply never reloaded on restore.
+Tables a scope="user" backup (issue #337) dumps/restores, besides the

@@ -1,0 +1,156 @@
+Add global list to store surface data after initial imports
+Generate initial control points (4x4 grid)
+Rotate points by given angles (in radians) around x, y, z axes
+Positive angles give counter-clockwise rotation when looking from the positive axis towards the origin
+Updated rotation matrices for proper right-hand rule convention
+Apply rotations in order: Z, Y, X
+Random rotation and translation
+Add teapot patch data
+Get the directory of the current script
+Skip header (first two lines)
+Parse coordinates
+Skip lines that can't be parsed as coordinates
+Initialize patches if not already done
+Create a composite teapot from all patches
+Combine all patches into one control point set
+Scale
+Rotate
+Translate
+Return random patch for surface generation
+Base star arm control points
+Scale and offset for the entire star
+Create multiple arms by rotating the base arm
+Number of star arms
+Random initial rotation for variety
+Return the first arm to initiate the shape sequence
+Rotate around Y axis
+Define base control points for tine
+Define base control points for handle
+Random transformations
+Apply transformations
+Parameters for moon surface
+Base radius
+Crater depth
+Crater frequency
+Random transformations
+Create control points for cratered surface
+Map to spherical coordinates
+Add crater modulation
+Convert to Cartesian coordinates
+Apply transformations
+Add letter A patch data
+Load and parse OFF file containing letter A geometry
+Skip OFF header
+Read counts line
+Read vertices
+Read faces
+Only consider quadrilateral faces
+Skip the first number (vertex count)
+Convert OFF geometry to Bezier control points using faces structure
+Random transformations
+Find the center and scale of the letter
+Center the letter
+Find the main vertical faces (sides of the A)
+Calculate face height (difference in y coordinates)
+Threshold for vertical faces
+Find the crossbar face (horizontal middle part of A)
+Typical height range for crossbar
+Create control points grid
+Use left vertical face for left side of A
+Sort vertices by height
+Set control points for left side
+Bottom
+Lower middle
+Upper middle
+Top
+Right side (if we have another vertical face)
+Bottom
+Lower middle
+Upper middle
+Top
+Use crossbar face for middle control points
+Sort vertices by x coordinate
+Set control points for crossbar
+Left
+Right
+Interpolate remaining control points for smoothness
+Top points
+Middle points
+Apply transformations
+Add multiple Bezier patches to create the full letter A
+Create multiple patches for different parts of the A
+Create main structure
+Create front face
+Plot the surface with better quality settings
+Create back face (offset in Z)
+Offset in Z direction
+Restore original control points
+Add heart patch data
+Load and parse heart data from file
+Skip header (first two lines)
+Create heart surface from loaded patches
+Smaller size range for heart (previously 0.2, 0.5)
+Add heart shape with all its patches
+Smaller size range for heart (match the above change)
+Add teaspoon patch data
+Load and parse teaspoon data from file
+Skip header lines
+Create teaspoon surface from loaded patches
+Smaller size range for teaspoon (previously 1.5, 2.5)
+Add teaspoon shape with all its patches
+Smaller size range for teaspoon (match the above change)
+Add sphere patch data
+Load and parse sphere data from file
+Skip header lines
+Create sphere surface from loaded patches
+Smaller size range for sphere (previously 0.5, 1.0)
+Add sphere shape with all its patches
+Smaller size range for sphere (match the above change)
+Use a gradient colormap for interesting sphere appearance
+Parameters for scene generation
+Number of shapes (1-20)
+Distortion amount (0-1)
+Size variation (0-1)
+Rotation variation (0-1)
+Symmetry axis (0-none, 1-x, 2-y, 3-z)
+Number of objects not in symmetry
+Generate slightly varied parameters
+Keep same symmetry axis
+Generate surface points from control points
+Plot a surface on the given axes
+Plot symmetric version of a surface
+X-axis
+Y-axis
+Z-axis
+Generate a single shape based on shape type
+Get shape generator function
+Generate shape control points
+Generate random color
+Generate surface
+Create surface data
+Add to surface list
+Plot if axes provided
+Apply symmetry transformation to a surface along given axis
+z axis
+Generate a scene based on parameters
+Create new figure and axes
+Clear surface list but keep track of previous surfaces if provided
+Available shape types
+If we have previous surfaces, reuse them first
+Plot the reused surfaces
+Generate additional new shapes if needed
+Select random shape type
+Generate and add shape
+Apply expressiveness (distortion) to ALL surfaces if needed
+Clear current plot
+Apply distortion to all surfaces
+Plot distorted surface
+Apply symmetry if needed
+Set view angle and turn off axis
+Generate 10 pairs of images with parameters
+Store parameters for all images
+Generate 10 pairs
+Generate base parameters with no distortion
+Generate first image and get its surfaces
+Generate similar parameters but with distortion
+Fixed small distortion

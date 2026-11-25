@@ -1,0 +1,85 @@
+FastAPI endpoints for resume generation and editing via RenderCV.
+Provides a RESTFUL API for creating, reading, updating, and deleting
+resume documents backed by RenderCV YAML files. Resumes are identified
+by a unique ID (name + UUID suffix) returned in the X-Resume-ID header
+upon generation.
+Endpoints:
+    GET    /resumes                                          - List all saved resume documents
+    POST   /resume/generate                                  - Create a new resume
+    GET    /resume/{id}                                      - Retrieve full resume data as JSON
+    POST   /resume/{id}/render                               - Re-render and return as PDF (default format)
+    POST   /resume/{id}/render/{format}                      - Re-render and return as file response
+    POST   /resume/{id}/export/{format}                      - Render and export to default directory
+    POST   /resume/{id}/export/{format}/custom               - Render and export to a custom directory
+    POST   /resume/{id}/edit                                 - Modify a field on an existing section item
+    POST   /resume/{id}/add/project/manual                   - Add a project entry with manual data (no DB lookup)
+    POST   /resume/{id}/add/project/{project_name}           - Add a project entry from the database
+    POST   /resume/{id}/add/project/{project_name}/ai        - Add a project entry using AI-generated content
+    DELETE /resume/{id}/project/{project_name}               - Remove a project entry
+    POST   /resume/{id}/add/education                        - Add an education entry
+    DELETE /resume/{id}/education/{institution_name}         - Remove an education entry
+    POST   /resume/{id}/add/experience                       - Add an experience entry
+    DELETE /resume/{id}/experience/{company_name}            - Remove an experience entry
+    POST   /resume/{id}/add/skill                            - Add a new skill category
+    POST   /resume/{id}/skill/{label}/append                 - Append items to an existing skill category
+    DELETE /resume/{id}/skill/{label}                        - Remove a skill category
+    POST   /resume/{id}/add/award                            - Add a new award entry
+    DELETE /resume/{id}/award/{award_name}                   - Remove an award entry
+    DELETE /resume/{id}                                      - Delete the resume YAML file entirely
+Normalize a user-provided display name into a filesystem-safe ID component.
+Payload for creating a new resume.
+A single field edit on a resume section item.
+Payload containing one or more resume edits.
+Optional overrides when adding a project from the database.
+Payload for adding a project directly without a database entry.
+Payload for adding a new education entry.
+Payload for adding a new experience entry.
+Payload for adding a new skill entry.
+Payload for appending items to an existing skill entry.
+Payload for updating the proficiency level of an individual skill.
+Payload for adding a new award entry.
+Payload for saving a rendered file to a custom location.
+-------Helper Methods-------
+Load an existing resume YAML by name.
+Args:
+    name: The resume identifier (name + UUID suffix).
+Returns:
+    RenderCVDocument: The loaded resume document.
+Raises:
+    HTTPException: 404 if the resume YAML file does not exist.
+Validate and normalize the output format string.
+Render a document and return the output file path.
+Validate the result string from a RenderCVDocument operation.
+Args:
+    result: Status message returned by a RenderCVDocument method.
+Returns:
+    str: The result string if it indicates success.
+Raises:
+    HTTPException: 400 if the result does not contain 'successfully'.
+List all saved resume documents.
+Returns:
+    list: Each entry has ``id`` (the file stem used as the resume ID),
+    ``display_name`` (name without the UUID suffix), and ``created_at``
+    (ISO-8601 timestamp of file creation time).
+e.g. "John_Doe_a1b2c3d4_Resume_CV"
+Create a new resume YAML from a starter template.
+Generates a unique resume ID by appending a UUID suffix to the provided name.
+The YAML file is created and optionally themed. Use POST /resume/{id}/render
+to produce a PDF (default), or POST /resume/{id}/render/{format} to specify
+the output format ('pdf', 'html', or 'markdown').
+Args:
+    payload: GenerateResumeRequest with name, optional theme, and overwrite flag.
+Returns:
+    dict: {"resume_id": "<id>", "status": "created"} on success.
+Raises:
+    HTTPException: 409 if resume already exists and overwrite is False.
+Retrieve the full resume data as JSON.
+Returns all sections of the resume including contact info, theme,
+summary, experience, education, projects, skills, and connections.
+Args:
+    id: The resume identifier (name + UUID suffix from generation).
+Returns:
+    dict: JSON object containing all resume sections.
+Raises:
+    HTTPException: 404 if the resume does not exist.
+Edit one or more fields on an existing resume.

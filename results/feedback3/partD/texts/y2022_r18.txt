@@ -1,0 +1,16 @@
+Step that handles bulk transforms to the image sequence.
+Create the transform step.
+Depends on loading step to get the output path.
+Depends on contrast step to get contrast adjusted images.
+Opens the step and calls close_callback when done.
+Create transform window and register handlers
+Save the transformation configuration to csv.
+Restore the transformation from csv.
+Gets the resized image with a given index.
+Returns the number of frames in the sequence.
+Displays the transformed preview of with a given index.
+Handle transform update.
+Return the combined affine transform.
+Returns the binning factor, for other steps.
+Returns the binning factor, for other steps.
+Brings the transform window to the top.

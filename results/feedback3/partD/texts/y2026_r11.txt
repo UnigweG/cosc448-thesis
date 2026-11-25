@@ -1,0 +1,81 @@
+Integration tests for the backup/restore feature (Feature 7 FR4/FR5, UC-39).
+These tests use SQLite so Docker does NOT need to be running — the same
+approach as test_activity_logs.py. Exercises both the HTTP endpoints in
+app/api/v1/routers/backup.py and the scheduled (automatic) path in
+app/services/backup_scheduler.py, since a "backup" isn't fully covered by
+testing only one of the two ways it can be created.
+Each test gets its own empty directory for snapshot files, and the
+backup lock is reset in case a previous test left it held (e.g. a
+test that deliberately simulates "backup already in progress").
+_backup_lock is an RLock (reentrant, to allow prune_scheduled_backups
+-> delete_backup nesting), which has no .locked() introspection method
+the way a plain Lock does — so we just attempt a release and ignore
+the RuntimeError if it wasn't actually held.
+wasn't held — nothing to clean up
+Rewrite one test snapshot and keep its database checksum in sync.
+─── Access Control ─────────────────────────────────────────────────────────
+─── Manual Backup Creation ─────────────────────────────────────────────────
+existing_admin + the login it just performed means the users
+table has at least one row at backup time
+downloaded bytes are Fernet-encrypted — raw content must NOT be
+readable as gzip/JSON without the key (encryption-at-rest check)
+decrypting with the server's key must yield a valid snapshot
+─── Restore ─────────────────────────────────────────────────────────────────
+simulate data loss
+tamper with the snapshot file on disk after the checksum was recorded
+original data must be untouched — a failed restore is a no-op
+─── Scheduled (Automatic) Backups ──────────────────────────────────────────
+Point the scheduler helper at the same in-memory test database
+instead of the real SessionLocal/engine.
+one manual backup thrown in — pruning must never touch this one
+2 scheduled kept + 1 manual untouched
+─── Concurrency ─────────────────────────────────────────────────────────────
+simulate an in-progress backup/restore by holding the lock ourselves
+prune_scheduled_backups() calls delete_backup() in a loop, and
+delete_backup() itself takes _backup_lock — this only works
+because _backup_lock is an RLock (reentrant for the same thread).
+A plain Lock here would deadlock on the second delete_backup call.
+rescan takes the same lock as create/restore/delete — this
+matters because delete_backup commits its DB deletion before
+removing files (see delete_backup's docstring), leaving a brief
+window where a rescan could otherwise resurrect a row for a
+snapshot that was just deliberately deleted.
+─── Disaster Recovery (database itself was lost) ──────────────────────────
+the manifest sidecar must exist alongside the encrypted snapshot
+simulate total database-metadata loss: delete only the `backups`
+row, leaving the snapshot file + manifest sidecar on disk
+the recovered backup must be fully usable — e.g. restorable
+rescanning when the metadata row already exists must not duplicate it
+row already existed, nothing to recover
+a manifest whose snapshot file is missing must be ignored, not
+turned into a Backup row that can never actually be restored
+─── Restoring When the Current Admin Isn't In the Snapshot ────────────────
+a second admin created AFTER the backup — absent from that snapshot
+this previously crashed with a foreign-key error (activity log
+tried to reference an actor_user_id no longer in the restored
+`users` table) and rolled back an otherwise-successful restore
+correctly absent post-restore
+─── Audit History Must Survive a Restore ──────────────────────────────────
+an action taken AFTER the backup — its audit entry must not be
+erased by restoring that earlier snapshot
+a second, later backup
+every log row present before the restore (including the second
+backup's own log entry, created after the restored snapshot was
+taken) must still be present — restore must never touch activity_logs
+and the restore itself should have appended a BACKUP_RESTORED entry,
+not replaced the table wholesale
+─── Scheduler Lifecycle ────────────────────────────────────────────────────
+The whole point of asyncio.to_thread here is that the event loop
+stays responsive during a backup cycle — assert it's actually used
+rather than calling the blocking function inline.
+let one cycle run before cancelling
+if cancellation doesn't propagate cleanly, this await hangs
+instead of raising, and the test times out rather than failing fast
+─── Storage-Error Handling (create + delete) ──────────────────────────────
+The main snapshot file write succeeds, but the manifest write
+(which happens right after, in the same try/except) fails — this
+must be caught by the same failure path as a failure writing the
+main file, not propagate as an unhandled error.
+some explanation was recorded
+the partially-written snapshot file must have been cleaned up,
+not left orphaned on disk with no manifest and no usable metadata

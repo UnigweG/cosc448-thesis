@@ -1,0 +1,111 @@
+---------- Request/Response Models ----------
+Request model for generating a resume
+Request model for editing a resume
+Are we adding a new bullet?
+If not appending, need what index we are overwritting
+Response model for a resume item
+Categorized skills by expertise level
+A single structured education entry with optional date range.
+A single structured award entry with optional date range.
+A single structured experience entry.
+Normalize a legacy plain-string entry or a structured dict into {title, start, end, description}.
+Normalize an experience entry dict.
+Response model for a resume with items
+Lightweight response model for listing produced resumes
+Response model for all produced resumes
+Helper function.
+Build a ResumeResponse using per-resume education/awards snapshots.
+Parse user profile skills ("Name:Level" format) and merge them into a
+ResumeModel's categorized skill buckets.
+Profile-specified levels take precedence: any detected skill whose name
+matches a profile skill (case-insensitive) is removed from the detected
+bucket so it can be placed in the profile-specified bucket instead.
+Profile skills are prepended so they appear first.
+Keep detected skills that aren't already covered by the profile
+Build a lightweight response object for the resume list page.
+Request model for editing categorized skills
+Request model for deleting a bullet point
+Request model for editing frameworks for a resume item
+Request model for replacing the education list on a resume
+Request model for replacing the awards list on a resume
+Request model for replacing the experience list on a resume
+---------- Resume API Endpoints ----------
+GET /resume
+Returns a lightweight list of all produced resumes.
+Each entry contains: id, email, github, created_at, last_updated, item_count.
+Retrieve a saved resume by its database ID.
+Path parameters:
+- `resume_id`: Integer primary key of the resume record.
+Returns:
+- 200: A `ResumeResponse` with metadata and all resume items.
+Raises:
+- 404 `RESUME_NOT_FOUND`: No resume exists with the given ID.
+If no stored skills, try to calculate from UserReport
+Edit categorized skills for a resume
+Update categorized skills
+Update flat skills list
+Replace the education list for a resume.
+Replace the awards list for a resume.
+Replace the experience list for a resume.
+Generate a new resume from one or more project reports.
+Education and awards are sourced from the user's ResumeConfigModel when a
+user_config_id is provided.
+Body parameters:
+- `project_names`: Non-empty list of project names to include in the resume.
+- `user_config_id`: Optional ID of the UserConfig record to pull education and
+  awards from.
+Returns:
+- 200: A `ResumeResponse` for the newly created resume.
+Raises:
+- 400: project_names is empty.
+- 404 `PROJECT_NOT_FOUND`: A named project does not exist in the database.
+- 404 `USER_CONFIG_NOT_FOUND`: The specified user_config_id does not exist.
+- 500 `DATABASE_OPERATION_FAILED`: Resume generation or persistence failed;
+  changes were rolled back.
+Get user config
+Get projects as domain objects
+Generate resume
+Extract defaults from user config
+Extract education/awards/profile skills from ResumeConfigModel
+Generate resume with email, github, name, education and awards
+Save using serialize_resume
+Merge user profile skills (explicit levels) with detected skills
+Apply optional title after save
+Update the top-level metadata fields (email, github) of an existing resume.
+Path parameters:
+- `resume_id`: Integer primary key of the resume record.
+Body parameters:
+- `email`: Optional new email address.
+- `github_username`: Optional new GitHub username.
+Returns:
+- 200: The updated `ResumeResponse`.
+Raises:
+- 404 `RESUME_NOT_FOUND`: No resume exists with the given ID.
+- 500 `DATABASE_OPERATION_FAILED`: The edit failed; changes were rolled back.
+Load as domain object
+Edit or append a bullet point in a specific resume item.
+Path parameters:
+- `resume_id`: Integer primary key of the resume record.
+Body parameters:
+- `item_index`: Zero-based index of the resume item to edit.
+- `new_content`: Replacement or appended bullet point text.
+- `append`: If true, appends `new_content` as a new bullet; otherwise overwrites
+  at `bullet_point_index`.
+- `bullet_point_index`: Required when `append` is false; zero-based index of the
+  bullet to overwrite.
+Returns:
+- 200: The updated `ResumeResponse`.
+Raises:
+- 400: item_index is out of bounds.
+- 400: bullet_point_index is not provided when append is false, or is out of bounds.
+- 404 `RESUME_NOT_FOUND`: No resume exists with the given ID.
+- 500 `DATABASE_OPERATION_FAILED`: The edit failed; changes were rolled back.
+Copy the bullet points to ensure SQLAlchemy detects the JSON mutation
+Validate bullet_point_index for overwrite
+Apply changes
+Corrected request model here
+Update the title and date range of a specific resume item.
+Path parameters:
+- `resume_id`: Integer primary key of the resume record.
+Body parameters:
+- `item_index`: Zero-based index of the resume item to edit.

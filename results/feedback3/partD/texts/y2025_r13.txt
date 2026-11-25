@@ -1,0 +1,119 @@
+=== KEYWORD EXTRACTION FUNCTIONS ===
+Extract technical keywords from GitHub commit messages and file changes.
+Optimized with set-based lookup for performance and user preference-enhanced relevance.
+Collect commit messages
+Collect file names and paths
+Fast set-based keyword extraction from commit messages
+Split message into words and find intersection with tech keywords
+Extract meaningful file name keywords using shared helper
+Prioritize keywords based on user preferences for better relevance
+Extract meaningful technical keywords from parsed files using shared helpers.
+Updated to handle new JSON structure with entities and user preference-enhanced relevance.
+Handle both old and new structure for backward compatibility
+Extract from functions (new structure: entities.functions, old: functions)
+Extract from components (new structure: entities.components, old: components)
+Extract from classes (new structure only)
+Skip null class names
+Extract methods from classes
+Skip null method names
+Handle imports and internal dependencies
+Clean and filter technical terms using shared helpers
+Process imports for frameworks/libraries
+Extract meaningful parts from imports like "./components/Chart" -> "Chart"
+Process identifiers using shared camelCase splitting
+Prioritize keywords based on user preferences for better relevance
+Helper: Detect frameworks from imports.
+Add new function for commit pattern analysis:
+Analyze commit patterns for demo-worthy insights.
+Commit size analysis
+Time-based patterns
+Code evolution analysis
+Impact metrics
+Analyze development patterns from GitHub commit history.
+Analyze commit messages for patterns
+Collect all file paths for additional analysis
+Categorize commit types
+Calculate ratios and check thresholds
+Analyze file changes for project evolution - FIXED EXTENSION HANDLING
+Handle files without extensions (Dockerfile, Makefile)
+Use filename as extension for files without extensions
+Enhanced GitHub resume generation with commit patterns and file contribution insights.
+Get enhanced patterns
+Basic metrics
+Work style insights from commit patterns
+ENHANCED OPENING: Combine commit patterns with languages/duration
+Fallback to original enhanced opening
+BETTER FILE CONTRIBUTION MESSAGING (KEPT FROM ORIGINAL)
+Use slash for tech stack
+Fallback for smaller contributions
+COMMIT PATTERNS INSIGHTS (NEW)
+Development intensity and consistency
+Technical contribution scope from commit patterns
+Fixed: use change_scope not change_style
+TECHNICAL EXPERTISE (KEPT)
+if tech_keywords:
+DEVELOPMENT PATTERNS (KEPT)
+Project evolution with language context (KEPT)
+Technology stack summary (KEPT)
+QUALITY EMPHASIS (KEPT)
+IMPACT METRICS FROM COMMIT PATTERNS (NEW)
+Aggregate metrics from a list of GitHub commits
+Aggregates key metrics from a list of individual commit dicts.
+Updated to handle new fields: language and code_lines_added.
+Returns a dictionary of contribution statistics.
+NEW: Track languages
+NEW: Track total code lines
+File type extensions for classification
+Collect metrics from each commit
+NEW: Track language from file
+NEW: Track code lines added
+Strict test-file detection
+Calculate duration in days between first and last commit
+NEW: Languages detected
+NEW: Total code lines for consistency
+--- Role inference for GitHub commits ---
+Infers roles played based on file types changed in GitHub commits.
+Updated to use language field when available.
+Returns a set of detected roles.
+Language-based role mapping
+Extension-based fallback
+NEW: Try language-based detection first
+Fallback to extension-based detection
+Helper: Detect design patterns from code identifiers.
+Factory Pattern
+Observer Pattern - FIXED LOGIC
+Check for observer-related identifiers
+Check for observer-related method names
+If we have multiple observer indicators or at least one clear observer method
+Strategy Pattern
+Singleton Pattern
+Command Pattern
+Repository Pattern
+Helper: Detect architectural patterns.
+MVC/MVP/MVVM Architecture
+Service-Oriented Architecture
+Microservices Architecture
+RESTful API Architecture
+Event-Driven Architecture
+Layered Architecture
+Helper: Analyze development practices from components.
+Add practices based on actual data
+Analyze code patterns, architecture, and practices from parsed files.
+Updated to handle new JSON structure with entities.
+Collect all data from both old and new structures
+Handle functions (new: entities.functions, old: functions)
+Handle components (new: entities.components, old: components)
+Handle classes (new structure only)
+Filter out null names
+Extract identifiers from all sources
+From standalone functions
+From class methods
+Use helper functions for focused analysis
+Add backend API detection
+Technology stack
+Replace the calculate_advanced_complexity_from_parsed function:
+Calculate advanced complexity metrics from parsed files with consistent naming.
+Provides actionable maintainability insights.
+Handle functions
+Weighted complexity score (lines have less weight than calls/params)
+Handle components

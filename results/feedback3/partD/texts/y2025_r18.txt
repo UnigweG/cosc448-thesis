@@ -1,0 +1,117 @@
+Analysis service - main orchestration for project analysis pipeline.
+Core analyzers
+Finds *.zip inside extracted content and extracts them into folders next to them.
+Skips zips located under ignored dirs (e.g., .venv).
+skip mac junk like ._something.zip
+myproj.zip -> myproj/
+optional: remove the zip so it doesn't re-trigger
+recurse one level down
+Return a list of nested .zip entries inside zip_path.
+Skips macOS junk entries.
+skip directories + mac junk
+Extract earliest file date from ZIP *metadata* (not filesystem).
+Skips macOS junk entries.
+skip dirs + mac junk
+If ZIP has exactly one visible top-level folder, treat that as the root.
+fallback: count code files
+Detect multiple project roots inside extracted ZIP.
+- Normalize single-folder zips
+- Prefer top-level subfolders that look like projects
+- Else bounded recursive search
+don't descend into a detected project
+Service for orchestrating project analysis.
+Initialize analysis service with database session.
+Analyze one or more projects from a ZIP.
+- Supports ZIPs inside ZIPs (recursively), but skips ones under ignored dirs
+- Skips macOS junk entries (__MACOSX, .DS_Store, ._ files)
+- Detects multiple projects per extracted zip and analyzes each root
+Returns: always List[AnalysisResult]
+2) analyze project roots in the extracted content
+Analyze a project from a local directory.
+Args:
+    directory_path: Path to the project directory
+    project_name: Optional custom project name
+Returns:
+    AnalysisResult with analysis data
+Analyze one or more projects from a GitHub repository.
+Supports monorepos / multi-project repositories.
+Parse GitHub URL
+Detect projects inside the repo
+Run the full analysis pipeline on a project.
+This optimized pipeline:
+1. Collects all file info in a SINGLE pass (avoiding redundant walks)
+2. Runs Git, Complexity, and Skill analysis in PARALLEL
+Step 0: Single-pass file collection
+find most recent project with same name
+optional safety threshold (recommended)
+Step 1: Convert file info to metadata format
+Step 1.5: Compute project hash + cache lookup
+Stable hash of the project content:
+hash over sorted (relative_path + '\0' + file_content_hash + '\n')
+Step 2: Create project entry (ALWAYS new project_id)
+Default values in case of errors
+choose the right list for complexity
+Step 5.5: Extract skills with pre-detected signals
+Step 5.6: Cross-validate detections
+Merge enhanced frameworks with gap-filled ones
+Step 6: Calculate project stats (uses contributors from parallel analysis)
+Step 8: Generate and save resume item
+Build result
+Step 9: Save analysis summary with timing data
+Copy analysis outputs from one project to another.
+Assumes the destination project row already exists.
+Files
+Complexity
+Skills
+Skill timeline
+Frameworks / Libraries / Tools
+Resume items
+Analysis summary
+Contributors
+assigns new_c.id
+contributor_files
+contributor_commits
+Clone File rows + Complexity rows for a subset of paths from one project to another.
+Used for incremental reuse so unchanged files don't get re-inserted/re-analyzed.
+--- clone files ---
+build {path -> old_file_id} for complexity cloning
+create new file rows for the new project
+bulk insert via repo (prefer repo method if you have one)
+--- clone complexity ---
+Pull complexity rows for the old file ids and insert with new file ids
+Detect the actual project root using multiple strategies:
+1. Single subdirectory (most common ZIP structure)
+2. Directory containing .git folder (excluding __MACOSX)
+3. Fall back to base_path
+Args:
+    base_path: Root path to search
+Returns:
+    Path to detected project root
+Strategy 1: Check for single subdirectory (exclude __MACOSX and hidden)
+Strategy 2: Search for .git directory (excluding __MACOSX)
+Filter out any .git directories in __MACOSX folder
+Return parent of the first .git found
+Strategy 3: Fall back to base path
+Detect frameworks and return best-confidence unique list.
+Save file metadata to database.
+Defensive: only pass known columns to the repository.
+Now includes content_hash (column exists in DB).
+Filter strictly to DB columns
+Save contributor data to database.
+Delete old contributors for this project
+Map commit_percent to percent (DB field)
+Store for later use
+Save commit history for each contributor
+Not available in current data structure
+Save skills to database with source tracking, frequency counts, and timeline entries.
+Args:
+    project_id: Project ID
+    skill_categories: Dict mapping category -> list of skill names
+    skill_sources: Optional dict mapping skill name -> source type
+    skill_frequencies: Optional dict mapping skill name -> occurrence count
+    file_list: Optional list of file metadata for timeline generation
+    detected_languages: Optional list of detected language names
+    detected_frameworks: Optional list of detected framework names
+    project_path: Optional path to project for git history extraction
+Generate timeline entries from git history or file dates
+Save skill timeline entries based on git commit history or file dates.

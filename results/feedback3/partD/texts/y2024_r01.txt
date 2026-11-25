@@ -1,0 +1,155 @@
+Add PIL import for metadata
+Parameters for scene generation
+Number of shapes (1-20)
+Distortion amount (0-1)
+Size variation (0-1)
+Rotation variation (0-1)
+Symmetry axis (0-none, 1-x, 2-y, 3-z)
+Number of objects not in symmetry
+Generate slightly varied parameters
+Keep same symmetry axis
+Generate a scene based on parameters
+Create new figure and axes
+Define surface parameters
+Clear surface list but keep track of previous surfaces if provided
+Available shape functions
+Store the control points used for each surface
+If we have previous surfaces, reuse them first
+Plot the reused surfaces
+Generate additional new shapes if needed
+Select random shape generator
+Store initial state
+Add the shape using its specific add function
+Store the control points that were used for this shape
+Apply expressiveness (distortion) to ALL surfaces if needed
+Clear current plot
+Apply distortion to all surfaces
+Plot distorted surface
+Apply symmetry if needed
+Set view angle
+Add global list to store surface data after initial imports
+Generate initial control points (4x4 grid)
+Rotate points around x, y, z axes in that order
+Args:
+    points: ndarray of shape (N, 3) containing points to rotate
+    angles: array of 3 angles in radians [theta_x, theta_y, theta_z]
+Returns:
+    Rotated points array of same shape as input
+Convert to float64 for better precision
+Rotation matrices for x, y, z axes
+Define rotation matrices
+Apply rotations in order: x, then y, then z
+Use transpose for correct rotation
+Random position
+Random rotation and translation
+Large radius
+Small radius
+Add teapot patch data
+Get the directory of the current script
+Skip header (first two lines)
+Parse coordinates
+Skip lines that can't be parsed as coordinates
+Initialize patches if not already done
+Create a composite teapot from all patches
+Combine all patches into one control point set
+Scale
+Rotate
+Translate
+Return random patch for surface generation
+Base star arm control points
+Scale and offset for the entire star
+Create multiple arms by rotating the base arm
+Number of star arms
+Random initial rotation for variety
+Return the first arm to initiate the shape sequence
+Rotate around Y axis
+Define base control points for tine
+Define base control points for handle
+Random transformations
+Apply transformations
+Parameters for moon surface
+Base radius
+Crater depth
+Crater frequency
+Random transformations
+Create control points for cratered surface
+Map to spherical coordinates
+Add crater modulation
+Convert to Cartesian coordinates
+Apply transformations
+Add letter A patch data
+Load and parse OFF file containing letter A geometry
+Skip OFF header
+Read counts line
+Read vertices
+Read faces
+Only consider quadrilateral faces
+Skip the first number (vertex count)
+Convert OFF geometry to Bezier control points using faces structure
+Random transformations
+Find the center and scale of the letter
+Center the letter
+Find the main vertical faces (sides of the A)
+Calculate face height (difference in y coordinates)
+Threshold for vertical faces
+Find the crossbar face (horizontal middle part of A)
+Typical height range for crossbar
+Create control points grid
+Use left vertical face for left side of A
+Sort vertices by height
+Set control points for left side
+Bottom
+Lower middle
+Upper middle
+Top
+Right side (if we have another vertical face)
+Bottom
+Lower middle
+Upper middle
+Top
+Use crossbar face for middle control points
+Sort vertices by x coordinate
+Set control points for crossbar
+Left
+Right
+Interpolate remaining control points for smoothness
+Top points
+Middle points
+Apply transformations
+Add multiple Bezier patches to create the full letter A
+Create multiple patches for different parts of the A
+Create main structure
+Create front face
+Plot the surface with better quality settings
+Create back face (offset in Z)
+Offset in Z direction
+Restore original control points
+Add heart patch data
+Load and parse heart data from file
+Skip header (first two lines)
+Create heart surface from loaded patches
+Smaller size range for heart (previously 0.2, 0.5)
+Add heart shape with all its patches
+Smaller size range for heart (match the above change)
+Add teaspoon patch data
+Load and parse teaspoon data from file
+Skip header lines
+Create teaspoon surface from loaded patches
+Smaller size range for teaspoon (previously 1.5, 2.5)
+Add teaspoon shape with all its patches
+Smaller size range for teaspoon (match the above change)
+Add sphere patch data
+Load and parse sphere data from file
+Skip header lines
+Create sphere surface from loaded patches
+Smaller size range for sphere (previously 0.5, 1.0)
+Add sphere shape with all its patches
+Smaller size range for sphere (match the above change)
+Use a gradient colormap for interesting sphere appearance
+Modify the figure size to make room for left sliders
+Changed from 14 to 15
+Create left sidebar for sliders (takes up 20% of figure width)
+Hide the sidebar axes
+Create sliders in the left sidebar with more vertical spacing and wider - moved more to the right
+Moved from 0.02 to 0.05
+Moved from 0.02 to 0.05

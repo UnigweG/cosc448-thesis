@@ -1,0 +1,79 @@
+Integration tests for the individual/bulk student report export endpoints (Feat6-FR6).
+Endpoints under test:
+These tests use an in-memory SQLite database — Docker does NOT need to be running.
+Run with:
+    .venv/bin/pytest test/backend/integration/test_student_report_export.py -v
+── helpers ───────────────────────────────────────────────────────────────────
+A 3-choice multiple_choice question whose correct choice is at `correct_label` (A/B/C).
+Choices are attached in QuestionChoice.choice_order, so label A/B/C matches choice_order.
+Fully drain a StreamingResponse's body outside of FastAPI/Starlette's
+own request handling. StreamingResponse wraps a sync generator into an
+async one (iterate_in_threadpool), so it can't be joined directly.
+One course, two exams, two enrolled students.
+Exam 1 (max 10): two 5-mark MC questions, correct labels B and A.
+  s1 (Ada) answers both correctly -> 10/10.
+  s2 (Bob) answers both incorrectly -> 0/10.
+Exam 2 (max 10): one 10-mark MC question, correct label A.
+  s1 (Ada) answers correctly -> 10/10.
+  s2 (Bob) has no result for exam 2.
+── Exam 1 ──
+── Exam 2 ──
+── individual exam report ───────────────────────────────────────────────────
+Ada scored 100%, above 50%
+Bob scored 0%, below 50%
+── individual course rollup report ──────────────────────────────────────────
+average_percentage: both exams 10/10
+overall_passed
+── bulk exam report ─────────────────────────────────────────────────────────
+"S/100" and "S-100" both sanitize to "S-100" — filenames must not collide.
+── bulk course rollup report ────────────────────────────────────────────────
+Bob only has Midterm 1 — his Midterm 2 columns should be present but blank
+"S/100" and "S-100" both sanitize to "S-100" — filenames must not collide.
+2 fixture students (Ada, Bob) + the 2 colliding ones
+Column order must follow exam creation date, not whichever exam
+the alphabetically-first student happens to have taken.
+student_a sorts first by student_number but only took the LATER exam
+student_b sorts second but took the EARLIER exam
+── exam_id scoping (Feat6-FR7) ──────────────────────────────────────────
+exam2 only has a result for Ada — Bob has no result for exam2
+exam2 repeated in the query params should behave identically to
+passing it once — same rows, and the duplicate shouldn't leak into
+downstream filtering or the activity log (Feat6-FR7 dedup).
+â”€â”€ selected course rollup report â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+── activity logging (UC-15) ─────────────────────────────────────────────────
+Confirms every report-export endpoint writes an activity log row.
+Synchronous exports (CSV, and the two individual-student PDF/CSV
+endpoints) log "report.exported" after the response is fully built. The
+bulk PDF/ZIP endpoints log "report.export_requested" instead, since they
+commit before StreamingResponse's generator actually runs — see
+_log_report_export's docstring.
+Not "report.exported" — the pdf/zip branches log before the stream
+actually runs, so they use the distinct "requested" event type.
+── batched breakdown parity (N+1 fix regression) ────────────────────────────
+compute_bulk_student_result_breakdowns batches the variant scoring context
+and response query across many results instead of rebuilding it per
+student (see marking_scheme.py) — it must still produce the exact same
+per-question breakdown compute_student_result_breakdown would for each
+result individually.
+Ada and Bob, same variant
+Ada and Bob share variant1 in the fixture — add a second variant
+with its own student to confirm the batched context covers multiple
+variants, not just the first one encountered.
+── streaming survives session close (DetachedInstanceError regression) ─────
+_log_report_export() commits before the bulk endpoints return, which by
+default expires every ORM instance in the session (including course/exam).
+The pdf branch's _render()/_filename() closures only run once
+StreamingResponse's body is actually consumed — in production that's after
+get_db's session is already closed (see stream_student_reports_zip's
+docstring) — so those closures must reference plain strings captured
+before the commit, never course.X/exam.X directly. These tests call the
+route function directly (bypassing FastAPI's dependency injection) so the
+session can be closed *before* the generator is consumed, exactly
+reproducing the production ordering instead of relying on TestClient's
+internal timing.
+session gone before the generator below runs, as in production
+── enrollment-consistency (formerly-enrolled student) ───────────────────────
+Individual exports used to 404 for a student without a *current*
+StudentCourse row, while bulk exports (results-based, no enrollment check)
+still included that same student. _get_own_student now also accepts a
+student with historical results in the course, matching bulk's scope.

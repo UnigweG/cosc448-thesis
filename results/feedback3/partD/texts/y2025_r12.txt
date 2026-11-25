@@ -1,0 +1,108 @@
+Tests for local LLM API endpoints.
+Verify the local-llm router is mounted with /local-llm/context.
+Verify POST /local-llm/context endpoint is registered.
+Send invalid request to check endpoint exists (should get 422, not 404)
+422 means endpoint exists but validation failed
+404 would mean endpoint doesn't exist
+Test successful intake creation with a valid ZIP containing a git repo.
+Create a test ZIP with a mock git repository
+Add .git directory structure
+Verify response structure
+Verify intake_id is a valid UUID
+Verify discovered repositories
+Test intake creation with ZIP containing multiple repositories.
+Add first repo
+Add second repo
+Add nested repo
+Should discover all three repos
+Verify repos are sorted by name
+Test intake creation with ZIP containing no repositories.
+Add files but no .git directories
+Test validation failure when zip_path is missing.
+Pydantic validation error for missing required field
+Test validation failure when zip_path is empty string.
+Test 404 error when ZIP file doesn't exist.
+Test 400 error when file is not a valid ZIP.
+Create a non-ZIP file
+Test 400 error when ZIP file is corrupted.
+Create a corrupted ZIP
+Test 500 mapping when the route encounters an unexpected error.
+Test that response matches IntakeCreateResponse schema.
+Verify all required fields are present
+Verify types
+Verify repo structure if repos exist
+Test that repeated intake calls return same repos but unique intake IDs.
+Validate both IDs are UUIDs and unique per request.
+ZIP path and discovered repositories should remain stable.
+Test that RepositoryCandidate fields are correctly populated.
+Create repo with descriptive path
+Verify id is the full relative path
+Verify name is the last path component
+Verify rel_path matches the path within ZIP
+Verify that existing consent routes remain functional after adding local-llm router.
+Test that consent endpoint still works
+Test that consent can still be updated
+Contributor Discovery Tests
+Verify POST /local-llm/context/contributors endpoint is registered.
+Send invalid request to check endpoint exists
+422 means endpoint exists but validation failed; 404 means missing active context
+Either is valid here (depends on whether we have an active context)
+Test successful contributor discovery with valid repo selection.
+Create a test ZIP with a git repo containing commits
+Create git repo structure
+Create intake first
+Discover contributors for selected repo
+Verify response structure
+Test 404 error when requesting contributors with no active intake.
+Clear any active intakes
+Test 422 error with invalid repository IDs.
+Create intake with valid repos
+Try to select a repo that doesn't exist
+Test 422 error when mixing valid and invalid repo IDs.
+Create intake with repos
+Mix valid and invalid IDs
+Test validation failure when repo_ids is missing.
+Create intake
+Request without repo_ids
+Test validation failure when repo_ids is empty list.
+Create intake
+Request with empty list
+Pydantic validation error for min_length constraint
+Test that contributor response matches ContributorDiscoveryResponse schema.
+Create intake with repo
+Discover contributors
+Verify top-level structure
+Verify contributor structure if contributors exist
+Verify types
+Test discovering contributors across multiple selected repositories.
+Create intake with multiple repos
+Add multiple repos
+Select multiple repos
+Test selecting a subset of available repositories.
+Create intake with multiple repos
+Select only first two repos
+Verify POST /local-llm/context/contributors is in OpenAPI schema.
+Check that the endpoint is registered
+Generation Start Tests
+Verify POST /local-llm/generation/start endpoint is registered.
+Test successful generation start with valid intake, repo selection, and identity.
+Verify job envelope persisted for subsequent workflow routes.
+Test that omitted stage models resolve to the preferred installed model.
+Test 422 response when user_email is invalid.
+Test 422 response when user identity input is missing.
+Test 422 response when a model-selection field is provided as empty.
+Test 422 response when a requested model is outside the approved set.
+Test 404 response when no active intake context exists.
+Test 404 response when intake_id does not reference an active context.
+Test 422 response when selected repo IDs are not in intake context.
+Verify POST /local-llm/generation/start appears in OpenAPI schema.
+Generation Cancel Tests
+Test successful cancellation of an active generation job.
+Test cancel behavior when no active generation job exists.
+Test repeat cancel call behavior after an initial successful cancellation.
+Starting a new pipeline should cancel any older in-flight job.
+Cancel should stop the async task, call stop_server, and invoke hook.
+Cancelling a stale active job ID should return not_found and clear the pointer.
+Cancelling a running job should call stop_server to kill llama-server.
+Verify POST /local-llm/generation/cancel appears in OpenAPI schema.
+Generation status endpoint tests

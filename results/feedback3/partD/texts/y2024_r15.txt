@@ -1,0 +1,71 @@
+Import models
+Fixture setup for creating a test admin user
+Set up a test admin user with a known password.
+Seeding data
+Reporting feature tests
+Generate valid authorization headers.
+Tests for the demographic route
+Test the GET route for demographic data.
+Delete already existing data
+Add mock data to the database
+Make a GET request to fetch demographic data
+Verify the response data
+Ensure the response is a list
+Ensure one record is returned
+Tests for the feedback route
+Test the GET route for feedback data.
+Delete already existing data
+Add mock data to the database
+Make a GET request to fetch feedback data
+Verify the response data
+Ensure the response is a list
+Ensure one record is returned
+Test for the sample route
+Test the sample API route returns a 200 status code.
+Check if message exists
+Admin login tests
+Test login route with valid credentials.
+Check for access token in response
+Test login route with invalid credentials.
+Check for error message in response
+Test that the login route does not accept GET requests.
+Expect method not allowed error (405)
+Test report generation with a valid token.
+Test report generation without authorization.
+Test the content type of the generated report.
+Test the generate_image route returns a 200 status code and the expected JSON structure.
+Always JSON
+Check that the images key exists in the response
+Check that the message key exists
+Check that the instructions key exists
+Ensure exactly two images are returned
+Validate image format
+Test the submit_choice route with valid data.
+Generate an image pair first
+JSON request
+Submit a valid choice
+Test the submit_choice route with an invalid image index.
+Invalid index
+Test the submit_choice route with missing data.
+Test: Generate report with filters
+Test the report generation endpoint with filters.
+Debugging
+Checking for expected CSV headers
+Test: Generate report without filters (fetch all)
+Test the report generation endpoint without filters.
+Debugging
+Test: Download DB data for specific tables
+Test downloading a zip file containing selected tables from the database.
+Test: Download DB with missing table parameter
+Test the download-db endpoint without specifying tables (should return 400).
+Ensure 'error' key exists
+Test: Unauthorized access to generate report
+Test accessing the report generation endpoint without authorization.
+Debugging
+JWT returns "msg" instead of "error"
+Explicit check
+Test: Unauthorized access to download DB
+Test accessing the download-db endpoint without authorization.
+Debugging
+JWT returns "msg" instead of "error"
+Explicit check

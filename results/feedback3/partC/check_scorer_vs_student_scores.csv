@@ -1,0 +1,16 @@
+year,repo,path,stored_p_ai,rescored_p_ai,stored_chunks,rescored_chunks,abs_diff
+2025,capstone-project-team-9,src/cli/menu_runner.py,0.4506514093299352,0.4506514093299352,2,2,0.0
+2025,capstone-project-team-4,backend/src/repositories/user_profile_repository.py,0.9851021279686674,0.9851021279686674,3,3,0.0
+2025,capstone-project-team-14,src/integrations/linkedin_formatter.py,0.807610771515166,0.807610771515166,4,4,0.0
+2025,capstone-project-team-13,src/UserPrompts/getConsent.py,0.8186705203176513,0.8186705203176513,1,1,0.0
+2026,capstone-project-team-11,app/backend/app/api/v1/routers/results.py,0.8214898681946281,0.8214898681946281,77,77,0.0
+2026,capstone-project-team-11,app/backend/migrations/versions/20260720_01_omr_only_result_persistence.py,0.7658272487953395,0.7658272487953395,5,5,0.0
+2025,capstone-project-team-18,miner/tests/project_report/project_statistics/test_PR_weighted_skills.py,0.839686096268677,0.839686096268677,7,7,0.0
+2025,capstone-project-team-18,miner/src/utils/errors.py,0.6085066518715444,0.6085066518715444,3,3,0.0
+2025,capstone-project-team-7,backend/src/services/services/preferences_service.py,0.7711810322805902,0.7711810322805902,6,6,0.0
+2025,capstone-project-team-5,src/capstone_project_team_5/skill_detection.py,0.8891960929787632,0.8891960929787632,8,8,0.0
+2025,capstone-project-team-17-1,tests/test_consent.py,0.7027180613061438,0.7027180613061438,5,5,0.0
+2026,capstone-project-team-11,app/backend/migrations/versions/20260709_01_activity_logs.py,0.3696607899003829,0.3696607899003829,2,2,0.0
+2025,capstone-project-team-9,tests/test_resume_formatter.py,0.9482351245350503,0.9482351245350503,15,15,0.0
+2025,capstone-project-team-20,src/FileCategorizer.py,0.9922372683144937,0.9922372683144937,6,6,0.0
+2026,capstone-project-team-11,app/backend/app/services/mock_results.py,0.7008008575107886,0.7008008575107886,4,4,0.0

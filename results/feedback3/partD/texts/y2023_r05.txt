@@ -1,0 +1,70 @@
+    http://www.apache.org/licenses/LICENSE-2.0
+request a client of the type 'rekognition' from aws services
+class constant to define a box for a frame with no detected face
+Loads an image and applies a blur on all regions specified by `rects`.
+`img` is an opencv image (ie essentially an np array).
+`rects` is of the form [[x, y, w, h], [x, y, w, h], ...] where xy is the top left corner of the rectangle
+height and width of image
+for every blurring zone, blur the zone and update the image
+if not a 'blank' frame, blur it
+init loop variables, if rect is longer than 4 elements, discard the extra elements
+cut out a section with numpy indice slicing
+used to have the below single line, got told our blurring wasn't blurry
+enough so switched to the mosaic blur implementation below this one line
+compute the first and last (x, y)-coordinates for the current tile
+get average colour of this mosaic tile
+draw a rectangle with the mean RGB values over the tile in the current section
+Reads all frames from the video specified by `path` into an array of OpenCV images.
+Number of frames read is determined by `count`, while `offset` determines how many frames into the video to begin saving frames
+Used to return a list of `n` boxes evenly distributed between the 2 boxes (exclusive).
+Those boxes are used to identify the face blurring regions for each frame.
+Takes a start point (`x1`, `y1`) and an end point (`x2`, `y2`) and returns
+a list of `n` points evenly distributed between the 2 points (exclusive).
+Also calculates the shift in width and height as passed in (`w1`, `h1`) and (`w2`, `h2`).
+Example input: x1, y1, x2, y2, w, h, n = 0, 0, 3, 3, 4, 3, 7, 6, 2
+Example output: [[1, 1, 5, 4], [2, 2, 6, 5]]
+handle frames with no faces
+if our start and endpoints are blank ie no face, return n blank tween frames
+if start is blank, we have no known motion to track so just blur the known end coords for the tween frames
+if end is blank, we have no known motion to track so just blur the known start coords for the tween frames
+handle frames with faces
+all these calculations require n increasing by 1 so we'll just do it beforehand
+Method overload for `interpolate` but Python doesn't support proper method overloading which is why the `_BOX` suffix.
+Takes a box and increases its size by `factor` (float where 1.0 will have no effect)
+Also adjusts origin point to compensate for the width/height increase
+Takes a list of unordered 'start' and 'end' faces and attempts to match them based on the smallest distance change.
+Returns a list of ordered 'start' and 'end' faces.
+handle same number of start/end faces and start number of faces > end number of faces
+relate distances to Face objects in dictionary
+set match to the face with the smallest distance
+sort list based on shortest distance (shortest will be start_faces[0])
+relate distances to Face objects in dictionary
+set match to the face with the smallest distance
+sort list based on shortest distance (shortest will be end_faces[0])
+Processes a final video from start to finish using interpolation techniques.
+Takes 3 paths, `src` for the original video source, `tmp` for where the temporary blurred but
+no audio video will be stored, and `out` for the final video. Also takes `keyframe_interval`,
+a float that describes the number of seconds between keyframes. A lower `keyframe_interval` will
+have higher accuracy at the cost of more Rekognition requests (and therefore slower execution).
+If `keyframe_interval` is not specified, it defaults to 0.3 (about a third of a second).
+`compensation_factor` is a multiple applied to the widths and heights of face boxes to increase
+the size of the blur box and help compensate for fast movement. defaults to 1.3 (30% bigger)
+setup initial variables
+number of frames between keyframes
+number of frames in the video total
+do the blurring
+init our video output
+protect against edge cases that cause crashes
+each index is a different face's list of regions for the current frame chunk
+sort the boxes based on min dist
+faces should be non-empty here
+boxes will be empty here
+the command we now need to run to combine the audio from `src` and the video from `tmp` is:
+'ffmpeg -y -i {tmp} -i {src} -c copy -map 0:v:0 -map 1:a:0 out'. This looks confusing and scary but here's the breakdown:
+ - the '-y' to overwrite existing files May be undesirable in the future if concurrency/multiple encodings occur at the same time
+ - with each '-i' we specify an input video
+ - "-c copy" expands to "-codec copy" which means we don't re-encode either the audio or the video, we simply copy/dump it to the output file
+   - Much faster, but also less desirable if we want a standard output format
+ - "-map 0:v:0" tells ffmpeg we want our 0th index input video's 0th video stream
+   - Our first input video is `tmp` which contains our blurred video, so we want that video stream in our final output
+ - "-map 1:a:0?" tells ffmpeg we want our 1th index input video's 0th audio stream

@@ -1,0 +1,40 @@
+Provides methods for performing tomography alignment optimization.
+Centers markers about the mean marker position.
+Center markers about the center of an image.
+Compute shift adjusted based on transforms.
+x is just negated
+y is relative to the first shift
+Optimize x-shift with least-squares.
+Computes the the marker positions of a model and returns the difference
+between those computed positions and the known raw normalized positions.
+This is done for every marker on every frame.
+compute trig ratios
+compute modeled x
+compute modeled y
+interleave modeled coords to match normalized markers
+Creates a version of diff_raw_with_model which be optimized with different
+parameters. Each model parameter is defined as a function of input vector
+to the optmizeable function.
+Computes an optimized model of the markers in 3d space.
+3 coords, xyz, per marker
+given values
+alpha is either optimized or fixed
+phai is either optimized or fixed
+maginfication is not considered for this optimization
+create input vector
+perform least-squares optimization
+extract and return results
+Improves a particle model by fine tuning rotation and magnification.
+given values
+rotation either has a grouped per-frame value, or single value
+magnification either has a grouped per-frame value, or single value
+phai is either fixed or variable
+create input vector
+perform least-squares optimization
+extract and return results
+Attempts to determine the true tilt angles of a model.
+given values
+variable tilt
+create input vector
+perform least-squares optimization
+extract and return results

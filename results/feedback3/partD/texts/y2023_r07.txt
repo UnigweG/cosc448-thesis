@@ -1,0 +1,109 @@
+Test cases for views related to user authentication and creation
+URL endpoint for token generation/authentication.
+Test sending auth request without body, expect 400
+Assert that the response status code is 400 Bad Request.
+Test sending auth request with valid account in body, expect 200
+Login should return both an access and refresh token in response
+Authenticate using the stored test account credentials.
+Assert that the response status code is 200 OK.
+Assert access token returned
+Assert refresh token returned
+Assert user_id returned
+Test sending invalid credentials for auth, expect 401
+Authenticate using the incorrect credentials
+Assert that the response status code is 401 Unauthorized.
+URL endpoint for registering User
+Test sending a POST request with valid credentials to create a new user. Expecting 200 as the response.
+send a post request, save response
+test if appropriate response
+check if user in the database
+Test sending a POST request with invalid email to create a new user. Expecting 400 response.
+send a post request with incorrect credentials
+test for a bad request
+test correct response
+Test sending a POST request with incorrect password and verify password not being the same. Expecting 400 response
+send a post request with incorrect credentials
+test for a bad request
+test correct response
+Test creates a user and then creates another user with the same username. Expecting 400 response
+send a post request with correct credentials
+test for a 200 indicating that a user is made
+query user
+send another post request with the same credentials
+test for a bad request
+test correct response
+delete user
+Test creates a user and then creates another user with the same email. Expecting 400 response
+send a post request with correct credentials
+test for a 200 indicating that a user is made
+send another post request with the same credentials
+test for a bad request
+test correct response
+delete user
+Test ensures that if incorrect parameters are sent a 400 will be the response.
+send a post request with correct credentials
+Test ensures that if incorrect parameters are sent a 400 will be the response.
+send a post request with correct credentials
+TODO this test is really important and we can use it for other things. We should figure out how to make this a class or something that all the other Apps can inherit from
+Test ensures that only a POST is accepted. Expected a 405 response for PUT and DELETE. GET should return a 401 as unauthorized.
+try for a get request
+test for a 401 since authentication is not supplied
+try for a delete
+test for a 405
+URL for ads.
+"
+Test ensures that a list of users are not retrieved on an unauthorized get request without ID specified. Expect a 401.
+Test ensures that a single user is not retrieved on an unathorized get request. Expect a 401.
+retrieve user id
+create get request using kwargs
+send unauth request
+assert that a 401 is returned
+Test ensures that a list of users are retrieved on authorized GET request.
+Expect a 200 and correct response body.
+Force authentication for testing
+Retrieve response
+Assert a 200 correctly received
+Get all users from the database
+Ensure ordering for comparison
+Serialize the users data for comparison
+Compare the response data with the serialized data
+Test ensures that an individual (in our case, requesting user) credentials are retrieved with an authorized GET request. Expect a 200 and correct body.
+Retrieve user id
+Create GET request URL using kwargs
+Force authentication for testing
+Send authorized request
+Assert that a 200 OK response is received
+Validate the response content
+Test ensures that a list of users, including newly created ones, are retrieved on an authorized GET request.
+Expect a 200 and correct response body.
+Create additional users
+Force authentication for testing
+Retrieve response
+Assert a 200 correctly received
+Get all users from the database, including the newly added ones
+Ensure ordering for comparison
+Serialize the users data for comparison
+Compare the response data with the serialized data
+Test ensures that a user that trying to retrieve a user that does not exist produces an error. Expect a 500
+Retrieve user id
+modify url
+Create GET request URL using kwargs
+Force authentication for testing
+Send authorized request
+test for 500
+Test if user profile can be updated via PUT request
+post request and assert valid response
+assert HTTP_200 response
+get updated ad and assert title was updated
+Test if user profile can be updated via PUT request but without including 
+autherization token. Expect 401 response
+post request and assert valid response
+assert HTTP_401 response
+Test if user profile can be updated via PUT request but include
+an invalid email address format. Expect 400 response.
+post request and assert valid response
+assert HTTP_400 response
+Test if user password can be updated via PUT request
+post request and assert valid response
+assert HTTP_200 response
+get updated ad and assert title was updated

@@ -1,0 +1,9 @@
+check,value
+level 0 equals the base score (max |diff|),1.1102230246251565e-16
+whole-file mix texts,2000
+whole-file mixes that do not parse,0
+same 200 base files as the function version,True
+max |actual - nominal| human share,0.03023255813953489
+mean |actual - nominal| human share,0.005241830417888137
+append and splice use the same human SLOC,True
+human part alone <= 0.05 (share of base x level),0.26875

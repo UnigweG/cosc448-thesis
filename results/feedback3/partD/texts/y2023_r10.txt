@@ -1,0 +1,103 @@
+To avoid error if users is not defined
+link recent created friendRequest from friend request table to Notification table
+Existing users show in alphabetical order
+link recent created video request from VidRequest table to Notification table
+Decode and save the blob data
+Get blob video data from html input
+Convert the video data to 64 byte type
+Save the video to a temporary file
+video record file name
+Define the output file path
+Convert webm to mp4 using ffmpeg
+FFMPEG path for Elastic Beanstalk (Path referenced from .ebextensions/ffmpeg.config)
+Clean up the temporary file
+Upload video to the input S3 bucket
+Check if the checkbox is checked
+input s3 bucket for blur face
+normal output s3 bucket for storage video
+Check if file exists, if exists increment file name
+store the web record converted mp4 to s3
+Remove the local converted file
+Get the URL of the processed video
+store cloudfront video url
+link recent uploaded video request from Post table to Notification table
+Function for wait file to finish upload on s3
+Function to wait until a file exists in CloudFront distribution.
+Args:
+- file_url: The URL of the file in CloudFront distribution.
+- max_attempts: The maximum number of attempts to check for file existence.
+- delay: The delay (in seconds) between each attempt.
+Returns:
+- True if the file exists within the specified number of attempts, False otherwise.
+Upload video to the input S3 bucket
+Check if the checkbox is checked
+input s3 bucket for blur face
+normal output s3 bucket for storage video
+Get video file from input post
+Store in s3 directory
+Check if file exists, if exists increment file name
+Get the URL of the processed video
+Wait until processed video URL exists in CloudFront
+store cloudfront video url
+link recent uploaded video request from Post table to Notification table
+else:
+Handle the case where the processed video URL doesn't exist even after waiting
+Upload video to the input S3 bucket
+Check if the checkbox is checked
+input s3 bucket for blur face
+normal output s3 bucket for storage video
+Get video file from input post
+Store in s3 directory
+Check if file exists, if exists increment file name
+Get the URL of the processed video
+store cloudfront video url
+link recent uploaded video request from Post table to Notification table
+Decode and save the blob data
+Get blob video data from html input
+Convert the video data to 64 byte type
+Save the video to a temporary file
+video record file name
+Define the output file path
+Convert webm to mp4 using ffmpeg
+FFMPEG path for Elastic Beanstalk (Path referenced from .ebextensions/ffmpeg.config)
+Clean up the temporary file
+Upload video to the input S3 bucket
+Check if the checkbox is checked
+input s3 bucket for blur face
+normal output s3 bucket for storage video
+Check if file exists, if exists increment file name
+store the web record converted mp4 to s3
+Remove the local converted file
+Get the URL of the processed video
+store cloudfront video url
+link recent uploaded video request from Post table to Notification table
+Check if the user exists with the provided email and username
+Redirect to page to display security question
+Check if the security answer is correct
+Redirect to page to reset password
+Check if the new passwords match
+At least one letter and one non-letter
+Check Password not similar to username and email information
+Adjust this threshold as needed
+Mark all notifications as read when the user opens the notifications page
+Mark the notification as read
+delete the friend request
+delete notification of sender and receiver friend request
+make sender notification of successful delete the sent friend request
+make a contact data with sender and receiver username
+delete the friend request
+delete notification of sender and receiver friend request
+make both sender and receiver notification of successful become friends
+delete the friend request
+delete notification of the sender and receiver friend request
+make receiver notification of successful reject friend request
+delete the video request
+delete notification of sender and receiver video request
+make sender notification of successful delete the sent video request
+delete the video post
+delete notification of sender and receiver video post
+make sender notification of successful delete the sent video post
+Update the unread notifications count
+or wherever you want to redirect unauthenticated users
+Change Password
+Check if the new passwords match
