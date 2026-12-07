@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COSC 448: summary and 25 Nov talking guide</title>
+<style>
+body{font:17px/1.6 -apple-system,sans-serif;max-width:780px;margin:0 auto;padding:32px 20px;color:#1d1d1f;background:#fff}
+h1{line-height:1.2}h2{margin-top:2.2em;border-bottom:1px solid #ccc;padding-bottom:4px}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:15px}td,th{border:1px solid #ccc;padding:6px 10px;text-align:left;vertical-align:top}th{background:#f3f3f5}
+nav a{margin-right:14px}
+@media(prefers-color-scheme:dark){body{background:#1c1c1e;color:#eee}th{background:#2c2c2e}td,th,h2{border-color:#48484a}a{color:#6cb4ff}}
+</style></head><body>
+<h1>COSC 448: plain-language summary and 25 Nov talking guide</h1>
+<p>3 December 2026</p>
+<nav><a href="#a">One minute</a><a href="#b">25 November</a><a href="#c">Full report</a><a href="#d">Questions and terms</a></nav>
+
+<h2 id="a">The whole project in one minute</h2>
+<p>Student capstone code changed a lot in 2025, but we cannot say how much of that change is due to AI.</p>
+<p>We studied 68 COSC 499 team repositories from 2023, 2024 and 2025. We asked four questions:</p>
+<table><tr><th>Question</th><th>Short answer</th></tr>
+<tr><td>1. Did code quality and teamwork change?</td><td>Yes. 2025 has about 3.7 times as much code, more complexity per line, fewer bugs per line and more pull requests per week.</td></tr>
+<tr><td>2. Is there visible evidence of AI tools?</td><td>Yes. 13 of 20 repos in 2025 have a trace, against 2 of 26 in 2024 and none in 2023.</td></tr>
+<tr><td>3. Can detectors tell AI code from human code here?</td><td>No. All ten scorers failed on student code that was known to be AI-assisted.</td></tr>
+<tr><td>4. What do detector scores react to?</td><td>Language, comments, file size and structure. The score is not a percentage of AI.</td></tr></table>
+<p><b>The one sentence to remember:</b> we can show <i>what</i> changed, but not that AI <i>caused</i> it, because the language, frameworks and team size changed at the same time.</p>
+
+<h2 id="b">What we presented on 25 November</h2>
+<p>We presented answers to the 18 November meeting notes: file size does not explain the year pattern, and the detector's score is not a percentage of AI. The detector is DroidDetect. It gives each file a score from 0 (looks human) to 1 (looks AI), called P(AI).</p>
+<p><b>Say this to open:</b> "Last time you asked whether file size or structure drives our results, and whether the score means a percentage of AI. We tested all of that on 3,901 Python files and on a labelled public dataset."</p>
+<h3>1. Comments only</h3><ul>
+<li><b>Question:</b> if we remove the code and check only the comments, what happens?</li>
+<li><b>Why:</b> comments are plain English, so a text detector (ZeroGPT) can judge them separately from the code.</li>
+<li><b>What we did:</b> took the 8 most-commented files per year, 40 in total.</li>
+<li><b>Result:</b> files called AI went 0 of 8 (2022), 3, 6, 8, then 8 of 8 (2026).</li>
+<li><b>Compared with DroidDetect:</b> they agree on 26 of 40 files. In all 14 disagreements, DroidDetect says AI and ZeroGPT says human.</li>
+<li><b>Limit:</b> these are not random files, and only one text detector worked.</li></ul>
+<h3>2. File size</h3><ul>
+<li><b>Question:</b> are later years scoring higher just because their files are bigger?</li>
+<li><b>What we did:</b> used every Python file (no 30 to 300 line cap), then reweighted each year to the same mix of file sizes.</li>
+<li><b>Result:</b> no. The curve still peaks in 2024 and is lowest in 2026. No year moved by more than 0.07.</li>
+<li><b>But:</b> size does matter for individual files, strongly in 2026 (correlation 0.71) and moderately in 2025 (0.30).</li>
+<li><b>Size bins:</b> we split each year into 5 equal groups by size. They differed more than 1,000 random splits did (in 2024 only on the average, not on ranks).</li></ul>
+<table><tr><th>Year</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr><tr><td>Median lines per Python file</td><td>71.5</td><td>40</td><td>66</td><td>118</td><td>101</td></tr></table>
+<h3>3. Adding human material to AI files</h3><ul>
+<li><b>Question:</b> if a file becomes more human, does the score go down in proportion?</li>
+<li><b>Why a public dataset:</b> student files have no labels. DroidCollection has labelled human and AI code.</li>
+<li><b>What we did:</b> took 200 files DroidDetect scored as AI. We added human code until it was 10, 25, 50 and 75% of the file, at the end (append) or between functions (splice).</li>
+<li><b>Result:</b> with 75% human code (whole files), the average was still 0.85 to 0.87. A true percentage would be about 0.25.</li>
+<li><b>Decision:</b> 76 to 80% of files were still called AI (cut-off 0.773).</li>
+<li><b>Meaning:</b> the score behaves like "does this contain AI-looking code?", not "how much is AI?".</li></ul>
+<p>Comments moved the score more than code did:</p>
+<table><tr><th>Change to the comments</th><th>Change in score</th></tr><tr><td>Remove all comments</td><td>−0.02</td></tr><tr><td>Swap AI comments for human ones</td><td>−0.16</td></tr><tr><td>Add human comments</td><td>up to −0.22</td></tr><tr><td>Add AI comments</td><td>about 0</td></tr></table>
+<h3>4. Structure and task</h3><ul>
+<li><b>Question:</b> do classes, functions, comments or the project itself change the score?</li>
+<li><b>Structure:</b> it adds only 3 to 6 points of explained variation on top of year and size.</li>
+<li><b>Task (we used the repo as the task):</b> 77% of the variation is between files inside the same repo, 13% between years and 10% between repos.</li>
+<li><b>Meaning:</b> two files from the same team in the same year can score very differently.</li></ul>
+<h3>Caveats to say out loud</h3><ul>
+<li>Nobody labelled the student files, so we measure what the detector reacts to, not who wrote the code.</li>
+<li>2022 and 2026 are one repository each.</li>
+<li>The mixing is artificial. It is not how students really work with AI.</li>
+<li>The "AI" files in the mixing test were chosen by DroidDetect's own score.</li></ul>
+<h3>What changed after the 25th</h3>
+<p>The meeting led to a reverse test (start with human code and add AI code), run on 2 December. <b>It is not in the report file you sent</b>, but it is in <code>COSC448_Final_v2</code>.</p><ul>
+<li>Starting from human files, the score rose steadily: 0.01 with no AI, to 0.81 (append) or 0.92 (splice) at 75% AI.</li>
+<li>Adding <i>human</i> files also raised it, to 0.63 or 0.66. So much of the rise comes from joining files.</li>
+<li>So say: "Adding human code to AI barely lowers the score, but the reverse direction behaves differently. Neither gives a reliable AI percentage."</li></ul>
+<p>Docstrings and inline comments were also scored separately on 2 December (also only in version 2):</p><ul>
+<li>12 files per year, 120 texts, scored on ZeroGPT.</li>
+<li>None of the 2022 texts were flagged. In 2025, 7 of 12 docstrings and 8 of 12 inline texts were; in 2026, 9 and 10.</li>
+<li>Inline comments were flagged more often (24 of 60 against 18 of 60), but the difference is not statistically significant.</li>
+<li>DroidDetect on the same files did not follow this pattern.</li></ul>
+
+<h2 id="c">The full report explained</h2>
+<p>The report moves from what changed, to visible AI use, to whether detectors work, to why they behave as they do.</p>
+<h3>Data and method</h3><ul>
+<li><b>Main data:</b> 68 repositories (22 from 2023, 26 from 2024, 20 from 2025), one snapshot each.</li>
+<li><b>Extra data:</b> 4 summer 2022 repos as a pre-ChatGPT baseline, 1 repo from 2026, 47 older public repos, and DroidCollection.</li>
+<li><b>Tools:</b> SonarQube and Python tools for code quality, git and GitHub for teamwork, DroidDetect and Binoculars for AI detection.</li>
+<li><b>Statistics:</b> rank-based tests, because the data are skewed. Holm correction guards against lucky results. Cliff's delta says how big a difference is.</li></ul>
+<h3>Question 1: what changed</h3>
+<table><tr><th>Median per repository</th><th>2023</th><th>2024</th><th>2025</th></tr>
+<tr><td>Lines of code</td><td>10,952</td><td>13,064</td><td>40,011</td></tr>
+<tr><td>Complexity per 1,000 lines</td><td>94.1</td><td>131</td><td>167</td></tr>
+<tr><td>Bugs per 1,000 lines</td><td>1.25</td><td>1.19</td><td>0.53</td></tr>
+<tr><td>Vulnerabilities per 1,000 lines</td><td>1.25</td><td>1.16</td><td>0.14</td></tr>
+<tr><td>Pull requests per week</td><td>5.09</td><td>6.14</td><td>9.45</td></tr>
+<tr><td>Pull requests with several authors (%)</td><td>34.7</td><td>19.8</td><td>13.8</td></tr></table><ul>
+<li>2025 has a larger share of <b>severe</b> issues (8.7% to 23.3%). This disappears under a newer SonarQube version, so be careful with it.</li>
+<li>Every 2025 repo uses Python, and 85% use FastAPI. This could explain much of the change without AI.</li>
+<li>The 47 older public repos look like 2023 and 2024, not like 2025.</li></ul>
+<h3>Question 2: visible AI traces</h3><ul>
+<li>A trace is something like a "Co-authored-by Claude" line, a commit by an AI agent or a Copilot review.</li>
+<li>Traced commits are at most 0.5% of any repo's commits. They show AI was <b>present</b>, not how much it was used.</li>
+<li>Pull requests with traces are much bigger (1,644 against 178 lines), but are not reviewed or merged faster or slower.</li>
+<li>Reworking recently changed files was just as common in 2022, so it is not a sign of AI here.</li></ul>
+<h3>Question 3: do detectors work</h3><ul>
+<li>We built <b>BinoDroid</b>, which combines parts of two existing detectors. It is not a new algorithm.</li>
+<li>On a test set it did best (AUROC 0.90, where 1 is perfect and 0.5 is guessing).</li>
+<li>On student code with known AI traces it scored 0.38. All ten scorers failed this check, so we report no AI percentage.</li>
+<li>Published cut-offs flag 47 to 60% of 2022 files, from the pre-ChatGPT 2022 baseline.</li>
+<li>Scores mostly follow the programming language, not the year.</li></ul>
+<h3>Question 4: what drives the scores</h3><ul>
+<li>Looking at Python only, DroidDetect peaks in <b>2024</b>, not 2025.</li>
+<li>Removing comments raises the average score (0.717 to 0.789) and changes which year is lowest.</li>
+<li>File size, structure and the mixing test are covered in the 25 November section above.</li></ul>
+<h3>Conclusion and limits</h3><ul>
+<li><b>Firm:</b> 2025 repositories differ in size, complexity, issue rates, tools used and teamwork.</li>
+<li><b>Not supported:</b> that AI caused those differences, or any percentage of AI-written code.</li>
+<li><b>Main limits:</b> one course at one university, a very small 2022 baseline, no labelled student code, and several things changing at once.</li></ul>
+
+<h2 id="d">Likely questions and terms</h2>
+<p><b>Why does 2024 score highest if 2025 used more AI?</b> We don't know. 2024 files are mostly small and almost all score near 1. Whatever the detector reacts to there is not what the traces show.</p>
+<p><b>Why 0.773 as the cut-off?</b> It flagged half of the student files in an earlier round. It was not tuned on DroidCollection, and a stricter cut flags far fewer files.</p>
+<p><b>So is the detector useless?</b> It is not reliable for measuring AI use in this student code. It still reacts to something, including comment style, size and structure.</p>
+<p><b>Why do comments matter so much?</b> Human-written comments pull the score down. The same amount of AI-written comments changes almost nothing, so content matters more than quantity.</p>
+<p><b>Why −0.16 here but −0.189 in the report?</b> −0.16 is across all 200 files. −0.189 is across the 165 files that had comments.</p>
+<p><b>Why 0.85–0.87 here but 0.85–0.91 on the 25 November page?</b> 0.85–0.87 uses whole human files only. The wider range also includes the test using single functions.</p>
+<table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>P(AI)</td><td>Detector score from 0 to 1. It is not the share of the file written by AI.</td></tr>
+<tr><td>Median</td><td>The middle value.</td></tr>
+<tr><td>SLOC</td><td>Lines of real code, used as file size.</td></tr>
+<tr><td>Spearman correlation</td><td>How closely two things rise together, from −1 to 1.</td></tr>
+<tr><td>R²</td><td>Share of the differences a model explains.</td></tr>
+<tr><td>AUROC</td><td>How well a score separates two groups: 0.5 is guessing, 1 is perfect.</td></tr>
+<tr><td>False positive</td><td>Human code wrongly called AI.</td></tr>
+<tr><td>Append / splice</td><td>Add material at the end / insert it between functions.</td></tr></table>
+<p>Sources: <code>cosc 448 final report.docx</code>, the 25 November findings page in <code>COSC448_round3_share</code>, and <code>COSC448_Final_Report_v2.docx</code> for the 2 December results.</p>
+</body></html>
