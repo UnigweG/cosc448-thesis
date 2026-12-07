@@ -1,0 +1,5 @@
+cohort_year,units,repos,sloc,flagged_share,ai_share,lo,hi,status,detector
+2023,1801,20,79358.0000,0.1259,0.1616,0.0449,0.2757,unvalidated (gate failed),binodroid
+2024,2861,25,91156.0000,0.3229,0.5099,0.3759,0.6427,unvalidated (gate failed),binodroid
+2025,2400,20,80560.0000,0.1198,0.1509,0.0455,0.2411,unvalidated (gate failed),binodroid
+external pre-2022,747,45,16887.0000,0.0052,0.0000,0.0000,0.0000,unvalidated (gate failed),binodroid

@@ -1,0 +1,10 @@
+cohort_year,language,units,repos,sloc,flagged_share,ai_share,lo,hi,status,detector
+2023,javascript,847,17,46076.0000,0.1303,0.1695,0.0248,0.3783,unvalidated (gate failed),binodroid
+2023,python,408,15,9632.0000,0.1586,0.2195,0.0388,0.3989,unvalidated (gate failed),binodroid
+2023,typescript,546,7,23650.0000,0.1039,0.1227,0.0382,0.1714,unvalidated (gate failed),binodroid
+2024,javascript,736,17,28556.0000,0.4315,0.7020,0.5315,0.9012,unvalidated (gate failed),binodroid
+2024,python,681,12,14684.0000,0.3718,0.5964,0.4517,0.7482,unvalidated (gate failed),binodroid
+2024,typescript,1444,14,47916.0000,0.2431,0.3690,0.2236,0.5061,unvalidated (gate failed),binodroid
+2025,javascript,420,14,19197.0000,0.1470,0.1989,0.0317,0.3290,unvalidated (gate failed),binodroid
+2025,python,1803,20,53070.0000,0.1010,0.1176,0.0112,0.2103,unvalidated (gate failed),binodroid
+2025,typescript,177,7,8293.0000,0.1774,0.2527,0.0711,0.4231,unvalidated (gate failed),binodroid

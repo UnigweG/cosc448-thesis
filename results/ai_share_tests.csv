@@ -1,0 +1,2 @@
+status,detector,kw_H,kw_p,jt_z,jt_p,jt_direction,delta_2025_vs_2023,dunn_2023-2024_p,dunn_2023-2025_p,dunn_2024-2025_p
+unvalidated (gate failed),binodroid,20.93,2.852e-05,-0.7943,0.4277,decreasing,-0.175,0.001475,0.3977,5.953e-05

@@ -1,0 +1,13 @@
+generator,language,units,prs,sloc
+Copilot,javascript,20,15,381
+Copilot,python,33,24,564
+Copilot,typescript,97,67,1974
+Cursor,javascript,18,15,415
+Cursor,python,41,38,879
+Cursor,typescript,91,89,2245
+Devin,javascript,20,17,383
+Devin,python,34,29,718
+Devin,typescript,96,83,1988
+Google_Jules,javascript,24,12,495
+Google_Jules,python,28,15,465
+Google_Jules,typescript,38,18,886
