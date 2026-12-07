@@ -1,0 +1,31 @@
+Base class representing a section in a document.
+Args: 
+    temp_path (NOT SAVED after __init__): after the original PDF is split into various page ranges, each chunk of pages is stored as a tempfile. This is the location of the tempfile. 
+    original_page_num: The page number where the section is located.
+    num_pages: The number of pages in the section.
+    is_renewing: Whether the section is part of a renewing policy (if false then part of expiring policy).
+Text output of pymupdf parser
+Remove duplicate lines while preserving order of lines
+Subclass of Section representing a main section with additional attributes for comparison.
+HTML output of NLM-ingestor service
+Text output of NLM-ingestor service
+HTML for all tables extracted by NLM-ingestor, separated by "\n---\n"
+Code of the section, usually something like ZU 20065 or SEF No. 96
+Subsections within the section (only if there is a Table of Contents)
+Not an endorsement section
+separator for later processing
+if not found in first 10 lines, search in first 1000 characters (helps the case where first 10 lines dont have much text)
+Special case for old document not having a code for "Declarations" section (which is important)
+Remove spaces, dots, and "No." from the code, convert to uppercase
+If a Table of Contents is found in the HTML string, returns a list of strings where each stringing is a section-name.
+Else returns an empty list.
+Append the portion of the text before the current match
+Append remaining text after the last match
+Remove the first element (which is the Table of Contents), and remove "Page of" text from the remaining elements
+Returns a string representation of the MainSection object, appends to Section's __str__() output.
+Helper function to preprocess text output from NLM ingestor
+split into lines and remove leading/trailing whitespaces
+remove duplicate lines while preserving order of lines, list(set()) doesn't preserve order
+join the lines back into a single string
+Subclass of Section representing an endorsement section with some additional attributes.
+Returns a string representation of the EndorsementSection object, appends to Section's __str__() output.

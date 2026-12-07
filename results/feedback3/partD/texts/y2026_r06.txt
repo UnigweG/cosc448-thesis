@@ -1,0 +1,75 @@
+Admin backup/restore endpoints.
+Implements Feature 7 FR4 / FR5 (UC-39: Backup and Restore Data):
+    "To back up, the administrator clicks Create Backup. The system exports
+    a snapshot to secure backup storage and confirms with a timestamp. To
+    restore, the administrator selects a snapshot, clicks Restore, confirms
+    the prompt, and the system restores it."
+POST   /admin/backups                 Create a manual backup (the button).
+POST   /admin/backups/users/bulk-create
+                                       Create backups for selected users.
+POST   /admin/backups/users/{user_id} Create a backup of one user's own data
+                                       (issue #337) — see below.
+GET    /admin/backups                 Paginated list, newest first.
+GET    /admin/backups/status          Scheduler configuration and health.
+POST   /admin/backups/rescan          Disaster recovery: rebuild metadata rows
+                                       from on-disk manifests (see below).
+POST   /admin/backups/import          Import a portable backup package (ZIP) —
+                                       see below.
+GET    /admin/backups/{id}            Single backup's metadata.
+GET    /admin/backups/{id}/download   Download the raw encrypted snapshot file.
+GET    /admin/backups/{id}/export     Download a portable backup package (ZIP) —
+                                       see below.
+POST   /admin/backups/{id}/restore    Restore the database from a snapshot.
+DELETE /admin/backups/{id}            Delete a snapshot (frees storage).
+Automatic backups are produced separately by
+app/services/backup_scheduler.py and show up in this same list with
+trigger_type="scheduled" — every endpoint here works identically on manual
+and scheduled backups.
+/rescan exists for the case where the database itself was lost (including
+the `backups` table) but the BACKUP_STORAGE_DIR volume survived: each
+snapshot file has a plaintext `.manifest.json` sidecar, and this endpoint
+rebuilds `backups` rows from those sidecars so the surviving files become
+discoverable and restorable again through the normal endpoints above.
+Portable backup packages (/export, /import): a package is a ZIP containing
+one backup's encrypted snapshot plus a package.json manifest — meant for
+moving a backup off-server (e.g. to cold/off-site storage) or into a
+*different* deployment. /import works even when this deployment's own
+database and BACKUP_STORAGE_DIR have both been lost, since it recreates
+both the file and the `backups` row from nothing but the uploaded package
+— stronger than /rescan, which needs BACKUP_STORAGE_DIR to have survived.
+/download is kept unchanged alongside /export for any existing integration
+that only wants the bare encrypted file; new off-server/migration use cases
+should prefer /export instead, since it also carries the manifest metadata
+/import needs.
+Per-user backups (issue #337): POST /admin/backups/users/{user_id} captures
+just that user's own data (their courses and everything that cascades from
+them — see backup_service._user_scope_filters()) instead of the whole
+database, so an admin can undo a mistake on one account without a full-app
+rollback. Every other endpoint above works unchanged on a user-scoped
+backup by its `scope` field — GET /admin/backups accepts `scope` and
+`target_user_id` filters to narrow the list to one user's backups, and
+POST /{id}/restore dispatches internally based on the backup's own scope
+(see restore_backup()'s docstring). Package format v2 preserves user-scope
+ownership metadata through /export and /import; legacy v1 full-system
+packages remain importable.
+Admin-triggered backup — this is the endpoint a frontend "Create
+Backup" button calls.
+Matches UC-39: "if backup storage is full, the system warns the
+administrator". The Backup row (and activity log entry) still
+exist so the failure is visible in the list, but the request
+itself reports the failure rather than a false 201.
+This literal route must stay before /users/{user_id} so "bulk-create" is
+never interpreted as a dynamic user ID.
+Create manual snapshots for a validated selection of accounts.
+Resolve the complete requested set before invoking the existing
+single-account service so a stale selection cannot create only part of
+the requested set. Snapshot creation itself remains deliberately routed
+through create_user_backup(), preserving its encryption, operation lock,
+failure records, retention behavior, and per-backup audit entries.
+Admin-triggered backup of one user's own data (issue #337) — the
+"Backup" action on a user row in the admin Users page.
+Returns an empty items list (not a 404) when no backups exist yet —
+matches UC-39's "if no backups exist, the system shows an empty state".
+Count and page against the same filters so pagination always reflects
+the complete matching result set rather than only the loaded rows.
+Return configured cadence/policies and persisted scheduler health.

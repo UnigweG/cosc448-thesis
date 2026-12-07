@@ -1,0 +1,72 @@
+Response-pattern analytics for an exam: commonly missed questions,
+popular wrong choices, question-pair agreement, response similarity, and
+unusual (Guttman-inconsistent) answer patterns.
+Pure, DB-free module — everything here operates on plain QuestionStatistics
+lists (already computed by marking_scheme.compute_exam_question_statistics)
+or a StudentQuestionMatrix (already built by
+marking_scheme.compute_exam_student_question_matrix). Mirrors the separation
+variant_fairness.py established: data-fetching/DB access stays in the
+router/marking_scheme.py, interpretation lives here. No numpy/scipy, matching
+the rest of this project's analytics — stdlib `statistics`/`math` only.
+Framing note: find_similar_response_pairs and detect_unusual_answer_patterns
+describe how similar two students' answer patterns are, or how inconsistent
+one student's pattern is relative to item difficulty. This is descriptive
+statistics, not a misconduct determination — nothing here should be read (or
+worded, in any UI built on top of it) as an accusation. A high similarity
+rate or a large Guttman-error count can just as easily reflect a shared study
+group, a common misconception, or random chance at small sample sizes.
+find_similar_response_pairs deliberately compares CORRECTNESS patterns
+(right/wrong per question), not literal selected choices — two students who
+picked different wrong distractors on every question read as identical here
+if they were wrong on the same questions. This is an ability-pattern
+similarity measure, not "did they submit the same answers"; a caller wanting
+the latter would need to compare selected choices directly, which this
+module doesn't currently expose.
+Documented thresholds/caps (project conventions, adjustable):
+MAX_QUESTIONS_FOR_PAIR_AGREEMENT (100) — compute_question_pair_agreement is
+O(n_questions^2) in the number of question pairs it evaluates. Above this
+many questions, the function returns an empty list rather than doing
+potentially tens of thousands of pairwise computations for a single request.
+MIN_STUDENTS_FOR_PAIRING (30) — find_similar_response_pairs is gated behind
+this minimum sample size, mirroring variant_fairness.MIN_SAMPLE_SIZE_FOR_SIGNIFICANCE:
+below it, "two students who happened to answer similarly" is not a
+statistically meaningful pairing, so the function returns an empty list
+rather than surfacing noise from a handful of students.
+MAX_STUDENTS_FOR_SIMILARITY_ANALYSIS (500) — find_similar_response_pairs is
+O(n_students^2) in the number of student pairs it evaluates. Above this many
+students, the function returns an empty list rather than computing hundreds
+of thousands of pairwise comparisons for a single request.
+DEFAULT_SIMILARITY_THRESHOLD (0.9) — the minimum fraction of matching
+answers (correct/incorrect on the same questions) for a student pair to be
+reported at all.
+DEFAULT_OUTLIER_THRESHOLD_STD_DEVS (2.0) — a student's Guttman error count is
+flagged only when it exceeds the class mean by more than this many standard
+deviations, a simple outlier heuristic (not a hypothesis test), matching
+variant_fairness.EFFECT_SIZE_FLAG_THRESHOLD's approach to flagging.
+--- Caps and thresholds (see module docstring for rationale) --------------
+fully_incorrect_count and missed_credit_rate are deliberately NOT the
+same measure of "wrong" — see rank_commonly_missed_questions's docstring.
+fully_incorrect_count is a raw response-status tally (how many responses
+were classified "incorrect", i.e. zero credit AND not partial); it is not
+scaled by marks. missed_credit_rate is a marks-based rate (1 - p-value):
+the proportion of available marks not earned on average, which credits
+partial responses as partially missed rather than reading as fully wrong
+or fully right. A question can have fully_incorrect_count == 0 (nobody
+was flatly wrong) and still have a high missed_credit_rate (nobody earned
+full marks either, e.g. everyone got partial credit) — that is not a bug,
+the two fields answer different questions and neither is derivable from
+the other.
+Rank questions by how often students fail to earn full credit.
+Returns two deliberately-different fields per question — see
+CommonlyMissedQuestion's docstring for why they're not interchangeable:
+fully_incorrect_count = stat.incorrect_count, the raw count of responses
+classified with status "incorrect" (zero credit, not partial).
+missed_credit_rate = 1 - compute_p_value(stat), the complement of this
+project's marks-based item-difficulty index (avg_marks_earned /
+max_marks, falling back to correct_rate / 100 when max_marks is
+ambiguous across variants — see exam_statistics.compute_p_value).
+missed_credit_rate is marks-based specifically so partial-credit
+questions (multiple_select) are represented correctly: a plain
+ratio would undercount them, since partial responses land in the
+denominator but never the numerator — e.g. 9 partial-credit responses
+and 1 fully-correct response would read as a 0% miss rate even though

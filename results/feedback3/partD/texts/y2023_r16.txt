@@ -1,0 +1,67 @@
+create second user to test username already exists error
+disable logging for theses tests so that DEBUG:PIL.Image is ignored
+Test changing all fields for user settings
+check if post request was a success
+check if a user exists containing all of the updated information
+Check to see if correct template was used
+Test chosening a taken username
+check if post request was a success
+check if form has 1 error (username is taken)
+check if a user exists containing all of the updated information
+Check to see if correct template was used
+Test character limit on username
+create username longer than 150 characters
+check if post request was a success
+check if form has 1 error (username char limit 150)
+check if a user exists containing all of the updated information
+Check to see if correct template was used
+testing character limit on first_name
+create name longer than 100 characters
+105 chars
+check if post request was a success
+check if form has 1 error (first_name char limit 100)
+check if a user exists containing all of the updated information
+Check to see if correct template was used
+testing character limit on last_name
+create name longer than 100 characters
+126 chars
+check if post request was a success
+check if form has 1 error (last_name char limit 100)
+check if a user exists containing all of the updated information
+Check to see if correct template was used
+Test changing email unsuccessfully
+check if post request was a success
+Check to see if correct template was used
+check if form has 1 error (invalid email)
+Should return false since email was invalid
+The following tests are testing the page form (profile page information)
+Test changing just bio successfully and if users profile pic stays the same
+Check if post request was a success
+Check to see if correct template was used
+check if bio updated correctly should return true
+check if profile picture remains the same (should be default image)
+Test bio unsuccessful (longer than 300 chars)
+Create bio longer than 300 chars
+360 chars
+Check if post request was a success
+Check to see if correct template was used
+check if form has 1 error (bio char limit 300)
+should return true since bio is greater than 300 chars and did not update
+Test adding profile pic successfully
+creates a representation of a image file
+Check if post request was a success
+Check to see if correct template was used
+check if profile picture updated correctly should return true
+Test adding profile pic unsuccessful wrong file type
+creates a representation of a image file
+Check if post request was a success
+Check to see if correct template was used
+check if form has 1 error (invalid file extension bmp not allowed)
+check if profile picture did not update should return false
+check if profile picture remains the same (default image)
+Test without specifying name of form being passed
+Check if post request was a success
+Check to see if correct template was used
+check if bio updated, should return true as bio did not update
+remove 'test.jpg' from storage if it exists
+enable logging again after tests are completed

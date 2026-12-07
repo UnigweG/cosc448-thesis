@@ -1,0 +1,57 @@
+Lists all accessible S3 buckets.
+Returns:
+    bool: True if listing is successful, False otherwise.
+Not sure if this one is needed
+Creates a new S3 bucket with the specified name.
+Args:
+    BUCKET (str): The name of the new bucket.
+Returns:
+    bool: True if the bucket creation is successful, False otherwise.
+Checks if an object already exists in the specified S3 bucket.
+Args:
+    obj_path (str): The object key (path) to check.
+Returns:
+    bool: True if the object exists, False otherwise.
+Uploads file content to an S3 bucket.
+Args:
+    file_content (bytes): The content of the file to upload.
+    store_as (str, optional): The object key (path) to store the file in S3.
+Returns:
+    bool: True if the upload is successful, False otherwise.
+Downloads a file from an S3 bucket.
+Args:
+    path_to_download (str): The object key (path) of the file to download.
+    save_as (str, optional): The local path to save the downloaded file.
+Returns:
+    bool: True if the download is successful, False otherwise.
+Retrieves metadata for a specified object in an S3 bucket.
+Args:
+    BUCKETNAME (str): The name of the S3 bucket.
+    obj_path (str): The object key (path) for which to retrieve metadata.
+Returns:
+    dict: Metadata of the specified object.
+Lists all objects in a specified S3 bucket.
+Returns:
+    bool: True if listing is successful, False otherwise.
+Deletes a file from an S3 bucket.
+Args:
+    BUCKETNAME (str): The name of the S3 bucket.
+    obj_path (str): The object key (path) of the file to delete.
+Returns:
+    bool: True if the deletion is successful, False otherwise.
+This handles the insertion of videos into the database but also the s3 bucket. It makes sure that both work before commiting into the database
+Args:
+    BUCKETNAME (str): The bucket to target for s3
+    file_content (bytes): The file after being encrypted 
+    obj_path (str): the path for the obj to be saved under  
+    retDate(dateTime): The date to delete
+    senderId(int): The id of the current user trying to submit the video
+    receiverUserName: The user name of the target person to view the video
+    encrpytKey: The public key of the sender 
+    file_flag: sets the folder to be saved into
+Db connection string
+Checks to see if guest or not
+If guest it does the same calls just without senderId
+Db connection string
+Checks to see if guest or not
+If guest it does the same calls just without senderId

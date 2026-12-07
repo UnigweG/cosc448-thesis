@@ -1,0 +1,67 @@
+python -m unittest test_analyze_preferences.py -v
+Import the module itself
+Import for patched function
+Import for patched function
+Context manager to suppress specific warnings
+Set up test data
+Create test parameters
+Create test participant choices
+Write test data to temporary files
+Clean up test files
+Test feature extraction from parameters
+7 features per image * 2 images
+Test simplicity value
+Test expressiveness value
+Test simplicity value of second image
+Test expressiveness value of second image
+Test dataset preparation
+Check feature dimension
+Check number of labels
+Check label value (0 for 'a' choice)
+Test parameter loading
+Test participant choices loading
+Test feature extraction with missing data
+Test dataset preparation with invalid data
+Test feature extraction for nonexistent pair
+Test the correlation heatmap generation
+Create a simple test dataset
+Generate heatmap
+Check that it returns a Figure
+Check that the figure has an axes with a heatmap
+Test PCA visualization with enough data
+Create a simple test dataset with enough samples
+Generate PCA visualization
+Check that it returns a Figure
+Check that the figure has an axes with a scatter plot
+Check that the title contains "PCA"
+Test PCA visualization with not enough data
+Create a dataset with too few samples
+Generate PCA visualization
+Should still return a Figure, but with an error message
+Check that there's no data plotted (no ticks)
+Test learning curve plot generation
+Create a balanced test dataset with enough samples for cross-validation
+Class 0 samples
+Class 1 samples
+5 samples per class
+Just test the actual function without monkey patching
+Use the imported function directly
+Check that it returns a Figure
+Check that the figure has an axes with lines (for training and validation scores)
+Should have at least 2 lines
+Check title contains "Learning Curve"
+Test saliency map generation
+Create a test image
+Create a simple color gradient image
+Create a gradient
+Save the test image
+Generate saliency map
+Check that it returns a PIL Image
+Check dimensions
+Test saliency map with missing file
+Suppress the expected OpenCV warning when trying to read non-existent file
+Try to generate saliency map from non-existent file
+Should return None
+Test integration of correlation heatmap with matplotlib
+Create simple dataset
+Test that the function doesn't raise exceptions

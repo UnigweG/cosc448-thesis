@@ -1,0 +1,51 @@
+This class represent the nanomi optics lenses and calculates ray path
+Attributes:
+    source_distance: distance from origin
+    focal_length: lens focal length in micrometers
+    last_lens: lens object of the last lens
+    last_lens_location: last lens source distance
+    last_lens_distance: last lens distance form actual lens
+    last_lens_output_location: last lens output plane location
+    type: type of lens
+    output_plane_location: image location
+Init lens object
+Args:
+    location: lens location from origin
+    focal_length: lens focal length
+    last_lens: last lens object
+    type: lens type
+return string for print() and str() calls on lens objects
+calculate transfer matrix for free space
+Return:
+    (np.array): transfer matrix
+method to calculate vacuum matrix
+Args:
+    distance = distance in space traveled in micrometers
+    ray_in = height IN beam, angle of IN beam
+Returns:
+    ray_out (column vector): height OUT-beam and angle of OUT beam
+    ditance (float) = distance beam traveled along z in micrometers
+transfer matrix for thin lens
+In matlab the location was used to plot the line
+Args:
+    ray_in: [height of IN beam [mm], angle of IN beam [rad]]
+    obj_location: location of object [mm] from source
+Return:
+    ray_out: height of OUT-beam-at-image, angle of OUT-beam [rad]
+    overall_ray_out: height of OUT-beam, angle of OUT-beam [rad]
+    distance: lens centre-image distance along z [mm]
+    mag_out: magnification image/object
+locate image z & crossover
+temporary matrix calculating transfer vacuum to lens, and lens
+calculate the ray path for all types of lens
+Args:
+    ray_vector (np.array): ray vector with length and angle
+Returns:
+    points_source_to_lens: source to lens line points
+    points_effect_of_lens: image output line points
+    points_lens_to_image: lens to output line points
+    mag_out: lens magnification on image/object
+step one vacuum matrix
+step two thin lens matrix
+step three, vacuum matrix
+updates the last lens output location for specific ray

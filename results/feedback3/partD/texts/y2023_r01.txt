@@ -1,0 +1,129 @@
+Registration form class. Inherits from FlaskForm.
+Setup MongoDB connection
+User model
+User class for Flask-Login.
+User Loader
+Function to load a user from the database.
+Function to render the homepage.
+If the user is authenticated, redirect to the dashboard
+Otherwise, show the homepage with login and register options
+Validation of password
+Registration Route
+Function to register a new user.
+Validate if user exists
+Validate the password
+Construct birthdate and gender
+Insert new user into MongoDB with 'verified' set to False initially
+Generate a token for email verification
+Construct the URL for email verification
+Prepare the verification email content
+Use the existing function to send the email
+Reuse your existing email sending function with appropriate adjustments for subject and content
+Send Email Function
+Function to send an email to the user for verification.
+Email Confirmation Route
+1 hour to verify
+Login Route
+Updated Login Route with "Remember Me"
+User found but not verified
+User is verified, proceed to login
+Function to render the dashboard page after successful login.
+Dashboard page after successful login
+Function to log out the user.
+Function to render the quiz generation page.
+SETINGS PAGE
+Ensure that the user is logged in
+Function to render the settings page.
+ACCOUNT SETTINGS - UPDATE (FIRST / LAST NAME, EMAIL)
+Function to update the user's account settings.
+Function to change the user's password.
+redirect to settings page
+function provided by flask, checks if a plain text password matches a hash password
+user['password'] is the hashed PW fro DB, current password is what the user enters
+FORGOT PASSWORD FUNCTION
+THIS IS ONLY FOR CREATING AND SENDING AN EMAIL
+Replace with your sender email
+Create the email message
+Send the email
+function to create quiz for the quiz.html page
+Function to generate a quiz based on the user's input. This is separate from the quiz_generate function which is used for generating quiz for a particular file.
+Generate the quiz content
+store the quiz content in a docx file
+save the quiz as the topic_subject_quiz.docx
+if quiz path does not exist, create it
+store the quiz in the database
+respond with url of the quiz from the database
+Function to generate a quiz based on the user's input.
+Generate the quiz content
+Generate MCQs(call the open ai api)
+Generate True/False questions
+Generate Short Answer questions
+Generate Long Answer questions
+Password Reset Request Route
+time-limited token
+create and send email
+Function to share a file via email as an attachment.
+Retrieve the file from GridFS or your storage
+Assuming fs is your GridFS object
+Read the file data into memory
+Get the file name for the attachment
+Prepare the email message
+Attach the file
+Send the email
+Function to share a file with a unique URL.
+converts id to objectid
+Retrieve the file from GridFS
+Create a response with the file data
+Set the Content-Disposition header to make the file downloadable
+Extract text from a PDF using PdfReader.
+This function extracts text from a PDF using PdfReader
+Function to display the content page.
+Get a list of all files in GridFS
+Create a list to store file data
+Loop through all files
+Get the file name and the file id (used to retrieve the file later)
+Render a template and pass the file data to it
+@app.route('/content')
+Function for the chatbot API endpoint.
+Debugging log
+Debugging log
+Debugging log
+Debugging log
+Check if a string contains LaTeX content.
+Render a LaTeX formula to an image and return the image as a BytesIO buffer.
+Configure Matplotlib to use LaTeX for rendering
+Set up a Matplotlib figure and text
+Use the formula within a TeX environment
+Save the figure to a BytesIO buffer
+Sanitize a string to be used as a filename.
+Remove invalid filename characters
+Truncate the filename if it's too long
+Wrap text to fit within a given width.
+Function to wrap text
+Calls the OpenAI API to generate content based on the user's input.
+It takes the prompt and length as input and returns the generated content.
+Calls the OpenAI API to generate content based on the user's input.
+Function to generate content based on the user's input
+It  checks if the format is PDF or slides and calls the appropriate function.
+After calling the function, it returns a JSON response with the success status and the URL of the generated content.
+Common form data processing
+Generate a PDF based on the user's input.
+Create a subdirectory for PDFs if it doesn't exist
+Process form data
+Ensure the filename is not empty
+Add a timestamp or random string to the filename to ensure uniqueness
+New mapping of difficulty to grade levels
+Define font properties and margins
+Generate PDF
+Assuming topics are in uppercase
+Renamed the variable here
+Process LaTeX content
+Remove $ symbols
+Adjust for image height
+Format as a main topic or subtopic
+Extra space before a main topic
+Ensure there is a current topic
+Indent subtopics
+Add line to PDF
+Check for end of page and create a new one if needed
+Assuming topics are in uppercase

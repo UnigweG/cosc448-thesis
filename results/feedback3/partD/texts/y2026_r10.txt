@@ -1,0 +1,81 @@
+Answer-position optimizer for exam variant generation.
+Pure, DB-free module: everything here operates on plain in-memory data
+structures (OptimizerVariant / Cell). It never imports SQLAlchemy or any
+ORM model. The caller (variant_engine.py) is responsible for translating
+persisted/pending variants into OptimizerVariant objects and applying the
+returned assignments back onto its own pending structures.
+Goal
+----
+Choose, for each newly-generated variant, which printed position holds the
+correct answer for every "optimizable" question (multiple_choice, and
+true_false when shuffling is enabled) so that:
+  * answer positions are as diverse as possible across variants,
+  * repeated answer-position patterns within one variant are minimized,
+  * answer-position usage per printed position is as balanced as possible,
+while never changing which answer is correct, and never touching any
+variant other than the ones being newly generated in this request.
+Post-generation diversity reporting also compares immutable multiple-select
+answer patterns. Every OMR answer pattern uses binary same/different scoring:
+an exact match contributes no diversity, while any changed answer position
+contributes full diversity for that question. Multiple-select patterns never
+become optimizer assignments and do not change the local-search objective.
+Determinism
+------------
+All randomness is derived from a single `optimizer_seed` via SHA-256
+(`_make_seed`, same technique as variant_engine._make_seed). No part of
+this module reads wall-clock time or any other non-deterministic source.
+Algorithm: deterministic multi-start local search
+--------------------------------------------------
+* RESTART_COUNT restarts, each starting from an independently-seeded
+  balanced-greedy initial candidate.
+* Each restart runs ITERATIONS_PER_RESTART iterations of mutate-and-accept
+  local search; only strict score improvements are accepted.
+* Each iteration tries up to MAX_MUTATION_ATTEMPTS randomized-but-seeded
+  mutation proposals; if none is structurally valid, a deterministic
+  exhaustive scan looks for any legal mutation before the restart is
+  allowed to end early.
+* The best-scoring restart wins; ties resolve to the lowest restart index
+  because later restarts must be *strictly* better to replace it.
+Tunable constants — approved defaults, subject to adjustment from benchmarks
+Only these question types ever have their answer position optimized.
+The generation caller gates true_false mutations on its shuffle setting,
+while saved true_false positions remain comparable for diversity reporting.
+Bounded deterministic integer from a string (same recipe as variant_engine._make_seed).
+Public data structures
+One (variant, printed_position) slot.
+Number of rendered choices when known; used by search only if eligible.
+0-based position of the correct choice
+Immutable 0-based correct-choice positions used only by diversity
+reporting for questions such as multiple select. Optimizable cells use
+assigned_index dynamically instead.
+One variant's full printed-position vector.
+`key` must be a stable, unique, human-readable identity (the caller
+should pass variant_code) — it is used both for pair identification and
+for reporting, so no DB lookup is ever needed to interpret results.
+`variant_number` is used only for per-cell deterministic seeding of new
+variants; existing (frozen) variants may pass any value, it is unused
+for them. Whether a variant is "existing" or "new" is never stored here
+— it's determined entirely by which list (existing vs. new) the caller
+passes it in to optimize()/compute_full_diversity_report().
+Full-population (existing + new) reporting analytics — computed once, post-hoc.
+(key_a, key_b, different_count, comparable_count) of the most-similar (lowest-diversity) pair
+Exact OMR answer-pattern diversity for one comparable variant pair.
+variant_key -> {printed_position: assigned_index}, new variants only
+Comparability
+Positions where both variants are individually eligible.
+Bounded by the shorter of the two vectors — variants can have different
+lengths if the exam's question set changed between generation runs.
+Positions where both variants expose an OMR answer pattern.
+Return binary diversity between two rendered OMR answer sets.
+Exact matches score zero. Any changed answer position scores one,
+including partially overlapping multiple-select sets. Comparing sets
+keeps the result independent of answer-key ordering and supports every
+validated 3-6 choice domain.
+Pattern penalty — recomputed fully per affected variant (cheap: O(positions))
+Run + repeated-subsequence penalty for one variant's own vector.
+Ineligible positions (None) are hard breaks: they never bridge two
+eligible positions into a false run, and any subsequence window that
+contains one is excluded from comparison entirely.
+Repeated runs
+Repeated subsequences: one penalty per unordered pair of non-overlapping
+valid (break-free) windows of identical content, for each checked length.

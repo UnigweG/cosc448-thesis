@@ -1,0 +1,73 @@
+Cross-variant fairness interpretation for exam variant comparison.
+Pure, DB-free module — everything here operates on plain lists of scores
+already fetched by the caller (app/api/v1/routers/results.py). Mirrors the
+separation exam_statistics.py already uses: data-fetching stays in the
+router/marking_scheme.py, interpretation lives here.
+No numpy/scipy dependency, matching the rest of this project's analytics —
+statistics.NormalDist (stdlib since Python 3.8) gives an exact standard-normal
+CDF, which is enough for a z-test approximation without adding a dependency.
+A variant whose average score sits at least this many exam-wide standard
+deviations away from the mean of every *other* variant is flagged. This is
+a simple outlier heuristic (not a hypothesis test) chosen so it still
+produces a signal for small classes where a formal significance test can't
+say anything reliable — project convention, adjustable.
+Minimum students required on BOTH sides of the comparison before the
+z-test's normal approximation to the sampling distribution of the mean is
+trusted enough to report a p-value. This is deliberately conservative (not
+a small-sample threshold like n=5): this test estimates variance from the
+samples themselves and then treats the result as standard-normal rather
+than Student's-t, which understates the true uncertainty at small sample
+sizes (the t-distribution has heavier tails, so a normal approximation
+reports p-values that are too small — falsely confident — when n is small).
+That gap shrinks as n grows, which is why the gate is set high enough that
+the approximation is trustworthy rather than merely computable. Below this,
+significance fields are None rather than a number that oversells confidence
+— project convention, adjustable.
+Two-tailed significance threshold for is_significant.
+Result of comparing one variant's mean score against every other variant's.
+z_score/p_value/is_significant are None whenever sample_size_adequate is
+False — see MIN_SAMPLE_SIZE_FOR_SIGNIFICANCE.
+Fairness read for one variant relative to the exam's other variants.
+deviation_from_others_mean/deviation_in_std_devs/flag are all None when
+there are no other variants to compare against (a single-variant exam).
+raw score points
+z_score/p_value/is_significant are always None or always populated together —
+never a partial result like is_significant=True with p_value=None, which
+would assert a conclusion without the statistic backing it.
+Classify a variant's deviation (in exam-wide std devs) into a fairness flag.
+Deliberately has no minimum sample size (unlike compute_variant_significance)
+— a variant with a single student can still be flagged unusually_easy or
+unusually_difficult, since this is a descriptive outlier heuristic, not a
+hypothesis test. That's intentional (see EFFECT_SIZE_FLAG_THRESHOLD), but
+it means the flag alone can overstate confidence for a tiny variant. Any
+UI surfacing this flag should display it alongside total_students (already
+on VariantComparisonRow) so a one-student "unusually_easy" reads as the
+heuristic it is, not as a confident finding.
+Two-sample z-test (Welch-style standard error) comparing one variant's
+mean score against the combined mean of every other variant.
+This is a normal-distribution *approximation* to a two-sample t-test —
+exact only asymptotically as sample sizes grow — not an exact Student's-t
+test, since the t-distribution's CDF isn't available without scipy. That's
+why it's gated behind MIN_SAMPLE_SIZE_FOR_SIGNIFICANCE: below that, the
+approximation isn't trustworthy enough to report a number.
+Multiple comparisons: the caller (get_variant_comparison) runs this test
+once per variant of an exam, each independently against SIGNIFICANCE_ALPHA.
+These p-values are NOT adjusted for running several tests at once — with
+5 variants tested at alpha=0.05 each, the chance of at least one false
+positive across the whole exam is meaningfully higher than 5%, even if
+every variant is actually fair. Treat is_significant as an exploratory,
+per-variant flag to prompt a closer look, not a family-wise-controlled
+inferential conclusion. A correction (e.g. Holm-Bonferroni) could be added
+here if these ever need to support a stronger inferential claim.
+Every score identical on both sides — the z-test is undefined here
+(division by zero), regardless of whether the means themselves
+differ. Report "cannot determine" rather than asserting
+significance without a supporting z_score/p_value.
+two-tailed
+is_significant must be computed from the same rounded value that gets
+returned — comparing the unrounded p_value against SIGNIFICANCE_ALPHA
+can disagree with the displayed number near the boundary (e.g. an
+unrounded p=0.049951 rounds to a displayed 0.05 but is still < 0.05,
+which reads as a contradiction: "p_value": 0.05, "is_significant": true).
+Combine the effect-size flag and the significance test for one variant.
+exam_wide_std_dev is the pooled standard deviation across the whole exam

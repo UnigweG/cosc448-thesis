@@ -1,0 +1,63 @@
+Create your tests here.
+Users are correctly added to the database
+Test retrieving user by email
+Test updating user information
+Test creating a new user
+Test deleting a user
+Test attempting to delete a user that does not exist
+Assuming 'nonexistent_user' does not exist
+Ensure the user count remains unchanged
+Test deleting a specific user when there are multiple users with the same username
+Assuming there are multiple users with this username
+Retrieve the users with the given username
+Ensure there is at least one user with the given username
+Assuming you want to delete the first user with the given username
+Delete the user
+Ensure only one user with the given username is deleted
+Ensure no other user with the same username remains in the database
+Ensure the correct user is deleted by checking its ID
+Test deleting a specific user by their email
+Assuming there is a user with this email
+Attempt to retrieve the user with the given email
+Delete the user
+Ensure only one user with the given email is deleted
+Ensure the correct user is deleted by checking its ID
+Test deleting a specific user by their email
+Assuming there is a user with this email
+Attempt to retrieve the user with the given email
+Delete the user
+Ensure no other user with the same email remains in the database
+Set up any necessary data for the test
+Test if user emails are unique
+Ensure that querying for a non-existent user raises DoesNotExist
+Optionally, test for an existing user to ensure the test environment is correct
+Test retrieving user by username
+Test if ValidationError is raised for invalid email format
+Attempt to create a user with an invalid email format and missing password
+Trigger validation
+full_clean() validates all fields on the `user` instance checking things such as field types(charfield for strings, integerfield for integers), field constraints(min and max values for charfield and integerfield), and field validators (validate_email)
+if there are validation errors during this validation process, Django raises ValidationError with details about the error.
+Test if blank email is rejected
+No clue yet if having a blank password does anything (Check test_blank_username below for one without password)
+Trigger validation
+Test if blank username is rejected
+Trigger validation
+================ LOG IN TEST CASES ================
+Create a test user
+view  = getData.as_view()
+Define the login URL
+Define valid credentials
+Make a POST request to login endpoint with valid credentials
+response = self.client.post(login_url, json.dumps(valid_credentials), content_type='application/json')
+response = view(request)
+Assert that the response status code is 200 (or any other expected code)
+Optionally, assert any other expected behavior in the response
+For example, you might check if the response contains an access token or a success message
+================ LOG OUT TEST CASES ================
+Create a test user
+Log in the user
+Simulate calling the logout endpoint with Axios
+Assert that the response status code is 302 (redirect)
+Assert that the user is redirected to the expected page
+Assert server-side behavior (e.g., session/cookie cleared)
+For example, you could check if the user is no longer authenticated

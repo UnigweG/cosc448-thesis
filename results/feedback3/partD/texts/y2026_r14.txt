@@ -1,0 +1,76 @@
+Feature 7 FR4/FR5 (UC-39: Backup and Restore Data) settings.
+BACKUP_STORAGE_DIR: where snapshot files are written. In Docker this should
+be a mounted volume (see docker-compose.yml) so backups survive container
+rebuilds; defaults to a local folder for running the backend without Docker.
+BACKUP_AUTO_ENABLED: turns the background scheduled-backup loop on/off.
+Disabled automatically during pytest runs (see below) so the test suite
+never spins up a real background task against a throwaway SQLite DB.
+How long the scheduler waits between completed automatic-backup cycles.
+Successful scheduled snapshots use separate limits for the whole-system
+history and each account's independent history. Manual and imported
+snapshots are never counted toward either limit.
+Failed attempts have no restorable snapshot file, but retaining their rows
+temporarily makes recurring storage or permission failures diagnosable.
+Application-level ceiling for everything in BACKUP_STORAGE_DIR. Set to 0 to
+disable the quota while retaining the filesystem free-space safeguard.
+New snapshots must leave this much free space on the underlying filesystem.
+This protects the database and host from a backup volume consuming the last
+available bytes even when its configured application quota is larger.
+Activity logs are useful audit evidence but must not grow without bound.
+Both policies run on the existing backup-maintenance cadence: rows older
+than the age window are removed first, then only the newest rows up to the
+hard count ceiling are retained.
+Fernet key (urlsafe-base64, 32 bytes) used to encrypt snapshot files at
+rest, since backups contain full user records, hashed passwords, and
+student data. Generate one with:
+  python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+and set it in .env if a dedicated local backup key is desired.
+Local-only installations may omit this value and derive the Fernet key from
+SECRET_KEY. Setting a dedicated key remains useful when backups must survive
+JWT-key rotation.
+Portable backup package (ZIP) import limits — see
+app/services/backup_service.py import_backup_package(). These bound both
+the raw multipart upload and the decompressed size of the snapshot entry
+inside it, since a ZIP's declared uncompressed size in its central
+directory is attacker-controlled and can't be trusted on its own (a
+"zip bomb"); the service enforces these via a streamed byte count as it
+extracts, not just a header check. import_backup_package() also requires
+the snapshot entry to be stored uncompressed (ZIP_STORED), which makes
+BACKUP_IMPORT_MAX_COMPRESSED_BYTES and BACKUP_IMPORT_MAX_UNCOMPRESSED_BYTES
+effectively the same bound for that entry specifically (compressed size
+== uncompressed size by construction for a STORED entry) — both limits
+are kept as separate, independently configurable settings anyway, since
+BACKUP_IMPORT_MAX_COMPRESSED_BYTES also has to account for the manifest
+entry and multipart framing overhead, and defense in depth doesn't rely
+on the ZIP_STORED requirement being the only thing enforcing this.
+The snapshot bytes read under this cap get fully decrypted (Fernet) and
+gzip-decompressed into memory during validation (see
+import_backup_package()'s docstring for why: there's no streaming API
+for either step given the existing encrypted-at-rest format, which this
+PR preserves rather than redesigns) — so this is also, in practice, the
+rough ceiling on how much memory one import request can use, not solely
+a zip-bomb defense. Lowered from an earlier 1 GB default for that reason
+— 256 MB keeps a comfortable margin for most real backups while capping
+the worst case per request to something a modest server can absorb
+several of concurrently; raise it via the env var if your actual backups
+are consistently larger than that.
+256 MB
+256 MB
+The package.json manifest entry is a small JSON document and should never
+legitimately approach the size of the snapshot itself, so it gets its own
+small, fixed (non-configurable) cap rather than sharing the snapshot's
+much larger limit.
+64 KB
+Separate cap on the *gzip-decompressed* payload produced while decrypting
+and validating a snapshot entry during import (see
+backup_service._gzip_decompress_limited()). BACKUP_IMPORT_MAX_UNCOMPRESSED_
+BYTES above only bounds the ZIP entry's size -- i.e. the Fernet-encrypted
+ciphertext -- and that bound does NOT carry over to how large the
+plaintext gets once gzip unwraps it: highly repetitive plaintext can
+gzip-compress at extreme ratios (1000:1 or more is easy), so a small,
+legitimately-encrypted blob can still expand to many times its size once
+decompressed. This is a second, independent limit on that later stage of
+the same pipeline, enforced via a streaming zlib decompressor rather than
+gzip.decompress() (which has no size limit of its own and would happily
+materialize the entire decompressed payload before this cap could ever be
+checked). Set higher than the ciphertext-size cap since gzip commonly

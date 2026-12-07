@@ -1,0 +1,18 @@
+Provides methods for manipulating and transforming raw image data.
+Converts an image matrix to float64 type on the range [0.0, 1.0].
+Returns a minimum and maximum threshold which elminate a given percent of
+percent of outliers.
+Maps image values from a range [min1, max1] to another [min2, max2].
+Returns an affine transform which does transform the image at all.
+Returns an affine transform which translates in x and y.
+Returns an affine transform which rotates about a given origin.
+Returns an affine transform which scales about a given origin.
+Returns the product of ordered transforms as a single transform.
+Transforms an image, filling the boundaires with a given value.
+Resizes an image. It may be better to do with downsampling.
+Performs a convolution with a sobel operator.
+TODO: add larger sobel operator sizes
+Determines how much img2 must be shifted in x and y to align with img1
+compute 2-dimensional fourier transform for both images
+compute cross-correlation
+determine image shift

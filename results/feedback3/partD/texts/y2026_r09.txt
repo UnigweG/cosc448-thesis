@@ -1,0 +1,77 @@
+Integration tests for the variant generation engine
+Uses SQLite in-memory — Docker does NOT need to be running
+─── Fixtures return SimpleNamespace with plain int IDs ───────────────────────
+Root cause of DetachedInstanceError (PR review issue #1):
+SQLAlchemy's expire_on_commit=True marks all attributes as expired after every
+commit(). Accessing an expired attribute on a closed session raises
+DetachedInstanceError. Capturing IDs as plain ints before close avoids this
+entirely — SimpleNamespace keeps the same dot-access API so test bodies are
+unchanged.
+capture before commit expiry
+plain int — always safe
+─── Question-creation helpers ────────────────────────────────────────────────
+Return plain int (question_id) instead of ORM object.  The session is still
+open when these are called from fixtures, so flush() gives us the PK before
+any commit expires it.
+Create a multiple_choice question with 4 choices (1 correct). Returns question_id.
+Attach an additional tag to a question without committing.
+Create a true_false question. Returns question_id.
+Create a short_answer question (no choices). Returns question_id.
+Create a multiple_select question with 4 choices (A correct, B wrong, C correct, D wrong).
+Returns question_id. Correct choices are A and C so the key must sort to 'A,C'.
+Create a cloze question with one stored correct answer. Returns question_id.
+Exam pre-loaded with 3 questions (2 MC + 1 TF). Returns SimpleNamespace(exam_id, course_id).
+capture before any commit expires it
+Exam containing two OMR-compatible and two written questions.
+─── Helpers ──────────────────────────────────────────────────────────────────
+Reproduce the pre-refactor (single-phase) engine's choice-shuffle
+output exactly, for a `reuse`-strategy variant with no substitution.
+This is a faithful re-implementation of the old pending-order + shuffle
+sequence (mandatory in question_order, then variable in rng.shuffle
+order, stable-sorted by type, then _shuffled_choices called in that
+order) using the same unmodified helpers the real engine still uses.
+Returns {question_id: [choice_id, ...]} in each question's persisted
+display order under that old algorithm.
+─── TestGenerateVariants ─────────────────────────────────────────────────────
+Appending variants must not rewrite existing variant seeds.
+capture before close
+─── TestListVariants ─────────────────────────────────────────────────────────
+Leave a numbering gap so the deleted identity can be reused.
+─── TestDeleteVariants ───────────────────────────────────────────────────────
+─── TestGetVariantDetail ─────────────────────────────────────────────────────
+─── TestEditVariantLayout ────────────────────────────────────────────────────
+─── TestAnswerKey ────────────────────────────────────────────────────────────
+capture before close
+─── TestSubstitutionStrategy ─────────────────────────────────────────────────
+6 easy MC questions — pool large enough for 2 variants of 3 slots
+When pool has fewer questions than needed, warning is returned and fallback is used.
+Only 2 hard MC questions exist in total but we want 5 variants
+Bug fix (PR review issue #2): two slots sharing the same pool must be
+checked together, not independently.
+Setup: 2 variable slots both drawing from (MC/easy/sorting).
+       Pool has 3 questions.  Need = 2 slots × 2 variants = 4 total.
+       Per-slot check would say 3 >= 2 → no warning (wrong).
+       Grouped check says 3 < 4 → warning (correct).
+3 easy MC questions in pool
+Add first 2 to the exam as 2 variable slots sharing the same pool
+2 slots × 2 variants = 4 needed, only 3 available → must warn
+Force exam_id=3 because the deterministic seed for that exam would
+pick the shared question for both slots without a per-variant guard.
+─── TestMandatoryQuestions ───────────────────────────────────────────────────
+Mandatory questions must appear, unchanged, in every variant — but
+unlike the old engine (which always placed them first in their
+type-section because it prepended them before shuffling variable
+questions), their printed position among same-type peers may now
+vary from variant to variant. This positively proves the mandatory-
+question reordering fix rather than just checking presence.
+With 10 variants and 3 equally-weighted same-type slots, the
+mandatory question landing in the same slot every single time
+would indicate the old clustering bug has regressed.
+Substitution replaces only optional slots while the mandatory
+question remains eligible for the final same-type position shuffle.
+Passing a mandatory_question_id that is not in the exam must be rejected.
+─── TestAnswerKeyFormats (missing tests 2 & 3) ───────────────────────────────
+Missing test #2: MS answer key letters are sorted regardless of shuffle order.
+Letters must be comma-separated, sorted (e.g. "A,C" never "C,A")
+our question has exactly 2 correct choices
+Missing test #3: cloze questions return their stored is_correct choice text.

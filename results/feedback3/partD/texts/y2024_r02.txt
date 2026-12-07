@@ -1,0 +1,133 @@
+pip install scikit-learn numpy matplotlib seaborn pandas opencv-python Pillow
+Load and parse parameters file
+Load 3D image selection data from JSON file
+Extract metadata from a PNG file using PIL
+Parse any JSON strings in the metadata
+Extract features from image metadata for machine learning
+Process image A metadata
+Try different metadata structures
+For the example in 11.1.json structure
+Extract features
+Add number of surfaces if available, otherwise use a default value
+Default values
+Default values
+Process image B metadata
+Try different metadata structures
+For the example in 11.1.json structure
+Extract features
+Add number of surfaces if available, otherwise use a default value
+Default values
+Default values
+Process image C metadata if provided
+Try different metadata structures
+For the example in 11.1.json structure
+Extract features
+Add number of surfaces if available, otherwise use a default value
+Default values
+Extract features for a triplet (three images) comparison
+Features for A vs B comparison
+Features for A vs C comparison
+Features for B vs C comparison
+Predict preferences for triplets using pairwise comparisons and normalizing
+Get features for each pair comparison
+Get pairwise preference predictions
+Predict A vs B (probability of choosing B over A)
+Probability of choosing B over A
+Predict A vs C (probability of choosing C over A)
+Probability of choosing C over A
+Predict B vs C (probability of choosing C over B)
+Probability of choosing C over B
+Calculate normalized scores using Bradley-Terry model approach
+Start with initial scores based on pairwise comparisons
+A wins against B and C with these probabilities
+B wins against A but loses to C with these probabilities
+C wins against A and B with these probabilities
+Normalize to percentages
+Equal probabilities if features extraction failed
+Load all participant choice files
+Extract relevant features from parameters for a specific pair
+Handle both possible JSON structures
+Return default features if pair not found
+7 features per image * 2 images
+Extract features from both images
+Number of surfaces
+Handle missing or malformed image data
+Add zeros for missing features
+Return default features on error
+Prepare features and labels for machine learning
+Features
+Labels (0 for image_a, 1 for image_b)
+First, determine which pairs exist in the parameters file
+Only include pairs that exist in both parameters and choices
+Skip if all features are zero
+Create a correlation heatmap between features and preferences
+Combine features and target into a DataFrame
+Combine A and B features for visualization
+Extract unique parameter names without A_ and B_ prefixes
+For each parameter, combine A and B versions
+Average the feature across A and B
+Calculate correlation matrix
+Create figure with more space for labels
+Larger figure with higher resolution
+Plot heatmap with improved parameters
+Better colormap for correlation
+Show correlation values
+Use the custom colormap
+Format numbers to 2 decimal places
+Add grid lines
+Make colorbar smaller
+Set title with larger font
+Rotate axis labels for better fit
+Ensure proper spacing
+Create PCA visualization to show clusters
+Check if there are enough data points for meaningful PCA
+Create a figure with an error message
+Process X to combine A and B features
+Reshape the data to combine A and B attributes
+Half for A, half for B
+For each parameter, take the difference between A and B
+This captures the preference pattern better than absolute values
+Normalize data for better PCA results
+Apply PCA to reduce dimensions to 2D
+Create figure with white background
+Add title and labels with larger font
+Add grid
+Define feature types without A/B prefixes
+Scale the vectors for better visualization
+Scaling factor
+Draw feature vectors (showing the parameters without A and B prefixes)
+Skip if vector is too small
+Draw the vector
+Add the label
+Add tight layout
+Create learning curve plot to show how model performance improves with more data
+Calculate learning curve
+Create figure
+Plot learning curve
+Create a simple saliency map for an image
+Load image
+Convert to grayscale
+Apply Gaussian blur
+Apply Scharr operator (similar to Sobel but gives better results)
+Calculate gradient magnitude
+Normalize to 0-255
+Apply colormap for visualization
+Convert to RGB for PIL
+Create overlay with original image
+Calculate optimal parameters based on model feature importance and coefficients
+Extract feature importance
+Split features between A and B sets
+Get the average importance for each parameter type across A and B
+Extract parameter name without A_ prefix
+Average importance between A and B versions
+Get most important features
+Initialize optimal parameters
+Default medium complexity
+Default slight expressiveness
+Default medium uniformity
+Default medium orientation uniformity
+Default no symmetry
+Default no asymmetric objects
+Default number of pairs to generate
+Extract feature values that correlate with positive selections
+This requires analyzing the internal structure of the trained model

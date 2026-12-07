@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COSC 448 Round 3 Findings</title>
+<style>
+:root {
+  --bg: #f7f7f4; --card: #ffffff; --ink: #1c1f24; --muted: #5b6470; --line: #dcdfe3;
+  --accent: #1b6ca8; --accent-soft: #e4eff8; --warn: #a65a00; --warn-soft: #fbefdc;
+  --good: #1f7a4d; --good-soft: #e1f2e9; --code: #eef0f2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171b; --card: #1d2127; --ink: #e8eaed; --muted: #a0a8b3; --line: #343a42;
+    --accent: #6db3e8; --accent-soft: #1d3345; --warn: #f0b05a; --warn-soft: #3a2c15;
+    --good: #6fd0a0; --good-soft: #17352a; --code: #262b32;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171b; --card: #1d2127; --ink: #e8eaed; --muted: #a0a8b3; --line: #343a42;
+  --accent: #6db3e8; --accent-soft: #1d3345; --warn: #f0b05a; --warn-soft: #3a2c15;
+  --good: #6fd0a0; --good-soft: #17352a; --code: #262b32;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px 80px; }
+header.top { padding: 40px 0 8px; }
+header.top h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 6px; }
+header.top p { margin: 0; color: var(--muted); }
+nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 0; margin: 16px 0 24px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .9rem; }
+nav.toc a { color: var(--accent); text-decoration: none; white-space: nowrap; }
+nav.toc a:hover { text-decoration: underline; }
+section { margin: 40px 0; scroll-margin-top: 56px; }
+h2 { font-size: 1.5rem; margin: 0 0 4px; line-height: 1.25; }
+h3 { font-size: 1.15rem; margin: 28px 0 6px; }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 16px 0; }
+.callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 6px; margin: 16px 0; }
+.callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+.callout.good { border-color: var(--good); background: var(--good-soft); }
+.callout b.label { display: block; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 2px; color: var(--muted); }
+.note { display: inline-block; font-size: .75rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); margin-right: 4px; }
+figure { margin: 18px 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+figure img { width: 100%; height: auto; display: block; border-radius: 6px; background: #fff; cursor: zoom-in; }
+figure img.zoom { cursor: zoom-out; }
+figcaption { font-size: .9rem; color: var(--muted); padding: 8px 6px 2px; }
+figcaption b { color: var(--ink); }
+.tablewrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; background: var(--card); }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--code); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.hl td { background: var(--accent-soft); }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: .88em; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin: 16px 0; }
+summary { cursor: pointer; font-weight: 600; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } header.top h1 { font-size: 1.6rem; } }
+.big { font-size: 1.05rem; }
+.kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+.kpi div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.kpi b { display: block; font-size: 1.5rem; line-height: 1.2; }
+.kpi span { color: var(--muted); font-size: .88rem; }
+footer { color: var(--muted); font-size: .85rem; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 12px; }
+@media print {
+  nav.toc { display: none; } body { background: #fff; color: #000; font-size: 11pt; }
+  figure, .card, table, .callout, details { break-inside: avoid; }
+  details { display: block; } details > summary { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>COSC 448: Round 3 findings</h1>
+  <p>Answers to the handwritten notes from the 18 Nov 2026 meeting. Prepared 24 Nov 2026 for the presentation on 25 Nov.</p>
+</header>
+
+<nav class="toc">
+  <a href="#summary">Summary</a>
+  <a href="#notes">Notes to answers</a>
+  <a href="#s1">1 Comments only</a>
+  <a href="#s2">2 File size</a>
+  <a href="#s3">3 Mixing experiment</a>
+  <a href="#s4">4 Structure and task</a>
+  <a href="#caveats">Caveats</a>
+  <a href="#talk">Talk plan</a>
+</nav>
+
+<section id="summary">
+  <h2>The short version</h2>
+  <p class="sub">Detector used throughout: DroidDetect (P(AI) from 0 to 1), on Python only, with no 30-300 line cap. Comment text was also checked with ZeroGPT.</p>
+
+  <div class="kpi">
+    <div><b>3,901</b><span>Python files scored, 2022-2026, 50 repo-years</span></div>
+    <div><b>≤ 0.07</b><span>most that file size moves any year's mean P(AI)</span></div>
+    <div><b>76-80%</b><span>of AI files still flagged with 75% human code added</span></div>
+    <div><b>−0.16 to −0.22</b><span>drop in P(AI) from human comments, more than adding human code</span></div>
+  </div>
+
+  <div class="card big">
+    <ol>
+      <li><b>File size does not explain the year curve.</b> P(AI) rises to a peak in 2024 and falls in 2025-2026 whether we use all files, the old 30-300 band, or reweight every year to the same size mix. Adjusting moves any year by at most 0.07.</li>
+      <li><b>Size does relate to individual files.</b> Bigger files tend to score higher, strongly in 2026 (Spearman 0.71) and moderately in 2025 (0.30). In 2022-2024 the tiniest files also score high, a U-shape.</li>
+      <li><b>Structure adds little, and most of the variation is between files.</b> Class, function, method and comment counts add only 3 to 6 points of R² on top of year and size. 77% of the variance in logit P(AI) is between files inside one repo.</li>
+      <li><b>DroidDetect is a yes/no detector, not a percentage.</b> Adding human code to AI files barely moves the score: with 75% human code the mean is still 0.85-0.91, and 76-80% of files are still flagged. About three quarters of any drop happens in a single step.</li>
+      <li><b>Human comments matter more than human code.</b> Swapping AI comments for human ones lowers P(AI) by 0.16, adding human comments by up to 0.22. Adding the same amount of AI comments changes nothing. Removing all comments changes it by 0.02.</li>
+      <li><b>Comments alone, through a text detector, climb across years.</b> ZeroGPT calls 0 of 8 comment texts from 2022 AI and 16 of 16 from 2025-2026. It disagrees with DroidDetect on the 2022 files, which DroidDetect scores 0.49-0.84.</li>
+    </ol>
+  </div>
+
+  <div class="callout warn"><b class="label">Read before quoting any number</b>
+  The comment-only result uses the 8 most-commented files per year (not a random sample) and one working detector. The mixing experiment's "human" material is not perfectly human to the detector when files are joined. Details are in <a href="#caveats">Caveats</a>.</div>
+</section>
+
+<section id="notes">
+  <h2>Each meeting note and where it is answered</h2>
+  <p class="sub">The eight notes in the photo, in order.</p>
+  <div class="tablewrap"><table>
+    <tr><th>#</th><th>Note</th><th>What we did</th><th>Answer</th></tr>
+    <tr><td>1</td><td>Remove comments from the code and put only the comments through a text detector</td><td>Extracted comments and docstrings per file. Scored the 8 most-commented files per year (40 texts) with ZeroGPT.</td><td>AI% on comments climbs from 0% (2022) to about 100% (2025-26). <a href="#s1">Section 1</a></td></tr>
+    <tr><td>2</td><td>Is file size impacting the curve?</td><td>Per-year curve three ways: all files, 30-300 band, size-adjusted.</td><td>No. Same shape, shifts at most 0.07. <a href="#s2c">Section 2c</a></td></tr>
+    <tr><td>3</td><td>Take all Python files from all years, no 30-300 cap</td><td>All 3,901 scored Python files.</td><td>Done. Every figure uses them. <a href="#s2a">Section 2a</a></td></tr>
+    <tr><td>4</td><td>By year: SLOC distributions, boxplot or histogram</td><td>Boxplot and histogram per year.</td><td>2023 has many tiny files; 2025 and 2026 are larger with long tails. <a href="#s2a">Section 2a</a></td></tr>
+    <tr><td>5</td><td>Equal-count bins per year (k=5) versus random selection</td><td>5 equal-count size bins per year, compared with 1,000 random equal splits.</td><td>Size bins differ far more than random splits in every year except 2024 on the rank test. <a href="#s2b">Section 2b</a></td></tr>
+    <tr><td>6</td><td>Accuracy is yes/no AI, limited at detecting a percentage of AI</td><td>Compared P(AI) with the true human share in the mixing experiment. Also ZeroGPT's score pattern.</td><td>Confirmed: scores are mostly extreme and drop in one step. <a href="#s3d">Section 3d</a></td></tr>
+    <tr><td>7</td><td>Use DroidCollection: see P(AI), add human code, see if it changes. Do code and comment proportions change the threshold and probability?</td><td>200 AI files, human code added at 0, 10, 25, 50, 75%, appended and spliced. Comment variants. Several thresholds.</td><td>P(AI) falls slowly and the threshold decision rarely flips. Comments move it most. <a href="#s3">Section 3</a></td></tr>
+    <tr><td>8</td><td>How does it change with classes, functions, lines, tasks?</td><td>Structure counts on all student files; repo as task. DroidCollection source as task.</td><td>Small effects. Task and repo explain about as much as year, and most variance is within a repo. <a href="#s4">Section 4</a></td></tr>
+  </table></div>
+</section>
+
+<!-- ============================ SECTION 1 ============================ -->
+<section id="s1">
+  <h2><span class="note">Note 1</span>Comments only, through a text detector</h2>
+  <p class="sub">What happens if the code is removed and only the comments and docstrings are scored?</p>
+
+  <h3>What we did</h3>
+  <ul>
+    <li>Extracted every comment and docstring from each Python file. Names were kept. Licence headers, pragmas and commented-out code were removed.</li>
+    <li>Picked the most-commented files per year (at most 5 per repo, except 2022 and 2026 which have one repo each).</li>
+    <li>Scored 8 per year (40 texts) with ZeroGPT in Chrome, then compared with DroidDetect on the code of the same files.</li>
+  </ul>
+
+  <figure>
+    <img src="img:partD/figs/zerogpt_vs_droid_by_year.png" alt="ZeroGPT AI percent on comment text and DroidDetect P(AI) on code, per year, 8 files each">
+    <figcaption><b>Same 40 files.</b> Left: ZeroGPT AI% on comment text only. Right: DroidDetect P(AI) on the whole file. Each dot is a file, the bar is the median.</figcaption>
+  </figure>
+
+  <div class="tablewrap"><table>
+    <tr><th>Year</th><th class="num">n</th><th class="num">ZeroGPT mean AI%</th><th class="num">ZeroGPT median</th><th class="num">called AI (≥ 50%)</th><th class="num">DroidDetect mean (same files)</th></tr>
+    <tr><td>2022</td><td class="num">8</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0 of 8</td><td class="num">0.74</td></tr>
+    <tr><td>2023</td><td class="num">8</td><td class="num">38.5</td><td class="num">4.2</td><td class="num">3 of 8</td><td class="num">0.92</td></tr>
+    <tr><td>2024</td><td class="num">8</td><td class="num">71.8</td><td class="num">99.0</td><td class="num">6 of 8</td><td class="num">0.98</td></tr>
+    <tr><td>2025</td><td class="num">8</td><td class="num">99.8</td><td class="num">100.0</td><td class="num">8 of 8</td><td class="num">0.95</td></tr>
+    <tr><td>2026</td><td class="num">8</td><td class="num">94.1</td><td class="num">97.7</td><td class="num">8 of 8</td><td class="num">0.81</td></tr>
+    <tr class="hl"><td>All</td><td class="num">40</td><td class="num">60.8</td><td class="num">97.4</td><td class="num">25 of 40</td><td class="num">0.88</td></tr>
+  </table></div>
+
+  <h3>What it shows</h3>
+  <ul>
+    <li><b>The comment text tracks the calendar.</b> None of the 2022 comment texts is called AI. Every 2025 and 2026 text is.</li>
+    <li><b>ZeroGPT also behaves as yes/no.</b> 37 of 40 scores are at most 8.4% or at least 96.6%. Only three fall in between.</li>
+    <li><b>It partly agrees with DroidDetect.</b> Spearman 0.56 across all 40 files, and 0.54 for 2023-2026 after ranking inside each year (2022 is undefined because ZeroGPT scored every file 0%). Per year the tests have only 8 files each, so none is strong alone.</li>
+    <li><b>The disagreement is one-directional.</b> At DroidDetect's 0.5 cut, the two agree on 26 of 40 files. All 14 disagreements are DroidDetect saying AI and ZeroGPT saying human, 7 of them in 2022. That fits 2022 predating ChatGPT, and supports the earlier finding that DroidDetect over-flags 2022 code.</li>
+  </ul>
+
+  <div class="callout warn"><b class="label">Limits</b>
+  <ul>
+    <li>These are the <b>most-commented</b> files, not typical files.</li>
+    <li>2022 and 2026 each come from one repo.</li>
+    <li>29 of the 40 texts were cut to 5,000 characters, so they are scored on their first part only.</li>
+    <li><b>GPTZero is not used.</b> It switched to an older model (3.3b) partway through and gave 100% AI to everything. The same text scored 0% on its newer model, and an 1813 novel passage scored 100%. Only two early scores (0% and 4%) are trustworthy and they are not analysed.</li>
+  </ul></div>
+</section>
+
+<!-- ============================ SECTION 2 ============================ -->
+<section id="s2">
+  <h2><span class="note">Notes 2-5</span>Does file size drive the curve?</h2>
+  <p class="sub">All 3,901 Python files, no 30-300 cap. No new scoring: DroidDetect scores already existed.</p>
+
+  <h3 id="s2a">2a. How big are the files each year? <span class="note">3</span><span class="note">4</span></h3>
+  <figure>
+    <img src="img:partA/figs/sloc_boxplot_by_year.png" alt="Boxplot of file size in SLOC per year on a log scale">
+    <figcaption><b>Boxplot.</b> The box is the middle half of files, the line is the median, the diamond is the mean, whiskers reach 1.5 times the box height, dots are outliers. Log scale. The orange band is the old 30-300 cap.</figcaption>
+  </figure>
+  <figure>
+    <img src="img:partA/figs/sloc_histogram_by_year.png" alt="Histogram of file size per year, log-spaced bins">
+    <figcaption><b>Histogram.</b> Same bins in every panel, height is the percent of that year's files. 2022 and 2026 are small, so their bars are lumpy.</figcaption>
+  </figure>
+  <div class="tablewrap"><table>
+    <tr><th>Year</th><th class="num">Files</th><th class="num">Repos</th><th class="num">Median SLOC</th><th>Middle half (Q1-Q3)</th><th>Range</th><th class="num">Inside 30-300</th></tr>
+    <tr><td>2022</td><td class="num">76</td><td class="num">1</td><td class="num">72</td><td>35-142</td><td>6-440</td><td class="num">72%</td></tr>
+    <tr><td>2023</td><td class="num">252</td><td class="num">15</td><td class="num">40</td><td>10-97</td><td>1-1,297</td><td class="num">48%</td></tr>
+    <tr><td>2024</td><td class="num">422</td><td class="num">13</td><td class="num">66</td><td>31-117</td><td>1-1,779</td><td class="num">73%</td></tr>
+    <tr><td>2025</td><td class="num">2,916</td><td class="num">20</td><td class="num">118</td><td>54-247</td><td>1-4,869</td><td class="num">68%</td></tr>
+    <tr><td>2026</td><td class="num">235</td><td class="num">1</td><td class="num">101</td><td>42-344</td><td>5-3,411</td><td class="num">57%</td></tr>
+    <tr class="hl"><td>All</td><td class="num">3,901</td><td class="num">50</td><td class="num">102</td><td>46-221</td><td>1-4,869</td><td class="num">66%</td></tr>
+  </table></div>
+  <p>2023 and 2024 files are smaller. 2025 and 2026 are larger with long tails. About a third of all files sit outside the old 30-300 band, so the cap did remove a lot of data, especially in 2023 (52% outside).</p>
+
+  <h3 id="s2b">2b. Equal-count bins versus random selection <span class="note">5</span></h3>
+  <p>For each year we sort files by size and cut them into 5 bins with the same number of files (2025: about 583 each, as in your sketch, where the example used n = 2,500). We then ask: do the bins differ in P(AI) more than five <i>random</i> groups of the same sizes would? We drew 1,000 random splits per year to find out.</p>
+  <figure>
+    <img src="img:partA/figs/p_ai_by_size_bin.png" alt="P(AI) boxplots for each size quintile, per year">
+    <figcaption><b>P(AI) by size bin.</b> Each panel is a year, each box a size bin (SLOC range and n under it). The diamond is the mean. Spearman is the correlation between size and P(AI) for that year.</figcaption>
+  </figure>
+  <figure>
+    <img src="img:partA/figs/random_baseline_range.png" alt="Random baseline for the spread of bin means versus the observed size bins">
+    <figcaption><b>The random baseline.</b> The histogram is the spread of group means you get from random splits. The observed size bins sit far to the right in every year.</figcaption>
+  </figure>
+  <div class="tablewrap"><table>
+    <tr><th>Year</th><th class="num">Spearman (size, P(AI))</th><th class="num">Spread of bin means</th><th class="num">Random splits: typical (95th pct)</th><th class="num">p, spread</th><th class="num">p, rank test</th></tr>
+    <tr><td>2022</td><td class="num">0.03</td><td class="num">0.298</td><td class="num">0.139 (0.223)</td><td class="num">0.007</td><td class="num">0.001</td></tr>
+    <tr><td>2023</td><td class="num">0.12</td><td class="num">0.368</td><td class="num">0.104 (0.179)</td><td class="num">0.001</td><td class="num">0.004</td></tr>
+    <tr><td>2024</td><td class="num">0.06</td><td class="num">0.202</td><td class="num">0.057 (0.098)</td><td class="num">0.001</td><td class="num">0.51</td></tr>
+    <tr><td>2025</td><td class="num">0.30</td><td class="num">0.310</td><td class="num">0.024 (0.041)</td><td class="num">0.001</td><td class="num">0.001</td></tr>
+    <tr><td>2026</td><td class="num">0.71</td><td class="num">0.585</td><td class="num">0.095 (0.158)</td><td class="num">0.001</td><td class="num">0.001</td></tr>
+  </table></div>
+  <p>0.001 is the smallest p-value possible with 1,000 draws: no random split reached the observed spread.</p>
+  <div class="callout"><b class="label">Reading</b>
+  Size matters for individual files in every year. In 2022-2024 the weak correlation hides a U-shape: the smallest bin (often stubs and <code>__init__.py</code> files under 25 lines) scores high, the second bin lowest, then scores rise with size. In 2025 and 2026 the relationship is steadily upward. 2024 is the one exception on the rank test, because nearly all its files score about 0.99.</div>
+
+  <h3 id="s2c">2c. Is size what shapes the year curve? <span class="note">2</span></h3>
+  <figure>
+    <img src="img:partA/figs/curve_three_ways.png" alt="Mean and median P(AI) per year: all files, 30-300 band, size-adjusted">
+    <figcaption><b>Three views of the same curve.</b> Black: all files. Orange: only 30-300 SLOC (the old view). Green: every year reweighted to the same size mix. Bars are 95% intervals from resampling files.</figcaption>
+  </figure>
+  <div class="tablewrap"><table>
+    <tr><th>Mean P(AI)</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026</th></tr>
+    <tr><td>All files</td><td class="num">0.640</td><td class="num">0.696</td><td class="num">0.868</td><td class="num">0.747</td><td class="num">0.540</td></tr>
+    <tr><td>30-300 band only</td><td class="num">0.584</td><td class="num">0.740</td><td class="num">0.900</td><td class="num">0.710</td><td class="num">0.432</td></tr>
+    <tr class="hl"><td>Size-adjusted</td><td class="num">0.660</td><td class="num">0.764</td><td class="num">0.896</td><td class="num">0.735</td><td class="num">0.525</td></tr>
+  </table></div>
+  <div class="callout good"><b class="label">Answer to note 2</b>
+  All three views rise to a 2024 peak, fall in 2025 and are lowest in 2026. Size adjustment moves any year by at most 0.07. So <b>file size affects individual scores but is not what drives the year pattern.</b> The old 30-300 cap actually exaggerated the 2026 drop, because it removed 2026's large, high-scoring files.</div>
+</section>
+
+<!-- ============================ SECTION 3 ============================ -->
+<section id="s3">
+  <h2><span class="note">Notes 6-7</span>Adding human code and comments to AI files (DroidCollection)</h2>
+  <p class="sub">Take files DroidDetect is sure are AI, add human material, and watch P(AI) and the yes/no decision.</p>
+
+  <h3 id="s3a">3a. Setup</h3>
+  <ul>
+    <li><b>Data:</b> DroidCollection <b>test split only</b>, Python only (DroidDetect was trained on the other splits). 8,440 candidate files of 30-300 lines were scored by the same DroidDetect pipeline. It reproduced stored student scores exactly on 15 of 15 re-scored files.</li>
+    <li><b>Pools by DroidDetect's score, not the dataset label:</b> AI pool = P(AI) ≥ 0.773 (5,014 files). Human pool = P(AI) ≤ 0.05 (1,185 files).</li>
+    <li><b>Threshold:</b> 0.773, the round-1 cut matched to flag 50% of student files. We also report stricter cuts (0.949, 0.997, 0.999).</li>
+    <li><b>Base files:</b> 200 from the AI pool, spread over 11 sources. Their mean P(AI) is 0.985.</li>
+    <li><b>Mixing:</b> human code is added until it makes up 0, 10, 25, 50 or 75% of the final lines, <i>appended</i> after the AI code or <i>spliced</i> between its functions and classes. 2,000 mixed files, all parse.</li>
+  </ul>
+
+  <h3 id="s3b">3b. Does added human code change P(AI)? <span class="note">7</span></h3>
+  <figure>
+    <img src="img:partC/figs/code_mix_versions_compare.png" alt="Mean P(AI) and share flagged versus human share, appended and spliced, two kinds of human material">
+    <figcaption><b>P(AI) versus human share.</b> Lines: mean P(AI). Grey squares: share of files still flagged at 0.773. The dotted line is what a score that tracked the human share would do. Dashed = human code cut from functions, solid = whole human files. Red line = threshold.</figcaption>
+  </figure>
+  <div class="tablewrap"><table>
+    <tr><th>Human share</th><th class="num">Append (whole files)</th><th class="num">Splice (whole files)</th><th class="num">Append (functions)</th><th class="num">Splice (functions)</th></tr>
+    <tr><td>0%</td><td class="num">0.985</td><td class="num">0.985</td><td class="num">0.985</td><td class="num">0.985</td></tr>
+    <tr><td>10%</td><td class="num">0.961</td><td class="num">0.923</td><td class="num">0.975</td><td class="num">0.948</td></tr>
+    <tr><td>25%</td><td class="num">0.946</td><td class="num">0.896</td><td class="num">0.960</td><td class="num">0.920</td></tr>
+    <tr><td>50%</td><td class="num">0.909</td><td class="num">0.864</td><td class="num">0.926</td><td class="num">0.886</td></tr>
+    <tr class="hl"><td>75%</td><td class="num">0.874</td><td class="num">0.846</td><td class="num">0.910</td><td class="num">0.863</td></tr>
+    <tr><td>Still flagged at 75% (cut 0.773)</td><td class="num">80%</td><td class="num">76%</td><td class="num">88%</td><td class="num">77%</td></tr>
+    <tr><td>Still flagged at 75% (cut 0.949)</td><td class="num">37%</td><td class="num">28%</td><td class="num">55%</td><td class="num">31.5%</td></tr>
+    <tr><td>Never cross 0.773 by 75%</td><td class="num">71%</td><td class="num">59%</td><td class="num">80%</td><td class="num">61.5%</td></tr>
+    <tr><td>Median crossing point, for files that cross</td><td class="num">44% human</td><td class="num">25% human</td><td class="num">40% human</td><td class="num">36% human</td></tr>
+  </table></div>
+  <div class="callout"><b class="label">Reading</b>
+  P(AI) falls only slowly. With three quarters of the file human-written, the mean is still 0.85-0.91 and most files are still flagged. Splicing lowers it more than appending. A stricter threshold flags fewer files to begin with and loses them sooner, so the choice of threshold matters more than the amount of human code.</div>
+
+  <figure>
+    <img src="img:partC/figs/code_mix_flagged_share.png" alt="Share of base files still flagged at each threshold, versus human share">
+    <figcaption><b>The threshold changes the picture.</b> Share of files still flagged, for each cut, versus human share. The 0.773 cut (thick red) holds up; stricter cuts (0.949, 0.997, 0.999) lose files quickly.</figcaption>
+  </figure>
+
+  <h3 id="s3c">3c. Do comments change it? <span class="note">7</span></h3>
+  <p>Code held fixed, only comments varied. <b>Strip</b> removes all comments. <b>Swap</b> replaces each AI comment with a human one. <b>Add human / Add AI</b> inserts comments until they make up 10, 25 or 50% of the lines.</p>
+  <figure>
+    <img src="img:partC/figs/comment_mix.png" alt="Mean P(AI) for comment variants and for adding human or AI comments">
+    <figcaption><b>Comment variants.</b> Left: mean P(AI) per variant (black, with 95% interval) and the share still flagged (red squares). Right: adding comments to code with all comments stripped.</figcaption>
+  </figure>
+  <div class="tablewrap"><table>
+    <tr><th>Variant (200 files)</th><th class="num">Mean P(AI)</th><th class="num">Change</th><th class="num">Still flagged</th><th class="num">Flipped below the cut</th></tr>
+    <tr><td>Original</td><td class="num">0.985</td><td class="num"></td><td class="num">100%</td><td class="num"></td></tr>
+    <tr><td>Strip all comments</td><td class="num">0.965</td><td class="num">−0.020</td><td class="num">96.5%</td><td class="num">3.5%</td></tr>
+    <tr><td>Swap in human comments</td><td class="num">0.829</td><td class="num">−0.156</td><td class="num">69.0%</td><td class="num">31.0%</td></tr>
+    <tr><td>Add human comments, 10%</td><td class="num">0.869</td><td class="num">−0.116</td><td class="num">78.5%</td><td class="num">21.5%</td></tr>
+    <tr><td>Add human comments, 25%</td><td class="num">0.763</td><td class="num">−0.221</td><td class="num">57.0%</td><td class="num">43.0%</td></tr>
+    <tr class="hl"><td>Add human comments, 50%</td><td class="num">0.766</td><td class="num">−0.218</td><td class="num">53.5%</td><td class="num">46.5%</td></tr>
+    <tr><td>Add AI comments, 10 / 25 / 50%</td><td class="num">0.967 / 0.985 / 0.992</td><td class="num">−0.018 / +0.001 / +0.007</td><td class="num">95-100%</td><td class="num">0-5%</td></tr>
+  </table></div>
+  <div class="callout good"><b class="label">Answer to the comment part of note 7</b>
+  Removing comments hardly matters. <b>Human-written comment text moves the score more than adding 75% human code</b> (−0.16 to −0.22 versus −0.08 to −0.14 from 0% to 75%). Adding the same amount of AI-written comments changes nothing, so it is the <i>content</i> of the comments, not their amount, that the detector reacts to.</div>
+
+  <h3 id="s3d">3d. Is the score a percentage of AI, or a yes/no? <span class="note">6</span></h3>
+  <div class="tablewrap"><table>
+    <tr><th></th><th class="num">Append, whole files</th><th class="num">Splice, whole files</th></tr>
+    <tr><td>Median change in P(AI) per 100% human</td><td class="num">−0.08</td><td class="num">−0.13</td></tr>
+    <tr><td>Change a proportional score would show</td><td class="num">−0.985</td><td class="num">−0.985</td></tr>
+    <tr><td>Mixed-file scores that are extreme (below 0.1 or above 0.9)</td><td class="num">73%</td><td class="num">61%</td></tr>
+    <tr><td>Mixed-file scores in the middle (0.3-0.7)</td><td class="num">6%</td><td class="num">13%</td></tr>
+    <tr><td>Files that drop, where one step holds at least 80% of the drop</td><td class="num">73%</td><td class="num">76%</td></tr>
+  </table></div>
+  <div class="callout good"><b class="label">Answer to note 6</b>
+  <b>P(AI) does not measure how much of a file is AI.</b> It stays near the top, and when it does fall it falls in one jump. It works as a yes/no signal for "contains AI-looking code". ZeroGPT on comments shows the same pattern (37 of 40 scores at the extremes).</div>
+
+  <div class="callout warn"><b class="label">Caveat on the "human" material</b>
+  We ran this twice. First with functions cut out of human files; those score 0.665 alone, so they are not clearly human. Then with whole human files that each score 0.05 or lower alone. That cleaned up the low levels, but several joined files together score higher than any one alone (median 0.02 for one file, 0.13 for two, 0.5-0.8 for six or more). So at 50-75% neither version is perfectly "human" to the detector. On the cleanest cases (human part really 0.05 or lower alone, up to 50%), half-human files still average 0.81-0.93 and 65-90% stay flagged. The direction is solid. The exact size at 75% is a conservative estimate.</div>
+</section>
+
+<!-- ============================ SECTION 4 ============================ -->
+<section id="s4">
+  <h2><span class="note">Note 8</span>Classes, functions, lines and tasks</h2>
+  <p class="sub">Does P(AI) change with the structure of the file, or with what the code is for?</p>
+
+  <h3>4a. Structure of student files</h3>
+  <p>Every file was parsed to count classes, functions, methods, comment lines, docstring lines and lines of code. 1 of 3,901 files failed to parse (a deliberately broken test fixture). Counts match SonarQube for all files it measured.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Measure</th><th class="num">Correlation with P(AI)</th><th class="num">After holding size fixed</th></tr>
+    <tr><td>Comment lines</td><td class="num">0.29</td><td class="num">0.20</td></tr>
+    <tr><td>Methods</td><td class="num">0.23</td><td class="num">0.16</td></tr>
+    <tr><td>Lines of code (SLOC)</td><td class="num">0.22</td><td class="num"></td></tr>
+    <tr><td>Classes</td><td class="num">0.16</td><td class="num"></td></tr>
+    <tr><td>Functions</td><td class="num">−0.04</td><td class="num">−0.16</td></tr>
+  </table></div>
+  <p>Spearman correlations, all files. More comments and more methods go with higher scores. Counts mostly follow size, so only comments, methods, inline comments and functions keep an association once size is fixed.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Model of logit P(AI), with year effects</th><th class="num">R²</th></tr>
+    <tr><td>Year only</td><td class="num">0.130</td></tr>
+    <tr><td>Year + file size</td><td class="num">0.148</td></tr>
+    <tr class="hl"><td>Year + size + all structure counts</td><td class="num">0.210</td></tr>
+  </table></div>
+  <div class="callout"><b class="label">Reading</b> Structure counts add only a few points of explained variance. They are real but small.</div>
+
+  <h3>4b. Task = repo (student data)</h3>
+  <p>For the students' files we use the repo (the project) as the task. Variance of logit P(AI):</p>
+  <div class="tablewrap"><table>
+    <tr><th></th><th class="num">Year</th><th class="num">Repo within year</th><th class="num">Between files in a repo</th></tr>
+    <tr><td>All years</td><td class="num">13.0%</td><td class="num">9.8%</td><td class="num">77.3%</td></tr>
+    <tr><td>2023-2025 only</td><td class="num">9.7%</td><td class="num">10.6%</td><td class="num">79.7%</td></tr>
+  </table></div>
+  <figure>
+    <img src="img:partB/figs/repo_pai_by_year.png" alt="P(AI) of every file grouped by repo within year, repo mean as a bar">
+    <figcaption><b>Every file's P(AI), grouped by repo.</b> Black bars are repo means. 2022 and 2026 are a single repo each. Within one repo the scores spread from near 0 to 1, which is why most variance is between files.</figcaption>
+  </figure>
+  <p>Year and repo each explain a similar, small share. The largest part is between files inside the same repo. Some 2023 repos have only 1-2 files, so their means (the extremes on the left of 2023) are noisy.</p>
+
+  <h3>4c. Task, size and structure in DroidCollection</h3>
+  <ul>
+    <li><b>By source (task):</b> effects differ by source, but most sources have only 1-32 base files. Among the larger ones, with splicing, DroidPersonaHub files mostly never cross the threshold (81% never cross), while Codeforces, StarCoder and TACO files cross more often (42-58% never cross). For comments, TheVault sources react most (swap −0.20 to −0.23) and Codeforces and TACO least (−0.05 to −0.06).</li>
+    <li><b>By size:</b> short files (30-40 lines) drop more under splicing and cross the threshold more often (52% versus 31% for long files).</li>
+    <li><b>By structure:</b> files with no classes, or with 2-3 definitions, drop slightly more than files with classes or many definitions. The differences are small next to the spread between files.</li>
+  </ul>
+  <details>
+    <summary>Show the breakdown figure</summary>
+    <figure>
+      <img src="img:partC/figs/breakdown_curves.png" alt="Mean P(AI) versus human share by source, size bin and number of definitions">
+      <figcaption>Mean P(AI) versus human share, by source (left), file size (middle) and number of definitions (right). Solid lines append, dashed lines splice. Many source lines rest on very few files.</figcaption>
+    </figure>
+  </details>
+  <details>
+    <summary>Show P(AI) against structure counts per 100 lines (student files)</summary>
+    <figure>
+      <img src="img:partB/figs/binned_pai_per100sloc.png" alt="Mean P(AI) by quintile of each structure count per 100 lines">
+      <figcaption>Black is all files with 95% intervals, colours are years. Small yearly lines are illustrative.</figcaption>
+    </figure>
+  </details>
+</section>
+
+<!-- ============================ CAVEATS ============================ -->
+<section id="caveats">
+  <h2>Caveats to state out loud</h2>
+  <div class="card">
+  <ul>
+    <li><b>Association, not authorship.</b> Nobody labelled the student files. We measure what DroidDetect responds to, not who wrote the code. DroidDetect is not calibrated for student code (earlier rounds).</li>
+    <li><b>One-repo years.</b> 2022 and 2026 are each one project, so year and repo cannot be separated there. Some 2023 repos have 1-2 files. Intervals resample files, not repos, so they understate uncertainty.</li>
+    <li><b>Comment-only test:</b> 8 files per year, the most-commented ones, 29 of 40 truncated to about 5,000 characters, and one working detector (ZeroGPT).</li>
+    <li><b>GPTZero:</b> not usable after its model fell back to 3.3b. We kept the two trustworthy early scores out of the analysis.</li>
+    <li><b>Mixing is synthetic.</b> Pasting whole functions together and inserting comments is not how students mix AI and their own work.</li>
+    <li><b>Circular pools.</b> "AI" in the experiment means "DroidDetect says AI" (78% of the AI pool is labelled machine-generated). The human material is not perfectly clean when joined (see section 3).</li>
+    <li><b>Possible training overlap.</b> Only the test split was used, but test files can share tasks or templates with training data.</li>
+    <li><b>Threshold:</b> 0.773 was matched on student data, not on DroidCollection.</li>
+  </ul>
+  </div>
+</section>
+
+<!-- ============================ TALK PLAN ============================ -->
+<section id="talk">
+  <h2>Suggested order for a 10-minute talk</h2>
+  <ol>
+    <li><b>One slide of summary</b> (the six points at the top).</li>
+    <li><b>Size does not drive the curve</b>: boxplot, then the three-views curve (2 figures).</li>
+    <li><b>Mixing experiment</b>: code-mix figure, then comment-mix figure (2 figures). The two headline messages are "barely moves" and "human comments matter most".</li>
+    <li><b>Yes/no, not a percentage</b>: the note-6 table.</li>
+    <li><b>Comments only through a text detector</b>: the ZeroGPT versus DroidDetect figure.</li>
+    <li><b>Structure and task</b>: the R² table and the repo figure, briefly.</li>
+    <li><b>Caveats and asks</b>.</li>
+  </ol>
+  <h3>Possible questions to ask the supervisor</h3>
+  <ul>
+    <li>Should we score the other 60 comment texts, and try to get a working GPTZero (a free account, or manual pasting)?</li>
+    <li>Is a mixing test with longer, cleaner human material worth doing, given that short human files get "less human" when joined?</li>
+    <li>Which threshold should we report as the main one: the matched 0.773, or a stricter cut?</li>
+    <li>Do we want a random sample of files for the comment-only test, instead of the most-commented ones?</li>
+  </ul>
+</section>
+
+<footer>
+  Source: <code>results/feedback3/</code> (README.md plus partA to partD folders, scripts 36-56). All numbers are copied from those folders. Figures are embedded in this file. Nothing is committed yet.
+</footer>
+
+</div>
+<script>
+document.querySelectorAll('figure img').forEach(function (img) {
+  img.addEventListener('click', function () { img.classList.toggle('zoom'); });
+});
+</script>
+</body>
+</html>

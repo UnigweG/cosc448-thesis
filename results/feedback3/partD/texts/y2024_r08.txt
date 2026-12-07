@@ -1,0 +1,94 @@
+Step 1: Edge Detection (Preserve Fine Details)
+Detect edges
+Step 2: Compute Horizontal and Vertical Symmetry
+Left-Right Flip
+Top-Bottom Flip
+Step 3: Compute SSIM on Edge Maps for More Accurate Similarity
+Step 4: Multi-Scale Symmetry Detection
+Number of downscaling levels
+Stop if image becomes too small to process
+Reduce image size
+Step 5: Dynamically Generate Weights
+Generate weights decreasing from 1
+Normalize Weights to Sum to 1
+Step 6: Compute Weighted Average for Final Score
+Function to calculate uniformity
+Calculates the uniformity score of an image based on frequency domain analysis and edge penalties.
+This ensures that uniform images receive higher scores while accounting for fine details.
+Check if the image is entirely uniform (all pixels have the same value)
+Perfect uniformity
+Compute Fourier Transform and shift zero frequency to center
+Compute variance in frequency domain (higher variance = less uniform)
+Apply log scaling for better interpretability
+log1p prevents log(0) issues
+Compute base uniformity score (higher means more uniform)
+--- NEW DETAIL DETECTION ---
+Edge-based penalty: penalizes images with excessive sharp edges
+Normalize to range [0,1]
+Laplacian variance: detects fine textures, preventing overly smooth images from scoring too high
+Higher variance = lower uniformity
+Final uniformity score combines base score with edge penalties
+Ensure score is within [0,1]
+Function to calculate complexity
+Function to calculate contrast
+Step 1: Convert the image to grayscale
+Step 2: Apply Laplacian to calculate edges (sharpness contributes to contrast)
+Standard deviation of edges
+Step 3: Compute global contrast using the standard deviation of pixel intensity
+Step 4: Combine global and edge-based contrast
+Weight edge contrast more heavily to capture local contrast
+Normalize to 0–1 range
+Computes the texture detail score using Laplacian variance and edge density.
+- Higher score = sharper, more detailed images.
+- Lower score = blurry or smooth images.
+Args:
+    image (numpy.ndarray): Input image in BGR format.
+Returns:
+    float: Texture detail score (higher means more detail, lower means blurry).
+Compute Laplacian variance (sharpness metric)
+Compute Canny edge density (structured details)
+Normalize by image size
+--- Adaptive Normalization ---
+Use logarithm to suppress extreme values while keeping meaningful differences
+log(1 + x) prevents log(0)
+Define realistic upper bounds using adaptive percentile approach
+Adaptive max
+Adaptive max
+Normalize (spread scores more effectively)
+Square root for distribution balance
+Edge density normalization
+Weighted combination of both factors
+Higher weight on Laplacian sharpness
+Edge density helps refine structure assessment
+Ensure strict 0-1 range
+Function to get all image paths in a directory
+Function to rank images based on a specific feature
+Start timing the feature computation
+Compute elapsed time
+Function to save ranked images to a CSV file
+Function to save top images as a PDF
+Computes and saves the rankings for each feature (Symmetry, Uniformity, Complexity, Contrast).
+Returns a dictionary of scores for each image.
+Save ranked images for individual feature
+Save feature rankings in a dictionary for combined calculations
+Returns a dictionary of scores for combined ranking
+Function to save top images based on the combined score
+Computes a balanced combined score for each image using geometric mean.
+Saves the results in a new CSV and generates a PDF for the top-ranked images.
+Compute geometric mean to balance feature influence
+Prevent zero values
+Sort by geometric mean
+Save to a new CSV file
+Generate a PDF for the top-ranked images using the adjusted function
+Main function
+Base directory containing all sets (Set1, Set2, Set3, etc.)
+Replace with the path to your image directory
+Get all image paths
+Compute and save rankings for individual features
+Compute combined rankings and save results
+Define features to evaluate
+Rank images for each feature and save results
+Rank images by the current feature
+Save ranked images to a CSV file
+Save top 10 images as a PDF
+Run the script

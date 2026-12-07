@@ -1,0 +1,107 @@
+ordered, index 0 is highest priority
+union of selected items
+Helper function to polish extracted framework tokens by removing
+URLs, file paths, asset references, and other non-technology noise.
+Drop URLs
+Drop file paths
+Drop image / asset extensions
+Drop junk tokens
+Helper function to combine logic of GET/projects{project_name}/showcase and GET /projects/selected
+or concrete type if imported
+defaults from generator
+If no DB model exists, return defaults (no overrides)
+overrides if present
+chronology overrides respected (“last bullet”)
+Ingest a compressed project archive, analyze its contents, and persist the results.
+Supported archive formats: .tar.gz, .gz, .7z, .zip.
+The saved UserConfig (email, github, consent) is loaded from the database
+and passed to the miner, so all persisted settings are used during mining.
+Query parameters:
+- `email`: Optional user email to associate with the analysis.
+- `portfolio_name`: Optional name to assign to the portfolio; derived from the
+  filename if omitted.
+Form parameters:
+- `file`: The compressed archive to analyze.
+Returns:
+- 200: An `UploadProjectResponse` with a confirmation message and portfolio name.
+Raises:
+- 400: The file extension is not a supported archive format.
+- 422: The archive content is malformed or otherwise invalid.
+- 500 `DATABASE_OPERATION_FAILED`: An unexpected error occurred during processing.
+List all project reports ordered by representation_rank, then creation date.
+Returns:
+- 200: A `ProjectListResponse` with an ordered list of all project reports and a count.
+Raises:
+- 500 `DATABASE_OPERATION_FAILED`: An unexpected error occurred while fetching the project list.
+rank first (None ranks go after)
+Resolve a single compare attribute to its display value.
+Compare selected projects across their saved comparison attributes.
+Query parameters:
+- `projects`: Optional comma-separated project names. When omitted, all projects
+  that have any compare_attributes set are included.
+Returns:
+- 200: A `CompareProjectsResponse` with the union of attributes and per-project
+  attribute values.
+Raises:
+- 404 `PROJECT_NOT_FOUND`: One or more named projects were not found in the database.
+Filter target set
+Determine union of attributes (stable order)
+Sort projects
+Return all projects flagged as showcase_selected=True, ordered by representation_rank.
+Each project is returned in the merged showcase format (generated defaults combined
+with user overrides).
+Returns:
+- 200: `{"projects": [...], "count": N}` with a list of `ProjectShowcaseResponse` objects.
+Retrieve a single project report record by project name.
+Path parameters:
+- `project_name`: The unique name of the project.
+Returns:
+- 200: A `ProjectReportResponse` for the matched project.
+Raises:
+- 404 `PROJECT_NOT_FOUND`: No project report exists with the given name.
+- 500 `DATABASE_OPERATION_FAILED`: An unexpected error occurred while fetching the report.
+Return the merged showcase view for a project, combining AI-generated defaults
+with any saved user overrides.
+Path parameters:
+- `project_name`: The unique name of the project.
+Returns:
+- 200: A `ProjectShowcaseResponse` with title, date range, frameworks, and bullet points.
+Raises:
+- 404 `PROJECT_NOT_FOUND`: No project report exists with the given name.
+- 500 `DATABASE_OPERATION_FAILED`: An unexpected error occurred while fetching the report.
+Helper to normalize date → datetime
+Default generated fields
+Apply overrides
+Chronology overrides take highest priority
+Return only the saved user-override fields for a project's showcase view.
+Useful for pre-populating an edit form in the UI without applying generated defaults.
+Path parameters:
+- `project_name`: The unique name of the project.
+Returns:
+- 200: An object with `project_name`, `title`, `start_date`, `end_date`, `frameworks`,
+  `bullet_points`, and `last_user_edit_at`.
+Raises:
+- 404 `PROJECT_NOT_FOUND`: No project report exists with the given name.
+Persist user-defined overrides for the portfolio showcase view of a project.
+All fields are optional; only provided fields are updated.
+Path parameters:
+- `project_name`: The unique name of the project.
+Body parameters:
+- `title`: Optional display title override.
+- `start_date`: Optional start date override (ISO 8601).
+- `end_date`: Optional end date override (ISO 8601).
+- `frameworks`: Optional list of technology names to display.
+- `bullet_points`: Optional list of bullet point strings.
+Returns:
+- 200: `{"ok": true}` on success.
+Raises:
+- 404 `PROJECT_NOT_FOUND`: No project report exists with the given name.
+- 500 `DATABASE_OPERATION_FAILED`: The save operation failed; changes were rolled back.
+Remove all user-defined overrides for a project's showcase view, reverting it to
+generated defaults.
+Path parameters:
+- `project_name`: The unique name of the project.
+Returns:
+- 200: `{"ok": true}` on success.
+Raises:
+- 404 `PROJECT_NOT_FOUND`: No project report exists with the given name.

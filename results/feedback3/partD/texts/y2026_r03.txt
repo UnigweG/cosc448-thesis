@@ -1,0 +1,83 @@
+Integration tests for portable backup package export/import
+(GET /admin/backups/{id}/export, POST /admin/backups/import).
+Mirrors the fixture setup in test_backups.py (SQLite in-memory DB, a
+tmp_path BACKUP_STORAGE_DIR, TestClient against the real app) so these
+run the same way, without Docker.
+─── Export ──────────────────────────────────────────────────────────────
+Manifest deliberately carries no admin identity -- see
+BackupPackageManifest's docstring.
+build_backup_package() now writes the assembled ZIP to a temp
+file (returning its path) rather than returning bytes directly,
+so the router can serve it via FileResponse instead of loading
+the whole package into memory as a single response body. This
+confirms the temp file the background task is supposed to clean
+up doesn't linger after the response has been sent.
+Sanity: it's a real, valid package, same as the HTTP path produces.
+this test's own responsibility, not the router's
+Now confirm the actual HTTP endpoint's background cleanup runs:
+after the request completes, the path build_backup_package()
+handed the router should no longer exist. We can't intercept the
+exact path FastAPI used internally, so instead confirm no
+`*.package.zip` temp files are left behind in the system temp
+directory that weren't there before the request.
+If log_activity()/db.commit() fails *after* build_backup_package()
+already produced a temp file, that file must still not be left
+behind -- ownership of it only transfers to the response once
+the post-build steps have actually succeeded. Uses a permissive
+TestClient (raise_server_exceptions=False) so an unhandled
+exception surfaces as a real 500 response instead of propagating
+out of the test itself -- see Starlette's TestClient docs on
+raise_server_exceptions.
+Guards against a subtler version of a timestamp bug:
+Backup.created_at used to be assigned by the database's own
+server_default=func.now() at INSERT time -- strictly *after*
+the (potentially slow) table dump -- while the payload's own
+created_at was captured *before* the dump. The two were
+therefore never guaranteed to be identical, only "close enough"
+under a tolerance a sufficiently slow (large-database) backup
+could eventually exceed, breaking re-import of an otherwise
+perfectly legitimate export. Simulates a slow dump and confirms
+the two are exactly equal regardless, since both are now
+assigned from the same captured timestamp variable rather than
+one being reassigned later by the database.
+Compare as normalized datetimes, not raw strings: SQLite (used
+here in tests) doesn't preserve tzinfo through a
+DateTime(timezone=True) column round-trip, so manifest["created_at"]
+can legitimately come back without a UTC offset even though it
+represents the same instant as the payload's -- this is the same
+normalization _cross_validate_manifest_against_payload() itself
+applies, so this assertion mirrors what's actually being checked.
+And a real import (going through the now-exact cross-validation)
+still succeeds -- confirming the exactness didn't break anything.
+Backward-compatibility regression test: a backup created by the
+implementation already on `dev` (before create_backup() was
+changed to set Backup.created_at from the same `timestamp`
+variable as the payload) has a row timestamp that can differ
+from the payload's by however long the table dump took --
+commonly seconds to minutes for a real database, simulated here
+by directly drifting the row after the fact. build_backup_package()
+reads the (drifted) row's created_at into package.json, so
+exporting a genuinely legacy backup puts a mismatched timestamp
+in the manifest even though the encrypted snapshot itself is
+completely unchanged. This must still import successfully, using
+the payload's own timestamp (not the drifted manifest one) for
+the recreated row.
+Simulate the legacy drift directly on the row -- everything else
+(the encrypted file, its real embedded payload timestamp) is
+completely genuine and untouched.
+Confirm the manifest really does carry the drifted timestamp,
+not the payload's -- i.e. this test actually reproduces the
+legacy mismatch rather than accidentally testing nothing.
+The recreated row's created_at should reflect the payload's
+timestamp (the authenticated, canonical one) -- not the drifted
+manifest value that only ever existed because of the legacy bug.
+The bug this guards against: BackupPackageManifest declares
+table_counts Optional, and package.json is plaintext -- editing
+the manifest entry to set table_counts to null requires no key
+and doesn't touch the encrypted snapshot at all. The old
+cross-validation logic only compared table_counts against the
+payload *when the manifest supplied a value*, so a null value
+skipped verification entirely and got written into both the
+recreated `backups` row and its sidecar as-is -- even though the
+authenticated payload contained the real counts the whole time.
+Confirm the fixture actually has real, non-empty table_counts

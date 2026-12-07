@@ -1,0 +1,106 @@
+Creates: users -> portfolios -> projects -> snapshots.
+Returns (user_id, portfolio_id, project_id, snapshot_id).
+1x1 PNG transparent pixel
+    png_base64 = (
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8"
+        "/w8AAgMBAQEGxEAAAAAASUVORK5CYII="
+    return {
+        "data_base64": png_base64,
+        "mime_type": "image/png"
+Endpoint requires filename ending with .zip
+Create user/portfolio/project + two snapshots sharing one blob.
+Delete snapshot A; shared blob must remain because snapshot B still references it.
+Two skill events with explicit first_seen_ts ordering.
+By portfolio_id
+By user_id (uses default portfolio if exists)
+insert a showcase for the project
+metadata still present
+showcase items now included
+error is projected from output_json->>'error'
+Create 2 skills and link to analysis_skills.
+No external_services consent => POST returns local_ml pending (created if missing).
+GET should also return local_ml latest.
+Grant external_services consent
+404 branch
+Ordered by is_user desc then commits desc; initially both FALSE so commits desc.
+Set cid2 as user (also unsets others)
+Create contributors + contributions
+Write identity rules
+Dry-run auto-link should choose cid_me, but not apply.
+Ensure DB not updated (still no is_user TRUE)
+blob referenced by showcase thumbnail
+After deletion it should not appear.
+Delete 404s
+--- Helper to create a dummy zip file in memory ---
+1. Upload a project (defaults to filename).
+2. PATCH the display_name.
+3. Generate resume and verify it uses the new display_name.
+Set the environment variable
+matches the key found in app.py
+Create a user and grant consent
+Upload a project w fake zip helper func
+Get the ID and confirm initial name is the filename
+UPDATE (Patch) the Display Name
+Generate Resume - verifies the SQL query uses COALESCE(display_name, name)
+Verify the PDF content data
+Test for the fix: GET /projects/{project_id} must return 'evidence'
+derived from 'evidence_json' in the database.
+PATCH the evidence using "evidence_json" as the key here because that's what PATCH expects
+GET the project
+Assertions
+Verify we aren't leaking the internal DB column name
+Test PDF generation with top projects including a valid portfolio image.
+Create a dummy image file
+10x10 red square
+invalid path
+Test PDF generation with no projects (empty portfolio).
+Test PDF generation with invalid input (should not crash).
+Verifies that setting all toggles to False results in a nearly empty PDF (Title only).
+Setup environment
+1. User & Project Setup
+2. Config: Set EVERYTHING to False
+3. Generate & Fetch
+4. Verification
+Assert that everything appears to be gone, the summary, the metadata, and the resume bullets and heading
+Verifies that we can hide the summary but still see the bullets.
+Setup environment
+2. Config: Hide summary, keep bullets (max 2)
+3. Generate & Fetch
+4. Verification
+check that the heading and text are gone, but that the bullets (at least one) and the metadata are still there
+Verifies that we can hide metadata and limit the number of bullets while keeping the summary.
+Setup environment: Create a temporary directory for file storage to avoid cluttering local space
+1. User & Consent: Create a user and grant privacy consent so the API allows data processing
+2. Project Upload: Upload a dummy ZIP file to associate with the resume generation
+3. Config: Set filters to hide metadata and limit bullets to exactly 1
+4. Generate: Trigger the AI/Logic to create the resume content in the database
+5. Export: Retrieve the generated PDF using the user's specific filter settings
+6. Verification: Extract text from the PDF and verify the toggles were respected
+Count occurrences of the hyphen character used for bullets
+Assertions: Verify one bullet, no metadata ID, and that the Summary header is still visible
+Setup: one user/portfolio with two projects, each having a local_ml analysis with a python skill.
+Seed local_ml output_json with skills so build_project_report can derive skills_top.
+User config controls attribute selection when attributes= is not provided.
+1) No explicit attributes => use user_config.comparison.attributes
+2) Explicit attributes query param overrides user_config and supports comma-separated ids.
+Req #21:
+The system must allow incremental information by adding another
+zipped folder of files for the same project at a later point in time.
+Point the blobstore to a temporary folder so it's writable in tests
+---- Grant privacy consent ----
+Let the server create a new user
+---- Upload first snapshot ----
+---- Upload second snapshot (incremental update) ----
+The same project should appear in "created" or "skipped"
+Ensure the same project ID is present (incremental)
+Optional: ensure only one project was created, others are skipped
+1. Consent
+2. Upload project
+3. Get a project_id from uploaded projects (created or skipped)
+4. Generate resume using project_id
+5. Edit the resume
+1. Consent
+2. Upload
+3. Get portfolio
+4. Generate portfolio
+5. Edit showcase

@@ -1,0 +1,53 @@
+Calculates the corner locations based off input locations and box width.
+1 values
+2 values
+Calculates the yc fit of the passed in signal
+Calculates angle based off 2 input locations, returns angle in radian
+and degrees
+Calculates the location of the given coordinate after rotating them by
+the provided angle
+Section commented out because if "peak" is on very edge
+of ycfit it will not be the returned value. The matlab code returns
+the max value of the array not necissarily a "peak". It now behaves
+the same way the matlab code does.
+Calculates the location of the ycfit peaks.
+Returns index and magnitude
+index, other = scipy.signal.find_peaks(
+    spectrogram_ycfit
+for ind in index:
+Rotates the spectrogram by the provided angle(degrees)
+Calculates and marks the locations of the peaks position for the
+provided spectrogram
+loops through rows of box
+Works when loading peak_position_x arrays are correct
+Calculates the sum of squares based of the ev/pixel
+and the peak positions
+Calculates the e dispersion and mark the location of peaks
+on the spectrogram
+Returns e despersion and marked locations
+yfit is equal to e_bulk
+WHY IS THIS CALCULATED (maybe used later on????)
+e dispersion is equalt to e_pixel
+function calculates the sum of squares based
+on the passed q and e pixels and the peak positions
+Calculates the yfit based on q_pixel and y peak positions
+Produces a different(better) result than the matlab's optimization function
+Calculates the q dispersion aswell as marks the peaks on the
+spectrogram
+Returns both q dispersion, marked locations and q_pixel
+SStot = np.sum((
+    peak_position_x*e_pixel -
+    np.mean(peak_position_x*e_pixel))**2
+sometimes q_pixel is 0
+Marks location of peaks on spectrogram
+Calculates ev/pixel, micro rad/pixel and draws the marked spectrogram
+Returns updated results array and the marked spectrogram
+retrieve average pixel, ev/pixel, microrad/pixel
+loop through different rows
+retrieve data for more use later on
+if both values are entered
+DOUBLE CHECK, BUT I DONT THINK THE RESULT FROM THIS ARE USED
+apply rotation to the points
+rotate image so plasmon is vertical
+differntiation between matlab and original
+Find absolute value of image

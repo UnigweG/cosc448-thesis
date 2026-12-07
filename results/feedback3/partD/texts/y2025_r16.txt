@@ -1,0 +1,119 @@
+Skill Extraction Module
+This module extracts professional skills from detected languages, frameworks,
+and file types in a project. It provides intelligent skill inference that goes
+beyond simple detection to understand what capabilities are demonstrated.
+Main functions:
+    - extract_skills(): Extract all skills from a project
+    - extract_skills_from_languages(): Get skills from programming languages
+    - extract_skills_from_frameworks(): Get skills from frameworks/libraries
+    - extract_skills_from_files(): Get skills from file types (design, media, etc.)
+Language to skills mapping
+NOTE: Language-specific programming skills are removed because languages are listed
+separately in the response. Skills here focus on concepts, paradigms, and specializations.
+General Purpose Languages - Only paradigm/concept skills
+Programming skill removed, let frameworks add context
+Frontend Languages - Skills from frameworks, not languages
+Mobile Languages
+Let Flutter framework add Mobile Development
+Systems & Low-Level
+Data & Scientific - These DO imply specific domains
+Scripting Languages - Automation is the skill
+Functional Languages
+Query Language
+Markup/Data Formats
+Notebooks
+Framework to skills mapping with intelligent categorization
+Python Web Frameworks (names already in frameworks array, only add concept skills)
+Removed: Microservices (can't determine architecture)
+Python Data Science & ML (framework names in frameworks array)
+Python Tools
+Removed: Database Management (redundant with ORM)
+JavaScript Frontend Frameworks (names in frameworks array)
+Removed: SPA (assumed), JSX (conditional)
+Removed: PWA (assumed), SPA (assumed)
+Removed: Enterprise Applications (too vague)
+Removed: Performance Optimization (assumed)
+Lightweight alternative, no unique skills
+Meta-Frameworks
+Backend JavaScript/Node.js
+State Management
+UI Component Libraries (removed redundant "Component Libraries" and "Material Design")
+Framework name in frameworks array
+Just Bootstrap + React
+Framework name in frameworks array
+Framework name in frameworks array
+CSS Frameworks
+Testing Frameworks
+Build Tools (removed redundant "Module Bundling")
+Modern bundler, no unique skills
+Bundler, no unique skills
+Zero-config bundler, no unique skills
+Fast bundler, no unique skills
+Next-gen bundler, no unique skills
+GraphQL
+ORM & Database (removed redundant "Database Management" when ORM present)
+Mobile Frameworks
+Removed: Rapid Prototyping (assumed)
+Desktop Frameworks
+Java Frameworks
+Ruby Frameworks
+Modern Ruby framework, no unique skills
+PHP Frameworks
+Lightweight framework, no unique skills
+Removed: Microservices (can't determine architecture)
+Go Frameworks
+Removed: Enterprise Applications (too vague)
+Removed: Database Management (redundant with ORM)
+Rust Frameworks
+Functional web framework, no unique skills
+.NET Frameworks
+Removed: Database Management (redundant with ORM)
+Other Libraries
+HTTP client, removed "API Integration" (too generic)
+Docker adds Containerization skill, not its own name
+File extension to skills mapping for specialized file types
+Design Files - Adobe Creative Suite
+Design Files - Modern Tools
+Photography - RAW Formats
+Standard Image Formats (when in large quantities)
+Vector & Scalable Graphics
+Video Files
+Audio Files
+3D & CAD
+Documents & Technical Writing
+Configuration & DevOps (framework names in frameworks array)
+lowercase for matching
+Database
+Jupyter & Data Science
+Extract text content from content files (.md, .txt, .pdf, .docx) in the project.
+Args:
+    root_dir: Path to project directory
+Returns:
+    List of dicts with 'path' and 'text' keys
+Skip if not a content file
+Extract text based on file type
+Plain text files (.md, .txt)
+Only include if there's actual content
+Skip files that can't be read
+Extract comprehensive resume-ready skills from a project.
+Analyzes languages, frameworks, and file types to determine what professional
+skills are demonstrated in the project. This goes beyond simple detection to
+infer actual capabilities based on evidence.
+Args:
+    root_dir: Path to the project directory
+    languages: Optional pre-detected list of languages (will detect if not provided)
+    frameworks: Optional pre-detected list of frameworks (will detect if not provided)
+Returns:
+    Sorted list of unique skills, prioritized by relevance
+Example:
+    >>> extract_resume_skills('/path/to/project')
+Get languages if not provided
+Get frameworks if not provided
+Extract skills from each source
+NEW: Extract content-based skills from documents (PDFs, DOCX, MD, TXT)
+Integrate content skills (this handles deduplication internally)
+Cross-source inference: Add contextual skills based on language + framework combinations
+This is where we infer skills like "Backend Development", "Frontend Development", etc.
+Sort and return
+Infer contextual skills based on language + framework combinations.
+Relaxed detection: Recognizes both modern framework-based apps and traditional
