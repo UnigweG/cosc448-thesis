@@ -7,3 +7,7 @@ results/repo_inventory_all.csv
 .DS_Store
 .pytest_cache/
 results/detect/chunks/
+
+# Private notes and written reports (kept locally only)
+docs/project-notes/
+docs/reports/
