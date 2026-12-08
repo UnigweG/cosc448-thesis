@@ -1,0 +1,11 @@
+# Extra dependencies for scripts/10_ai_detect.py (install on a machine with a GPU for the
+# zero-shot, DroidDetect and fine-tuned detectors; the stylometric detector needs only
+# scikit-learn). Versions tested in this repository's test suite.
+-r requirements.txt
+scikit-learn==1.9.1
+torch==2.14.1
+transformers==5.20.0
+huggingface_hub
+sentence-transformers  # only to reproduce DroidDetect's training loss; not needed to score
+anthropic              # benchmark generation (ANTHROPIC_API_KEY)
+openai                 # benchmark generation (OPENAI_API_KEY / OPENAI_BASE_URL)

@@ -1,0 +1,44 @@
+import CIFAR-10 images (as before)
+order on batch_size, height, width, channels
+normalize
+read from CSV
+skip 1st line
+filter images based on available ratings
+90% for train case, 10% for test (every 10th img goes test set)
+original - Test MAE: 1.6905971765518188 1.8740997314453125 1.7286865711212158
+deeper - Test MAE: 1.8830822706222534 1.9497720003128052 1.8288532495498657
+wider - Test MAE: 1.7672028541564941 1.7378004789352417 1.74454927444458
+pool instead of flattening - Test MAE: 1.9808818101882935 2.155207395553589 1.9429112672805786
+deepwise - Test MAE: 2.4067673683166504 2.2836754322052 2.6195974349975586
+the original & wider had the best numbers, but wider was the most stable, so lets experiment more there
+original - Test MAE: 2.1775565147399902 1.9907641410827637 1.8713759183883667 1.813438892364502 2.0066592693328857 1.9775497913360596 2.0425102710723877
+wider - Test MAE: 1.7348178625106812 1.7924838066101074 1.7346808910369873 1.8982186317443848 1.8729251623153687 1.6898002624511719 1.737528681755066
+looks like we're going to use wider as that provided stability & accuracy
+both consistently stabilized after 2-4 epochs, see issue #60, #61, #62, & #63 for progress on fighting over-fit
+# model = models.Sequential()
+# model.add(layers.Conv2D(64, (3, 3), activation='relu', input_shape=(32, 32, 3)))
+# model.add(layers.MaxPooling2D((2, 2)))
+# model.add(layers.Dropout(0.25))
+# model.add(layers.Conv2D(128, (3, 3), activation='relu'))
+# model.add(layers.MaxPooling2D((2, 2)))
+# model.add(layers.Dropout(0.25))
+# model.add(layers.Conv2D(128, (3, 3), activation='relu'))
+# model.add(layers.MaxPooling2D((2, 2)))
+# model.add(layers.Flatten())
+# model.add(layers.Dense(128, activation='relu'))
+# model.add(layers.Dropout(0.5))
+# model.add(layers.Dense(1))
+deepwide - Test MAE: 5.632107734680176 6.425512313842773 4.6033549308776855
+worked in my head, but in practice is worse then guessing
+inception - Test MAE: 1.8733185529708862 2.0098676681518555 1.7741690874099731
+not bad, but very complicated & unstable - if this has potential this is definetly beyond my skill level
+residual mark 2 - disregard, couldnt get this to work either
+block 1
+block 2 w/ residual connection
+flatten n dense
+final product:
+compile time
+avg abs error
+training line
+evaluate
+predict time

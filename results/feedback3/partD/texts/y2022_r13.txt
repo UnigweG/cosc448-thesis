@@ -1,0 +1,20 @@
+Step that handles manual particle tracking.
+Create manual tracking step.
+Depends on loading step to get the output path.
+Depends on coarse alignment to load coarse aligned images.
+Depends on particle positions for shared particle data.
+Opens the step and calls close_callback when done.
+cleanup
+Save marker data to csv.
+Load image from coarse align step.
+Returns the number of frames in the sequence.
+Renders coarse aligned images, along with markers and graphs.
+Called when selected particle is updated.
+Renders dots on the image in particle locations.
+Render the both x and y position graphs.
+Handle click on the image, and update the particle position.
+Called when directional controls are used.
+Deletes current selected particle position.
+Resets all positions for selected particle.
+Interpolates positions on the selected particle.
+Brings the optimization window to the top.

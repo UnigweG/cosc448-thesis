@@ -1,0 +1,48 @@
+Convert a table (a dictionary mapping row indices to lists of strings)
+into a bag-of-words feature dictionary.
+For each cell in the table, we tokenize the cell (by simple whitespace splitting),
+convert tokens to lowercase, and count their frequencies.
+Ensure the row is a list (it should be a list of strings)
+Convert cell to string (in case it’s not) and skip empty cells.
+Tokenize the cell (you could use a more advanced tokenizer if needed)
+Given a policy dictionary where each key (such as a policy number or section)
+maps to a list of tables, flatten all the tables into a single list.
+This function returns a list of tuples in the format:
+so that later we know from which policy (or section) the table came.
+Compare all tables from policy1 with all tables from policy2 and match them one-to-one
+based on their cosine similarity computed from bag-of-words features.
+The tables are now annotated with the policy key they came from.
+Args:
+    policy1 (dict): A dictionary representing policy 1 (keys like 'Unknown', 'ZC 20042 U', etc.).
+    policy2 (dict): A dictionary representing policy 2.
+    similarity_threshold (float): Minimum cosine similarity required to consider a match.
+Returns:
+    list of tuples: Each tuple is
+    representing a matched pair.
+Flatten the policies to get a list of (policy_key, table) tuples.
+Compute bag-of-words features for each table.
+Create a common vocabulary.
+Transform features into numeric vectors.
+Compute cosine similarity between each pair of tables.
+Collect all index pairs with similarity above the threshold.
+Sort pairs by descending similarity.
+Greedily select one-to-one matches.
+Returns True if value is a string that is empty or contains only whitespace.
+Given a DeepDiff result dictionary, filter out entries that contain either an old_value
+or a new_value that is blank.
+The structure of each diff item is assumed to be a dict that may contain "old_value" and "new_value".
+Check if the change is a dict that contains both "old_value" and "new_value"
+For diff items that do not have "old_value"/"new_value", keep them.
+Check for "old_value" => "deletion"
+Prepare the "deletion" record
+Only add if no identical record exists
+Check for "new_value" => "insertion"
+Prepare the "insertion" record
+Only add if no identical record exists
+=== Example usage ===
+Sample PDFs; each file will be processed by hybrid_extraction.
+Read the PDF files.
+Process the PDFs to extract text and tables.
+Get table matches based on cosine similarity.
+For each matched pair, compute the diff with DeepDiff, filter out diffs where old_value/new_value is blank,
+and print the results along with the policy (section) info.

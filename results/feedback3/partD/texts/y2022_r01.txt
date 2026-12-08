@@ -1,0 +1,111 @@
+diameter of condensor aperature
+stores info for the anode
+stores info for the sample
+stores info for the scintillator
+stores info for the condensor aperature
+add color of each ray in same order as rays
+red, green, blue, gold
+pin condenser aperture angle limited as per location and diameter
+2nd ray, at r = 0, angle limited by CA
+3rd ray, at r = tip edge, parallel to opt. axis
+4th ray, at -rG, angle up to +CA edge CRAZY BEAM
+stores info for the lower lenses
+stores info for the upper lenses
+frame that holds the diagram (current values are placeholders)
+diagram frame creates and handle matplotlib plots
+intialize lenses and rays diagram
+Args:
+    master (tk.Window): master window
+create figure
+put the figure in a widget on the tk window
+put the navigation toolbar in a widget on the tk window
+initial focal distance of the lenses in [mm]
+list for active lenses
+sample rays variables and initialization for lower lenses
+draws anode
+draws sample
+draws condensor aperature
+draws scintillator
+draw red dashed line on x-axis
+list of points to plot rays
+list of lenses magnification and plots
+crossover points arrays
+takes in list of lens info, draws upper lenses
+and setup magnification plots
+draw C1 lens
+draw C2, C3 lens
+set up magnification plot
+green circle to mark the crossover point of each lens
+takes in list of lens info, draws lower lenses
+and set up crossover points
+draw lens
+set up magnification plot
+green circle to mark the crossover point of each lens
+set up lines representing the ray path for upper lenses
+set up lines representing the ray path for lower lenses
+text to display extreme info
+initialize arrays with points info
+draws symmetrical box in diagram
+Args:
+    x (float): box location
+    w (float): box width
+    h (float): box height
+    colour (list): RGB colors
+    name (str): lens name
+x = location of centre point of box along x-axis
+rectangle box
+top lens bore (horizontal line)
+bottom lens bore (horizontal line)
+electrode location in lens
+draws an asymmetrical box
+draws symmetrical box in diagram
+Args:
+    x (float): box location
+    h (float): box height
+    position (int): defines dashed line side
+    colour (list): RGB colors
+    name (str): box name
+Short, Long distance from mid holder to sample [mm]
+mm
+mm
+electrode Location in lens
+bottom lens bore
+top lens bore
+draws box for sample and condensor aperature
+draws box for sample and condensor aperature
+Args:
+    x (float): location of center point along (true) x-axis
+    h (float): height for box
+    position (int): defines dashed line side
+    colour (list): RGB colors
+    name (str): box name
+Short, Long distance from mid holder to sample [mm]
+mm
+mm
+electrode location in lens
+get all ray paths through each lens
+Args:
+    rays (list): contains all rays properties
+    lenses (list): contains all lens objects
+    l_plot (list): lens plots
+    m_plot (list): magnification plots
+    upper (bool): is it upper lenses
+creates upper lenses that will be part of the ray paths
+creates a lens object for all active lenses
+and set ups crossover points plots
+initialize ray path last lens
+hide all inactive crossover points
+plot ray path
+update upper lenses settings
+creates lower lenses that will be part of the ray paths
+creates a lens object for all active lenses
+and set ups crossover points plots
+initialize ray path last lens
+hide all inactive crossover points
+plot ray path
+update lower lenses settings
+Args:
+    opt_bool (bool): do we need to optimize
+    opt_sel (str): image mode for optimization
+    lens_sel (int): lens index to optimize focal length
+redraw diagram

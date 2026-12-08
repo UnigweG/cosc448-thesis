@@ -1,0 +1,53 @@
+create a test for the homepage.html in ../stream/templates/stream/homepage.html using selenium
+video page test function
+Find the element with the id "Videos Hover" and hover over it
+Find the element with the id "Video Button" and click it
+Wait for the URL to change to the video page URL
+Check if the URL contains the expected video page URL
+add contact page test function
+Find the element with the id "Contact Button" and click it
+Wait for the URL to change to the contact page URL
+Check if the URL contains the expected contact page URL
+add home page test function
+Find the element with the id "Home Button" and click it
+Wait for the URL to change to the home page URL
+Check if the URL contains the expected home page URL
+add login page test function
+Find the element with the id "Login Button" and click it
+Wait for the URL to change to the login page URL
+Check if the URL contains the expected login page URL
+add register page test function
+Find the element with the id "Register Button" and click it
+Wait for the URL to change to the register page URL
+Check if the URL contains the expected register page URL
+add profile page test function
+Find the element with the id "User Hover" and hover over it
+Find the element with the id "Profile Button" and click it
+Wait for the URL to change to the profile page URL
+Check if the URL contains the expected profile page URL
+add new video page test function
+Find the element with the id "Videos Hover" and hover over it
+Find the element with the id "New Video Button" and click it
+Wait for the URL to change to the new video page URL
+Check if the URL contains the expected new video page URL
+add logout page test function
+Find the element with the id "User Hover" and hover over it
+Find the element with the id "Logout Button" and click it
+Wait for the URL to change to the logout page URL
+Check if the URL contains the expected logout page URL
+login to the page
+Find the element with the id "Username Input" and click it
+Send the username to the username input
+Find the element with the id "Password Input" and click it
+Send the password to the password input
+Scroll down the login page
+Find the element with the id "Login Submit Button" and click it
+Wait for the URL to change to the home page URL
+Create a ChromeOptions object with the log level set to 3
+Set log level to suppress warnings
+Use the ChromeOptions and Service with suppressed logging
+Set the wait time for the driver
+Navigate to the homepage
+Call the video page test function
+actually login
+close the webdriver

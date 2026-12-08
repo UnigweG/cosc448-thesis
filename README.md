@@ -72,6 +72,14 @@ bash scripts/02_clone.sh
 .venv/bin/python scripts/22_verify.py
 .venv/bin/python scripts/07b_github_extra.py
 .venv/bin/python scripts/23_pr_overlap.py
+.venv/bin/python scripts/24_descriptive.py
+.venv/bin/python scripts/26_history.py
+.venv/bin/python scripts/27_strip_and_rescore.py
+.venv/bin/python scripts/27_strip_and_rescore.py --export
+.venv/bin/python scripts/25_detector_analysis.py
+.venv/bin/python scripts/29_threshold_link.py
+.venv/bin/python scripts/30_score_drivers.py
+.venv/bin/python scripts/28_verify_feedback.py
 ```
 
 | Script                | What it does                                          | Output                                                                     |
@@ -93,6 +101,13 @@ bash scripts/02_clone.sh
 | `22_verify.py`        | Consistency checks on the detector outputs (`--rescore` re-runs the models on a few chunks) | `results/detect/verification.md` |
 | `07b_github_extra.py` | Same download as 07 for the 2022 and 2026 repos, and fetches their PR heads | `data/github/<year>/`, `refs/pull/` in the clones |
 | `23_pr_overlap.py`    | PR file-overlap "style" feature, all years ([assumptions](results/pr_overlap/ASSUMPTIONS.md)) | `results/pr_overlap/` |
+| `24_descriptive.py`   | Enumeration, raw means/medians/std, Python SLOC-band analysis set, test versus source (no classification) | `results/feedback/` ([findings](results/feedback/README.md)) |
+| `25_detector_analysis.py` | Detector features, threshold curves, agreement, 2022 calibration, inverted line plots | `results/feedback/`, `results/feedback/figs/` ([formulas](results/feedback/DETECTOR_FORMULAS.md)) |
+| `28_verify_feedback.py` | Independent recomputation of the feedback tables (raw git, raw chunk rows, `statistics`) | `results/feedback/VERIFICATION.md` |
+| `29_threshold_link.py` | Python-only matched thresholds, inversion and repo/year link between the two detectors | `results/feedback/link_*.csv`, `figs/link_*.png` |
+| `30_score_drivers.py` | Binoculars decomposition and text-feature drivers of both scores | `results/feedback/drivers_*.csv` |
+| `26_history.py`       | Per-file and per-commit git log and blame features | `results/feedback/history_*.csv` |
+| `27_strip_and_rescore.py` | Rescores the Python analysis set with comments and docstrings removed (`--export` writes the CSV) | `data/detect/detect_nocomments.sqlite` (git-ignored), `results/feedback/file_level_nocomments.csv` |
 
 ### Useful options
 

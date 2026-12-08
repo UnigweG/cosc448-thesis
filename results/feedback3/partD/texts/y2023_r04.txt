@@ -1,0 +1,112 @@
+Create your views here.
+macOS
+Extracting only the date
+This querie will return the id of the chat partner, the last message time, and the id of the last message
+Execute the raw SQL query
+Fetch Message objects based on the IDs returned by the query
+Get the message objects that have the same id as the ones returned by the query
+Render the 'open_chats.html' template with the retrieved message objects
+Sends question from user as email to noreplyeduprompt@gmail.com
+Users viewing their own profile page
+Users viewing a users profile
+if username does not exist raise 404 not found http exception
+Get presentation that are public
+Users viewing a users profile
+if username does not exist raise 404 not found http exception
+Get presentation that are public
+raises 404 http exception if presentation object does not exist
+raises 404 http exception if presentation object does not exist
+only update if presentation belongs to user making request
+raises 404 http exception if presentation object does not exist
+only delete if presentation belongs to user making request
+Remove presentation from storage
+check to see if logging in
+authenticate
+Authenticate and login
+Updates session with the new session hash after password change so that the user stays logged in
+DELETE
+look up record
+DELETE
+DELETE
+DELETE
+A view to generate a summary based on the user input
+:param request: The request containing user message
+:return: Generated summary
+Load the PowerPoint presentation
+Create a canvas with PDF size
+Set up dimensions
+Go through each slide in the presentation
+    for slide in prs.slides:
+Start a new page for each slide
+Draw the slide onto the canvas
+Save the PDF
+A function to generate a new file uuid which will be used to store generated presentation
+:return: Generated file id
+A function that converts from pptx to pdf
+:param input_path: The file path to pptx
+:param output_path: The file path where pdf has to be stored
+:return: None (pdf is being stored of successfully executed)
+macOS
+Adjust this path according to your Linux distribution
+A function to generate a presentation using user input
+:param request: Request containing user input message
+:param input_text: The user input
+:return: None (Presentation is generated)
+Choose a unique filename if necessary
+A view to generate a presentation
+:param request: Request containing user message
+:return: Generated presentation
+response = HttpResponse(
+    content_type='application/vnd.openxmlformats-officedocument.presentationml.presentation')
+presentation = generate_presentation(
+    "I want a presentation based on the following content:\n" + str(txt_text))
+response = HttpResponse(
+    content_type='application/vnd.openxmlformats-officedocument.presentationml.presentation')
+presentation = generate_presentation(
+    "I want a presentation based on the following content:\n" + str(pdf_text))
+response = HttpResponse(
+    content_type='application/vnd.openxmlformats-officedocument.presentationml.presentation')
+A view to detect plagiarism
+:param request: Request containing user message
+:return: Similarity scores between each pair of files
+A function to generate a new file uuid which will be used to store generated exercises
+:return: Generated file id
+A function to generate an exercise using user input
+:param request: Request containing user input message
+:param input_text: The user input
+:return: None (Exercise is generated)
+Choose a unique filename if necessary
+A view to generate exercises
+:param request: Request containing user message
+:return: Generated exercises
+A view to generate the chatbot response to the user message
+:param request: Request containing user message
+:return: Generated chatbot response
+Store the updated chat history in the session
+A function to generate a chatbot response to the user message
+:param chat_history: The previous chat history (conversation history)
+:param request: The request containing the user message
+:return: Generated chatbot response
+A view to generate an adapted content
+:param request: Request containing user message
+:return: Adapted content
+A view to navigate to the loading page
+:param request: Request object
+:return: None (Navigates to the loading page)
+A function that triggers download of the generated presentation
+:param request: Request object
+:return: None (the necessary file is downloaded)
+A function to check if the presentation is ready or not
+:param request: Request object
+:return: A json indicating if the presentation has been generated or not
+A function to check if the exercises are ready or not
+:param request: Request object
+:return: A json indicating if the exercises have been generated or not
+A function that navigates to the presentation preview page
+:param request: Request object
+:return: None (redirects to the presentation preview page and displays the generated presentation)
+Assuming conversion to PDF is done.
+A function that when called, returns the contents of the generated presentation pdf
+:param request:
+:return:
+Path to the PDF file

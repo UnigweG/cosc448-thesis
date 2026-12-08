@@ -1,0 +1,54 @@
+This module allows reading and writing of DM3 files.
+It is based on the following DM3 Image Format description:
+https://imagej.nih.gov/ij/plugins/DM3Format.gj.html
+https://en.wikipedia.org/wiki/Endianness
+mapping human readeable types to ids
+mapping ids to binary data structures
+SHORT
+LONG
+USHORT
+ULONG
+FLOAT
+DOUBLE
+BOOLEAN
+CHAR
+OCTET
+mapping ids to types for numpy arrays
+SHORT
+LONG
+USHORT
+ULONG
+FLOAT
+DOUBLE
+BOOLEAN
+CHAR
+OCTET
+The root element of a DM3 image file.
+A DM3 file can be writtend via this method.
+the dm3 files we received as samples all had 8 bytes of padding
+at the end, no idea why
+A DM3 file can be read via this class method.
+A group of tag entries with labels.
+tags can be either: another nested tag group or data
+A type that stores raw bytes and DM3 type information separately.
+decode() should be used to get a useful value.
+A description of a DM3 type.
+Wraps an underlying, which is one of:
+- DM3ScalarType
+- DM3StructType
+- DM3StringType
+- DM3ArrayType
+A simple DM3 scalar type, numerical or boolean.
+A DM3 structure type with named and typed fields.
+A DM3 utf-16 encoded string type.
+A DM3 array type. All array elements of the same type.
+Reads a single byte from a file.
+Writes a single byte from a file.
+Reads a two byte BE short from a file.
+Writes a two byte BE short from a file.
+Reads a four byte BE long from a file.
+Writes a four byte BE long from a file.
+Reads a 1 character per byte string from a file.
+encoding: https://en.wikipedia.org/wiki/ISO/IEC_8859-1
+Reads a 1 character per byte string from a file.
+encoding: https://en.wikipedia.org/wiki/ISO/IEC_8859-1

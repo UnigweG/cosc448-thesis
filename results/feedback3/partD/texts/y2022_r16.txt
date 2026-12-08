@@ -1,0 +1,23 @@
+widget layout for the results
+class to generate and update result tables
+init result table
+Args:
+    master (tk.Window): master window
+    f_upper (list): upper lenses focal length
+    f_lower (list): lower lenses focal length
+    mag_upper (list): upper lenses magnifications
+    mag_lower (list): lower lenses magnifications
+    aper (float): aperature
+    mag (float): scintillator aperature
+upper lens results
+lower lens results
+condensor aperature label
+magnification label
+update result table
+Args:
+    f_upper (list): upper lenses focal length
+    f_lower (list): lower lenses focal length
+    mag_upper (list): upper lenses magnifications
+    mag_lower (list): lower lenses magnifications
+    aper (float): aperature
+    mag (float): scintillator aperature

@@ -1,0 +1,37 @@
+Provides methods for tracking, locating and interpolating particles in images.
+Creates a circular mask to probe for the existence of a ciruclar particle.
+By default it a black-on-white mask. Invert=True for white-on-black.
+Finds a particle in the vicinity of a search location.
+img: the image to serach in
+particle_mask: a mask in the shape of the particle to detect.
+search_location: the center of the search location of the image.
+search_size: the width and height of the search area.
+calculate crop centered on search location
+make sure crop is not out of bounds
+perform crop
+map both filter and image onto the range [-0.5, 0.5]
+convolve cropped search area with the particle mask
+find most-likely location in filtered image
+convert coordinates to location in cropped image
+convert coordinates to location in original image
+A particle location container with useful methods.
+For use primarily with both automatic and manual particle tracking steps.
+After that, optimization will use the data from `get_complete()`.
+Creates a new particle container.
+Resizes the internal array.
+Replaces the internal array of the container.
+Deletes position data for for a particle on a frame.
+Gets the position a particle at a given frame.
+Gets the last known position of a particle before a given frame.
+Gets whether a particle's data is: complete, partial or empty.
+Allows the container to indexed like a numpy array.
+Allows the container to set assigned to like a numpy array.
+Get number of particles/markers.
+Get number of frames/images.
+Get rid of data for specific particle after a given frame.
+Get rid of data for specific particle.
+Get rid of data for all particles.
+Get all particles with data for all frames.
+Also, return a list of partially complete particles.
+Try interpolation, may fail if not enough data points.
+Replaces all NaN in a numpy array with interpolated values.

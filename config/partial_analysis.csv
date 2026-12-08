@@ -1,0 +1,12 @@
+org,repo,reason
+COSC-499-W2023,year-long-project-team-2,mainly Dart (not supported by SonarQube Community); figures come from a generated coverage report
+COSC-499-W2023,year-long-project-team-14,C# not analysed by sonar-scanner (95% C#)
+COSC-499-W2023,year-long-project-team-19,C# not analysed by sonar-scanner (95% C#)
+COSC-499-W2024,capstone-project-team-04-003,C# not analysed by sonar-scanner (64% C#)
+COSC-499-W2024,capstone-project-team-10-002,C# not analysed by sonar-scanner (46% C#)
+COSC-499-W2024,capstone-project-team-11-003,C# not analysed by sonar-scanner (41% C#)
+COSC-499-W2024,capstone-project-team-6-003,C# not analysed by sonar-scanner (55% C#)
+COSC-499-W2024,capstone-project-team10-003,C# not analysed by sonar-scanner (35% C#)
+COSC-499-W2024,capstone-project-team-13-youry-1-003,C# not analysed by sonar-scanner (38% C#)
+COSC-499-W2024,capstone-project-team-15-003-,C# not analysed by sonar-scanner (44% C#)
+COSC-499-W2025,capstone-project-team-3,about 180000 lines of vendored grammar files

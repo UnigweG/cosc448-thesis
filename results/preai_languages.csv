@@ -1,0 +1,5 @@
+group,repositories,median_ncloc,median_share_js_ts,median_share_py,median_share_markup,repos_js_ts_dominant,repos_py_dominant
+pre-2022 public,47,2319,0.555641,0,0.152866,25,12
+2023,19,10952,0.724255,0.0769481,0.204686,12,1
+2024,19,13064,0.678333,0.0966292,0.0211141,17,1
+2025,19,40011,0.291574,0.646416,0.034077,0,19

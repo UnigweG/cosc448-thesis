@@ -99,3 +99,31 @@ def counts_as_int(df):
         if v.notna().sum() == df[c].notna().sum() and (v.dropna() % 1 == 0).all():
             df[c] = v.astype("Int64")
     return df
+
+
+# metric key -> column of results/process_metrics.csv
+PROCESS_COLUMNS = {
+    "team_commits": "evo_team_commits", "commits_per_day": "evo_commits_per_day",
+    "weeks_active_pct": "evo_weeks_active_pct",
+    "prefixed_branches_pct": "evo_prefixed_branches_pct",
+    "merge_commits_pct": "evo_merge_commits_pct",
+    "prs_per_week": "rev_prs_per_week", "pr_size_lines": "rev_pr_size_median",
+    "reviewed_pct": "rev_reviewed_pct", "first_review_h": "rev_first_review_h_median",
+    "review_rounds": "rev_rounds_mean", "comments_per_pr": "rev_comments_per_pr_mean",
+    "no_comment_pct": "rev_uncommented_pct", "contributors": "col_contributors",
+    "multi_author_prs_pct": "col_multi_author_pr_pct",
+    "top_author_share_pct": "col_top_author_share_pct", "gini": "col_gini",
+    "network_density": "col_network_density", "ttm_median_h": "vel_ttm_median_h",
+    "ttm_p75_h": "vel_ttm_p75_h", "merged_within_24h_pct": "vel_merged_24h_pct",
+    "issue_close_median_d": "vel_issue_close_median_days",
+    "prs": "rev_prs", "issues": "vel_issues",
+}
+
+
+def load_process():
+    """Process metrics under the metric keys of METRICS (real, unrounded data)."""
+    raw = pd.read_csv(RESULTS / "process_metrics.csv")
+    proc = raw[["cohort_year", "org", "repo"]].copy()
+    for key, col in PROCESS_COLUMNS.items():
+        proc[key] = raw[col]
+    return proc

@@ -1,0 +1,72 @@
+Exam-quality / psychometric statistics for one exam (Feat-326).
+Pure, DB-free module — everything here operates on plain lists of scores or
+a student-by-item earned-marks matrix already fetched by the caller
+(app/api/v1/routers/results.py, app/services/marking_scheme.py). Mirrors the
+separation exam_statistics.py and variant_fairness.py already use:
+data-fetching stays in the router/marking_scheme.py, the math lives here.
+No numpy/scipy dependency, matching the rest of this project's analytics —
+everything below is implemented with stdlib statistics/math.
+Percentiles reported by default when a caller doesn't ask for specific ones.
+Tukey's outlier fences: 1.5x the IQR beyond Q1/Q3. This is the standard,
+widely-cited convention for flagging outliers from quartiles (as opposed to
+a z-score/std-dev-based rule) — it doesn't assume a normal distribution,
+which matters here since exam score distributions are frequently skewed.
+how many IQRs beyond the fence this score sits
+Cronbach's alpha: internal-consistency reliability across exam items.
+item_scores is a list of student vectors — item_scores[i][j] is student
+i's earned marks on item j — with every vector holding the same items in
+the same order (see marking_scheme.compute_exam_item_score_matrix, which
+builds this matrix and is responsible for that alignment).
+where k is the number of items, item_variances are the per-item (per-
+column) sample variances across students, and total_variance is the
+sample variance of each student's summed score across all items.
+Returns None (reliability is undefined/not meaningful) when:
+  - there are fewer than 2 items (k < 2 — alpha needs at least 2 items to
+    compare against each other; also avoids a k/(k-1) division by zero at
+    k=1),
+  - there are fewer than 2 students (statistics.variance needs n >= 2),
+  - total_variance is 0 (every student earned the exact same total score
+    — alpha's denominator would be a division by zero, and there's no
+    variance for items to be internally consistent about anyway).
+Malformed matrix (rows of differing length) — alignment isn't
+well-defined, so don't guess at a number.
+SEM = std_dev * sqrt(1 - reliability).
+Returns None when either input is None, or when reliability is outside
+[0, 1] — a reliability estimate that low/negative (or, degenerately,
+above 1 from a rounding artifact) means the exam's items aren't behaving
+consistently enough for SEM to mean anything as "typical measurement
+error"; reporting a number here would overstate confidence the reliability
+estimate itself doesn't support.
+Linear-interpolation percentile (numpy's default 'linear' method):
+rank index = (n-1) * percentile/100, interpolating between the two
+scores straddling that index. Matches Excel's PERCENTILE.INC and is
+numerically close to statistics.quantiles' default 'exclusive' method
+for interior percentiles; chosen here mainly because it degrades
+gracefully to returning the single score at n=1 (index is always 0),
+whereas methods requiring n+1 points to define quartiles need extra
+edge-case handling for very small samples.
+Compute one or more percentiles of `scores` via linear interpolation.
+Returns an empty list for an empty `scores` input rather than raising.
+Q1/median/Q3/IQR, computed with the same interpolation as compute_percentiles
+(Q1/median/Q3 are just the 25th/50th/75th percentiles) so the two functions
+never disagree on where a quartile boundary falls.
+Returns None for an empty `scores` input (no quartiles are defined).
+Bucket scores into fixed-width percentage-of-denominator buckets.
+Finer-grained sibling of result_analytics.compute_score_bands (four fixed 25%-wide
+bands): same inclusive-upper-bound convention — a score exactly on a
+bucket boundary falls into the LOWER bucket (e.g. exactly 50% with
+10%-wide buckets lands in the 40-50% bucket, not 50-60%) — just with a
+caller-supplied width instead of a fixed four-way split. `denominator`
+should be resolved the same way result_analytics.resolve_denominator does,
+so the two stay on a consistent scale.
+Returns an empty list when there are no scores or denominator isn't
+positive (bucket boundaries would be meaningless/undefined otherwise).
+scores above 100% (e.g. bonus marks) land in the last bucket
+Flag scores more than OUTLIER_IQR_MULTIPLIER IQRs beyond Q1/Q3 (Tukey's fences).
+`scores_with_ids` is a list of (student_id, result_id, score) tuples.
+Returns an empty list when there aren't enough scores to define quartiles,
+or when the IQR is 0 (every score identical, or too few distinct values
+to define any spread) — the fences would collapse onto Q1/Q3 themselves
+and "deviation in IQRs" is a division by zero, so no outliers are
+reported rather than flagging every non-identical score as an infinite
+deviation.

@@ -1,0 +1,81 @@
+Result validation and CSV import endpoints.
+Endpoints
+---------
+    Parse a CSV upload and return a full validation report (no DB writes).
+    Re-parse the same CSV, validate, and commit rows only if the file has no
+    blocking validation errors.
+Error vs warning policy
+-----------------------
+Errors   — block import:
+    missing_student_number      student_number field is blank
+    unknown_variant             variant_code not in this exam
+    not_enrolled                student not enrolled in this course
+    duplicate_student           student_number appears more than once in the file
+    invalid_answer              answer format doesn't match the question type
+    unexpected_question_number  answer for a question that doesn't exist in the variant
+    non_omr_answer              answer submitted for a written question
+Warnings — non-blocking:
+    missing_answer      answer field is blank
+    already_imported    student already has a result (will overwrite on confirm)
+Reject whitespace-only query values without changing valid labels.
+Verify the student has a tie to an instructor-owned course.
+"Tie" means current enrollment OR at least one historical ExamResult for
+an exam in this course. The bulk/aggregate report endpoints below (and
+FR5's export_exam_report/export_course_report) are results-based and
+were never filtered by current enrollment, so a formerly-enrolled
+student's grades still show up there; without the historical-results
+branch here, that same student would 404 out of the individual-export
+endpoints while still appearing in bulk exports for the same course —
+an inconsistent policy PR review flagged. Keeping both checks (rather
+than dropping the enrollment check entirely) means a currently-enrolled
+student with no results yet is still a valid target — the downstream
+"no result" 404 in the calling endpoint handles that case instead.
+Raise 404 if any requested exam_id doesn't belong to this course (Feat6-FR7 scoping).
+Returns the deduplicated exam_ids (sorted, for deterministic output), or
+None if none were requested. Callers should use this returned value —
+not the raw query param — for downstream filtering and logging, so a
+caller-supplied duplicate doesn't slip past the validation query's
+normalization.
+Return the exam's OMR positions or reject an analytics-free import.
+Parse a CSV file and return a full validation report without writing to the DB.
+The frontend should call this first and show the report to the instructor.
+If can_import is True the instructor can call confirm to commit the data.
+Re-parse the CSV, validate, and commit the import.
+Rows with only warnings are imported. Any error row blocks the whole import
+so this endpoint enforces the same can_import contract returned by preview.
+If any student already has a result it is overwritten (deleted and re-inserted).
+Returns a summary of what was imported and overwritten.
+Lock the exam row for the rest of this transaction so a concurrent
+exam/course/variant/question mutation that guards on "no results yet"
+can't pass its check and commit between this import's writes.
+Build a quick lookup: student_number → ParsedRow
+Pre-fetch everything the loop below needs in bulk (one query per table)
+instead of re-querying per row — a course roster can be hundreds of rows.
+Resolve student and variant (guaranteed to exist since status != error)
+Reimports replace the active result while retaining the prior row
+and its captured responses as tombstoned history.
+Guard against a second row for the same student in this same
+import batch trying to overwrite an already-deleted result.
+Load variant questions for this variant
+populate result.result_id
+Scanner imports persist only OMR-captured responses. Written
+questions remain available from the immutable variant itself.
+Return aggregate statistics for all imported results in an exam.
+Includes average, min, max, median, and sample standard deviation of
+total_score across all students, optionally scoped to a single variant
+and/or team/student subgroup. Each result is normalized against its own
+max_score for pass/fail. The query parameter is an optional percentage
+override; otherwise the course pass threshold is used. Pass rate is
+unavailable when neither is set. Aggregation is pushed to the database;
+only scores needed for median/std_dev/pass-rate are loaded into Python
+memory.
+Use SQL aggregation for count/avg/max/min — avoids loading full ORM objects
+max_score is needed because pass/fail is percentage-based per result.
+Return the OMR score distribution.
+Imported OMR max_score values define the scale. The highest observed score
+is used only for legacy rows without a stored max_score. Optionally scoped
+to a single variant and/or team/student subgroup.
+Fetch only the score columns needed — avoids loading full ORM objects
+Sort free-text team labels naturally (for example, 2 before 10).
+Build the shared All Teams analytics used by the UI and exports.
+count() ignores NULLs, so this only counts members with a mark

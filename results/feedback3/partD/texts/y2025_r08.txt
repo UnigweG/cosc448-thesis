@@ -1,0 +1,177 @@
+FILTERING CONFIGURATION
+Directories to always skip during scanning (dependencies, build artifacts, version control)
+Although this list is not comprehensive, it covers many common cases to improve performance and reduce false positives
+Version control
+Package managers / dependencies
+Python virtual environments
+Build outputs
+IDE / editor folders
+LANGUAGE DETECTION CONFIGURATION
+One comprehensive mapping of file extensions to language names and comment syntax
+Python
+JavaScript/TypeScript
+C-Family
+Java
+Kotlin
+Swift
+Go
+Rust
+PHP
+Ruby
+Shell scripts
+SQL
+HTML
+CSS
+Data formats
+DERIVED SETS (from LANGUAGE_CONFIG)
+File extensions for actual source code files
+Languages detected in these files are considered "primary" detections
+Mapping of file extensions to language names
+Text-based extensions that may occasionally contain code snippets
+Languages detected ONLY in these files are flagged as "secondary" detections (possible false positives)
+Plain text notes
+Markdown documentation
+reStructuredText
+Log files
+Combined set of all scannable extensions
+Names/patterns representing files we should ignore entirely (macOS artifacts, nested archives)
+HELPER FUNCTIONS
+Return True for macOS metadata or archive containers we should ignore.
+Skip any files residing under __MACOSX directories
+HELPER FUNCTIONS
+Extract and normalize file extension from a filename
+Check if a file should be scanned based on its extension
+Returns a tuple: (should_scan: bool, is_code_file: bool)
+- should_scan: True if the file extension is found within SCANNABLE_EXTENSIONS
+- is_code_file: True if the file extension is found within CODE_EXTENSIONS, False if in TEXT_EXTENSIONS
+Remove comments from file content based on the file's extension
+This helps reduce false positives during pattern matching
+Format the file extension to lowercase for consistent matching
+If we don't have comment syntax for this extension, don't attempt to strip comments
+Remove multi-line comments
+Escape special regex characters in delimiters
+Use non-greedy matching to handle multiple comment blocks
+re.DOTALL makes "." match newlines too
+Remove single-line comments
+Escape special regex characters
+Match from comment prefix to end of line
+Don't match URLs like "http://" (only match if prefix is at start or after whitespace)
+Returns the file content as a String with its comments stripped out
+LANGUAGE DETECTION PATTERNS
+Regex patterns for detecting languages by file content (imported "re" at top of this file)
+Each pattern is designed to match distinctive syntax unique to that language
+NOTE: Some patterns may still produce false positives. Factor in confidence scoring to mitigate this
+function definitions
+class definitions
+main guard
+function declarations
+const declarations
+let declarations
+var declarations
+arrow functions
+type annotations
+interface declarations
+type aliases
+enum declarations
+public class declarations
+private methods/fields
+System.out usage
+main method
+include statements
+standard library namespace
+cout usage
+namespace declarations
+C header includes (stdio.h, stdlib.h)
+printf function
+malloc function
+struct definitions
+typedef struct
+using System namespace
+namespace declarations
+public class
+private methods
+Console.WriteLine
+method definitions
+end keyword (very common in Ruby)
+require statements
+puts for output
+instance variables
+PHP opening tag
+PHP variables
+function declarations
+echo statement
+object method calls
+package declarations
+function declarations
+short variable declaration
+fmt.Print functions
+function declarations
+mutable variable declarations
+impl blocks
+public functions
+println! macro
+function declarations
+variable with type annotation
+constant declarations
+class with inheritance
+function declarations
+val (immutable) declarations
+var (mutable) declarations
+data classes
+println function
+SELECT...FROM (full statement)
+INSERT INTO
+CREATE TABLE
+UPDATE...SET
+JOIN...ON
+shebang line
+if [[ condition
+for loops
+echo with variables or strings
+export variables
+<html tag
+DOCTYPE declaration
+<head> tag
+<body> tag
+<div> with class
+CSS rule blocks
+media queries
+class selectors
+id selectors
+pseudo-classes
+FRAMEWORK DETECTION CONFIGURATION
+Comprehensive framework configuration that maps frameworks to their detection indicators
+Python Web Frameworks
+JavaScript/TypeScript Frontend Frameworks
+JavaScript/TypeScript Backend Frameworks
+CSS Frameworks
+Java Frameworks
+Ruby Frameworks
+PHP Frameworks
+FRAMEWORK DETECTION PATTERNS
+Regex patterns for detecting frameworks through scanned code content
+Flask imports
+Flask route decorators
+Flask app initialization
+Django imports
+Django configuration
+Django models
+Django URLs
+FastAPI imports
+FastAPI app initialization
+FastAPI route decorators
+Streamlit imports
+Streamlit function calls (st.write, st.button, etc.)
+pytest imports
+pytest decorators
+test function naming convention
+React imports
+React imports
+React hooks
+React hooks
+JSX tags (basic)
+Vue imports
+Vue 3 app creation
+Vue 2 instance
+Vue SFC templates
+Angular component decorator

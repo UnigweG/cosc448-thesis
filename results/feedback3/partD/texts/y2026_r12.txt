@@ -1,0 +1,84 @@
+Variant generation engine.
+Entry point: generate_variants(exam_id, course_id, request, db)
+Design notes
+------------
+* Pure Python — no AI, no external services.
+* All randomness flows through a seeded random.Random instance so that
+  re-running with the same exam_id always produces the same layout.
+* masterSeed  = SHA-256 hash of the exam_id string
+* variantSeed = SHA-256 hash of "{masterSeed}:{variantNumber}"
+* The engine writes VariantQuestion and VariantChoice records in a single
+  transaction; the caller (router) owns the commit.
+Return whether an insert lost the concurrent variant identity race.
+SQLite does not expose the named constraint, so tests and local
+development must identify the same unique keys from its error text.
+Public result types (returned to the router; converted to Pydantic there)
+Holds all data needed to write one VariantQuestion, before display_order is assigned.
+Choice order computed in Phase 1, using the main per-variant rng, in the
+legacy "old write order" sequence — this is what keeps rng consumption
+(and therefore choice content) identical to the pre-optimizer engine.
+Set by the optimizer in Phase 2 for eligible questions only.
+One variant's complete Phase-1 output: everything except answer placement.
+No ExamVariant/VariantQuestion/VariantChoice row exists yet when this is
+built — creation is deferred to Phase 2 so that Phase 2's "load existing
+variants" query can never see this request's own new variants.
+already in final display order
+Seed helpers
+Return a bounded deterministic integer from any string.
+SHA-256 means a single character change in the input produces a
+completely different seed.  Bounded to 2^31 (signed 32-bit) so the
+value is safe for Python's random.Random and for storage in an INTEGER
+column.
+Batch DB loaders (keep queries to a minimum)
+Load all choices for a list of questions, grouped by question_id.
+Load all tag IDs for a list of questions, grouped by question_id.
+Answer-key builder
+Compute the answer key string from choices already in display order.
+multiple_choice  → "B"      (letter of the one correct choice)
+multiple_select  → "A,C"    (sorted letters of all correct choices)
+true_false       → "A"      (letter of the correct option)
+short_answer     → None     (manual grading — no generated key)
+cloze            → "ans"    (correct choice texts joined by '; ', or None)
+Cloze stores expected fill-in-the-blank answers as is_correct choices
+0→"A", 1→"B", …
+Backward-compatible private wrapper for generation internals.
+Choice shuffler
+Return choices in their variant-specific display order.
+mc / ms  — always shuffled
+tf       — shuffled only when shuffle_true_false is True
+sa / cloze — not shuffled (no meaningful choice list)
+preserve original order
+Core record writer: one question into one variant
+Persist one VariantQuestion plus its VariantChoice rows, given choices already in final order.
+Shared by _write_variant_question (which shuffles first) and
+_persist_variant_question (which applies a forced-position swap first).
+db.flush() is called after inserting VariantQuestion so that its
+auto-generated PK is available before the child VariantChoice rows
+reference it.  The caller owns the final commit.
+obtain vq.variant_question_id before child rows reference it
+Persist one VariantQuestion plus its shuffled VariantChoice rows.
+Answer-position optimizer eligibility
+Whether this question type is ever a candidate for forced answer placement.
+true_false is only eligible when shuffling is enabled for this request —
+when disabled, its answer position is fixed by data and there is nothing
+to optimize (touching it would contradict the instructor's setting).
+Return the 0-based position of the one correct choice, or None if not exactly one.
+Compatibility wrapper for generator and integration-test callers.
+Top-level seed for the whole optimization run.
+Derived from exam identity and every layout-changing setting for this
+request — never from question_id (substitution can change which
+question fills a slot without changing the slot's structural identity).
+Swap the correct choice into forced_position — a pure index swap, no rng consumed.
+Persist one VariantQuestion plus its VariantChoice rows from an already-shuffled base order.
+Unlike _write_variant_question, this never shuffles anything itself —
+all randomness was already consumed in Phase 1. It only applies the
+optimizer's forced-position swap (if any) before writing.
+Substitution pool query
+Return all question_ids in the course that could replace a given slot.
+A replacement must match the original on question_type, difficulty_level,
+and at least one tag.  Results are deduplicated (a question may share
+multiple matching tags).
+Inventory pre-check for substitution mode (manual selection)
+Check whether the course has enough unique questions to avoid reuse.
+Fix (PR review issue #2): slots are grouped by their pool key
+(question_type, difficulty_level, sorted tag_ids) and checked in

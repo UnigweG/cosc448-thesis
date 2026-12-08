@@ -37,7 +37,7 @@ cohort_year,org,repo,project_key,status,notes,head_sha
 2024,COSC-499-W2024,capstone-project-team-2-003-1,cosc448_2024_capstone-project-team-2-003-1,ok,build/ not excluded (source code lives there),93dd67bd92ddd7b31112852adeb261c15879c116
 2024,COSC-499-W2024,capstone-project-team-3-002,cosc448_2024_capstone-project-team-3-002,ok,,28889e5e1af2bc84216a0fc8b4f770523079e2c5
 2024,COSC-499-W2024,capstone-project-team-3-003,cosc448_2024_capstone-project-team-3-003,ok,,df83f8ce13ae6a305a91c8380190744c1c863284
-2024,COSC-499-W2024,capstone-project-team-4-002,cosc448_2024_capstone-project-team-4-002,ok,,b20a5766e5245a0777eb615582015404dcc88eac
+2024,COSC-499-W2024,capstone-project-team-4-002,cosc448_2024_capstone-project-team-4-002,ok,EJS 16% not analysed (no SonarQube analyser),b20a5766e5245a0777eb615582015404dcc88eac
 2024,COSC-499-W2024,capstone-project-team-5-002,cosc448_2024_capstone-project-team-5-002,ok,,29e4b44d36bb0068990217dba39e2dbdee9508f7
 2024,COSC-499-W2024,capstone-project-team-5-003,cosc448_2024_capstone-project-team-5-003,ok,,6ee182a67e76e25c0066d7bccc8ba0638c7c57e3
 2024,COSC-499-W2024,capstone-project-team-6-003,cosc448_2024_capstone-project-team-6-003,ok,C# 55% not analysed (C# needs SonarScanner for .NET (not analysed by the CLI scanner)),390cfaf2f11707453467f54e18799a7cb21986f0

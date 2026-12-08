@@ -1,0 +1,109 @@
+Test if ad can be created via POST request
+post request and assert valid response
+assert new ad and associated image exists in database
+Test POST request to create-ad with invalid token. Expect 401_unauthorized
+post request with invalid token
+assert 401_unauthorized response
+Test POST request to create-ad with missing required title field. Expect 400_bad_request
+post request and assert valid response
+Test POST request to create-ad with invalid date format in body. Expect 400_bad_request
+create data with no title
+post request and assert valid response
+Test POST request to create-ad without expiry date provided (expiry is allowed to be null)
+post request and assert valid response
+assert new ad and associated image exists in database
+Test if single ad can be retrieved via GET request. Expect HTTP_200_OK response and the ad
+data and image url returned as json
+specific user id to get all ads for
+this may have to be modified (also in assert statement) as more tests are added.
+a correct primary key to use depends on how many tests run before this one
+create get request using kwargs
+send request
+assert valid response
+assert ad matching primary key is returned
+assert path to image is included
+assert expiry in correct format is included
+Test if all ads created by a user can be retrieved with GET request.
+Expect HTTP_200_OK response and 3 ads returned as json (only 3 due to pagination)
+specific user id to get all ads for
+create get request using kwargs
+send request
+assert valid response
+assert 3 ads returned
+Test if ads created by a user can be retrieved after the final page of ads with GET request.
+Expect HTTP_204_NO_CONTENT response
+specific user id to get all ads for
+create get request using kwargs
+send request
+assert valid response
+Test if users ads can be retrieved with GET request without valid token. Expect 401_unauthorized
+specific user id to get all ads for
+create get request using kwargs
+send request
+assert valid response
+Test if all ads can be retrieved via GET request. Expect HTTP_200_OK response and three ads
+returned as json (only 3 because of pagination)
+create get request using kwargs
+send request
+assert valid response
+assert 3 ads returned (max 3 per page)
+Test if the second page of ads can be retrieved with a GET request.
+6 ads in total (but 2 expired) are created in test setup and 3 are returned 
+per page. The second page should therefore have 1 ad on it
+create get request using kwargs
+send request
+assert valid response
+assert 1 ad returned
+Test if page after final page of ads can be retrieved with a GET request.
+5 ads in total are created in test setup and 3 are returned per page, so the
+third page will not exist.
+Expect a 204 no content response
+create get request using kwargs
+assert valid response
+try again with larger page number, should be same result
+assert valid response
+Test if single ad can be retrieved via GET request but using a primary key that does not exist.
+Expect 204 no content response
+specific ad id that does not exist
+create get request using kwargs
+send request
+assert valid response
+Test that the function that deletes expired ads is deleting them correctly.
+Test setup ads 5 total ads of which 2 have expired dates, therefore there should be
+3 left after the expired ones are deleted.
+assert there are 5 ads (and images) before function call
+call function; currently set to return the number of ads deleted
+assert there are now 3 ads (and images) left in the database
+********************************** testing no categories **********************************
+create get request using kwargs
+send request
+Since the URL did not include parameters, an error is expected
+********************************** testing no page **********************************
+adding categories, but no pages
+********************************** testing categories **********************************
+categories but with a page
+Test if ad can be updated via PUT request
+post request and assert valid response
+assert HTTP_200 response
+get updated ad and assert title was updated
+Test if ad can be updated via PUT request without
+providing authentication. Expect 401_Unauthorized
+post request and assert valid response
+assert HTTP_401 response
+Test if ad can be updated via PUT request but the requesting user is not
+the user that created to original ad. Expect 400_Bad_Request
+post request and assert valid response
+assert HTTP_400 response
+Test if ad can be deleted via DELETE request.
+Expect HTTP_200 response and ad and its image to be deleted
+post request and assert valid response
+assert HTTP_200 response
+Test if ad can be deleted via DELETE request.
+Expect HTTP_401 response and ad and its image to be deleted
+post request and assert valid response
+assert HTTP_401 response
+Test if ad can be deleted via DELETE request but requesting user is no the
+user that created the original ad. Expect HTTP_401 response
+post request and assert valid response
+assert HTTP_400 response
+Test the expiry returned if ad expires tomorrow.

@@ -1,0 +1,138 @@
+Global variables
+SETUP / TEARDOWN
+Returns a WebDriver instance for localhost:3000.
+Closes the browser and quits the WebDriver.
+TESTS
+Log in as superadmin, add a manager, then close the browser.
+Log in with correct manager username and password, then confirm log out button exists.
+Log in, then log out, and confirm the welcome message appears.
+Attempt login with correct username but wrong password; assert error.
+Attempt login with wrong username but correct password; assert error.
+Log in as manager, navigate to 'manage employees', add a new employee, log out,
+then log in as the new employee.
+Log in as manager
+Navigate to "Manage Employees" page
+Add employee
+Log out as manager
+Log in as the newly created employee
+Confirm employee sees a "Log Out" link (path may differ if fewer nav links)
+Log in as manager, delete the employee created previously, log out,
+then confirm that employee can no longer log in.
+Log in as manager
+Navigate to "Manage Employees" page
+Delete the newly created employee (assuming it's the first row)
+Log out as manager
+Attempt to log in as deleted employee
+Log in as manager, navigate to profile settings, change the first name,
+log out, then log back in to confirm the change.
+Log in as manager
+Navigate to profile settings
+Click Edit button
+Change first name
+Log out
+Log back in
+Navigate back to profile settings
+Verify the updated first name
+Example test of an accordion's expand/collapse in the UI.
+Adjust XPaths or text checks to match your real application.
+Log in as manager
+Navigate to a "Ticket Details" page (example)
+Replace this with your actual route/link
+Locate the accordion header
+Expand the accordion
+Verify content is visible
+Nested accordion
+Collapse
+NAVIGATION TESTS (Manager / Others)
+Log in as manager and navigate to Manager Stats page.
+Log in
+Debug
+Verify we are on the Manager Dashboard
+Click the Manager Stats link
+Debug
+Assert the correct page has loaded
+Example check:
+Log in as manager and navigate to the 'In-Draft Tickets' page.
+Log in
+Debug
+Verify we are on the Manager (or Employee) Dashboard
+Click the In-Draft Tickets link
+Debug
+Assert the correct page loaded
+Log in as manager and navigate to the 'Pending Tickets' page.
+Log in
+Debug
+Verify we are on the Dashboard
+Click the Pending Tickets link
+Debug
+Assert the correct page loaded
+Log in as manager and navigate to the 'Completed Tickets' page.
+Log in
+Debug
+Verify we are on the Dashboard
+Click the Completed Tickets link
+Debug
+Assert the correct page loaded
+Log in as manager and navigate to the 'Needs Attention Tickets' page.
+Log in
+Debug
+Verify we are on the Dashboard
+Click the Needs Attention Tickets link
+Debug
+Assert the correct page loaded
+navigating to create tickets page for manager -will add create tickets
+Log in
+Click the Manager Stats link (found in ManagerDashboard.jsx)
+click create new ticket
+PRIORITY CHANGE TEST
+Log in as employee, go to All Tickets page, ensure there's at least one ticket,
+change its priority to 'High', and verify the change took effect.
+Log in as employee
+Navigate to All Tickets page (adjust as needed)
+Check if there is at least one ticket in the table
+Navigate to the Create Ticket page
+Fill in the new ticket form (adjust to match your app)
+Go back to All Tickets page
+Locate the first ticket's priority element
+Click to open the dropdown
+Click the "High" option
+Verify the new priority
+1. Log in as manager
+2. Navigate to the manager's All Tickets page.
+   (Adjust this route if your manager "All Tickets" page is at a different path)
+3. Check if there is at least one ticket in the table.
+Navigate to the manager's Create Ticket page (or wherever the manager can create a ticket)
+Adjust the link text or XPath to match your actual "Create Ticket" button
+Fill in the new ticket form (adjust selectors/IDs to your actual form)
+Return to manager's All Tickets page
+4. Locate the first ticket's priority element
+Click to open the priority dropdown
+In the dropdown, click "High" (adjust if you want "Medium"/"Low")
+5. Verify the priority is updated
+Log in as manager
+Navigate to Profile Settings
+Stay on the page for 35 seconds to allow heartbeat to be sent
+Optional: Refresh page or check visible indicator (e.g., "Online" badge or tooltip)
+For example:
+1. Log in as broker
+Navigate to the broker's All Tickets page
+Check if we have at least 2 tickets to test sorting. If not, create them.
+Navigate to create-ticket route
+Fill in form (adjust XPaths/IDs accordingly)
+Create another ticket
+Return to All Tickets
+Helper function to get ticket numbers from the first column
+Test Ticket Number Sorting
+Sort by Ticket # -> Ascending
+Sort by Ticket # -> Descending
+Test Priority Filter: High
+Test Last Updated Sorting
+Assuming date format is "MM/DD/YYYY"
+Sort by Last Updated -> Ascending
+Sort by Last Updated -> Descending
+Navigate to the All Tickets page
+Ensure at least two tickets exist for sorting tests.
+Navigate to create-ticket route
+Fill in form (adjust XPaths/IDs accordingly)
+Create another ticket
+Return to All Tickets

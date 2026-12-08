@@ -1,0 +1,7 @@
+metric,language,n_2023,n_2025,median_2023,median_2025,cliffs_delta,mannwhitney_p
+bugs_per_kloc,Python,5,19,3.738,0.5279,-0.8526,0.001976
+vulns_per_kloc,Python,5,19,2.719,0.1352,-1,4.705e-05
+smells_per_kloc,Python,5,19,16.12,13.73,-0.4947,0.1035
+dead_per_kloc,Python,5,19,1.74,0.5611,-0.4947,0.1035
+severe_share,Python,5,19,12.86,23.28,0.6,0.0439
+cx_per_kloc,Python,5,19,59.81,167.2,1,4.705e-05

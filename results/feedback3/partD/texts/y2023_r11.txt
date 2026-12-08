@@ -1,0 +1,97 @@
+Creates the student and teacher groups for the tests needed for detect plagiarism view
+Testing to see if Users can view our unauthenticated pages correctly.
+check to see if get request was successful
+check to see if the correct template was used
+check to see if get request was successful
+check to see if correct template was used
+check to see if get request was successful
+check to see if the correct template was used
+check to see if get request was successful
+check to see if the correct template was used
+This is testing to see if a logged in user trys to access the register page,
+if they do they should be redirected back to the home page.
+login
+Should redirect to home page as user has already registered an account
+These tests below check to see if an authenticated user is 
+viewing the pages that require authentication correctly
+login
+check to see if get request was successful
+Check to see if correct template was used
+login
+check if get request was successful
+Check to see if correct template was used
+login
+check if get request was successful
+Check to see if correct template was used
+login
+check if get request was successful
+check to see if correct template was used
+Creates as user with the teacher group and logs in
+If registration is successful then it will redirect to homepage
+check if it redirects to home page after registeration
+check if get request was successful
+Check to see if correct template was used
+Creates as user with the student group and logs in
+If registration is successful then it will redirect to homepage
+check if it redirects to home page after registeration
+Check to see if user is redirected to home page since user is part of the student group
+Redirects user back to home page since user is part of the student group
+login
+check if get request was successful
+check to see if correct template was used
+tests viewing your own profile page
+login
+check if get request was successful
+check to see if correct template was used
+tests profile page with htmx request
+login
+check if get request was successful
+check to see if correct template was used
+Tests viewing a different users profile page
+login
+check if get request was successful
+check to see if correct template was used
+Tests viewing a different users profile page with htmx request
+login
+check if get request was successful
+check to see if correct template was used
+login
+check if get request was successful
+check to see if correct template was used
+login
+check if get request was successful
+check to see if correct template was used
+login
+check if get request was successful
+check to see if correct template was used
+test chat view with htmx request
+login
+check if get request was successful
+check to see if correct template was used
+login
+check if get request was successful
+check to see if correct template was used
+login
+check if get request was successful
+check to see if correct template was used
+These  tests below check to see if an unauthenticated user is trying to
+view pages that require authentication. If they are they will
+be redirected back to the home page.
+If user is not authenticated then it will redirect to homepage
+Redirects user back to home page since user is not authenticated
+If user is not authenticated then it will redirect to homepage
+Redirects user back to home page since user is not authenticated
+If user is not authenticated then it will redirect to homepage
+Redirects user back to home page since user is not authenticated
+If user is not authenticated then it will redirect to homepage
+Redirects user back to home page since user is not authenticated
+If user is not authenticated then it will redirect to homepage
+Redirects user back to home page since user is not authenticated
+If user is not authenticated then it will redirect to homepage
+Redirects user back to home page since user is not authenticated
+If user is not authenticated then it will redirect to homepage
+Redirects user back to home page since user is not authenticated
+If user is not authenticated then it will redirect to homepage
+Redirects user back to home page since user is not authenticated
+If user is not authenticated then it will redirect to homepage
+Redirects user back to home page since user is not authenticated

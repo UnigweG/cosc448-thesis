@@ -1,0 +1,11 @@
+check,value
+level 0 equals the base score (max |diff|),1.1102230246251565e-16
+base files,200
+code-mix texts (incl. level 0),2000
+code-mix texts that do not parse,0
+comment-mix texts,1600
+comment-mix texts that do not parse,0
+max |actual - nominal| human share,0.04230769230769231
+mean |actual - nominal| human share,0.00778443742827791
+append and splice use the same human SLOC (all equal),True
+mixed SLOC = AI SLOC + human SLOC (all equal),True

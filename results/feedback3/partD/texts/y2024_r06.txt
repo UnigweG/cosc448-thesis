@@ -1,0 +1,71 @@
+Kept outside the class for testing
+Kept outside the class for testing
+if use_llama_parse is False, parse("<caseNum>_<new or old>.pdf") looks for json file with the same name as input file path: eg - "<caseNum>_<new>.json" which should be the output of parsing the pdf
+if use_open_ai is False, then llm_analyzer returns a hardcoded string for the Zurich docs.
+Get pages, and for each page get all items
+Ignoring llamaparse bbox
+Logic to handle types of cases. Currently only support text, heading and table types, dont know if there are others.
+new bbox is just an empty list on init
+it'll become a list of bboxes during comparison
+Arguments: 
+    old_doc_items and new_doc_items as dictionaries where the keys are the hashed values of each item
+Returns: 
+    a dictionary containing 3 dictionaries as follows - (matches, unmatched_in_old, unmatched_in_new)
+        matches has keys "old", "new" (containing the item_dict from old/new for match's hash key), and "distance" that is a float in [0,max_distance_ratio]
+        unmatched dicts are just subsets of the argument dictionaries
+Steps: 
+    1) Find exact matches using hash lookup and add to matches dictionary with distance 0
+    2) Find fuzzy matches with Levenshtein and add to matches dictionary with distance calculated with simple formula
+    3) Add any remaining items to their corresponding unmatched dictionaries
+We use sets to keep track of remaining items and be able to remove efficiently. These sets contain all the hashed values from the two dictionaries.
+Instead of iterating over the items in the set, we can simply use the set difference operation to get the unmatched items.
+And the set union operation to get the matched items.
+should be the same for both old and new
+these returns a list of "rect"
+{
+    "old": {
+        "page": number,
+        "text": string,
+        "type": string, # not used anywhere
+        "bbox": [
+        ]
+    },
+    "new": {
+        "page": number,
+        "text": string,
+        "type": string,
+        "bbox": [
+        ]
+    },
+    "distance": number
+}
+What is left in the sets now is items without an exact match. These are our "expected" discrepancies, like change in date or change in coverage amount.
+2) We now do fuzzy matching on remaining items in new doc, by creating a list out of all remaining items in new and old
+pretty basic distance formula, should give a value in [0,1] but sometimes can even be greater than 1 if the best match is just a different string altogether
+To avoid completely irrelevant matches, ignore any matches that have a distance ratio more than a certain threshold max_distance_ratio.
+However, if the text itself is short, eg: Effective Date:, Policy Number:\nJanuary 15, 2023, OKL1122334 vs Effective Date:, Policy Number:\nNovember 30, 2023, OKL1122334
+  then small changes like date and monetary amounts might account for a larger distance ratio,
+  so in that case we adjust the max allowed distance ratio to double the usual amount in that case.
+Remove from unmatched sets, but since we're just using text from the list, we recompute the hash values to be removed from the sets
+Remove from the old_texts list to prevent duplicate matches
+Whatever is left now has no reasonable matches, and these will have to be reviewed manually by the broker.
+3) Create dictionaries to keep unmatched
+cba to change func
+dw ab distance it won't ever come up again :)
+This can be empty, and if that's the case then oh well
+see above
+This can be empty
+number of matches with empty bboxes
+This can also be used for email generation in the next PR
+Returns the pymupdf page object for the given page number - 1, since pymupdf uses 0 based indexing
+0 based indexing
+Handles results where no rectangles were found for the text.
+Split in case of multiple lines
+some of them have the md ** surrounding them as a result of the llama parse
+these returns a list of "rect"
+Return the modified result entry with the new text and bbox
+Do nothing
+Returns the pymupdf page object for the given page number
+I say result_entry, but it can be either new or old, it handles both
+I know this isn't typesafe but we're using python what do you want from me
+think as minus inf

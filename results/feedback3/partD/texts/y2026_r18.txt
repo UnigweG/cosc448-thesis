@@ -1,0 +1,82 @@
+Unit tests for app.services.response_patterns — pure math, no DB.
+Run with:
+    .venv/bin/pytest test/backend/unit/test_response_patterns.py -v
+Build a QuestionStatistics the way _finalize_question_statistics would:
+correct_rate/avg_marks_earned are derived from the counts rather than
+hardcoded to None, since rank_commonly_missed_questions now reuses
+exam_statistics.compute_p_value, which reads those two fields.
+rate 0.1
+rate 0.9
+rate 0.5
+2 correct out of 7 graded responses (2 correct + 2 incorrect + 3
+unanswered) -> avg_marks_earned = round(2/7, 2) = 0.29 (matching
+_finalize_question_statistics's own rounding) -> p_value = 0.29 ->
+missed_credit_rate = 0.71. Unlike a plain
+incorrect_count/(correct+incorrect+partial) ratio, unanswered
+responses now count toward the miss rate — consistent with how
+compute_p_value/classify_difficulty treat them everywhere else in
+this project (an unanswered question earns 0 marks, same as a
+wrong one). fully_incorrect_count stays a plain status tally and is
+unaffected by this — see CommonlyMissedQuestion's docstring for why
+the two fields intentionally diverge.
+Regression for the review finding: 9 partial-credit responses and
+1 fully-correct response must NOT read as a 0% miss rate (which a
+plain incorrect_count/(correct+incorrect+partial) ratio would
+produce, since fully_incorrect_count is 0 here). The marks-based
+p-value instead reflects that nobody earned full marks on 9/10
+responses.
+avg_marks_earned = (1*1 + 9*1*0.5) / 10 = 5.5/10 = 0.55 -> p=0.55
+highest fully_incorrect_count/missed_credit_rate
+Question B is correct for everyone (both_correct=2, a_incorrect_
+b_correct=2, both_incorrect=0, a_correct_b_incorrect=0) — B has
+zero variance, so phi's denominator is 0 and the value is
+mathematically undefined; must read as 0.0, not raise or NaN.
+20 students; n11=8 (both correct), n10=2 (A right/B wrong),
+n01=2 (A wrong/B right), n00=8 (both wrong).
+phi = (8*8 - 2*2) / sqrt(10*10*10*10) = 60/100 = 0.6 (hand-verified).
+Question 2 is answered correctly by everyone — no variance, so phi
+is mathematically undefined (denominator 0) and _phi_coefficient
+reads it as 0.0 (no measurable association). Since phi==0 is
+neither a positive nor a negative association, this pair must not
+appear in the output at all (see
+TestPhiCoefficient.test_zero_variance_returns_zero_not_nan_or_error
+for the raw math, and test_all_positive_pairs_leave_negative_half_empty
+for why omitting zero/undefined associations from both halves matters).
+Every pair here is positively associated (nested ability pattern:
+a student correct on the harder Q1 is always correct on easier
+Q2/Q3 too). Before filtering by sign, the "negative" half would
+have backfilled with the weakest positive associations instead of
+correctly reporting no negative associations exist.
+Q1 (hardest_first index 0) perfectly agrees with Q2 (phi=+1.0), and
+perfectly disagrees with Q3 (phi=-1.0); Q2 vs Q3 is therefore also
+perfectly negative. With top_n=2 (half=1 each), we expect exactly
+the one strongest positive pair and one strongest negative pair,
+deduplicated.
+Students 1&2 agree on all 4 questions (rate 1.0); students 1&3
+agree on only 1 of 4 (rate 0.25) — below a 0.9 threshold.
+4 identical students -> C(4,2)=6 pairs, all similarity 1.0.
+At the MAX_STUDENTS_FOR_SIMILARITY_ANALYSIS boundary itself (not
+above it), the cap must not kick in — pairs should still be found.
+6 questions, p_values strictly increasing with column index so the
+hardest-first sort order equals column order [0, 1, 2, 3, 4, 5]
+exactly — makes the expected Guttman-error counts easy to hand-verify.
+Correct on the 3 hardest columns, wrong on the 3 easiest — the
+maximal-inconsistency pattern for 6 questions: errors = 3*3 = 9
+(hand-verified by tracing the running-count algorithm).
+Every student has the identical (consistent) pattern -> every
+error count is 0 -> stdev is 0 -> nobody can be an outlier.
+Q301 and Q302 have the IDENTICAL p_value (tied difficulty) — a
+naive "sort by p_value, walk in order" implementation would
+arbitrarily treat whichever sorts first as "harder" (tie-broken by
+original column order), so a student correct on the tie-broken
+"harder" pick and wrong on the "easier" pick would count as 1
+Guttman error while the mirrored response pattern (correct on the
+other, wrong on the first) would count as 0 — purely an artifact
+of tie-break order, not a real inconsistency. Grouping by p_value
+means neither of these mirrored patterns is ever compared against
+the other, so both read as 0 errors.
+outlier_threshold_std_devs is dropped to 0.5 so even the small
+single-point asymmetry a tie-break bug would introduce (error
+counts of 1 and 0, not both 0) would be enough to flag someone;
+with the fix, both students have 0 errors -> zero variance -> no
+flags regardless of threshold.

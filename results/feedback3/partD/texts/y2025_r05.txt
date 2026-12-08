@@ -1,0 +1,118 @@
+copied imports from c++ code
+Data class to store C OOP-style analysis results.
+Metric Categories:
+1. Basic Structure (structs, functions)
+2. OOP-Style Patterns (function pointers, naming conventions)
+3. Memory Management (malloc/free, constructors/destructors)
+4. Error Handling (return codes, error enums)
+5. API Design (header vs implementation separation)
+6. Design Patterns (Factory, Singleton, etc.)
+BASIC STRUCTURE METRICS
+Functions with 'static' storage class.
+- identifies encapsulation
+-visible in compilation unit
+- High count = good encapsulation practices.
+for abstraction
+OOP-STYLE PATTERN METRICS
+Structs that are forward-declared but not defined in header files.
+This is C's information hiding mechanism - users can't see internal structure.
+Example: In header: 'struct MyType;' but definition in .c file
+This is equivalent to 'private' class members in OOP.
+Structs containing 2+ function pointers.
+shows  polymorphism
+MEMORY MANAGEMENT METRICS - C is all about memory management
+functions that call malloc/calloc/realloc (dynamic memory allocation)
+functions that call free (memory deallocation)
+Matched pairs of Type_create/Type_new with Type_destroy/Type_free functions.
+Example: Vector_create() paired with Vector_destroy()
+High count = RAII(Resource Acquisition Is Initialization) -style discipline in C.
+ERROR HANDLING METRICS
+API DESIGN METRICS
+Functions declared in .h files (public API)
+Functions only in .c files (internal implementation)
+DESIGN PATTERNS
+Detected design patterns adapted for C:
+- Factory: Type_create() functions
+- Singleton: Static variable + getInstance() pattern
+- Strategy: Structs with function pointers for swappable behavior
+- Observer: Callback function pointers
+Convert analysis to dictionary for JSON serialization
+Information about a single C struct.
+Functions that follow StructName_function naming pattern.
+Analysis Process:
+1. Parse C file into AST (Abstract Syntax Tree) using libclang
+2. Traverse AST to find structs, functions, typedefs, enums
+3. Detect OOP-style patterns (function pointers, naming conventions)
+4. Analyze memory management and error handling
+5. Identify design patterns
+6. Return comprehensive analysis
+State maintained during analysis:
+- analysis: Accumulates all metrics
+- structs: Dictionary of struct name -> CStructInfo
+- functions: Dictionary of function name -> metadata
+- declared_structs: Forward declarations
+- defined_structs: Full struct definitions
+Structs declared in .h but not defined in .c
+analyze a single C file.
+Args:
+    content: The C source code as a string
+    filename: Name of the file (used for .h vs .c detection)
+    include_dirs: Optional list of directories to search for includes
+Returns:
+    COOPAnalysis object with all metrics
+Process:
+1. Check if libclang is available
+2. Write content to temporary file (libclang needs actual files)
+3. Parse file into AST with include directories
+4. Traverse AST to extract information
+5. Run post-processing (pattern detection, pair matching)
+6. Clean up temporary file
+7. Return analysis
+file extension based on filename
+Write to temp file and get path
+Parse with libclang
+Build compile args with include directories
+Check for parse errors (ignore system header errors)
+Ignore errors about system headers not being found
+Check if it's a system header (angle brackets)
+Traverse the Abstract Syntax Tree
+Clean up temporary file
+Run post-processing after all files have been analyzed.
+This should be called once after analyzing all files in a project.
+Recursively traverse the Abstract Syntax Tree.
+Args:
+    cursor: Current AST node (from libclang)
+    filename: Source filename (for header vs implementation tracking)
+    parent_struct: If we're inside a struct, this is its name
+This is the core traversal function that visits every node in the AST.
+For each node type, we call specialized analysis functions to add to stats.
+Key AST node types we care about:
+- STRUCT_DECL: Struct declarations
+- FUNCTION_DECL: Function declarations
+- TYPEDEF_DECL: Typedef statements
+- ENUM_DECL: Enum definitions
+- FIELD_DECL: Struct fields (when inside a struct)
+Note the base of this was taken from C++ with changes made for C compatibility
+look for user code
+Skip system headers (cross-platform: Linux, Mac, Windows)
+Normalize path separators (Windows uses \, Unix uses /)
+System header patterns for all platforms
+Unix/Linux standard locations
+Mac system locations
+Windows locations (both formats work after normalization)
+Unix-like environments on Windows
+Check if file path contains any system pattern
+STRUCT DECLARATIONS
+FUNCTION DECLARATIONS
+Check if it's a struct typedef (existing code)
+NEW: detect function-pointer typedefs
+Pointer-to-function via TypeKind (if clang can see it)
+Fallback: spelling like "void (*)(int, void *)"
+ENUM DECLARATIONS
+Check if it's an error enum
+RECURSE TO CHILDREN
+If we're entering a struct, pass its name down
+recursive function
+Analyze a struct declaration.
+Args:
+    cursor: AST node for the struct

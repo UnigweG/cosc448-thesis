@@ -1,0 +1,67 @@
+loading the dataset
+number of samples loaded into memory during shuffling
+how many samples are processed in each forward and backward passes during training
+complete passes through the entire dataset during training
+noise the generator uses to create fake images
+find checkpoint to load in
+txt with the current epoch number
+interval in which the training is saved
+dataset fo tensorflow
+the generator model creates a 128x128 RBG image with the noise vector
+each layer is supposed to learn how to fill in details during upsampling.
+create a stack of layers where each layers output is used by tyhe next layer
+fully connected layer projected into a 3d tensor
+normalize activations during training to help stabilize
+adds non linearity so the model can learn complex mappings
+reshape the dense layer into the feature map
+upsampling layer to grow the image to high resolution, with kernel size 5,5, double spatial dimensions with strides 2,2
+decrease the channels from 512 to 256 to 128 to work on finer details
+final upsamplin with output matching the input data format [-1,1]
+this will blur the inputs to the discriminator making it 'less confident'
+supposed to help against mode collapse I have been struggling with
+make custom layer
+define the noise and how strong it is
+call constructor
+built in gaussiannoise layer
+only add noise when it train
+discriminator model takes a 128x128 RGB image (real or fake) determines if it is fake or real
+the discriminator should be hard to fool which will help the generator with generating better images
+allow a small gradient flow
+filter image with 64 5,5 kernels, downsampling from 128x128 to 64x64
+allow a small gradient flow
+rendomly zeros out 30% of activations to help with overfitting
+keep downsampling and learning the features of images
+turn the tensor into a 1D vector
+output a single scalar as the score
+create cross enthrophy loss used for classification as real vs fake
+I have been trying to tone down the disciminator for a while by trying to use practices to make it more
+confused. With more or lesss success lol
+smooth the labels a little to make discriminator more confused
+the fake label stays 0
+flip randomly 5% of the labels
+optimizing the generator and the discriminator adapdively with Adam
+controls how big each weight update
+learning rate reduced to not overpower generator
+beta_1=0.5 = momentum term to stabilize training
+initializing the models
+set up checkpointing
+find latest checkpoint
+resume from epoch
+training step. This part trains the discriminator and the generator in one step. runs for each batch of images
+create a random noise vector we will feed into the generator
+we will compute gradients for each model, it is useful to know because this number will tell the model what changes in the parameter make the model better or worse
+generate fake images using the random noise
+feed real images into the discriminator and get its prediction on them
+feed fake images into the discriminator and get its prediction
+calculate how well the generator foooled the discriminator
+calculate how well the discriminatore seperated the real images from the fake ones
+calculate gradients and apply them using the optimizer
+return results to help tack progress
+main training loop designed to go forever until I stop
+generate a constant noise seed that will be used to generate the images
+count the epochs
+we will need the average loss over multiple batches
+call the train_step function
+update the average losses with the latests batches losses
+we went through the entire dataset so increase epoch counter
+start training the model

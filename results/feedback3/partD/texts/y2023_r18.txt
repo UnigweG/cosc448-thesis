@@ -1,0 +1,52 @@
+RUN THIS COMMAND TO GET A REPORT
+pytest SettingsTest.py --html=report.html
+new instance of chrome
+REUSABLE LOG-IN FUNCTION #========================================================================
+navigate to login.html and skip homepage.html
+wait 10 seconds
+CASE 1 : NAVIGATE TO THE SETTINGS PAGE #==========================================================
+initial email    : vinu.ubc@gmail.com
+initial password : yarvp04117
+navigates to log in page and logs in, clicks the settings page, checks for the account settings form.
+can also use EC.text_to_be_present_in_element_located
+CASE 2 : CHANGE ACCOUNT  FIRST NAME #=============================================================
+clicks firstname
+can also use EC.text_to_be_present_in_element_located
+CHANGE
+finds the flash ID and compared the messages after
+CASE 3 : CHANGE ACCOUNT LAST NAME #===============================================================
+can also use EC.text_to_be_present_in_element_located
+CHANGE
+finds the flash ID and compared the messages after
+CASE 4 : CHANGE ACCOUNT EMAIL #===================================================================
+can also use EC.text_to_be_present_in_element_located
+CHANGE
+finds the flash ID and compared the messages after
+CASE 5 : (SHOULD FAIL) CHANGE ACCOUNT DETAILS #===================================================
+CHANGE EMAIL###########################################
+CHANGE
+can also use EC.text_to_be_present_in_element_located
+CHANGE
+finds the flash ID and compared the messages after
+CASE 6 : CHANGE PASSWORD #========================================================================
+CHANGE
+can also use EC.text_to_be_present_in_element_located
+Adjust the ID based on your actual HTML
+Clear any pre-filled text
+Replace with the actual current password
+It's good practice to clear the field before entering text
+Replace with the desired new password
+Clear any pre-filled text
+Repeat the new password
+CHANGE
+finds the flash ID and compared the messages after
+CASE 7 : (SHOULD FAIL) CURRENT PASSWORD DOES NOT MATCH #==========================================
+CHANGE
+can also use EC.text_to_be_present_in_element_located
+CHANGE
+finds the flash ID and compared the messages after
+CASE 8 : (SHOULD FAIL) NEW PASSWORD DO NOTH MATCH #===============================================
+CHANGE
+can also use EC.text_to_be_present_in_element_located
+CHANGE
+finds the flash ID and compared the messages after

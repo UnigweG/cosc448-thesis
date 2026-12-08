@@ -1,0 +1,5 @@
+year,repo,path,content_hash,stage,error,attempts,variant
+2025,capstone-project-team-6,src/tests/backend_test/test_authentication.py,22039a8281012857ee1741e8e240d6e14fda97d0,strip,fewer than 8 tokens after stripping,1,inline_only
+2025,capstone-project-team-6,src/tests/backend_test/test_traversal.py,a45fa25c76826492e465289b611876819508535e,strip,fewer than 8 tokens after stripping,1,inline_only
+2025,capstone-project-team-6,src/tests/backend_test/test_authentication.py,22039a8281012857ee1741e8e240d6e14fda97d0,strip,fewer than 8 tokens after stripping,1,no_comments
+2025,capstone-project-team-6,src/tests/backend_test/test_traversal.py,a45fa25c76826492e465289b611876819508535e,strip,fewer than 8 tokens after stripping,1,no_comments

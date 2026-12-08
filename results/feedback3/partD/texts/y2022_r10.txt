@@ -1,0 +1,33 @@
+test y1==y2
+test x1 == x2
+test some random values
+test 3 different angles
+x1:928 y1:273
+x2:909 y2:700
+x
+y
+Subtracted 1 from value because value is
+based off matlabs 1 based indexing
+Test comment out because rotation is producing a slightly different rotation
+Visually the rotation looks the same
+0.4896955931291964
+    plasmon_array=[
+Commented out because drawing the
+line is done slightly different than
+in the matlab code, so test is slightly different.
+(off by 1 pixel)
+np.testing.assert_allclose(
+    image, image2
+1:(682, 482), 2:(844, 390)
+1165944 is expected, however 312756.77851105 is produced
+Testing is this way because matlab least squares
+optimization produces a different result than pythons
+This test confirms python produces a equal
+or better result
+Following test are from matlab using our calculated q_pixel value
+commented out because drawing is done
+slightly different than in the matlab code,
+so test is slightly different
+(off by 1 pixel)
+np.testing.assert_allclose(
+    image_result, image2

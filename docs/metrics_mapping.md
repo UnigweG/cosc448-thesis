@@ -89,6 +89,8 @@ On this server, `comment_lines_density` is described as "Comments balanced by nc
 comment_lines_density = comment_lines / (ncloc + comment_lines) * 100
 ```
 
+(The public SonarQube documentation writes the denominator as `lines + comment_lines`; the values this server returned match `ncloc + comment_lines` to rounding, max difference 0.05 percentage points over 68 repositories, and not `lines + comment_lines`, which differs by up to 9.5 points. We use the server's behaviour.)
+
 That's a different denominator from the PDF's `comments / SLOC * 100`, and it always gives a lower number. So the PDF version from SonarQube data is derived separately, as `comment_lines / ncloc * 100` (`sq_comment_pct_pdf` in `results.csv`).
 
 For Python, SonarQube counts docstrings as comment lines and Radon's `comments` does not, so the two still differ.

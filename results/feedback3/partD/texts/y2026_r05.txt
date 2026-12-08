@@ -1,0 +1,81 @@
+None for row-level issues
+CSV preview / confirm schemas
+Optional student-subgroup ("team test") data — externally marked, never
+factored into score/max_score. None when the CSV omits these columns
+entirely or leaves the cell blank for this row.
+Analytics schemas
+Aggregate statistics for all student results in one exam.
+Score fields remain in raw exam points. pass_threshold is a percentage,
+and pass_rate normalizes each result against its own max_score first.
+set when scoped to one variant; None means whole-class
+set when scoped to one team/subgroup; None means all teams
+sample standard deviation of scores; None when fewer than 2 scored results exist (undefined for n<2)
+% of students with a usable max_score at or above the percentage threshold
+effective percentage; None when unconfigured
+One bar in the score distribution histogram.
+e.g. "0–25%"
+students in this band
+share of all students (0–100)
+OMR score distribution split into four percentage bands.
+set when scoped to one variant; None means whole-class
+set when scoped to one team/subgroup; None means all teams
+denominator used to compute band boundaries
+One team's aggregate team-test mark within an exam.
+A team is included whenever any student is assigned to it, even if none
+of its members have a team_test_mark yet — student_count reflects every
+assigned member, students_with_team_mark how many of those have a
+recorded mark, and the mark fields are None until at least one member has one.
+Aggregate statistics for the optional, externally-marked team test.
+The top-level average/max/min/median/std_dev fields are scoped to results
+that have a team_test_mark imported; never touches total_score/max_score.
+total_students_with_team_mark == 0 and teams == [] together mean no team
+data (neither assignments nor marks) has been imported for this exam yet
+(not an error — 200 with everything else None/empty). A team can still
+appear in `teams` with total_students_with_team_mark == 0 if students were
+assigned to it before any mark was recorded — see TeamBreakdownItem.
+sample standard deviation of marks; None when fewer than 2 exist (undefined for n<2)
+How many students selected one answer choice for a question.
+Aggregate performance for one question, across all variants it appears in.
+marks this question is worth; None if variants in this aggregate disagree — scope by variant_id
+% correct across OMR attempts
+average marks across OMR attempts
+item difficulty index: proportion of available marks earned
+derived from p_value
+OMR-question statistics, optionally scoped to one exam variant.
+Optional OMR-question selection for an aggregate analytics report.
+Omitting question_ids exports the complete current exam/variant scope.
+Supplying question_ids exports exactly that validated selection.
+Exam quality (reliability, percentiles, distribution, outliers) — Feat326
+One percentile of the score distribution (linear interpolation).
+Q1/median/Q3 and the interquartile range.
+In raw score units, except on ExamQualityStats when aggregating across
+variants with different max_score — see that schema's docstring, where
+every value is instead a percentage of each result's own max_score.
+One bucket of the fine-grained score histogram.
+One score flagged by the IQR (Tukey's fences) outlier method.
+deviation is how many IQRs beyond the fence this score sits — e.g.
+deviation=1.0 means the score is a full IQR beyond the fence
+(Q1 - 1.5*IQR or Q3 + 1.5*IQR); larger values are further outside it. A
+score exactly on the fence would have deviation=0, but isn't flagged as
+an outlier in the first place — only scores strictly beyond the fence are
+(see detect_outliers).
+Reliability, grading-completeness, response-rate, and distribution
+statistics for one exam, optionally scoped to one variant.
+reliability (Cronbach's alpha) and standard_error_of_measurement are None
+whenever item-level alignment across the scored results isn't well
+defined — see marking_scheme.compute_exam_item_score_matrix's docstring
+for the exact cross-variant policy (in short: computed when scoped to a
+single variant, or when every variant of the exam shares the exact same
+question set; None when variants disagree on their questions, since
+there's no single well-defined item order to compare across them).
+manual_grading_required_count / no_manual_grading_required_count: a
+scored result requires manual grading input if its variant has at least
+one manual-grading question (short_answer/cloze) — total_score never
+reflects marks for those without an instructor manually reviewing and
+adding credit, and there's no stored signal for whether that already
+happened. This is a static property of the variant's question mix, not
+an observed completion state: it does NOT mean the result is actually
+still ungraded, only that the system cannot tell either way; see
+marking_scheme.compute_exam_manual_grading_stats for the exact policy —
+there's no separate "graded"/"finalized" flag in the schema, so this is
+derived rather than stored directly.

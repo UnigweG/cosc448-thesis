@@ -1,0 +1,109 @@
+project_insights
+================
+Utility helpers for persisting and querying analyzed project insights.
+Responsibilities:
+- Append analysis output (hierarchy, resume info, skills, contributors) to a JSON log
+- Store derived file analysis stats alongside each project
+- Provide chronological listings for projects and skill usage
+- Rank projects based on contribution signals and surface top-ranked summaries
+Use absolute path based on project root to avoid CWD-dependent path issues
+Return an ISO 8601 timestamp in UTC.
+Ensure the parent directory for the provided file path exists.
+Rename corrupted JSON logs so a clean file can be created safely.
+Read raw JSON entries from ``path`` and fall back to an empty list on error.
+Serialize entries with indentation to aid manual inspection.
+Parse a percentage-like value into a float.
+Args:
+    value: Raw percentage value such as ``42.5`` or ``"42.5%"``.
+Returns:
+    Parsed percentage in the range ``0`` to ``100``, or ``None`` when invalid.
+Normalize contributor counters from git and non-git analyses.
+Args:
+    data: Contributor payload that may contain file, commit, or change counts.
+Returns:
+    Tuple of ``(count, metric_name)`` for ranking and display.
+Normalize contributor fields for consistent ranking.
+Args:
+    contributors: Raw contributor mapping from stored analysis data.
+Returns:
+    Contributor mapping with normalized count, metric, and percentage fields.
+Keep legacy key for compatibility with older callers.
+Build aggregate contributor statistics for one project.
+Args:
+    contributors: Normalized contributor mapping for the project.
+Returns:
+    Summary dictionary with contributor totals, top contributor data, and metric labels.
+Parse an ISO 8601 timestamp, falling back to a minimal UTC datetime on error.
+Walk through a hierarchy dict and pull out actual file nodes.
+This is basically a "grab all files from the tree" helper.  
+We ignore directories and only return items that look like files.
+Args:
+    hierarchy: The hierarchy dict from FileMetadataExtractor.
+Returns:
+    List of file node dictionaries (directories excluded).
+Only treat non-DIR types as files
+Try to convert something into an int without blowing up.
+If it doesn't work (wrong type, None, etc.), we just return 0.
+This keeps the rest of the code simple and avoids needing tons of try/excepts.
+Args:
+    value: Anything that should be converted to an integer.
+Returns:
+    Integer value, or 0 if conversion fails.
+Try to convert a timestamp string into a datetime.
+This tries ISO format first (the modern way),  
+and if that fails, it tries a simple "YYYY-MM-DD HH:MM:SS" fallback.
+If it still can't parse it, we just return None.
+Args:
+    value: Timestamp string to parse.
+Returns:
+    Parsed datetime object, or None if parsing fails or value isn't a string.
+Look through all file nodes and compute some general stats.
+Basically:  
+  - how many files there are  
+  - total + average size  
+  - breakdown by file type  
+  - biggest file  
+  - newest modified file  
+Args:
+    hierarchy: The hierarchy dict from FileMetadataExtractor output.
+Returns:
+    Dictionary with:
+        - file_count (int): Total number of files
+        - total_size_bytes (int): Combined size of all files
+        - average_size_bytes (int): Mean file size
+        - file_types (Dict[str, int]): Count of files by type
+        - largest_file (Dict): Info about the biggest file (if any)
+        - newest_file (Dict): Info about most recently modified file (if any)
+First pull out all files from the hierarchy tree
+Go through each file and grab stats
+Track type breakdown
+Track largest file encountered
+Track most recently modified file
+A single recorded project insight entry stored on disk.
+Return a normalized contribution score used for ranking.
+Preference order:
+  - Contributor-specific ranking: percentage first, then raw count fallback.
+  - Overall ranking: top raw contribution count first, then percentage fallback.
+Args:
+    contributor: Optional contributor name to focus scoring on.
+Returns:
+    Contribution score as a float.
+Return contribution volume for ranking display.
+Args:
+    contributor: Optional contributor name to focus on.
+Returns:
+    Raw contribution count for the selected contributor or top project contributor.
+Return the contribution metric label.
+Args:
+    contributor: Optional contributor name to focus on.
+Returns:
+    Metric label such as ``files``, ``commits``, ``changes``, or ``items``.
+Convert a raw dict entry to ``ProjectInsight`` while normalizing fields.
+This method smooths out older or slightly inconsistent data so our
+dataclass stays predictable and easy to work with.
+Save a new project insight to the JSON log.
+Basically takes the analysis data from the pipeline, normalizes it,
+computes file stats, calculates contributor stats, and then appends
+the whole thing to the storage file.
+Args:
+    analysis: Analysis data from the pipeline with resume/hierarchy info.

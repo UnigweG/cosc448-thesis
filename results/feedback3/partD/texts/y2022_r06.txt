@@ -1,0 +1,45 @@
+Step that handles automatic particle tracking.
+Create optimization step.
+Depends on loading step to get the output path.
+Depends on coarse alignment step to get coarse aligned images.
+Depends on particle positions for shared particle data.
+Opens the step and calls close_callback when done.
+get some default search parameters based on the image resolution
+for a 1024x1024 image search_size should 80
+and marker_radius should be 20
+register callbacks
+reset back to first image, because most particles should be tracked
+starting from image 1
+cleanup
+Save marker data to csv.
+Restore marker data from csv.
+Load image from corase alignment step.
+Returns the number of frames in the sequence.
+Render an image and markers with given index.
+Render dots and rectangular markers for given frame.
+TODO: avoid this call to create_particle_mask
+check whether a particle is beginnning tracking in this slot
+render some boxes to indicate search areas
+search size rect
+marker size rect
+label
+still draw the label even if no tracking_position
+render a blue bot for particle position
+Follow all selected particles.
+create a circular particle mask
+hide the window temporarily so user can't interact with it
+check whether particle is persent on this frame
+otherwise skip it
+using tracking position if first frame
+otherwise use previous particle position
+search for the particle and update its position!
+show the user progress
+reset back to frame 1
+bring the window back into view
+Try to interpolate missing positions for selected particles.
+Update the search and marker radius.
+Marks the final frame a particle appears on.
+User indicates where to track the particle by clicking.
+Nuke all particle data.
+Nuke specific particle data.
+Brings the automatic tracking window to the top.

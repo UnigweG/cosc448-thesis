@@ -1,0 +1,8 @@
+scope,n,spearman_rho,p_value,note
+all,40,0.5577,0.0002,
+2022,8,,,ZeroGPT constant (all 0%); undefined
+2023,8,0.6641,0.0725,
+2024,8,0.8225,0.0122,
+2025,8,0.5774,0.134,
+2026,8,0.2196,0.6013,
+within-year ranks (2023-2026),32,0.5433,0.0013,both scores ranked inside each year; 2022 left out (ZeroGPT constant)
