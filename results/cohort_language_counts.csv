@@ -1,0 +1,9 @@
+primary_language,subset,2023,2024,2025
+C#,all repositories,2,5,0
+Dart,all repositories,1,0,0
+JavaScript,all repositories,9,8,1
+Python,all repositories,5,3,19
+TypeScript,all repositories,5,10,0
+JavaScript,fully analysed by SonarQube,9,8,0
+Python,fully analysed by SonarQube,5,3,19
+TypeScript,fully analysed by SonarQube,5,8,0

@@ -1,0 +1,85 @@
+Integration tests for question-level statistics and report exports (Feat6-FR1).
+Endpoints under test:
+These tests use an in-memory SQLite database — Docker does NOT need to be running.
+Run with:
+    .venv/bin/pytest test/backend/integration/test_question_statistics.py -v
+choice_order: choice_text values in the order they should appear (label A, B, C...) for this variant.
+Wrong=A, Right=B, AlsoWrong=C in creation order — used as variant 1's display order too.
+ExamQuestion rows are the base marks instructors set when building the exam.
+They're intentionally given different values than the VariantQuestion.marks
+below to prove the endpoint reports marks from VariantQuestion (the source
+earned marks are actually computed from), not the base ExamQuestion value.
+Variant 1: mc choices in original order -> correct label "B" (Right)
+Variant 2: mc choices reshuffled -> correct label "C" (Right is now 3rd)
+Variant 1 students
+correct
+manual grading
+partial credit
+manual grading (blank still routes to manual)
+unanswered
+unanswered
+manual grading
+Variant 2 students
+s3
+2/5
+Both variant 1 and variant 2 set VariantQuestion.marks=5 for this question,
+so the aggregate is unambiguous — even though ExamQuestion.marks is 9.
+(5 + 0 + 0 + 5 + 0) / 5 = 2.0 — uses per-variant marks (5), averaged over all attempts
+"Right" was label B in variant 1 and label C in variant 2 — must merge to one count.
+MS only exists in variant 1; MC should reflect variant-1-only counts.
+Filtering /results/questions by tag_name, question_type, difficulty_level.
+stats_fixture recap: mc = multiple_choice, difficulty=easy, tags=[algorithms,
+complexity]. ms = multiple_select, difficulty=hard, tags=[algorithms]. sa =
+short_answer, no difficulty/tags, and is never OMR-gradable so it never has
+analytics regardless of any filter.
+--- question_type -----------------------------------------------------
+If this were mistakenly ANDed, no question is simultaneously two
+types, so the result would wrongly be empty.
+cloze is a real member of QUESTION_TYPES, so it must pass validation
+(no 422), but since written types are never OMR-gradable it always
+yields zero matches — expected behavior, not a bug.
+--- difficulty_level ----------------------------------------------------
+Unlike tag_name (free text, case-insensitive), difficulty_level is a
+closed vocabulary validated by exact membership.
+--- tag_name --------------------------------------------------------------
+Add a tag that only ms carries, so this really proves OR across two
+disjoint matching sets rather than both values happening to hit the
+same question via the shared "algorithms" tag.
+--- combining dimensions & the 404-vs-empty ordering ---------------------
+ms is multiple_select/hard, not multiple_select/easy, so ANDing
+these two dimensions together must produce zero matches.
+This is the ordering this feature must preserve: the 404-for-no-data
+check has to run before filtering, so a filter can never turn a
+genuinely empty exam into a 200. If this regresses to checking
+"filtered questions is empty" instead of "no scored results at all",
+this test starts returning 200 and catches it.
+question_ids explicitly asks for mc, but the type filter narrows the
+available scope to only ms — mc is no longer in available_ids, so
+this must fall into the existing "missing question ID" 404 path with
+no new error-handling code required.
+A question whose marks were edited differently in two variants after generation.
+This is the scenario the max_marks==None-on-disagreement behavior protects
+against: aggregating avg_marks_earned (computed per-response from each
+variant's own marks) under a single misleading max_marks value.
+Same question, same choice order — only the marks were edited per variant
+(e.g. via the variant-only mark endpoint) after generation.
+correct, worth 5
+correct, worth 8
+avg_marks_earned is still meaningful — it's just not expressible as "out of N" here.
+Every response to a multiple_select question earns exactly half credit.
+Both students select exactly one of the two correct labels and nothing
+else, so partial-credit scoring (the exam default) awards each of them
+50% of the question's marks. Nobody is ever fully "correct", so
+correct_count/correct_rate are both 0 — this is the scenario a
+correct_rate-based p_value misclassifies as very_difficult even though
+the class earned half the available marks (moderate).
+partial: 1 of 2 correct labels -> 50%
+partial: 1 of 2 correct labels -> 50%
+Regression coverage for a PR review finding: p_value must reflect the
+proportion of marks earned, not just the fully-correct rate, or a
+partial-credit question gets misclassified as harder than it really is.
+Nobody selects both correct labels, so the old "proportion fully
+correct" p_value would read 0.0 here (-> very_difficult).
+Everyone earns exactly half of the available marks, so the
+earned-marks-based p_value must be 0.5, classified as moderate —
+not 0.0 / very_difficult.

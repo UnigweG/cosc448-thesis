@@ -1,0 +1,110 @@
+LLM Client Module
+Handles integration with OpenAI API for analysis tasks
+── Rolling context limits ────────────────────────────────────────────────────
+hard cap on rolling context length
+Raised when LLM operations fail.
+Raised when API key is invalid or missing.
+Client for interacting with OpenAI's API.
+This class provides a foundation for LLM-based analysis operations.
+Initialize the LLM client.
+Args:
+    api_key: OpenAI API key. If None, client operates in mock mode.
+    temperature: Sampling temperature (0.0-2.0). Default 0.7 (recommended).
+                Lower = more focused/deterministic, higher = more creative/random.
+    max_tokens: Maximum tokens in response. Default 1000 (recommended).
+               Higher values allow longer responses but cost more.
+Update the temperature parameter for future API calls.
+Args:
+    temperature: New temperature value (0.0-2.0)
+                0.0 = deterministic, 1.0 = balanced, 2.0 = very creative
+Raises:
+    ValueError: If temperature is out of range
+Update the max tokens parameter for future API calls.
+Args:
+    max_tokens: New max tokens value (must be positive)
+Raises:
+    ValueError: If max_tokens is not positive
+Get current client configuration.
+Returns:
+    Dict with current model, temperature, and max_tokens settings
+Verify that the API key is valid by making a test request.
+Returns:
+    bool: True if API key is valid, False otherwise
+Raises:
+    InvalidAPIKeyError: If API key is missing or invalid
+    LLMError: If verification fails due to other reasons
+Check error message content to determine error type
+Check if the client is properly configured with an API key.
+Returns:
+    bool: True if API key is set, False otherwise
+Read a bounded integer from env with safe fallback.
+Resolve tokenizer for a model with robust fallbacks.
+Count the number of tokens in a text string, default to character estimate.
+Args:
+    text: Text to count tokens for
+    model: Model name for tokenizer (defaults to DEFAULT_MODEL)
+Returns:
+    int: Number of tokens
+Infer media type from path/mime string.
+Convert seconds to a human readable timestamp.
+Build a short, human-friendly summary string for a media asset.
+Collect concise media descriptions for LLM context.
+Prioritize audio/video first so they are not crowded out by images.
+If no LLM and no metadata allowed, skip to keep output LLM-only.
+Prefer an LLM vision read for the first few images to improve accuracy.
+Generate media-only insights (images/audio/video) without project analysis.
+Ask the LLM (vision) to describe an image file.
+Ask the LLM (vision) to describe image bytes.
+Transcribe audio/video via Whisper if available.
+keep uploads manageable
+Summarize audio by transcribing and prompting the LLM.
+Summarize video by transcribing audio track and/or sampling a frame.
+If transcript exists, prefer transcript-driven summary.
+Fallback: sample a representative frame and ask vision model.
+Pick middle frame for a representative shot.
+Make a call to the LLM API using configured defaults.
+Args:
+    messages: List of message dicts with 'role' and 'content'
+    model: Model to use
+    max_tokens: Maximum tokens in response (defaults to self.max_tokens)
+    temperature: Temperature for response generation (defaults to self.temperature)
+Returns:
+    str: LLM response content
+Raises:
+    LLMError: If API call fails
+Check error message content to determine error type
+Public wrapper around _make_llm_call for external callers.
+Handle large text files by splitting into chunks, summarizing each, then merging.
+Args:
+    text: Large text content to summarize
+    file_type: File type/extension for context
+    chunk_size: Maximum tokens per chunk (default: 2000)
+    overlap: Token overlap between chunks for context (default: 100)
+Returns:
+    Dict containing:
+        - final_summary: Merged summary
+        - num_chunks: Number of chunks processed
+        - chunk_summaries: List of individual chunk summaries
+Raises:
+    LLMError: If summarization fails
+Fall back when model mapping is unavailable in tiktoken
+Approximate 4 chars per token
+Compute lightweight metadata for a file to enrich LLM context.
+Create a detailed summary of a user-tagged important file.
+Automatically handles large files through chunking.
+Args:
+    file_path: Path to the file
+    content: Full file content
+    file_type: File extension/type
+    file_metadata: Optional lightweight file stats (line_count, imports, etc.)
+    project_context: Optional rolling project context from prior batches
+Returns:
+    Formatted text output containing:
+        - summary: Concise summary (80-150 words)
+        - key_functionality: Key functionality and purpose
+        - notable_patterns: Notable patterns or techniques
+Raises:
+    LLMError: If summarization fails
+Guardrail: extremely large files can stall an entire batch.
+── Build metadata header ────────────────────────────────────
+── Build project context prefix ─────────────────────────────

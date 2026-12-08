@@ -1,0 +1,76 @@
+API View for handling message requests.
+This view handles creating messages with POST requests as well as retrieving
+messages from the database.
+Handle POST requests to create a new message. Requires authentication so valid token must
+be included in the request header.
+Args:
+    request (HttpRequest): The request object containing the message data.
+    The json data contained in the request should include:
+        msg (the contents of the message)
+        user_id (of the user receiving the message)
+        ad_id
+Returns:
+    Response: Response object with the message data and a HTTP_201_OK response
+Manually authenticate user
+call function to send message; will store the message in the database
+Handle GET requests to retrieve a converstation between two users. Requires authentication as a user has to be
+logged in to access chat. This method will redirect to another method to return messages. 
+If a user_id is included in the GET request header, this method will redirect to return the conversation between 
+that user and the requesting user.
+If no user_id is included this method will redirect to retrieve the last message in all conversations for the 
+requesting user.
+Returns:
+    Response: Response object with the messages as json. Messages will be sorted from newest to oldest
+Manually authenticate user
+if a user id was passed, get the conversation between users
+no user id was passed: return each converstation and the last message
+POST request to send a message from on user to another. 
+Request should include:
+    -msg contents
+    -user id (of receiver)
+    -ad id
+retrieve receiver to validate that it exists and the ad
+deserialize incoming data
+validate data in request
+  if serializer is not valid return 400 response
+save ad
+return 201 response indicating ad was created successfully
+GET request to handle retrieving Messages from the database.
+This method will return all messages in a converstation between the requesting user,
+the other user in the conversation, and the ad the converstation relates to.
+get data to query messages from the request
+get username of other user
+retrieve messages where the request user is the sender
+retrieve messages where the request user is the receiver
+get page number from request
+if neither query returned result, return http 204 no content response
+if there are no messages sent and only received, return received messages
+paginate results
+if there are no messages received and only sent, return sent messages
+paginate results
+if there are both sent and received messages, serialize both to json
+put query result into pages
+gets data for the current page
+serialize to json and return response
+when index for page is out of bounds return 204 response
+send problem response and server error
+GET request to handle retrieving last message for each conversation for the requesting
+user.
+This method will get a list of conversation the user has, the for each conversation get
+the last message.
+Returns a list of last messages where each message contains:
+    -username (of the other person in the conversation)
+    -msg content
+    -time sent
+Note a list is always returned, even if only one item is found
+query all messages the requesting user is a sender or receiver
+convert query result to df to get unique values
+polars changed this method recently, adding try/catch just in case
+get username, msg, time_sent for last message in each conversation
+user represents the other person in the converstation with the request user
+get username
+get last message in conversation
+append as dictionary to list
+put result into pages
+gets data for the current page
+serialize to JSON and return

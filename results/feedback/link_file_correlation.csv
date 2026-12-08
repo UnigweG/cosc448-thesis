@@ -1,0 +1,3 @@
+scope,files,spearman_droid_vs_bino_score,spearman_droid_vs_bino_inverted,spearman_droid_logit_vs_bino_inverted
+band,2592,-0.2243680268183915,0.2243680268183915,0.24352842638299538
+python,3901,-0.21883324999038353,0.21883324999038353,0.25685170224583986

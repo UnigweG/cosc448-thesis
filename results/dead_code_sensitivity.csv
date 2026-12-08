@@ -1,0 +1,8 @@
+concept,median_per_kloc_2023,median_per_kloc_2024,median_per_kloc_2025,total_2023,total_2024,total_2025,kruskal_p_uncorrected
+all concepts,2.809,2.483,0.5611,886,925,406,6.928e-05
+without unused imports,1.616,1.645,0.4676,432,583,350,0.001322
+unused local variables,0.5905,0.3246,0.3108,192,245,245,0.1426
+unused assignments stores,0.5594,1.058,0.07245,239,336,92,0.0001379
+unused imports,0.6429,0.8699,0.03011,454,342,56,0.0009658
+unreachable code,0,0,0,1,2,5,0.3917
+unused private members,0,0,0,0,0,8,0.004654

@@ -1,0 +1,26 @@
+main window for nanomi optics
+initialize window and setup widgets
+set title of window
+set window size
+Diagram
+Results Window
+Settings frame
+Upper Settings
+Lower Settings
+gets the values from all the sliders and update lists
+turns slider on and off based on toggle status + name
+update lower focal lenses
+get status for on/off lower lenses
+set up optimization mode and lens index
+enable/disable sliders for optimization
+disable lens settings widgets
+Args:
+    index (int): lens index to disable
+    opt (bool): is it for optimization
+enable lens settings widgets
+Args:
+    index (int): lens index to enable
+update result tables
+set upper lens mode
+save results in csv file
+Reset the software to initial state

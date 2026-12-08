@@ -1,0 +1,51 @@
+login to the page
+Find the element with the id "Username Input" and click it
+Send the username to the username input
+Find the element with the id "Password Input" and click it
+Send the password to the password input
+Scroll down the login page
+Find the element with the id "Login Submit Button" and click it
+Wait for the URL to change to the home page URL
+Check if the URL contains the expected post-login page URL
+logout function
+Find the element with the id "Topbar" and hover over it
+Find the element with the id "Logout Button" and click it
+Confirm logout
+Wait for the URL to change to the logout page URL
+Check if the URL contains the expected logout page URL
+click login again button
+Wait for the URL to change to the logout page URL
+Check if the URL contains the expected logout page URL
+Find the element with the id "Topbar" and hover over it
+Find the element with the buttonID and click it
+Check if the URL contains the expected notification page URL
+add contact page (friend search) (friend request send) test function
+Find the search input field and submit button
+Enter a search query and click the search button
+replace "test" with your actual search query
+Wait until the first add contact button is clickable
+Click the first add contact button
+Wait for the URL to change to the notification page URL
+Check if the URL contains the expected notification page URL
+Remove friend request test function for sender
+Find the remove friend request button
+Click the remove friend request button
+Wait for the URL to change to the notification page URL
+Check if the URL contains the expected notification page URL
+Reject friend request test function for receiver
+Find the reject friend request button
+Click the reject friend request button
+Wait for the URL to change to the notification page URL
+Check if the URL contains the expected notification page URL
+Accept friend request test function for receiver
+Find the accept friend request button
+Click the accept friend request button
+Wait for the URL to change to the notification page URL
+Check if the URL contains the expected notification page URL
+Create a ChromeOptions object with the log level set to 3
+Set log level to suppress warnings
+Use the ChromeOptions and Service with suppressed logging
+Set the wait time for the driver
+Navigate to the homepage
+Call the video page test function
+close the webdriver

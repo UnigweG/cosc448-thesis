@@ -1,0 +1,41 @@
+This code contains our old logic for comparing two insurance policy docs. This code only works for comparing the Zurich expiring doc and Zurich renewing doc provided by Aysu in November. This is because our Milestone 2 requirements only required for our system to support one set of the two provided sets of docs for extracting information like coverage amounts, entities, typos, etc and arbitrary values like "confidence" which misleadingly borrow from statistical terminology. However, even figuring out a decent way to parse these documents proved challenging, and the parser we ended up using had imperfect layout parsing so this code uses regex and other kinds of pattern matching, which are specific to the Zurich docs, to meet the requirements for this milestone. 
+In other words, this code is NOT generalizable to any other insurance docs, and is just a proof of concept of what *could* be done with perfect parsing and well-structured PDFs with information represented in the same format, including same structure of tables and lists between the expiring and new docs. If we had perfect extraction, the logic and NLP techniques used in this file could be extended to work for other docs. For more info about our steps of comparison, see the comments in the DocumentComparator class functions.
+If the milestone 2 requirements instead focused on extracting fewer types of information but with an approach that could work for multiple docs, all this code wouldn't need to be wasted. Also, we had no idea what exactly a 'discrepancy' meant for a broker until a week before Milestone 2, from the info session with Aysu.
+List of Section objects from old document
+List of Section objects from new document
+List of tuples of two Section objects with the same code
+There are 2 types of sections: MainSection and EndorsementSection.
+    1) MainSection objects have additional attributes for comparison, such as their extracted HTML and text, codes, tables, and subsections. 
+    2) EndorsementSection objects are not compared directly
+        only stats about their counts (and maybe titles) are used in the final output, eg. 6 Endorsements in Old vs 8 Endorsements in New 
+Returns a list of Section objects, with a mix of MainSection and EndorsementSection objects depending on output of split_pdf()
+Iterate over the ranges
+Create a new in-memory PDF document for this range
+Save the new document to the tempfile location
+Create a Section object with the bytes
+Close the in-memory document
+Close the original PDF document
+Two MainSections are considered equivalent if they have the same code (such as ZC 20065 or SEF No. 6).
+Returns a list of tuples of MainSections, where each tuple contains a pair of equivalent MainSections.
+Returns a dictionary with the following keys 
+    "sections_compared" - list of dictionaries, where each dictionary contains info about which sections were compared
+    "distances" - list of dictionaries, where each dictionary contains info about Levenshtein distance between two docs
+    "old_coverages" - list of important sentences of each subsection in 'Coverages' in old doc
+    "new_coverages" - list of important sentences of each subsection in 'Coverages' in new doc
+    "old_amounts" - list of dictionaries, where each dictionary contains info about monetary amounts extracted from a declaration section in old doc
+    "new_amounts" - list of dictionaries, where each dictionary contains info about monetary amounts extracted from a declaration section in new doc
+    "endorsements" - list of 2 integers: [num_endorsements_old, num_endorsements_new]
+    "text_discrepancies" - list of dictionaries, where each dictionary contains info about discrepancies between two docs
+Returns a list of dictionaries, where each dictionary contains info about which sections were compared. Used in final output dictionary with key "sections_compared".
+Keys in each dictionary:
+    "code" corresponds to Section.code for both the old and new docs (since we are comparing docs with the same code). 
+    "old_doc_start_page" corresponds to the 1-indexed start page number of the section in the old doc.
+    "old_doc_end_page" corresponds to the 1-indexed end page number of the section in the old doc.
+    "new_doc_start_page" corresponds to the 1-indexed start page number of the section in the new doc.
+    "new_doc_end_page" corresponds to the 1-indexed end page number of the section in the new doc.
+Returns a list of important sentences of each subsection in 'Coverages'. Used twice in final output dictionary with key "new_coverages" and "old_coverages".
+Extract sentences near matches of the COVERAGE pattern
+Remove duplicates while preserving order
+Returns a list of dictionaries, where each dictionary contains info about Levenshtein distance between two docs. Used in final output dictionary with key "distances".
+Keys in each dictionary:
+    "code" corresponds to Section.code for both the old and new docs (since we are comparing docs with the same code).

@@ -1,0 +1,105 @@
+Database Service for Processing Upload Results
+This service handles converting the JSON response from project analysis
+into structured database records using the Django models.
+Service for saving project analysis results to the database.
+Handles the complete workflow of converting JSON analysis results
+into normalized database records with proper relationships.
+Save complete project analysis results to database.
+Args:
+    user: The user who uploaded the project
+    analysis_data: JSON response from folder upload analysis
+    upload_filename: Original filename of uploaded ZIP
+    project_name_override: Custom name for the project (optional)
+    existing_project_id: If provided, merge files into existing project instead of creating new ones
+Returns:
+    List of created or updated Project objects
+Raises:
+    ValueError: If analysis_data is invalid or missing required fields
+If merging into existing project, handle differently
+Add all files from the analysis to the existing project
+Refresh from database to ensure we have latest data
+Re-evaluate the project since files have been updated
+Original behavior: create new project(s)
+Build last-updated lookups from analysis_data if provided
+lu expected shape: {"projects": [{"project_root": "...", "project_tag": int, "last_updated": "ISO"}, ...], "overall_last_updated": "..."}"
+normalize root key similar to view/transformer
+non-fatal: ignore malformed timestamps
+Attach matched last-updated ISO onto project_data for _create_project to consume
+1) by tag
+2) by root
+ignore matching errors and continue
+Save languages and frameworks
+Save files
+Save contributors and recalculate percentages
+Evaluate projects AFTER atomic block completes successfully
+This prevents transaction rollback errors if evaluation fails
+Log evaluation error but don't fail the upload
+Create the main Project record.
+Args:
+    user: User who uploaded the project
+    project_data: Individual project data from analysis
+    overall_data: Overall analysis results
+    upload_filename: Original ZIP filename
+    project_name_override: Custom project name
+Returns:
+    Created Project instance
+Determine project name
+Generate name from root path or use default
+Check for both old and new name for backward compatibility
+Clean up root path for display
+Get classification data (prefer project-specific over overall)
+Parse classification type
+Get file counts
+Parse timestamps
+Assume Unix seconds timestamp; produce tz-aware UTC datetime
+Keep existing behavior: also use the timestamp for first_commit_date if desired
+Ensure created_at is set: default to now when payload didn't include a created_at
+Prefer explicit last-updated ISO from analyzer for updated_at if present
+Try robust parsing (datetime.fromisoformat preserves timezone if present)
+try common fallback without microseconds/timezone
+If no updated_at from payload, updated_at will be created_at_dt or now
+Determine if this is a git repository
+Explicitly set created_at/updated_at from the incoming JSON timestamp when available.
+These fields are nullable in the model so existing rows remain compatible.
+Save resume bullet points if available
+Save resume_skills from classification (all project types)
+Infer and persist the user's key role in this project
+Build the inference payload for infer_user_role() from raw project_data.
+Looks up the uploading user's contribution percentage by matching
+their email (primary + github) or normalised display name against
+the contributors list returned by the analyser.
+Locate the user's own contribution entry
+Collect all identifiers for this user
+Add files from a new upload to an existing project (incremental upload).
+Args:
+    project: The existing project instance
+    project_data: Project analysis data containing files to add
+Update project languages and frameworks
+Add new files and get counts of only NEW files (not updated ones)
+Update contributors
+Recalculate contributor percentages after updating stats
+Update git insights to reflect current upload state
+Update first_commit_date if new data available
+Update git_repository flag based on current upload
+Update project stats ONLY for new files
+Only increment file counts for truly NEW files
+Save programming languages detected in the project.
+Args:
+    project: The project instance
+    project_data: Project analysis data containing languages
+Get or create language objects
+Create relationships with file counts
+Count files by extension to estimate language usage
+Map extensions to languages (simplified)
+Estimate file count for this language
+If we can't determine file count, distribute evenly
+Use get_or_create to handle existing relationships
+If it already existed, increment the file count
+Save frameworks and libraries detected in the project.
+Args:
+    project: The project instance
+    project_data: Project analysis data containing frameworks
+Get or create framework
+Use get_or_create for relationship to avoid duplicates when merging
+Default, could be enhanced
+Save individual file analysis results.

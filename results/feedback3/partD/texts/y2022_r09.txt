@@ -1,0 +1,25 @@
+Step that handles optimization.
+Create optimization step.
+Depends on loading step to get the output path.
+Depends on contrast step to apply contrast adjustments to preview.
+Depends on transform step to get bulk transform to be combined.
+Depends on coarse alignment to get the shifts from coarse alignment.
+Depends on marker container for particle data.
+Opens the step and calls close_callback when done.
+Load an aligned image output by this step.
+Returns the number of frames in the sequence.
+Selects either the raw image or aligned image depending on whether
+alignment has proceeded yet.
+Main tomography optimization routine.
+compute paths
+determine optimization settings based on user input
+find x, y, z locations for each particle
+optimize magnification and rotation if needed
+adjust tilt angles if chosen
+report azimuth angle back to user
+report accuracy back to the user
+get some info about the first image
+compute shifts
+transport, output and show optimized images
+Saves a new dm3 file rewritten with same tag data.
+Brings the optimization window to the top.

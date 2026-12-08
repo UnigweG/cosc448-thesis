@@ -1,0 +1,104 @@
+Add the project root to the system path
+Import compiles and LONGBLOB before importing models
+Define a compiler rule to map LONGBLOB to BLOB in SQLite
+Ensure this imports the Flask app correctly
+Extract the access token from the cookies
+Ensure the test upload folder exists
+Create a test user
+Create a test client
+Clean up / reset resources here
+Test creating a ticket with invalid file types
+Log in and get the access token
+Prepare headers with the JWT token
+Prepare data with an invalid file extension
+Invalid file extension
+Send the POST request with files - use /api prefix
+Do not log in
+Prepare data with valid PDF files
+Send the POST request without authentication - use /api prefix
+The JWT middleware should return 401 for missing token
+Create access token for test user
+Mock documents in the database
+Mock the database query
+Make request with authentication
+Assert response
+test that the API returns only documents from within the user's team, and not any other documents
+Make request with authentication
+Assert response
+Only 2 documents from the user's team, not all 3
+Receiving documents from both users in the team
+Test getting documents without authentication
+Create access token for test user
+Mock empty database response
+Make request with authentication
+Create access token for test user
+Mock document in database
+Make request with authentication
+Create access token for test user
+Make request with authentication but missing document_id
+Create access token for test user
+Mock database query returning None
+Make request with authentication
+Test getting specific document without authentication
+Get access token for manager
+Mock ticket data
+Mock the database query
+Make request with manager's authentication
+Assert response
+Test that sending an empty JSON body returns a 400 error.
+Create access token for test user
+Create a dummy Ticket object with a report.
+Ensure this matches the identity from the token.
+Patch Ticket.query.get to return our dummy ticket.
+Make request with authentication
+Test creating a default ticket (with no PDFs) via the /api/ticketsNoPDF endpoint.
+It should return a JSON response containing a ticket_id.
+Log in and get an access token
+Verify that the response contains a ticket_id and that it is an integer
+Test updating a ticket with a PDF file via the /api/tickets/update endpoint.
+This test first creates a default ticket, then updates PDF1.
+Log in and get an access token
+multipart/form-data will be set automatically by test_client
+Create a default ticket first
+Now update the ticket with a PDF file for PDF1
+Test processing a ticket via /api/tickets/process. This test creates a default ticket,
+updates both PDF fields, and then calls the process endpoint to trigger the pipeline.
+Log in and get an access token
+Create a default ticket first
+Update PDF1
+Update PDF2
+Patch run_pipeline to return 3 values: modified_pdf1, modified_pdf2, and summary
+The raw PDF data stored in the ticket (we assume it equals pdf_content here)
+Test creating a comment successfully
+Log in and get token
+First create a ticket to comment on
+Create a comment on the ticket
+Verify response
+Test getting comments for a ticket
+Log in and get token
+Create a ticket
+Add multiple comments to the ticket
+Get all comments for the ticket
+Verify response
+Check comment texts are present
+Test creating a comment without authentication
+Test creating a comment with missing required data
+Missing ticket_id
+Test getting comments for a ticket that doesn't exist
+Use a ticket_id that doesn't exist in the database
+This should return an empty comments array, not an error
+...existing code...
+Test that a manager can successfully edit ticket details
+Get access token for manager
+First create a ticket
+Update ticket details using /api/tickets/update endpoint
+Test that a non-manager cannot edit another user's ticket details
+Create a ticket as manager first
+Try to update as regular user
+Test editing a non-existent ticket
+Get access token for manager
+Non-existent ticket ID
+Test editing a ticket with new PDF files
+Get access token for manager
+Create a ticket first
+Update ticket with new files

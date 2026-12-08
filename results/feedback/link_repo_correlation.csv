@@ -1,0 +1,3 @@
+scope,repos,spearman_droid_vs_bino_score,spearman_droid_vs_bino_inverted,pearson_droid_vs_bino_inverted,spearman_median_droid_vs_median_bino
+band,36,-0.4543114543114543,0.4543114543114543,0.44327136384692556,-0.43809523809523815
+python,41,-0.5271777003484321,0.5271777003484321,0.5259190145469709,-0.4831010452961673

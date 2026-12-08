@@ -1,0 +1,9 @@
+{
+ "pairs_total": 243,
+ "pairs_usable": 230,
+ "pairs_after_overlap_filter": 230,
+ "files_k_ge_2": 49,
+ "files_k_ge_3": 29,
+ "texts": 980,
+ "variants_not_parsing": 2
+}

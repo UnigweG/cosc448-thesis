@@ -1,0 +1,104 @@
+Pipeline Orchestrator
+Connects ZIP parser, file categorizer, and local analyzer components
+Orchestrator that connects the ZIP parser, file categorizer, and local analyzers.
+Usage:
+Video file extensions to detect in "other" category
+Initialize the pipeline orchestrator and all analyzers.
+Args:
+    insights_store: Optional ProjectInsightsStore used to persist pipeline output.
+    enable_insights: When True, automatically initialize the default store if one
+        isn't provided (requires INSIGHTS_ENCRYPTION_KEY).
+Maps abs_path -> sha256 hash for caching
+Multiple top-level directories that are not common project dirs => treat as multi-project zip.
+Main entry point - parse ZIP, identify projects, analyze each project
+Args:
+    zip_path: Path to the ZIP file to analyze
+    use_llm: When True, also run the optional LLM summarization step
+    data_access_consent: When False, exits immediately without processing
+    prompt_project_names: When True, prompt for custom project names after analysis
+Returns:
+    Dictionary containing:
+        - zip_metadata: Info about the ZIP file
+        - projects: Dictionary where each key is a project name (top-level directory)
+            Each project contains:
+                - is_git_repo: bool
+                - git_analysis: {...} (if Git repo)
+                - categorized_contents: file categorization
+                - analysis_results: results from analyzers by file type
+Validate input
+Empty line for spacing
+Calculate zip hash for tracking
+Register tracker for cancellation support
+Initialize progress tracking
+Step 1: Parse ZIP metadata
+Check for cancellation
+Step 2: Extract to temporary directory
+Extract with path normalization to handle Windows-style backslashes
+Normalize path separators (handle Windows ZIP files on Linux)
+Skip macOS metadata files
+Skip directory entries (they'll be created automatically)
+Directory entries end with / or are explicitly marked as directories
+Create the target path
+Create parent directories
+Extract the file
+Check for cancellation
+Capture file-level metadata for the entire archive
+Step 3: Identify top-level projects and loose files
+Step 4: Process each project
+Check for cancellation before processing each project
+Step 4b: Process loose files if any exist
+Step 5: Build final result
+Step 6: Print summary
+Optional LLM summarization (gated by user consent)
+Step 7: Rank projects and generate summaries
+Step 8: Build chronological skills timeline
+Step 9: Persist to database (after all analysis including ranking and skills)
+Ensure all data is JSON serializable before persisting
+Optional: Generate AI resume bullets now that data is safely stored.
+Runs only when LLM consent is given and a store is available.
+Any failure here is silent — template bullets remain as the fallback.
+Save JSON report to reports/ directory
+Resume rendering should not break successful analysis/report generation.
+Mark progress as complete
+Unregister tracker
+Always clean up temp directory
+Calculate SHA256 hash of zip file for tracking.
+Clean up database records when cancelled.
+Identify top-level directories as individual projects and collect loose files
+Handles common ZIP structures where extraction creates a wrapper folder.
+For example, if demo_projects.zip extracts to:
+  temp_dir/demo_projects/project-mobile/
+  temp_dir/demo_projects/project-webapp/
+  temp_dir/demo_projects/notes.txt
+We want to identify project-mobile and project-webapp as projects,
+and notes.txt as a loose file.
+Returns:
+    Tuple of (projects dict, loose files list)
+    - projects: Dictionary mapping project name to project path
+    - loose_files: List of file paths that aren't in any project
+Find git repositories under a base directory (including base itself if it is a repo).
+A repo is detected by the presence of a `.git/` directory.
+Skip macOS metadata folders
+Don't traverse into .git internals
+Case 0: The extracted root directory itself is a git repo
+Get all top-level items in the extracted directory
+Skip hidden files and macOS metadata
+Case 1: No directories found - treat temp_dir as single project
+Case 2: Exactly one top-level directory (likely a wrapper folder from ZIP)
+Check if it contains subdirectories that should be treated as projects
+Look for subdirectories and files inside the wrapper
+If the wrapper itself is a git repo, treat it as the project (not its children)
+Decide whether wrapper is a single project root or a container for projects
+Case 3: Multiple top-level directories - each is a project
+Expand non-git "projects" into nested git repos when present.
+Keep direct git repos as-is
+Build a list of file metadata entries for the extracted ZIP contents.
+Mirrors categorize_parse_zip() output structure so tests can assert on it.
+Skip macOS metadata
+Build a mapping from absolute file paths to SHA256 hashes.
+Args:
+    file_info: List of file metadata dictionaries
+Returns:
+    Dictionary mapping abs_path to sha256 hash
+Check if a file's analysis is cached and return it.
+Args:

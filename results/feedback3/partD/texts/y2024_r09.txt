@@ -1,0 +1,123 @@
+Configure logging
+Validate if a question ID exists in the database
+Args:
+    question_id: ID to validate
+Returns:
+    tuple: (bool, str) - (is_valid, error_message)
+Validate if a user ID exists in the demographic data
+Args:
+    user_id: ID to validate
+Returns:
+    tuple: (bool, str) - (is_valid, error_message)
+Validate if an image ID exists in the database
+Args:
+    image_id: ID to validate
+Returns:
+    tuple: (bool, str) - (is_valid, error_message)
+Validate all IDs in a user response
+Args:
+    response: UserResponse object
+Returns:
+    tuple: (bool, str) - (is_valid, error_message)
+Validate question ID
+Validate user ID
+Validate image ID
+Calculate Shannon entropy for a distribution of responses
+Args:
+    responses: list of response counts for each answer choice
+Returns:
+    entropy value
+Calculate Cramer's V statistic for categorical correlation
+Args:
+    confusion_matrix: contingency table of two questions' responses
+Returns:
+    Cramer's V value between 0 and 1
+Get all questions sorted by their response entropy
+Returns:
+    List of questions with their entropy scores
+Get all questions and check if any exist
+Get all responses for this question
+Count responses for each possible answer
+Calculate entropy
+Sort by entropy in descending order
+Calculate Cramer's V correlation between all pairs of questions
+Returns:
+    Matrix of correlations between questions
+Get all questions
+Calculate Cramer's V for each pair of questions
+Get responses for both questions
+Skip if not enough responses
+Create confusion matrix
+Skip if either question has no responses
+Fill confusion matrix
+Calculate Cramer's V only if we have valid data
+Sort by correlation strength
+Get detailed statistics for a specific question
+Validate question ID
+Get response counts
+Validate each image ID
+Analyze response times across all questions
+Returns:
+    Statistical measures of response times including mean, median, std dev,
+    and outlier information
+Get all response times
+Calculate basic statistics
+Calculate outliers (using 1.5 IQR method)
+Calculate confidence interval (95%)
+Analyze response patterns across different demographic groups
+Returns:
+    Statistical analysis of responses grouped by demographic factors
+Get demographic breakdowns
+Age distribution
+Gender distribution
+Country distribution
+University course distribution
+Response time analysis by demographic groups
+Average response time by age group
+Average response time by gender
+Analyze response patterns for a specific question across demographic groups
+Args:
+    question_id: ID of the question to analyze
+Returns:
+    Statistical analysis of responses grouped by demographic factors for the specific question
+Validate question ID
+Analysis by demographic groups
+Response distribution by age
+Validate image IDs in responses
+Response distribution by gender
+Validate image IDs in responses
+Calculate confidence metrics for all questions
+Returns:
+    Confidence intervals and statistical significance tests for response patterns
+Get response distribution
+Calculate proportions and standard errors
+Calculate confidence intervals (95%) for each proportion
+Standard error of proportion
+95% confidence interval
+Analyze response patterns over time and across questions
+Returns:
+    Analysis of sequential patterns and consistency
+Get all responses ordered by timestamp
+Validate all responses
+Analyze sequential patterns
+Skip invalid responses
+Calculate pattern metrics
+Analyze response time trends
+Calculate moving average
+Analyze consistency across similar questions
+Simple similarity check based on common words
+Threshold for similarity
+Analyze response consistency for similar questions
+Validate question IDs
+Get responses for both questions from same users
+Analyze patterns in flagged responses
+Returns:
+    Statistical analysis of flagged vs non-flagged responses
+Get overall flagged response statistics
+Calculate basic statistics
+Analyze response times for flagged vs non-flagged responses
+Perform t-test
+Analyze flagged responses by demographic groups
+By age
+By gender
+Analyze patterns in questions with flagged responses

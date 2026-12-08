@@ -1,0 +1,62 @@
+Force CPU usage regardless of CUDA availability
+Load weights from correct path and force CPU
+Force CPU
+Load weights if available and force CPU
+Force CPU
+Create varied synthetic test images with different aesthetic qualities
+Create a test directory if it doesn't exist
+Simple solid color
+Complex pattern with gradient
+Image with composition (rule of thirds)
+Sky blue background
+Horizon at bottom third
+Forest green ground
+Sun at intersection of thirds
+Gold sun
+Noisy, low quality image
+Add random noise
+High contrast, vibrant image
+Orange stripes
+Check for and use real test images if available.
+Create message if no real images found
+Load all available real images
+Test NIMA model produces valid scores for various types of images
+Check score is in valid range
+Convert to 1-10 scale for readability
+Print all scores for comparison
+Check scores have some variance (not all identical)
+Test Siamese network produces consistent comparisons
+Compare img1 to img2
+Compare img2 to img1
+Compare image to itself (should be consistent)
+Just check that the network produces consistent results
+No requirement for symmetry
+Same image comparisons should be somewhat similar
+Print results for debugging
+Test if Siamese network can rank multiple images consistently
+Create a tournament of all image pairs
+Print final rankings
+Check for transitivity (A > B and B > C should imply A > C)
+This is a nice-to-have property but not strictly required
+Test if NIMA and Siamese results are consistent with each other
+Get NIMA scores for all images
+Sort by NIMA scores
+Use Siamese to get win counts
+Get Siamese rankings
+Print both rankings
+Calculate rank correlation
+Check if there's at least some agreement between models
+Models should agree better than random chance (0.5)
+Test behavior with edge case images
+Create edge case images
+Test NIMA with different sized images
+Test corrupted-like image (random noise)
+Test batch processing capabilities
+Prepare batch of images
+Measure time for batch processing vs. sequential
+Sequential processing
+Compare results
+Test with real images if available
+Test NIMA scores on real images
+Sort by NIMA score
+If we have at least 2 real images, test Siamese comparison

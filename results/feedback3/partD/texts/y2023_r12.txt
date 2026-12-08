@@ -1,0 +1,84 @@
+Read the file and email from post
+Get the public key corresponding to the recipient
+Figure out retention date
+Default 90 days retention
+Max 1 year of retention
+Min 1 day of retention
+Video ID is a uniquely generated uuid value
+Ensure that we actually got a file and that the recipient email is valid
+Read the file into bytes so we can encrypt
+Encrypt the video using AES, then encrypt the AES key
+If user is guest, sender_email is empty string - otherwise, sender_email is the sender's email
+Compose the email message
+Send the email
+Retrieve the encrypted AES key and decrypt it
+Decrypt the file and write the data to an IO buffer
+Set buffer cursor to 0 again since it is by default at the last byte
+Send the data in the buffer as mp4
+Since videos to tags are a one to many relationship, the join will return multiple of each video if there are multiple tags
+We need to get rid of duplicates and nicely format the tags into one list to go with each video
+Since videos to tags are a one to many relationship, the join will return multiple of each video if there are multiple tags
+We need to get rid of duplicates and nicely format the tags into one list to go with each video
+Encrypt the chat log
+Encrypt the AES key for both parties so it can be accessed by either
+Insert the new chat into the DB and S3 bucket
+Figure out which participant the current user is and load the correct encrypted key
+Decrypt the AES key
+Decrypt the file and write the data to an IO buffer
+Load chat data into json to be worked with
+Create the dict that gets appended to the chat log
+Add our message to the chat log
+Encrypt the chat log using same AES key as before - this avoid having to update the keys in the database every time the chat is appended to
+Directly upload to S3 since no DB changes are made
+Figure out which participant the current user is and load the correct encrypted key
+Decrypt the AES key
+Decrypt the file and write the data to an IO buffer
+Load chat data into json to be worked with
+Create the dict that gets appended to the chat log
+Add our message to the chat log
+Encrypt the chat log using same AES key as before - this avoid having to update the keys in the database every time the chat is appended to
+Directly upload to S3 since no DB changes are made
+Instead of returning jsonify, return a dictionary directly
+Assuming sender's email is available
+Retrieve info for requested chat
+Figure out which participant the current user is and load the correct encrypted key
+Decrypt the AES key
+Decrypt the file and write the data to an IO buffer
+Retrieve info for requested chat
+Figure out which participant the current user is and load the correct encrypted key
+Decrypt the AES key
+Decrypt the file and write the data to an IO buffer
+Assuming the chat_json contains the messages
+Make sure user is logged in
+Get videos to reencrypt
+Repeat for sent
+Change password, salt_hash, and pubKey
+Insert new info into database
+Loop through videos to reencrypt and insert back to database and s3Bucket
+Decrypt
+Reencrypt
+Update key
+Repeat but for recieved videos
+Decrypt
+Reencrypt
+Update key
+Check if password has been changed
+Create verification code
+Save code locally if Local is true
+Send user an email with code
+Get code
+Verify user input correct code
+Change password, salt_hash, and pubKey
+Insert new info into database
+Get recieved videos that need key deleted
+Loop through list, deleting files individually
+Delete key from database for recieved videos
+Get recieved videos that need key deleted
+Loop through list, deleting files individually
+Delete key from database for recieved videos
+Check if the temp folder is made or not - create it if not
+Generate random string uuid to avoid clashing with names - Save video locally
+Initiate the blurring process
+Get the new video & send it back to the front-end
+Set buffer cursor to 0 again since it is by default at the last byte
+Remove files to keep folder clean and size down

@@ -6,3 +6,23 @@ __pycache__/
 results/repo_inventory_all.csv
 .DS_Store
 .pytest_cache/
+results/detect/chunks/
+
+# Private notes and written reports (kept locally only)
+docs/project-notes/
+docs/reports/
+
+# Feedback-round notes and pages (kept locally only)
+results/feedback/README.md
+results/feedback2/README.md
+results/feedback3/README.md
+results/feedback3/PLAN.md
+results/feedback3/partA/README.md
+results/feedback3/partB/README.md
+results/feedback3/partC/README.md
+results/feedback3/partD/README.md
+results/feedback3/presentation.html
+results/feedback3/presentation_src/build.py
+results/feedback3/presentation_src/template.html
+results/feedback4/README.md
+results/feedback4/report.html

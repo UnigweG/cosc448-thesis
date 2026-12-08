@@ -1,0 +1,436 @@
+check,detector,subset,n,n_pos,n_repos,auroc,lo,hi,note,tpr,tpr_lo,tpr_hi,fpr
+SC1,stylometric,"traced vs rest, repository bootstrap",502,27.0000,4.0000,0.4408,0.2176,0.6704,"per-repository AUROC: 0.02, 0.68, 0.38, 0.45; underpowered",,,,
+SC1,loglik,"traced vs rest, repository bootstrap",502,27.0000,4.0000,0.5046,0.3317,0.8329,"per-repository AUROC: 0.93, 0.83, 0.39, 0.40; underpowered",,,,
+SC1,logrank,"traced vs rest, repository bootstrap",502,27.0000,4.0000,0.4954,0.3242,0.8361,"per-repository AUROC: 0.97, 0.82, 0.36, 0.50; underpowered",,,,
+SC1,entropy,"traced vs rest, repository bootstrap",502,27.0000,4.0000,0.5631,0.3919,0.8646,"per-repository AUROC: 0.97, 0.86, 0.46, 0.38; underpowered",,,,
+SC1,fast_detectgpt,"traced vs rest, repository bootstrap",502,27.0000,4.0000,0.4232,0.3423,0.6674,"per-repository AUROC: 0.49, 0.63, 0.37, 0.89; underpowered",,,,
+SC1,binoculars,"traced vs rest, repository bootstrap",502,27.0000,4.0000,0.3882,0.2888,0.6143,"per-repository AUROC: 0.39, 0.65, 0.33, 0.63; underpowered",,,,
+SC1,droid,"traced vs rest, repository bootstrap",502,27.0000,4.0000,0.5504,0.1161,0.7602,"per-repository AUROC: 0.49, 0.09, 0.77, 0.68; underpowered",,,,
+SC1,avg_bino_droid,"traced vs rest, repository bootstrap",502,27.0000,4.0000,0.4179,0.3778,0.5050,"per-repository AUROC: 0.29, 0.54, 0.42, 0.66; underpowered",,,,
+SC1,binodroid,"traced vs rest, repository bootstrap",502,27.0000,4.0000,0.3772,0.1499,0.4782,"per-repository AUROC: 0.05, 0.24, 0.41, 0.63; underpowered",,,,
+SC1,ensemble,"traced vs rest, repository bootstrap",502,27.0000,4.0000,0.3198,0.0866,0.5167,"per-repository AUROC: 0.09, 0.10, 0.41, 0.80; underpowered",,,,
+SC2,stylometric,AIDev agent code vs control humans,1287,540.0000,4.0000,0.6893,0.6409,0.7308,,0.1370,0.0933,0.2159,
+SC2,loglik,AIDev agent code vs control humans,1287,540.0000,4.0000,0.4633,0.4041,0.5233,,0.0241,0.0067,0.0467,
+SC2,logrank,AIDev agent code vs control humans,1287,540.0000,4.0000,0.4590,0.3989,0.5177,,0.0278,0.0107,0.0562,
+SC2,entropy,AIDev agent code vs control humans,1287,540.0000,4.0000,0.4438,0.3863,0.5029,,0.0204,0.0033,0.0400,
+SC2,fast_detectgpt,AIDev agent code vs control humans,1287,540.0000,4.0000,0.6006,0.5589,0.6449,,0.1000,0.0458,0.1867,
+SC2,binoculars,AIDev agent code vs control humans,1287,540.0000,4.0000,0.5785,0.5298,0.6301,,0.0944,0.0333,0.1693,
+SC2,droid,AIDev agent code vs control humans,1287,540.0000,4.0000,0.7179,0.6544,0.7750,,0.2000,0.1400,0.2467,
+SC2,avg_bino_droid,AIDev agent code vs control humans,1287,540.0000,4.0000,0.6703,0.6174,0.7242,,0.1370,0.0594,0.2292,
+SC2,binodroid,AIDev agent code vs control humans,1287,540.0000,4.0000,0.8319,0.8077,0.8566,,0.5296,0.4400,0.5966,
+SC2,ensemble,AIDev agent code vs control humans,1287,540.0000,4.0000,0.7510,0.7105,0.7934,,0.2704,0.1900,0.3909,
+SC2,stylometric,trace-labelled public functions vs control humans,1338,591.0000,27.0000,0.6404,0.6054,0.6735,,0.1015,0.0622,0.1489,
+SC2,loglik,trace-labelled public functions vs control humans,1338,591.0000,27.0000,0.5216,0.4452,0.5942,,0.0102,0.0000,0.0345,
+SC2,logrank,trace-labelled public functions vs control humans,1338,591.0000,27.0000,0.5236,0.4461,0.5965,,0.0135,0.0000,0.0430,
+SC2,entropy,trace-labelled public functions vs control humans,1338,591.0000,27.0000,0.4910,0.4122,0.5628,,0.0051,0.0000,0.0344,
+SC2,fast_detectgpt,trace-labelled public functions vs control humans,1338,591.0000,27.0000,0.6900,0.6262,0.7428,,0.1658,0.0943,0.2765,
+SC2,binoculars,trace-labelled public functions vs control humans,1338,591.0000,27.0000,0.6647,0.5958,0.7204,,0.1438,0.0686,0.2484,
+SC2,droid,trace-labelled public functions vs control humans,1338,591.0000,27.0000,0.6311,0.5563,0.7037,,0.1218,0.0855,0.1853,
+SC2,avg_bino_droid,trace-labelled public functions vs control humans,1338,591.0000,27.0000,0.6783,0.6071,0.7487,,0.1286,0.0463,0.2302,
+SC2,binodroid,trace-labelled public functions vs control humans,1338,591.0000,27.0000,0.8209,0.7705,0.8672,,0.4349,0.2785,0.5460,
+SC2,ensemble,trace-labelled public functions vs control humans,1338,591.0000,27.0000,0.7341,0.6760,0.7871,,0.2487,0.1664,0.3683,
+SC3,binodroid,"in-distribution, language=javascript",532,,27.0000,,0.0064,0.0273,,,,,0.0150
+SC3,binodroid,"in-distribution, language=python",441,,19.0000,,0.0044,0.0289,,,,,0.0136
+SC3,binodroid,"in-distribution, language=typescript",501,,16.0000,,0.0099,0.0625,,,,,0.0319
+SC3,binodroid,"in-distribution, all languages",1474,,47.0000,,0.0108,0.0315,,,,,0.0204
+SC3,binodroid,"in-distribution, repo=BravoNatalie/Ecoleta",19,,1.0000,,,,,,,,0.0526
+SC3,binodroid,"in-distribution, repo=CSUMB-SCD/CST438_TeamMBPT",47,,1.0000,,,,,,,,0.0213
+SC3,binodroid,"in-distribution, repo=CodeMaxx/Safe-RL-Pacman",54,,1.0000,,,,,,,,0.0185
+SC3,binodroid,"in-distribution, repo=Davidcwh/friendly-link",49,,1.0000,,,,,,,,0.0204
+SC3,binodroid,"in-distribution, repo=Diplomatica-HTN/ML-App",9,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=FranzDiebold/numerus-textus",55,,1.0000,,,,,,,,0.0727
+SC3,binodroid,"in-distribution, repo=FrozenPeaSoftware/Photon-Ionic",40,,1.0000,,,,,,,,0.0250
+SC3,binodroid,"in-distribution, repo=JagerScouser/Alex_Hulme_FYP_v2",7,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=JoseFilipeFerreira/carage",46,,1.0000,,,,,,,,0.0217
+SC3,binodroid,"in-distribution, repo=KylinC/SJTU-CS489",23,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=LOG1CRS/React-CookBook",41,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=Liam-Deacon/online-store-rest-api",52,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=MasterGrant137/Arcade_Academy",21,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=MoPatel30/Fantasy-Markets",20,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=MohaElder/GPAC-W",41,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=MpiloNtombela/LMS-MajorProject",44,,1.0000,,,,,,,,0.0227
+SC3,binodroid,"in-distribution, repo=Mrbzs/computer-inventory-webapp",40,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=NoQuarterTeam/split",35,,1.0000,,,,,,,,0.0286
+SC3,binodroid,"in-distribution, repo=NumPoet/primer-servidor-express-by-fazt",3,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=Sagikakon/Biller",39,,1.0000,,,,,,,,0.0256
+SC3,binodroid,"in-distribution, repo=VHarastei/WorldWideTickets",56,,1.0000,,,,,,,,0.0357
+SC3,binodroid,"in-distribution, repo=agularrom/TFG",36,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=alaneparisot/ts-fullstack-starter",42,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=alessioverdolini/covid-19",19,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=alirezagholamii/fullstackopen",40,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=aniruddhha/MERN-Stack-Training-14e345a57db548238684-5600ee2153da",40,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=antcorreia/LosslessImageCompression",29,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=arwazkhan189/Weather-app",2,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=aut-shuttle/api",43,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=brunoharlein/rpg_python",10,,1.0000,,,,,,,,0.2000
+SC3,binodroid,"in-distribution, repo=burevestnik-png/web-lab1",18,,1.0000,,,,,,,,0.1667
+SC3,binodroid,"in-distribution, repo=dulajkavinda/sl-githubstats",5,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=eltonlazzarin/candidate-manager",8,,1.0000,,,,,,,,0.1250
+SC3,binodroid,"in-distribution, repo=f4str/sauce-searcher",42,,1.0000,,,,,,,,0.0238
+SC3,binodroid,"in-distribution, repo=flowdens/dns_server",39,,1.0000,,,,,,,,0.0256
+SC3,binodroid,"in-distribution, repo=henry32144/neural-style",50,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=jasonleelunn/Eye-Tracker",12,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=killvung/hn-govuk",18,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=poetapp/frost-web",47,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=rharish101/AdvancedML",41,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=s1pierro/FiberFold",43,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=simonwep/game-of-life",39,,1.0000,,,,,,,,0.1538
+SC3,binodroid,"in-distribution, repo=theoludwig/create-fullstack-app",43,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=unarix/docloud",42,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=vanviethieuanh/ugp-se104",2,,1.0000,,,,,,,,0.5000
+SC3,binodroid,"in-distribution, repo=warlockJay/Sentiment-Analysis-on-ChatApp-with-Database-Integration-FULL-STACK-",13,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"in-distribution, repo=wwt9829/CSEC-380-Project",10,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"out-of-sample, language=javascript",198,,13.0000,,0.0000,0.0000,,,,,0.0000
+SC3,binodroid,"out-of-sample, language=python",146,,6.0000,,0.0169,0.1019,,,,,0.0616
+SC3,binodroid,"out-of-sample, language=typescript",172,,6.0000,,0.0053,0.0292,,,,,0.0174
+SC3,binodroid,"out-of-sample, all languages",516,,18.0000,,0.0077,0.0413,,,,,0.0233
+SC3,binodroid,"out-of-sample, repo=Capstone-Team-Fast/fast-backend",40,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"out-of-sample, repo=JoseFilipeFerreira/KitchenApp",40,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"out-of-sample, repo=PositiveTechnologies/PT.Config",40,,1.0000,,,,,,,,0.1000
+SC3,binodroid,"out-of-sample, repo=PrachiP23/Weather-Along-The-Route-MEAN-Stack",18,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"out-of-sample, repo=Schniz/remastered",40,,1.0000,,,,,,,,0.0250
+SC3,binodroid,"out-of-sample, repo=ascalva/Complex-Flow-Stability-Analysis",40,,1.0000,,,,,,,,0.0750
+SC3,binodroid,"out-of-sample, repo=ceyhunsen/Bash-the-Dummy",5,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"out-of-sample, repo=frncp/InQueue",36,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"out-of-sample, repo=grzes5003/DailyContent",40,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"out-of-sample, repo=grzes5003/e-commerce",40,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"out-of-sample, repo=hardcore-study-group/music-shorts",30,,1.0000,,,,,,,,0.0333
+SC3,binodroid,"out-of-sample, repo=markdouthwaite/streamlit-project",3,,1.0000,,,,,,,,0.3333
+SC3,binodroid,"out-of-sample, repo=poojarathore30/Picstagram",15,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"out-of-sample, repo=shahpreetk/online-booking-frontend",23,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"out-of-sample, repo=snelsi/COCOMO-calculator",20,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"out-of-sample, repo=threedevs/3dev-fullstack",19,,1.0000,,,,,,,,0.0000
+SC3,binodroid,"out-of-sample, repo=vutran1710/Fullstack-Python-Fask-React",27,,1.0000,,,,,,,,0.0370
+SC3,binodroid,"out-of-sample, repo=xymeow/csci571",40,,1.0000,,,,,,,,0.0250
+SC3,droid,"in-distribution, language=javascript",532,,27.0000,,0.0097,0.0582,,,,,0.0320
+SC3,droid,"in-distribution, language=python",441,,19.0000,,0.0000,0.0312,,,,,0.0113
+SC3,droid,"in-distribution, language=typescript",501,,16.0000,,0.0091,0.0606,,,,,0.0299
+SC3,droid,"in-distribution, all languages",1474,,47.0000,,0.0126,0.0394,,,,,0.0251
+SC3,droid,"in-distribution, repo=BravoNatalie/Ecoleta",19,,1.0000,,,,,,,,0.0526
+SC3,droid,"in-distribution, repo=CSUMB-SCD/CST438_TeamMBPT",47,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=CodeMaxx/Safe-RL-Pacman",54,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=Davidcwh/friendly-link",49,,1.0000,,,,,,,,0.0408
+SC3,droid,"in-distribution, repo=Diplomatica-HTN/ML-App",9,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=FranzDiebold/numerus-textus",55,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=FrozenPeaSoftware/Photon-Ionic",40,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=JagerScouser/Alex_Hulme_FYP_v2",7,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=JoseFilipeFerreira/carage",46,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=KylinC/SJTU-CS489",23,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=LOG1CRS/React-CookBook",41,,1.0000,,,,,,,,0.0976
+SC3,droid,"in-distribution, repo=Liam-Deacon/online-store-rest-api",52,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=MasterGrant137/Arcade_Academy",21,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=MoPatel30/Fantasy-Markets",20,,1.0000,,,,,,,,0.1000
+SC3,droid,"in-distribution, repo=MohaElder/GPAC-W",41,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=MpiloNtombela/LMS-MajorProject",44,,1.0000,,,,,,,,0.0682
+SC3,droid,"in-distribution, repo=Mrbzs/computer-inventory-webapp",40,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=NoQuarterTeam/split",35,,1.0000,,,,,,,,0.0286
+SC3,droid,"in-distribution, repo=NumPoet/primer-servidor-express-by-fazt",3,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=Sagikakon/Biller",39,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=VHarastei/WorldWideTickets",56,,1.0000,,,,,,,,0.0893
+SC3,droid,"in-distribution, repo=agularrom/TFG",36,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=alaneparisot/ts-fullstack-starter",42,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=alessioverdolini/covid-19",19,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=alirezagholamii/fullstackopen",40,,1.0000,,,,,,,,0.1500
+SC3,droid,"in-distribution, repo=aniruddhha/MERN-Stack-Training-14e345a57db548238684-5600ee2153da",40,,1.0000,,,,,,,,0.0250
+SC3,droid,"in-distribution, repo=antcorreia/LosslessImageCompression",29,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=arwazkhan189/Weather-app",2,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=aut-shuttle/api",43,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=brunoharlein/rpg_python",10,,1.0000,,,,,,,,0.1000
+SC3,droid,"in-distribution, repo=burevestnik-png/web-lab1",18,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=dulajkavinda/sl-githubstats",5,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=eltonlazzarin/candidate-manager",8,,1.0000,,,,,,,,0.1250
+SC3,droid,"in-distribution, repo=f4str/sauce-searcher",42,,1.0000,,,,,,,,0.0952
+SC3,droid,"in-distribution, repo=flowdens/dns_server",39,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=henry32144/neural-style",50,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=jasonleelunn/Eye-Tracker",12,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=killvung/hn-govuk",18,,1.0000,,,,,,,,0.1111
+SC3,droid,"in-distribution, repo=poetapp/frost-web",47,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=rharish101/AdvancedML",41,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=s1pierro/FiberFold",43,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=simonwep/game-of-life",39,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=theoludwig/create-fullstack-app",43,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=unarix/docloud",42,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=vanviethieuanh/ugp-se104",2,,1.0000,,,,,,,,0.0000
+SC3,droid,"in-distribution, repo=warlockJay/Sentiment-Analysis-on-ChatApp-with-Database-Integration-FULL-STACK-",13,,1.0000,,,,,,,,0.0769
+SC3,droid,"in-distribution, repo=wwt9829/CSEC-380-Project",10,,1.0000,,,,,,,,0.3000
+SC3,droid,"out-of-sample, language=javascript",198,,13.0000,,0.0064,0.0909,,,,,0.0455
+SC3,droid,"out-of-sample, language=python",146,,6.0000,,0.0000,0.0750,,,,,0.0205
+SC3,droid,"out-of-sample, language=typescript",172,,6.0000,,0.0000,0.0764,,,,,0.0291
+SC3,droid,"out-of-sample, all languages",516,,18.0000,,0.0124,0.0558,,,,,0.0329
+SC3,droid,"out-of-sample, repo=Capstone-Team-Fast/fast-backend",40,,1.0000,,,,,,,,0.0000
+SC3,droid,"out-of-sample, repo=JoseFilipeFerreira/KitchenApp",40,,1.0000,,,,,,,,0.0000
+SC3,droid,"out-of-sample, repo=PositiveTechnologies/PT.Config",40,,1.0000,,,,,,,,0.0000
+SC3,droid,"out-of-sample, repo=PrachiP23/Weather-Along-The-Route-MEAN-Stack",18,,1.0000,,,,,,,,0.0000
+SC3,droid,"out-of-sample, repo=Schniz/remastered",40,,1.0000,,,,,,,,0.0000
+SC3,droid,"out-of-sample, repo=ascalva/Complex-Flow-Stability-Analysis",40,,1.0000,,,,,,,,0.0000
+SC3,droid,"out-of-sample, repo=ceyhunsen/Bash-the-Dummy",5,,1.0000,,,,,,,,0.0000
+SC3,droid,"out-of-sample, repo=frncp/InQueue",36,,1.0000,,,,,,,,0.0833
+SC3,droid,"out-of-sample, repo=grzes5003/DailyContent",40,,1.0000,,,,,,,,0.0000
+SC3,droid,"out-of-sample, repo=grzes5003/e-commerce",40,,1.0000,,,,,,,,0.0250
+SC3,droid,"out-of-sample, repo=hardcore-study-group/music-shorts",30,,1.0000,,,,,,,,0.1000
+SC3,droid,"out-of-sample, repo=markdouthwaite/streamlit-project",3,,1.0000,,,,,,,,0.0000
+SC3,droid,"out-of-sample, repo=poojarathore30/Picstagram",15,,1.0000,,,,,,,,0.0000
+SC3,droid,"out-of-sample, repo=shahpreetk/online-booking-frontend",23,,1.0000,,,,,,,,0.1739
+SC3,droid,"out-of-sample, repo=snelsi/COCOMO-calculator",20,,1.0000,,,,,,,,0.1000
+SC3,droid,"out-of-sample, repo=threedevs/3dev-fullstack",19,,1.0000,,,,,,,,0.0526
+SC3,droid,"out-of-sample, repo=vutran1710/Fullstack-Python-Fask-React",27,,1.0000,,,,,,,,0.1111
+SC3,droid,"out-of-sample, repo=xymeow/csci571",40,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, language=javascript",532,,27.0000,,0.0177,0.0799,,,,,0.0432
+SC3,binoculars,"in-distribution, language=python",441,,19.0000,,0.0000,0.0178,,,,,0.0068
+SC3,binoculars,"in-distribution, language=typescript",501,,16.0000,,0.0094,0.0346,,,,,0.0220
+SC3,binoculars,"in-distribution, all languages",1474,,47.0000,,0.0144,0.0386,,,,,0.0251
+SC3,binoculars,"in-distribution, repo=BravoNatalie/Ecoleta",19,,1.0000,,,,,,,,0.0526
+SC3,binoculars,"in-distribution, repo=CSUMB-SCD/CST438_TeamMBPT",47,,1.0000,,,,,,,,0.0638
+SC3,binoculars,"in-distribution, repo=CodeMaxx/Safe-RL-Pacman",54,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=Davidcwh/friendly-link",49,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=Diplomatica-HTN/ML-App",9,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=FranzDiebold/numerus-textus",55,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=FrozenPeaSoftware/Photon-Ionic",40,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=JagerScouser/Alex_Hulme_FYP_v2",7,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=JoseFilipeFerreira/carage",46,,1.0000,,,,,,,,0.0435
+SC3,binoculars,"in-distribution, repo=KylinC/SJTU-CS489",23,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=LOG1CRS/React-CookBook",41,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=Liam-Deacon/online-store-rest-api",52,,1.0000,,,,,,,,0.0192
+SC3,binoculars,"in-distribution, repo=MasterGrant137/Arcade_Academy",21,,1.0000,,,,,,,,0.0952
+SC3,binoculars,"in-distribution, repo=MoPatel30/Fantasy-Markets",20,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=MohaElder/GPAC-W",41,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=MpiloNtombela/LMS-MajorProject",44,,1.0000,,,,,,,,0.0227
+SC3,binoculars,"in-distribution, repo=Mrbzs/computer-inventory-webapp",40,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=NoQuarterTeam/split",35,,1.0000,,,,,,,,0.0571
+SC3,binoculars,"in-distribution, repo=NumPoet/primer-servidor-express-by-fazt",3,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=Sagikakon/Biller",39,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=VHarastei/WorldWideTickets",56,,1.0000,,,,,,,,0.1429
+SC3,binoculars,"in-distribution, repo=agularrom/TFG",36,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=alaneparisot/ts-fullstack-starter",42,,1.0000,,,,,,,,0.0714
+SC3,binoculars,"in-distribution, repo=alessioverdolini/covid-19",19,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=alirezagholamii/fullstackopen",40,,1.0000,,,,,,,,0.0750
+SC3,binoculars,"in-distribution, repo=aniruddhha/MERN-Stack-Training-14e345a57db548238684-5600ee2153da",40,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=antcorreia/LosslessImageCompression",29,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=arwazkhan189/Weather-app",2,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=aut-shuttle/api",43,,1.0000,,,,,,,,0.0233
+SC3,binoculars,"in-distribution, repo=brunoharlein/rpg_python",10,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=burevestnik-png/web-lab1",18,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=dulajkavinda/sl-githubstats",5,,1.0000,,,,,,,,0.2000
+SC3,binoculars,"in-distribution, repo=eltonlazzarin/candidate-manager",8,,1.0000,,,,,,,,0.1250
+SC3,binoculars,"in-distribution, repo=f4str/sauce-searcher",42,,1.0000,,,,,,,,0.0476
+SC3,binoculars,"in-distribution, repo=flowdens/dns_server",39,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=henry32144/neural-style",50,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=jasonleelunn/Eye-Tracker",12,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=killvung/hn-govuk",18,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=poetapp/frost-web",47,,1.0000,,,,,,,,0.0426
+SC3,binoculars,"in-distribution, repo=rharish101/AdvancedML",41,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=s1pierro/FiberFold",43,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=simonwep/game-of-life",39,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=theoludwig/create-fullstack-app",43,,1.0000,,,,,,,,0.0465
+SC3,binoculars,"in-distribution, repo=unarix/docloud",42,,1.0000,,,,,,,,0.0238
+SC3,binoculars,"in-distribution, repo=vanviethieuanh/ugp-se104",2,,1.0000,,,,,,,,0.5000
+SC3,binoculars,"in-distribution, repo=warlockJay/Sentiment-Analysis-on-ChatApp-with-Database-Integration-FULL-STACK-",13,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"in-distribution, repo=wwt9829/CSEC-380-Project",10,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"out-of-sample, language=javascript",198,,13.0000,,0.0250,0.0896,,,,,0.0556
+SC3,binoculars,"out-of-sample, language=python",146,,6.0000,,0.0000,0.0760,,,,,0.0274
+SC3,binoculars,"out-of-sample, language=typescript",172,,6.0000,,0.0056,0.0429,,,,,0.0233
+SC3,binoculars,"out-of-sample, all languages",516,,18.0000,,0.0196,0.0544,,,,,0.0368
+SC3,binoculars,"out-of-sample, repo=Capstone-Team-Fast/fast-backend",40,,1.0000,,,,,,,,0.0750
+SC3,binoculars,"out-of-sample, repo=JoseFilipeFerreira/KitchenApp",40,,1.0000,,,,,,,,0.0750
+SC3,binoculars,"out-of-sample, repo=PositiveTechnologies/PT.Config",40,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"out-of-sample, repo=PrachiP23/Weather-Along-The-Route-MEAN-Stack",18,,1.0000,,,,,,,,0.0556
+SC3,binoculars,"out-of-sample, repo=Schniz/remastered",40,,1.0000,,,,,,,,0.0500
+SC3,binoculars,"out-of-sample, repo=ascalva/Complex-Flow-Stability-Analysis",40,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"out-of-sample, repo=ceyhunsen/Bash-the-Dummy",5,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"out-of-sample, repo=frncp/InQueue",36,,1.0000,,,,,,,,0.0278
+SC3,binoculars,"out-of-sample, repo=grzes5003/DailyContent",40,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"out-of-sample, repo=grzes5003/e-commerce",40,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"out-of-sample, repo=hardcore-study-group/music-shorts",30,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"out-of-sample, repo=markdouthwaite/streamlit-project",3,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"out-of-sample, repo=poojarathore30/Picstagram",15,,1.0000,,,,,,,,0.0000
+SC3,binoculars,"out-of-sample, repo=shahpreetk/online-booking-frontend",23,,1.0000,,,,,,,,0.1304
+SC3,binoculars,"out-of-sample, repo=snelsi/COCOMO-calculator",20,,1.0000,,,,,,,,0.0500
+SC3,binoculars,"out-of-sample, repo=threedevs/3dev-fullstack",19,,1.0000,,,,,,,,0.0526
+SC3,binoculars,"out-of-sample, repo=vutran1710/Fullstack-Python-Fask-React",27,,1.0000,,,,,,,,0.0741
+SC3,binoculars,"out-of-sample, repo=xymeow/csci571",40,,1.0000,,,,,,,,0.0500
+SC3,stylometric,"in-distribution, language=javascript",532,,27.0000,,0.0140,0.0398,,,,,0.0263
+SC3,stylometric,"in-distribution, language=python",441,,19.0000,,0.0199,0.0514,,,,,0.0340
+SC3,stylometric,"in-distribution, language=typescript",501,,16.0000,,0.0041,0.0327,,,,,0.0160
+SC3,stylometric,"in-distribution, all languages",1474,,47.0000,,0.0171,0.0336,,,,,0.0251
+SC3,stylometric,"in-distribution, repo=BravoNatalie/Ecoleta",19,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=CSUMB-SCD/CST438_TeamMBPT",47,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=CodeMaxx/Safe-RL-Pacman",54,,1.0000,,,,,,,,0.0185
+SC3,stylometric,"in-distribution, repo=Davidcwh/friendly-link",49,,1.0000,,,,,,,,0.0408
+SC3,stylometric,"in-distribution, repo=Diplomatica-HTN/ML-App",9,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=FranzDiebold/numerus-textus",55,,1.0000,,,,,,,,0.0182
+SC3,stylometric,"in-distribution, repo=FrozenPeaSoftware/Photon-Ionic",40,,1.0000,,,,,,,,0.0250
+SC3,stylometric,"in-distribution, repo=JagerScouser/Alex_Hulme_FYP_v2",7,,1.0000,,,,,,,,0.1429
+SC3,stylometric,"in-distribution, repo=JoseFilipeFerreira/carage",46,,1.0000,,,,,,,,0.0435
+SC3,stylometric,"in-distribution, repo=KylinC/SJTU-CS489",23,,1.0000,,,,,,,,0.0435
+SC3,stylometric,"in-distribution, repo=LOG1CRS/React-CookBook",41,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=Liam-Deacon/online-store-rest-api",52,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=MasterGrant137/Arcade_Academy",21,,1.0000,,,,,,,,0.0952
+SC3,stylometric,"in-distribution, repo=MoPatel30/Fantasy-Markets",20,,1.0000,,,,,,,,0.0500
+SC3,stylometric,"in-distribution, repo=MohaElder/GPAC-W",41,,1.0000,,,,,,,,0.0488
+SC3,stylometric,"in-distribution, repo=MpiloNtombela/LMS-MajorProject",44,,1.0000,,,,,,,,0.0227
+SC3,stylometric,"in-distribution, repo=Mrbzs/computer-inventory-webapp",40,,1.0000,,,,,,,,0.0250
+SC3,stylometric,"in-distribution, repo=NoQuarterTeam/split",35,,1.0000,,,,,,,,0.0286
+SC3,stylometric,"in-distribution, repo=NumPoet/primer-servidor-express-by-fazt",3,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=Sagikakon/Biller",39,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=VHarastei/WorldWideTickets",56,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=agularrom/TFG",36,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=alaneparisot/ts-fullstack-starter",42,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=alessioverdolini/covid-19",19,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=alirezagholamii/fullstackopen",40,,1.0000,,,,,,,,0.0250
+SC3,stylometric,"in-distribution, repo=aniruddhha/MERN-Stack-Training-14e345a57db548238684-5600ee2153da",40,,1.0000,,,,,,,,0.0500
+SC3,stylometric,"in-distribution, repo=antcorreia/LosslessImageCompression",29,,1.0000,,,,,,,,0.0690
+SC3,stylometric,"in-distribution, repo=arwazkhan189/Weather-app",2,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=aut-shuttle/api",43,,1.0000,,,,,,,,0.0233
+SC3,stylometric,"in-distribution, repo=brunoharlein/rpg_python",10,,1.0000,,,,,,,,0.1000
+SC3,stylometric,"in-distribution, repo=burevestnik-png/web-lab1",18,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=dulajkavinda/sl-githubstats",5,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=eltonlazzarin/candidate-manager",8,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=f4str/sauce-searcher",42,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=flowdens/dns_server",39,,1.0000,,,,,,,,0.0256
+SC3,stylometric,"in-distribution, repo=henry32144/neural-style",50,,1.0000,,,,,,,,0.0400
+SC3,stylometric,"in-distribution, repo=jasonleelunn/Eye-Tracker",12,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=killvung/hn-govuk",18,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=poetapp/frost-web",47,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=rharish101/AdvancedML",41,,1.0000,,,,,,,,0.0488
+SC3,stylometric,"in-distribution, repo=s1pierro/FiberFold",43,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=simonwep/game-of-life",39,,1.0000,,,,,,,,0.1026
+SC3,stylometric,"in-distribution, repo=theoludwig/create-fullstack-app",43,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"in-distribution, repo=unarix/docloud",42,,1.0000,,,,,,,,0.0238
+SC3,stylometric,"in-distribution, repo=vanviethieuanh/ugp-se104",2,,1.0000,,,,,,,,0.5000
+SC3,stylometric,"in-distribution, repo=warlockJay/Sentiment-Analysis-on-ChatApp-with-Database-Integration-FULL-STACK-",13,,1.0000,,,,,,,,0.1538
+SC3,stylometric,"in-distribution, repo=wwt9829/CSEC-380-Project",10,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"out-of-sample, language=javascript",198,,13.0000,,0.0000,0.0236,,,,,0.0101
+SC3,stylometric,"out-of-sample, language=python",146,,6.0000,,0.0000,0.0450,,,,,0.0274
+SC3,stylometric,"out-of-sample, language=typescript",172,,6.0000,,0.0056,0.0319,,,,,0.0174
+SC3,stylometric,"out-of-sample, all languages",516,,18.0000,,0.0075,0.0273,,,,,0.0174
+SC3,stylometric,"out-of-sample, repo=Capstone-Team-Fast/fast-backend",40,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"out-of-sample, repo=JoseFilipeFerreira/KitchenApp",40,,1.0000,,,,,,,,0.0250
+SC3,stylometric,"out-of-sample, repo=PositiveTechnologies/PT.Config",40,,1.0000,,,,,,,,0.0500
+SC3,stylometric,"out-of-sample, repo=PrachiP23/Weather-Along-The-Route-MEAN-Stack",18,,1.0000,,,,,,,,0.0556
+SC3,stylometric,"out-of-sample, repo=Schniz/remastered",40,,1.0000,,,,,,,,0.0250
+SC3,stylometric,"out-of-sample, repo=ascalva/Complex-Flow-Stability-Analysis",40,,1.0000,,,,,,,,0.0500
+SC3,stylometric,"out-of-sample, repo=ceyhunsen/Bash-the-Dummy",5,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"out-of-sample, repo=frncp/InQueue",36,,1.0000,,,,,,,,0.0278
+SC3,stylometric,"out-of-sample, repo=grzes5003/DailyContent",40,,1.0000,,,,,,,,0.0250
+SC3,stylometric,"out-of-sample, repo=grzes5003/e-commerce",40,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"out-of-sample, repo=hardcore-study-group/music-shorts",30,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"out-of-sample, repo=markdouthwaite/streamlit-project",3,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"out-of-sample, repo=poojarathore30/Picstagram",15,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"out-of-sample, repo=shahpreetk/online-booking-frontend",23,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"out-of-sample, repo=snelsi/COCOMO-calculator",20,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"out-of-sample, repo=threedevs/3dev-fullstack",19,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"out-of-sample, repo=vutran1710/Fullstack-Python-Fask-React",27,,1.0000,,,,,,,,0.0000
+SC3,stylometric,"out-of-sample, repo=xymeow/csci571",40,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, language=javascript",532,,27.0000,,0.0077,0.0480,,,,,0.0263
+SC3,ensemble,"in-distribution, language=python",441,,19.0000,,0.0050,0.0385,,,,,0.0181
+SC3,ensemble,"in-distribution, language=typescript",501,,16.0000,,0.0129,0.0603,,,,,0.0339
+SC3,ensemble,"in-distribution, all languages",1474,,47.0000,,0.0153,0.0379,,,,,0.0265
+SC3,ensemble,"in-distribution, repo=BravoNatalie/Ecoleta",19,,1.0000,,,,,,,,0.2105
+SC3,ensemble,"in-distribution, repo=CSUMB-SCD/CST438_TeamMBPT",47,,1.0000,,,,,,,,0.0213
+SC3,ensemble,"in-distribution, repo=CodeMaxx/Safe-RL-Pacman",54,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=Davidcwh/friendly-link",49,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=Diplomatica-HTN/ML-App",9,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=FranzDiebold/numerus-textus",55,,1.0000,,,,,,,,0.0364
+SC3,ensemble,"in-distribution, repo=FrozenPeaSoftware/Photon-Ionic",40,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=JagerScouser/Alex_Hulme_FYP_v2",7,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=JoseFilipeFerreira/carage",46,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=KylinC/SJTU-CS489",23,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=LOG1CRS/React-CookBook",41,,1.0000,,,,,,,,0.0976
+SC3,ensemble,"in-distribution, repo=Liam-Deacon/online-store-rest-api",52,,1.0000,,,,,,,,0.0192
+SC3,ensemble,"in-distribution, repo=MasterGrant137/Arcade_Academy",21,,1.0000,,,,,,,,0.0476
+SC3,ensemble,"in-distribution, repo=MoPatel30/Fantasy-Markets",20,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=MohaElder/GPAC-W",41,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=MpiloNtombela/LMS-MajorProject",44,,1.0000,,,,,,,,0.0455
+SC3,ensemble,"in-distribution, repo=Mrbzs/computer-inventory-webapp",40,,1.0000,,,,,,,,0.0250
+SC3,ensemble,"in-distribution, repo=NoQuarterTeam/split",35,,1.0000,,,,,,,,0.0857
+SC3,ensemble,"in-distribution, repo=NumPoet/primer-servidor-express-by-fazt",3,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=Sagikakon/Biller",39,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=VHarastei/WorldWideTickets",56,,1.0000,,,,,,,,0.0714
+SC3,ensemble,"in-distribution, repo=agularrom/TFG",36,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=alaneparisot/ts-fullstack-starter",42,,1.0000,,,,,,,,0.1190
+SC3,ensemble,"in-distribution, repo=alessioverdolini/covid-19",19,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=alirezagholamii/fullstackopen",40,,1.0000,,,,,,,,0.0500
+SC3,ensemble,"in-distribution, repo=aniruddhha/MERN-Stack-Training-14e345a57db548238684-5600ee2153da",40,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=antcorreia/LosslessImageCompression",29,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=arwazkhan189/Weather-app",2,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=aut-shuttle/api",43,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=brunoharlein/rpg_python",10,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=burevestnik-png/web-lab1",18,,1.0000,,,,,,,,0.0556
+SC3,ensemble,"in-distribution, repo=dulajkavinda/sl-githubstats",5,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=eltonlazzarin/candidate-manager",8,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=f4str/sauce-searcher",42,,1.0000,,,,,,,,0.0476
+SC3,ensemble,"in-distribution, repo=flowdens/dns_server",39,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=henry32144/neural-style",50,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=jasonleelunn/Eye-Tracker",12,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=killvung/hn-govuk",18,,1.0000,,,,,,,,0.0556
+SC3,ensemble,"in-distribution, repo=poetapp/frost-web",47,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=rharish101/AdvancedML",41,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=s1pierro/FiberFold",43,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=simonwep/game-of-life",39,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=theoludwig/create-fullstack-app",43,,1.0000,,,,,,,,0.0233
+SC3,ensemble,"in-distribution, repo=unarix/docloud",42,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"in-distribution, repo=vanviethieuanh/ugp-se104",2,,1.0000,,,,,,,,0.5000
+SC3,ensemble,"in-distribution, repo=warlockJay/Sentiment-Analysis-on-ChatApp-with-Database-Integration-FULL-STACK-",13,,1.0000,,,,,,,,0.0769
+SC3,ensemble,"in-distribution, repo=wwt9829/CSEC-380-Project",10,,1.0000,,,,,,,,0.2000
+SC3,ensemble,"out-of-sample, language=javascript",198,,13.0000,,0.0000,0.1083,,,,,0.0455
+SC3,ensemble,"out-of-sample, language=python",146,,6.0000,,0.0000,0.0787,,,,,0.0342
+SC3,ensemble,"out-of-sample, language=typescript",172,,6.0000,,0.0000,0.0408,,,,,0.0116
+SC3,ensemble,"out-of-sample, all languages",516,,18.0000,,0.0096,0.0613,,,,,0.0310
+SC3,ensemble,"out-of-sample, repo=Capstone-Team-Fast/fast-backend",40,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"out-of-sample, repo=JoseFilipeFerreira/KitchenApp",40,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"out-of-sample, repo=PositiveTechnologies/PT.Config",40,,1.0000,,,,,,,,0.1000
+SC3,ensemble,"out-of-sample, repo=PrachiP23/Weather-Along-The-Route-MEAN-Stack",18,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"out-of-sample, repo=Schniz/remastered",40,,1.0000,,,,,,,,0.0250
+SC3,ensemble,"out-of-sample, repo=ascalva/Complex-Flow-Stability-Analysis",40,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"out-of-sample, repo=ceyhunsen/Bash-the-Dummy",5,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"out-of-sample, repo=frncp/InQueue",36,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"out-of-sample, repo=grzes5003/DailyContent",40,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"out-of-sample, repo=grzes5003/e-commerce",40,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"out-of-sample, repo=hardcore-study-group/music-shorts",30,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"out-of-sample, repo=markdouthwaite/streamlit-project",3,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"out-of-sample, repo=poojarathore30/Picstagram",15,,1.0000,,,,,,,,0.0000
+SC3,ensemble,"out-of-sample, repo=shahpreetk/online-booking-frontend",23,,1.0000,,,,,,,,0.2174
+SC3,ensemble,"out-of-sample, repo=snelsi/COCOMO-calculator",20,,1.0000,,,,,,,,0.1000
+SC3,ensemble,"out-of-sample, repo=threedevs/3dev-fullstack",19,,1.0000,,,,,,,,0.1579
+SC3,ensemble,"out-of-sample, repo=vutran1710/Fullstack-Python-Fask-React",27,,1.0000,,,,,,,,0.0370
+SC3,ensemble,"out-of-sample, repo=xymeow/csci571",40,,1.0000,,,,,,,,0.0000
+SC4,stylometric,disjoint control set,747,,45.0000,,0.0238,0.0482,,,,,0.0361
+SC4,loglik,disjoint control set,747,,45.0000,,0.0199,0.0609,,,,,0.0388
+SC4,logrank,disjoint control set,747,,45.0000,,0.0178,0.0574,,,,,0.0361
+SC4,entropy,disjoint control set,747,,45.0000,,0.0331,0.0890,,,,,0.0589
+SC4,fast_detectgpt,disjoint control set,747,,45.0000,,0.0357,0.0836,,,,,0.0589
+SC4,binoculars,disjoint control set,747,,45.0000,,0.0129,0.0386,,,,,0.0254
+SC4,droid,disjoint control set,747,,45.0000,,0.0096,0.0399,,,,,0.0241
+SC4,avg_bino_droid,disjoint control set,747,,45.0000,,0.0160,0.0693,,,,,0.0415
+SC4,binodroid,disjoint control set,747,,45.0000,,0.0066,0.0306,,,,,0.0174
+SC4,ensemble,disjoint control set,747,,45.0000,,0.0141,0.0441,,,,,0.0281
+SC5,stylometric,generator=local:mlx-community/Llama-3.2-3B-Instruct-4bit,224,79.0000,,0.6686,0.5820,0.7475,,0.1013,,,
+SC5,stylometric,generator=local:mlx-community/Qwen2.5-Coder-7B-Instruct-4bit,211,66.0000,,0.6471,0.4953,0.7626,,0.1515,,,
+SC6,stylometric,"Python whole functions, benchmark test",96,48.0000,,0.5499,0.3800,0.6917,,0.1042,0.0000,0.1923,
+SC5,loglik,generator=local:mlx-community/Llama-3.2-3B-Instruct-4bit,224,79.0000,,0.6995,0.6304,0.8012,,0.1266,,,
+SC5,loglik,generator=local:mlx-community/Qwen2.5-Coder-7B-Instruct-4bit,211,66.0000,,0.7149,0.6589,0.7586,,0.0909,,,
+SC6,loglik,"Python whole functions, benchmark test",96,48.0000,,0.7396,0.6244,0.8461,,0.2083,0.0000,0.5345,
+SC5,logrank,generator=local:mlx-community/Llama-3.2-3B-Instruct-4bit,224,79.0000,,0.6974,0.6322,0.7896,,0.1266,,,
+SC5,logrank,generator=local:mlx-community/Qwen2.5-Coder-7B-Instruct-4bit,211,66.0000,,0.7090,0.6604,0.7471,,0.1061,,,
+SC6,logrank,"Python whole functions, benchmark test",96,48.0000,,0.7287,0.5938,0.8392,,0.2500,0.0577,0.5345,
+SC5,entropy,generator=local:mlx-community/Llama-3.2-3B-Instruct-4bit,224,79.0000,,0.6518,0.5884,0.7503,,0.0506,,,
+SC5,entropy,generator=local:mlx-community/Qwen2.5-Coder-7B-Instruct-4bit,211,66.0000,,0.6611,0.5938,0.7236,,0.0909,,,
+SC6,entropy,"Python whole functions, benchmark test",96,48.0000,,0.7188,0.6461,0.8297,,0.1667,0.0000,0.5000,
+SC5,fast_detectgpt,generator=local:mlx-community/Llama-3.2-3B-Instruct-4bit,224,79.0000,,0.7945,0.7232,0.8769,,0.4177,,,
+SC5,fast_detectgpt,generator=local:mlx-community/Qwen2.5-Coder-7B-Instruct-4bit,211,66.0000,,0.7822,0.7234,0.8164,,0.4848,,,
+SC6,fast_detectgpt,"Python whole functions, benchmark test",96,48.0000,,0.7778,0.6289,0.8516,,0.3750,0.3056,0.7273,
+SC5,binoculars,generator=local:mlx-community/Llama-3.2-3B-Instruct-4bit,224,79.0000,,0.7923,0.7205,0.8751,,0.4304,,,
+SC5,binoculars,generator=local:mlx-community/Qwen2.5-Coder-7B-Instruct-4bit,211,66.0000,,0.7789,0.7150,0.8142,,0.5152,,,
+SC6,binoculars,"Python whole functions, benchmark test",96,48.0000,,0.7721,0.6484,0.8356,,0.5000,0.2857,0.6667,
+SC5,droid,generator=local:mlx-community/Llama-3.2-3B-Instruct-4bit,224,79.0000,,0.7424,0.6681,0.8441,,0.3924,,,
+SC5,droid,generator=local:mlx-community/Qwen2.5-Coder-7B-Instruct-4bit,211,66.0000,,0.8526,0.8165,0.9082,,0.5606,,,
+SC6,droid,"Python whole functions, benchmark test",96,48.0000,,0.9062,0.8203,0.9547,,0.6875,0.4737,0.7778,
+SC5,avg_bino_droid,generator=local:mlx-community/Llama-3.2-3B-Instruct-4bit,224,79.0000,,0.8327,0.7866,0.8937,,0.5190,,,
+SC5,avg_bino_droid,generator=local:mlx-community/Qwen2.5-Coder-7B-Instruct-4bit,211,66.0000,,0.8630,0.8073,0.8989,,0.6515,,,
+SC6,avg_bino_droid,"Python whole functions, benchmark test",96,48.0000,,0.8893,0.7773,0.9414,,0.6458,0.4375,0.8182,
+SC5,binodroid,generator=local:mlx-community/Llama-3.2-3B-Instruct-4bit,224,79.0000,,0.8734,0.8342,0.9102,,0.6203,,,
+SC5,binodroid,generator=local:mlx-community/Qwen2.5-Coder-7B-Instruct-4bit,211,66.0000,,0.9306,0.9011,0.9660,,0.7879,,,
+SC6,binodroid,"Python whole functions, benchmark test",96,48.0000,,0.8967,0.8344,0.9375,,0.7083,0.5667,0.8182,
+SC5,ensemble,generator=local:mlx-community/Llama-3.2-3B-Instruct-4bit,224,79.0000,,0.8121,0.7536,0.8825,,0.5063,,,
+SC5,ensemble,generator=local:mlx-community/Qwen2.5-Coder-7B-Instruct-4bit,211,66.0000,,0.8621,0.8091,0.9012,,0.6515,,,
+SC6,ensemble,"Python whole functions, benchmark test",96,48.0000,,0.8327,0.7305,0.9007,,0.5625,0.4167,0.7500,

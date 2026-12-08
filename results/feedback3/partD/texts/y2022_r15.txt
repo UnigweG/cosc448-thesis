@@ -1,0 +1,18 @@
+The main window for alignment software.
+Creates the alignment software window.
+populate window contents
+sets the command which gets called when image selector moves.
+sets the command which gets called when image is clicked.
+creates all the necessary steps and injects them as dependecies to
+eachother
+some variables to keep track of the current open step
+configure button restore and open steps
+Opens a step if one isn't in progress
+check if a nother step is currently open
+launch the step and set callback for when it closes
+Called when a step is closed.
+Sets whether buttons are enabled or disabled.
+Asks steps to restore data from a previous session.
+Let the current step know the window has been clicked.
+Select an image with a zero-base index.
+Get the currently selected image with a zero-base index.

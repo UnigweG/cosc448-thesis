@@ -1,0 +1,19 @@
+# new pre-2022 public repositories, never used by the benchmark; owner/repo language (random.Random(449))
+frncp/InQueue Python
+PositiveTechnologies/PT.Config Python
+ascalva/Complex-Flow-Stability-Analysis Python
+markdouthwaite/streamlit-project Python
+vutran1710/Fullstack-Python-Fask-React Python
+Capstone-Team-Fast/fast-backend Python
+shahpreetk/online-booking-frontend JavaScript
+poojarathore30/Picstagram JavaScript
+threedevs/3dev-fullstack JavaScript
+ceyhunsen/Bash-the-Dummy JavaScript
+JoseFilipeFerreira/KitchenApp JavaScript
+grzes5003/e-commerce JavaScript
+Schniz/remastered TypeScript
+snelsi/COCOMO-calculator TypeScript
+hardcore-study-group/music-shorts TypeScript
+xymeow/csci571 TypeScript
+grzes5003/DailyContent TypeScript
+PrachiP23/Weather-Along-The-Route-MEAN-Stack TypeScript

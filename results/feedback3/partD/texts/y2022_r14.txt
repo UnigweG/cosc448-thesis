@@ -1,0 +1,32 @@
+Bulk Plasmons
+Surface Plasmon Upper
+Surface Plasmon Lower
+Create the canvas
+Average Pixel
+Micro rad/pixel upper
+Micro rad/pixel lower
+Ev/Pixel
+adding buttons
+Adding frame to window
+sets plasmons entry boxes to clicked position, auto-fills detect boxes
+Auto-fills detect boxes
+Re-draws spectrogram as well as all the points and rectangles
+Opens spectrogram
+Potentially add ability to filter by file types
+Rendering spectrogram
+If error loading file, error message is displayed
+Processing spectrogram data
+Draws the rectangles based on the entered points
+Saves the result data to a csv file
+If image has been loaded
+if their is a path to save file
+Performs peak detection on spectrogram
+setting results
+Resets all inputs back to default values
+Reset entry boxes
+reset widths
+Reset result boxes
+radio button
+listbox
+re-do spectrogram
+Reset contrast adjustment

@@ -1,0 +1,61 @@
+Fixture to mock the getCurrentUser dependency
+Fixture to set up test data with multiple document pairs
+Create test user
+Create test ticket
+Create 4 test document pairs
+Test the concept of parallel processing without using actual multiprocessing
+Extract the document pairs like in the comparison router
+Test that we have the expected number of pairs
+Simulate parallel processing by creating a list of results
+that would be returned from the parallel processing
+Simulate process_pair function result
+Verify both documents exist
+Create a result that simulates what process_pair would return
+Simulate result ID
+Verify we have results for all pairs
+Verify the results contain the expected data
+Should be in the 101-104 range
+Should be in the 201-204 range
+Test that the worker pool size is limited correctly
+Test with different numbers of pairs
+1 pair should use 1 worker
+2 pairs should use 2 workers
+4 pairs should use 4 workers
+8 pairs should still use max 4 workers
+Calculate max_workers like in the comparison router
+4 is the hardcoded default
+Test the logic for tracking progress across processes
+Simulate progress tracking for 4 document pairs
+Should be 25%
+Create a dict to simulate the shared progress dictionary
+Simulate progress updates from different processes
+Pair 1: 50% complete = 12.5% overall
+Pair 2: 25% complete = 18.75% overall (12.5 + 6.25)
+Pair 1: 100% complete = 31.25% overall (18.75 + 12.5)
+Pair 3: 100% complete = 56.25% overall (31.25 + 25)
+Pair 2: 100% complete = 75.0% overall (56.25 + 18.75)
+Pair 4: 100% complete = 100% overall (75 + 25)
+Process the updates and check total progress
+Calculate the pair's contribution to overall progress
+Calculate total progress (like in the handle_progress function)
+Verify total progress matches expected
+Test the async execution flow without real multiprocessing
+Simulate a task that takes some time and returns a result
+Use an actual asyncio event loop to simulate parallel execution
+Create 3 tasks with different durations
+This will finish first
+Create a list to record completion order
+Create a future to track when all tasks are done
+Add done callbacks to record completion order
+Run until all tasks complete
+Check results
+Check completion order (task2 should finish first, then task1, then task3)
+Clean up
+Test the concept of WebSocket progress notification
+Create mock websocket clients
+Function to simulate send_progress
+This simulates the send_progress function in the comparison router
+Use an actual asyncio event loop
+Send progress updates
+Check that all clients received all progress updates
+Check that progress was sent with the right values

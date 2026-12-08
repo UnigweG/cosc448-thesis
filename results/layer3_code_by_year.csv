@@ -1,0 +1,4 @@
+metric,n_repos_2023,n_repos_2024,n_repos_2025,median_2023,median_2024,median_2025,kruskal_p_uncorrected
+function_sloc,20,25,20,18,15,18,0.1066
+py_docstring_len,11,12,20,0,0,45.5,0.01046
+py_function_cc,11,12,20,2,3,4,0.0002086

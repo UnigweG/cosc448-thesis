@@ -1,0 +1,37 @@
+rule_key,concept,headline,note
+javascript:S1481,unused local variables,yes,active for JS (the JS analyser also reports TypeScript files under this key)
+java:S1481,unused local variables,yes,
+python:S1481,unused local variables,yes,
+csharpsquid:S1481,unused local variables,yes,C# repos are excluded from the SonarQube subset anyway
+javascript:S1854,unused assignments (dead stores),yes,
+typescript:S1854,unused assignments (dead stores),yes,
+java:S1854,unused assignments (dead stores),yes,
+python:S1854,unused assignments (dead stores),yes,
+javascript:S1128,unused imports,yes,Python has no equivalent SonarQube rule (see vulture add-on)
+typescript:S1128,unused imports,yes,
+java:S1128,unused imports,yes,
+javascript:S1763,unreachable code,yes,
+typescript:S1763,unreachable code,yes,
+python:S1763,unreachable code,yes,
+java:S2583,unreachable code,yes,conditionally executed code that can never run
+javascript:S1068,unused private members,yes,
+typescript:S1068,unused private members,yes,
+java:S1068,unused private members,yes,
+java:S1144,unused private members,yes,
+python:S1144,unused private members,yes,
+java:S3985,unused private members,yes,
+python:S3985,unused private members,yes,
+python:S4487,unused private members,yes,
+python:S5603,unused private members,yes,
+java:S1065,unused private members,yes,unused labels
+java:S2326,unused private members,yes,unused type parameters
+javascript:S6441,unused private members,yes,unused methods of React components
+typescript:S6441,unused private members,yes,
+python:S125,commented-out code,no,not active for JavaScript or TypeScript in the default profile
+java:S125,commented-out code,no,
+javascript:S125,commented-out code,no,
+typescript:S125,commented-out code,no,
+python:S1172,unused parameters,no,not active for JavaScript or TypeScript in the default profile
+java:S1172,unused parameters,no,
+javascript:S1172,unused parameters,no,
+typescript:S1172,unused parameters,no,

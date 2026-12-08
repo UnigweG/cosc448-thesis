@@ -1,0 +1,72 @@
+Integration tests for the response-pattern analytics endpoint.
+Endpoint under test:
+These tests use an in-memory SQLite database — Docker does NOT need to be running.
+Run with:
+    .venv/bin/pytest test/backend/integration/test_response_patterns_endpoint.py -v
+Fixture design (pattern_fixture, see its docstring for the full derivation):
+34 students answer 10 multiple-choice questions (Q0 hardest .. Q9 easiest).
+33 "baseline" students each answer according to a strict ability cutoff
+(Guttman-consistent: correct on every question at or below their ability,
+incorrect above it) — every baseline student therefore has exactly zero
+Guttman errors, and many share an identical ability (hence identical
+answers) by construction. One "outlier" student answers with the fully
+reversed pattern (correct on the 5 hardest, wrong on the 5 easiest), which
+hand-computes to 25 Guttman errors — a clear outlier against 33 zeros.
+Every incorrect answer is submitted as choice "C" ("AlsoWrong"), so it is
+also the exam's single popular wrong choice.
+Guttman-consistent row: correct on the `ability` easiest questions
+(highest column indices), incorrect on the rest — zero Guttman errors
+by construction relative to column order (hardest=0 .. easiest=9).
+33 baseline students, ability cycling 0..9 (repeats guaranteed by pigeonhole
+— several students share an identical ability/row, which is exactly what
+find_similar_response_pairs should surface).
+1 outlier: correct on the 5 hardest, wrong on the 5 easiest (fully
+reversed) — hand-computed to 25 Guttman errors (see module docstring).
+Q0 (the hardest column) is correct for only the outlier (1/34) —
+by far the highest missed_credit_rate in this fixture.
+every baseline student missed Q0 and answered "C"
+Every pair in this fixture is positively associated (correctness is
+nested by ability construction) — the strongest one should be a
+clearly positive, non-trivial phi coefficient.
+Two variants of the same exam with DIFFERENT question sets — the
+cross-variant item-identity policy in
+marking_scheme.compute_exam_student_question_matrix means no matrix can
+be built when variant_id is omitted here, so question_pair_agreement,
+similar_response_pairs, and unusual_pattern_flags must all degrade to
+empty lists (not an error), while commonly_missed_questions/
+commonly_selected_incorrect_choices (keyed by question_id alone, no
+cross-variant alignment needed) still populate normally.
+V01 has scored results; V02 was generated with a DIFFERENT question
+set but was never assigned/imported (zero ExamResults on it at all).
+Regression for the review finding that compute_exam_student_question_matrix
+checked EVERY ExamVariant row for the exam (via _variant_ids_for_exam)
+before determining which variants actually have scored results — an
+unused variant like V02 here would disagree with V01 on question sets
+and null out the matrix for V01 too, even though V02 contributes zero
+students to the analysis. Only variants represented by a scored result
+should count as "contributing" to the cross-variant alignment check.
+V02 exists (has questions assigned) but is never used by any result —
+e.g. an extra variant generated for a printing run that wasn't handed out.
+Not perfectly balanced across the 2x2 table — a checkerboard split
+would be exactly phi=0 (no association), which compute_question_pair_agreement
+now correctly omits from its output (see the phi sign-filtering fix),
+and that would make this test pass/fail for the wrong reason.
+V02 has zero scored results, so it must not count as "contributing"
+to the cross-variant alignment check — V01 alone is trivially
+aligned with itself, so the matrix (and question_pair_agreement,
+which needs no minimum sample size) must still be built.
+3 scored results (2 correct, 1 incorrect) plus 1 UNSCORED result
+(total_score is None, e.g. an import still in progress) with its own
+incorrect response on the same question.
+Regression for the review finding that compute_exam_question_statistics
+was called without included_result_ids in this endpoint, so a response
+belonging to an unscored ExamResult could still be counted in
+commonly_missed_questions/commonly_selected_incorrect_choices even
+though it's excluded from total_students and the correctness matrix —
+describing a larger population than the rest of the response.
+Only the 3 scored results should count: 1 truly incorrect, not 2
+(the unscored result's response must be excluded from this field
+too, matching total_students' population).
+A per-student N+1 (e.g. re-querying scoring context or responses
+once per result) would add extra SELECTs per additional student;
+batching keeps the counts equal regardless of student count.

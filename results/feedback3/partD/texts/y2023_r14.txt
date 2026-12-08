@@ -1,0 +1,66 @@
+Find the element with the id "Username Input" and click it
+Send the username to the username input
+Find the element with the id "Password Input" and click it
+Send the password to the password input
+Scroll down the login page
+Find the element with the id "Login Submit Button" and click it
+Wait for the URL to change to the home page URL
+Find the element with the id "Topbar" and hover over it
+Find the element with the id "Logout Button" and click it
+Confirm logout
+Wait for the URL to change to the logout page URL
+Check if the URL contains the expected logout page URL
+Find the element with the id "Topbar" and hover over it
+Find the element with the buttonID and click it
+Check if the URL contains the expected notification page URL
+Find the element with the id "videos hover" and hover over it
+Find the element with the id "side-bar-btn" and click it
+Find the element with the id "start-camera" and click it
+Find the element with the id "start-record" and click it
+Scroll down the page
+Find the element with the id "stop-record" and click it
+Find the element with the id "next" and click it
+Find the element with the id "preview" and click it
+Find the element with the id "back-details" and click it
+Find the element with the id "back-record" and click it
+Find the element with the id "start-record" and click it
+Find the element with the id "stop-record" and click it
+Find the element with the id "download-video" and click it
+Find the element with the id "next" and click it
+Find the element with the form request id and click it
+Find the element with the form title and click it
+Find the element with the form description and click it
+Find the element with the form timelimit and click it
+Find the element with the id "preview" and click it
+Find the element with the id "submit" and click it
+Wait for the URL to change to the video page URL
+Check if the URL contains the expected page URL
+Find the element with the id "videos hover" and hover over it
+Find the remove video post button
+Click the remove video post button
+Wait for the URL to change to the notification page URL
+Check if the URL contains the expected notification page URL
+Find the element with the id "videos hover" and hover over it
+Find the top upload button and click it
+Find the element with the id "side-bar-btn" and click it
+scroll down the page without using html.send_keys(Keys.PAGE_DOWN)
+Wait for the URL to change to the upload page URL
+Find the element with the form request id and click it
+Find the element with the form title and click it
+Find the element with the form description and click it
+Find the element with the form timelimit and click it
+Find the element with the form video and upload video file
+Check that the upload button goes to home page
+Wait for the URL to change to the video page URL
+Check if the URL contains the expected video page URL
+Find the element with the id "Notification-Button" and hover over it
+Find the element with the id "Send Video" and click it
+Find the element with the id "top_upload" and click it
+Create a ChromeOptions object with the log level set to 3
+Pass the argument 1 to allow and 2 to block
+Use the ChromeOptions and Service with suppressed logging
+Set the wait time for the driver
+Navigate to the homepage
+Call the login page test function with appropriate input values
+Replace with actual credentials
+Close the webdriver

@@ -1,0 +1,87 @@
+Integration tests for the exam-quality/psychometrics endpoint (Feat326).
+Endpoint under test:
+These tests use an in-memory SQLite database — Docker does NOT need to be running.
+Run with:
+    .venv/bin/pytest test/backend/integration/test_exam_quality_endpoint.py -v
+Count SELECT statements issued on `engine` for the duration of the
+block — same pattern used in test_variant_comparison.py, used below to
+assert the /results/quality endpoint's query count stays flat regardless
+of student count (not O(students)).
+A single-choice MC question with two choices: A=Wrong, B=Right.
+A multiple-select question with A and C as the correct choices.
+Adds a variant question; for MC questions ("Wrong"/"Right" choices), also
+wires up VariantChoice in creation order so label "B" == "Right" == correct.
+Distribution / percentiles / quartiles / histogram / outliers
+(no questions needed — these only depend on ExamResult.total_score/max_score)
+6 students, one variant, max_score=100, no questions.
+Scores: 10, 12, 11, 13, 12, 100 (100 is a clear high outlier).
+Hand-computed (sorted [10,11,12,12,13,100], linear interpolation):
+  Q1=11.25, median=12.0, Q3=12.75, IQR=1.5
+  upper fence = 12.75 + 1.5*1.5 = 15.0
+  100 is (100-15)/1.5 = 56.6667 IQRs beyond the fence.
+No questions imported -> reliability/SEM are None (item matrix undefined),
+and all rate fields are 0.0 (no responses to classify). No questions at
+all means no manual-grading questions either, so all 6 results need no
+manual grading input: no_manual_grading_required_count=6.
+100/100 = 100% lands in the top bucket
+max_marks is only a fallback for legacy rows with no stored
+max_score, never an override of a stored denominator that already
+exists (see _resolve_denominator / TestExamQualityMaxMarksFallback).
+Every result has a stored max_score=100 -> max_marks=200 is ignored.
+100 * 10% = 10
+One variant, no questions, results with no stored max_score at all
+(legacy rows predating OMR max_score tracking) — exercises the
+max_marks fallback path in _resolve_denominator.
+Scores: 10, 20, 30 (max_score is None on every result).
+50 * 10% = 5
+No stored max_score anywhere and no max_marks given -> denominator
+falls back to the highest observed score (30).
+Reliability / SEM (single-variant, 3 MC items)
+One variant, 3 single-choice MC questions (Q1/Q2/Q3, 1 mark each), 5 students.
+Per-student answers (B=correct, A=incorrect, "Z"=invalid label, None=blank):
+  S1: B, B, B  -> item scores [1,1,1], total=3
+  S2: B, B, A  -> [1,1,0], total=2
+  S3: B, None, A -> [1,0,0], total=1  (Q2 unanswered)
+  S4: Z, None, B -> [0,0,1], total=1  (Q1 invalid, Q2 unanswered)
+  S5: A, A, A  -> [0,0,0], total=0
+Hand-computed Cronbach's alpha for this item matrix (verified against
+compute_cronbachs_alpha directly): alpha = 0.4615.
+total_score = [3, 2, 1, 1, 0], sample std dev = 1.140175...
+SEM = 1.140175 * sqrt(1 - 0.4615) = 0.8367.
+Status counts across the 3 questions: correct=7, incorrect=5, invalid=1,
+unanswered=2 (15 responses total) -> unanswered_rate=13.33%,
+invalid_rate=6.67%, partial_credit_rate=0% (no partial-credit question type here).
+No manual-grading (short_answer/cloze) questions exist, so every result
+is fully graded: no_manual_grading_required_count=5, manual_grading_required_count=0.
+Exact partial-credit response counts
+Reliability picks up persisted instructor score corrections
+One variant, 2 MC questions, 3 students.
+Base (uncorrected) classification:
+  s1: B, B -> [1,1], total=2
+  s2: B, A -> [1,0], total=1
+  s3: A, A -> [0,0], total=0
+s2's Q2 response is then persisted as a manual correction
+(earned_marks_manually_edited=True, earned_marks=1.0) -- e.g. an
+instructor upheld an appeal -- giving the effective matrix:
+  s1: [1,1], s2: [1,1] (corrected), s3: [0,0]
+Hand-computed alpha for the corrected matrix: item1=[1,1,0], item2=[1,1,0]
+(identical columns) -> item_var=1/3 each, total_scores=[2,2,0], total_var=4/3
+-> alpha = (2/1) * (1 - (2/3)/(4/3)) = 2 * 0.5 = 1.0.
+Without applying the correction (the bug Frank flagged), item2 would
+instead be [1,0,0] and alpha would come out to 0.6667 -- a different,
+stale value, so this test fails without the
+_effective_response_classification overlay in
+compute_exam_item_score_matrix.
+Reliability excludes written (non-OMR) questions
+One variant, 2 MC questions + 1 short_answer question, 5 students —
+same MC answers as reliability_fixture, so the hand-computed alpha
+(0.4615) should be unchanged whether or not the written question is
+present, since it must be excluded from the item matrix entirely rather
+than folded in as an always-zero column.
+No response persisted for the short_answer question, matching the
+real OMR-only import path.
+Multi-variant: identical question sets -> reliability computed
+Two variants sharing the exact same two questions (Q1, Q2), 3 students each.
+V1: s1=[1,1], s2=[1,0], s3=[0,0]
+V2: s1=[1,1], s2=[0,1], s3=[0,0]
+Hand-verified alpha for this 6-student, 2-item matrix: 0.5 (computed via

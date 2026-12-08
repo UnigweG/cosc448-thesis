@@ -1,0 +1,97 @@
+Import the full module
+Added new functions
+Set up test environment
+Test SceneParameters class
+Test parameter conversion to dict
+Test similar parameter generation
+Should maintain symmetry
+Test Bernstein polynomial calculation
+Test known values
+B(0,3,0) = 1
+B(1,3,3) = 1
+B(0,3,1) = 0
+Test value range
+Test Bezier surface generation
+Check output shape
+Check point lies within control point bounds
+Test point rotation function
+90 degree rotation around x-axis
+Check shape preservation
+Check specific rotation results with higher tolerance
+Test shape generation functions
+Check shape
+Check bounds (assuming normalized coordinates)
+Reasonable bound for all shapes
+Check for NaN values
+Test surface continuity at boundaries
+Check surface continuity
+Test parameter bounds and constraints
+Test size_uniformity bounds
+Test expressiveness bounds
+Test simplicity bounds
+Test asymmetric_objects constraint
+Test the preference-saving functionality added to set_gen_3d_final.py
+Set up test environment
+Create mock sliders and radio button for testing
+Create mock button and figure canvas
+Sample preferences for testing
+Test the update_load_button_state function that enables/disables the Load Preferences button
+Mock the dependencies
+Test when preferences file exists
+Call the function
+Check the button appearance (enabled state)
+Reset mocks
+Test when preferences file doesn't exist
+Call the function again
+Check the button appearance (disabled state)
+Test saving preferences to a file
+Configure mocks
+Create a mock event
+Call the save_preferences function
+Verify that the file was opened correctly
+Verify that the correct preferences were saved
+X Axis corresponds to 1
+Verify that update_load_button_state was called
+Test loading preferences from a file when button is enabled
+Configure mocks
+Create a mock event
+Call the load_preferences function
+Verify that the file was opened correctly
+Verify that the sliders were updated with the loaded preferences
+Verify that the radio button was set to the proper option (Y Axis = 2)
+Test that load_preferences does nothing when button is disabled
+Create a mock event
+Call the load_preferences function
+Verify that a message is printed and no further action is taken
+Test the PNG metadata functionality added to set_gen_3d_final.py
+Set up test environment
+Create mock surface data for testing
+Create sample metadata
+Test adding metadata to a PNG file
+Setup mocks
+Call function under test
+Verify image was opened
+Verify metadata was added
+Verify complex data was converted to JSON strings
+Verify some specific metadata fields
+Verify parameters were JSON serialized
+Verify list was JSON serialized
+Verify image was saved
+Verify save used PNG format and included metadata
+Test converting surface data to metadata-friendly format
+Call function under test
+Verify result
+Verify numpy arrays were converted to lists
+Verify mean values were calculated
+Test extracting and parsing metadata from a PNG file
+Setup mock
+Setup metadata in image info
+Call function under test
+Verify image was opened
+Verify metadata was extracted and parsed
+Verify JSON strings were parsed
+Test error handling in extract_png_metadata
+Setup mock to raise exception
+Call function under test
+Verify empty dict returned on error
+Verify image open was called

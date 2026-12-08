@@ -1,0 +1,24 @@
+This function converts the focal length to lens excitation
+for symmetric lenses.
+Args:
+    focal_l (float): focal length in micrometers
+Returns:
+    float: returns the lens excitation value
+This function converts the focal length to lens excitation
+for asymmetric lenses.
+Args:
+    focal_l (float): focal length in micrometers
+Returns:
+    float: returns the lens excitation value
+This function converts the lens excitation to focal length
+for symmetric lenses.
+Args:
+    ur (float): lens excitation
+Returns:
+    float: returns the focal length in micrometers
+This function converts the lens excitation to focal length
+for asymmetric lenses.
+Args:
+    ur (float): lens excitation
+Returns:
+    float: returns the focal length in micrometers

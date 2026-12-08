@@ -1,0 +1,103 @@
+FastAPI endpoints for portfolio generation and editing via RenderCV.
+Provides a RESTFUL API for creating, reading, updating, and deleting
+portfolio documents backed by RenderCV YAML files. Portfolios are identified
+by a unique ID (name + UUID suffix) returned in the X-Portfolio-ID header
+upon generation.
+Portfolios differ from resumes in that they do NOT include education or
+experience sections. They focus on projects, skills, summary, contact,
+and connections.
+Endpoints:
+    POST   /portfolio/generate                              - Create a new portfolio YAML document
+    GET    /portfolio/{id}                                - Retrieve full portfolio data as JSON
+    POST   /portfolio/{id}/edit                           - Modify a field on an existing section item
+    POST   /portfolio/{id}/add/project/manual              - Add a project entry with manual data (no DB lookup)
+    POST   /portfolio/{id}/add/project/{project_name}     - Add a project entry from the database
+    DELETE /portfolio/{id}/project/{project_name}          - Remove a project entry
+    POST   /portfolio/{id}/add/skill                      - Add a new skill category
+    POST   /portfolio/{id}/skill/{label}/append           - Append items to an existing skill category
+    DELETE /portfolio/{id}/skill/{label}                  - Remove a skill category
+    POST   /portfolio/{id}/render/{format}                - Re-render and return as file response
+    POST   /portfolio/{id}/export/{format}                - Render and export to default directory
+    POST   /portfolio/{id}/export/{format}/custom         - Render and export to a custom directory
+    DELETE /portfolio/{id}                                - Delete the portfolio YAML file entirely
+Normalize a user-provided display name into a filesystem-safe ID component.
+Request / Response Models
+Request payload for creating a new portfolio document.
+Single edit operation specifying section, item, field, and new value.
+Request payload containing a list of edit operations to apply.
+Optional overrides for project fields when adding a project.
+Request payload for setting a project's showcase role.
+Payload for adding a project directly without a database entry.
+Payload for adding a new a skill
+Payload for appending items to an existing skill category
+Payload for updating the proficiency level of an individual skill.
+Payload for saving a rendered file to a custom location.
+----Helper Methods---
+Validate and normalize the output format string.
+Render a document and return the output file path.
+Load an existing portfolio by name.
+Args:
+    name: The portfolio identifier used as the filename.
+Returns:
+    RenderCVDocument: The loaded portfolio document.
+Raises:
+    HTTPException: 404 if the portfolio file does not exist.
+Validate that an operation result indicates success.
+Args:
+    result: The result string returned by a RenderCVDocument operation.
+Returns:
+    str: The result string if it contains "Successfully".
+Raises:
+    HTTPException: 400 if the result does not indicate success.
+---API Calls/Requests---
+Save a human-authored role override for a project's portfolio showcase.
+Args:
+    project_name: Project name used for override storage.
+    payload: Contains role text to persist.
+Returns:
+    dict: Saved project name and role.
+Return the saved role override for a project's portfolio showcase.
+Args:
+    project_name: Project name used for override lookup.
+Returns:
+    dict: Project role if found.
+List all saved portfolio documents.
+Returns:
+    list: Each entry has ``id`` (the file stem used as the portfolio ID),
+    ``display_name`` (name without the UUID suffix), and ``created_at``
+    (ISO-8601 timestamp of file creation time).
+e.g. "Jane_Doe_a1b2c3d4_Portfolio_CV"
+Create a new portfolio YAML document.
+Args:
+    payload: Request containing the name, optional theme, and overwrite flag.
+Returns:
+    dict: The portfolio ID and a status message.
+Raises:
+    HTTPException: 400 if the theme is invalid.
+    HTTPException: 409 if a portfolio with the same name exists and overwrite is False.
+Retrieve all sections of an existing portfolio.
+Args:
+    portfolio_id: The portfolio identifier.
+Returns:
+    dict: Portfolio data including contact, theme, summary, projects, skills, and connections.
+Raises:
+    HTTPException: 404 if the portfolio does not exist.
+Apply one or more edits to a portfolio's sections.
+Supports batch editing multiple fields across different sections in a single
+API call. Each edit in the list is applied sequentially.
+Args:
+    portfolio_id: The portfolio identifier.
+    payload: A list of edit items specifying the section, field, and new value.
+Returns:
+    dict: {"results": [str, ...]} with the outcome of each edit.
+Raises:
+    HTTPException: 400 if an unknown section is specified or theme is invalid.
+    HTTPException: 404 if the portfolio does not exist.
+Example - Single edit:
+    ```json
+    {
+        "edits": [
+        ]
+    }
+    ```
+Example - Multiple edits in one call:

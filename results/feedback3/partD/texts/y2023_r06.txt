@@ -1,0 +1,119 @@
+Insert a new user into the database.
+Args:
+    email (str): The email address of the new user.
+    password (str): The hashed password of the new user.
+    firstname (str): The first name of the new user.
+    lastname (str): The last name of the new user.
+Returns:
+    int: An integer result code indicating the outcome of the insertion operation.
+         - 1: Insertion was successful.
+         - -1: An error occurred during insertion.
+Example:
+Example usage to insert a new user into the database
+Creates the SSH tunnel to connect to the DB
+Creates the SSH tunnel to connect to the DB
+Db connection string using SSH tunnel
+Insert String
+Creates list of the insertations
+Executes the query w/ the corresponding data
+Returns 1 if successful
+Db connection string without SSH tunnel
+Insert String
+Creates list of the insertations
+Executes the query w/ the corresponding data
+Returns 1 if successful
+Returns 1 if errors
+Returns what 1 or -1
+Insert a new video into the database.
+Args:
+    subDate (str): The username of the new user.
+    retDate (str): The email address of the new user.
+    senderID (int): The hashed password of the new user.
+    receiverID (int): The last name of the new user.
+Returns:
+    int: An integer result code indicating the outcome of the insertion operation.
+         - 1: Insertion was successful.
+         - -1: An error occurred during insertion.
+Example:
+Example usage to insert a new video into the database
+Creates the SSH tunnel to connect to the DB
+Db connection string using SSH tunnel
+Db connection string without SSH tunnel
+Db connection string using SSH tunnel
+Get rid of last comma
+Db connection string without SSH tunnel
+Get rid of last comma
+Return the result
+Update user information in the database.
+Args:
+    user_id (int): The unique identifier of the user to be updated.
+    update_data (dict): A dictionary containing key-value pairs of fields to be updated.
+                        The keys represent the database columns, and the values represent
+                        the new values for those columns.
+Returns:
+    int: An integer result code indicating the outcome of the update operation.
+         - 1: Update was successful.
+         - -1: An error occurred during the update.
+Example:
+Example usage to update the username and email fields for a user with user_id=1
+    update_data = {
+        "username": "new_username",
+        "email": "new_email"
+    }
+Initialize the result to 0
+Setup our update data dictionary
+Db connection string using SSH tunnel
+Db connection string without SSH tunnel
+Return the result
+Retrieve records from a table based on specified fields and optional conditions.
+Args:
+    table_name (str): The name of the table from which records will be retrieved.
+    fields (str): Comma-separated list of fields to retrieve (e.g., "field1, field2").
+    condition (str, optional): The WHERE clause condition for filtering records.
+    condition_values (tuple, optional): Values to replace placeholders in the condition.
+Returns:
+    list: A list of dictionaries, where each dictionary represents a row of data.
+Example:
+Retrieve all records from the 'userprofile' table
+Creates the SSH tunnel to connect to the DB
+Db connection string using SSH tunnel
+Db connection string without SSH tunnel
+Delete records from a table based on a condition.
+Args:
+    table_name (str): The name of the table from which records will be deleted.
+    condition (str): The WHERE clause condition for deletion.
+    condition_values (tuple): Values to replace placeholders in the condition.
+Returns:
+    int: An integer result code indicating the outcome of the deletion operation.
+         - 1: Deletion was successful.
+         - -1: An error occurred during deletion.
+Creates the SSH tunnel to connect to the DB
+Db connection string using SSH tunnel
+Db connection string without SSH tunnel
+Creates the SSH tunnel to connect to the DB
+Db connection string using SSH tunnel
+Reset successful
+Db connection string without SSH tunnel
+Reset successful
+Reset failed
+Zeros out a user's key so they can no longer access a video
+Args:
+    videoId(str): The video's ID where the key will be deleted
+    sender(bool): true if the user is the sender
+    reciever(bool): true if the user is the reciever
+Returns:
+    int: An integer result code indicating the outcome of the delete operation.
+         - 1: Delete was successful.
+         - -1: An error occurred during the delete.
+Initialize the result to 0
+Db connection string
+Create set clause depending on whether user is sender or receiver
+Check if video has chats associated with it and removes user's access
+Set result to 1 to indicate success
+Create set clause depending on whether user is sender or receiver
+Check if video has chats associated with it and removes user's access
+Set result to 1 to indicate success
+Set result to -1 to indicate an error
+Return the result
+Updates a user's ecrytion on a video after password change
+Args:
